@@ -4,6 +4,18 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-11-19 — Claude — CCTV: luzes nas miniaturas e resolução em fração da tela
+
+**Luzes apagando nas câmeras não selecionadas.** O terminal (`huds/security_console.gd`) tem três miniaturas, cada uma com lente (`Camera3D`) própria, mas `light_culling.cameras()` só conhecia o jogador e a `security_camera`. Tudo que só uma miniatura via era apagado. Além disso, fora do terminal o feed roda com `UPDATE_ONCE` a 6 Hz, que volta sozinho a `UPDATE_DISABLED`; como a lista exigia "não desligado", a câmera de segurança sumia dela quase o tempo todo. Agora: `security_camera` entra enquanto `monitor_power`, e cada lente de miniatura entra enquanto o preview dela está em `UPDATE_ALWAYS`. O teste "visto só pelo CCTV" percorre todas.
+
+Validado com bench temporário (removido): terminal aberto, lista com 4 câmeras; print das miniaturas com e sem oclusão de lâmpadas saiu **idêntico**. A CAM-02 (corredor) estava escura nas duas — é o pisca rítmico do corredor, não culling.
+
+**Resolução.** Feed, as três miniaturas e a fita gravada (`recording_player`) renderizam em `computer.tamanho_cctv()` = tela × `cctv_escala`. Padrão **20%** (2560×1440 → 512×288), menu "Resolução das câmeras de segurança", 10–100%, chave `cctv_resolucao`. Saíram `FEED_PARADO`/`FEED_AO_VIVO` (320×180 / 640×360) e os 384×216 fixos das miniaturas. Conferido: janela 1280×720 → todas em 256×144. FPS não medido.
+
+**Commit só com os meus trechos** em `light_culling.gd`, `game_settings.gd` e `chapter_ui.gd` (alterações do Antigravity ficam no disco).
+
+---
+
 ## 2026-11-19 — Claude — o "custo fixo" do interior era o monitor; o peso real era folhagem
 
 **Os 4,17 ms que apareciam em várias vistas não são custo:** é 1/240 s. O monitor é de 240 Hz e o notebook tem duas placas (RTX 4060 + Radeon 610M; o Godot usa a NVIDIA), então a imagem passa pelo compositor do Windows, que segura o quadro na taxa da tela mesmo com vsync desligado. Na mesma vista, a GPU gastava só 2,0 ms. Desligar névoa volumétrica, glow, grão de filme, bolhas de névoa, todos os SubViewports (CCTV, mão, gravação), sombras ou cair para 50% de escala 3D não mudava o quadro — juntos, ~0,5 ms de GPU.

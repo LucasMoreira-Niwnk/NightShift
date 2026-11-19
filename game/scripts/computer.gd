@@ -31,12 +31,17 @@ var channel_screens: Array = []
 var stage_six_time := 0.0
 var monitor_glow: OmniLight3D
 # O feed e um segundo render da cena inteira. Com o terminal fechado ele so
-# alimenta um monitor pequeno dentro da sala: 6 Hz em meia resolucao e mais do
-# que um CRT de 2008 entrega, e devolve 74 -> 180 fps. Aberto, volta ao vivo e
-# em resolucao cheia, porque ai a imagem ocupa a tela.
+# alimenta um monitor pequeno dentro da sala: 6 Hz e mais do que um CRT de
+# 2008 entrega, e devolve 74 -> 180 fps. Aberto, volta ao vivo.
 var feed_hz := 6.0
-const FEED_PARADO := Vector2i(320, 180)
-const FEED_AO_VIVO := Vector2i(640, 360)
+# Toda camera de seguranca (feed, as tres miniaturas do terminal e a fita
+# gravada) renderiza nesta fracao da tela, dentro ou fora do monitor. 20% numa
+# tela 2560x1440 da 512x288 — o grao de um CCTV de 2008. Ajuste no menu.
+var cctv_escala := 0.2
+
+func tamanho_cctv() -> Vector2i:
+	var tela := get_tree().root.size
+	return Vector2i(maxi(int(tela.x * cctv_escala), 64), maxi(int(tela.y * cctv_escala), 36))
 var feed_clock := 0.0
 var recording: Node
 var chapter_actions: HBoxContainer
@@ -502,11 +507,12 @@ func _input(event: InputEvent) -> void:
 # proposito e quem manda la e o `recording_player`.
 func atualizar_feed(delta: float) -> void:
 	if feed == null or (recording != null and recording.active): return
+	var tamanho := tamanho_cctv()
+	if feed.size != tamanho: feed.size = tamanho
+	if recording != null and recording.viewport.size != tamanho: recording.viewport.size = tamanho
 	if active:
-		if feed.size != FEED_AO_VIVO: feed.size = FEED_AO_VIVO
 		feed.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		return
-	if feed.size != FEED_PARADO: feed.size = FEED_PARADO
 	if not monitor_power:
 		feed.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		return

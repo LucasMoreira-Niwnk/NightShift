@@ -160,9 +160,20 @@ func lit_volume(space: PhysicsDirectSpaceState3D, lamp: Light3D) -> AABB:
 func cameras() -> Array:
 	var list: Array = []
 	if game.player != null and game.player.camera != null: list.append(game.player.camera)
+	var pc: Node = game.computer
+	if pc == null: return list
 	# A câmera do CCTV olha outro lugar: sem ela no teste, a CAM-04 escurece.
-	if game.computer != null and game.computer.security_camera != null and game.computer.feed.render_target_update_mode != SubViewport.UPDATE_DISABLED:
-		list.append(game.computer.security_camera)
+	# Vale enquanto o monitor estiver ligado, nao so quando o feed esta no modo
+	# "sempre": fora do terminal ele atualiza com UPDATE_ONCE, que volta sozinho
+	# a desligado, e a camera sumia da lista quase o tempo todo.
+	if pc.security_camera != null and pc.monitor_power:
+		list.append(pc.security_camera)
+	# As tres miniaturas do terminal tem lente propria. Sem elas, so o que a
+	# camera selecionada via ficava aceso; o resto das miniaturas escurecia.
+	if pc.console != null:
+		for i in pc.console.previews.size():
+			if pc.console.previews[i].render_target_update_mode == SubViewport.UPDATE_ALWAYS:
+				list.append(pc.console.lenses[i])
 	return list
 
 # Os cantos da caixa nascem EM CIMA da parede: foi ali que o raio de recorte
@@ -337,11 +348,16 @@ func _process(delta: float) -> void:
 	if not enabled or lamps.is_empty(): return
 	var cams := cameras()
 	var olho: Camera3D = cams[0] if cams.size() > 0 else null
-	var cctv: Camera3D = cams[1] if cams.size() > 1 else null
+	var cctv: Array = cams.slice(1)
 	for step in range(lamps.size()):
 		cursor = (cursor + 1) % lamps.size()
 		var pelo_jogador := seen_from(olho, cursor)
-		var so_cctv: bool = not pelo_jogador and seen_from(cctv, cursor)
+		var so_cctv := false
+		if not pelo_jogador:
+			for lente in cctv:
+				if seen_from(lente, cursor):
+					so_cctv = true
+					break
 		if pelo_jogador or so_cctv:
 			grace[cursor] = GRACE
 		else:

@@ -211,7 +211,9 @@ func set_contaminated(active: bool, line: String = "") -> void:
 
 func _process(delta: float) -> void:
 	var running: bool = computer.active and not game.ui.modal
+	var tamanho: Vector2i = computer.tamanho_cctv()
 	for viewport in previews:
+		if viewport.size != tamanho: viewport.size = tamanho
 		viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS if running else SubViewport.UPDATE_DISABLED
 	if not running: return
 	feedback_age = maxf(0.0,feedback_age-delta)

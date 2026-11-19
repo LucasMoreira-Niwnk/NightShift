@@ -16,6 +16,7 @@ const DEFAULTS := {
 	"light_cone_extra": 40.0,
 	"prop_range": 14.0,
 	"cctv_hz": 6.0,
+	"cctv_resolucao": 0.2,
 	"baked_light": false,
 }
 
@@ -49,6 +50,7 @@ static func apply(game: Node, values: Dictionary) -> void:
 		game.world.baked_light.aplicar(bool(values.baked_light))
 	if game.computer != null:
 		game.computer.feed_hz = float(values.cctv_hz)
+		game.computer.cctv_escala = float(values.get("cctv_resolucao", 0.2))
 	if game.player != null:
 		game.player.sensitivity = BASE_SENSITIVITY * float(values.mouse_sensitivity)
 		game.player.invert_y = bool(values.invert_y)

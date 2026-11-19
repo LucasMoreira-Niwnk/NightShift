@@ -49,6 +49,9 @@ var baked_light: Node
 # sair das cameras a tela ficava preta.
 var saved_cull_mask := 0
 var occluders := 0
+# Caixas estruturais juntadas durante a construcao. Viram UM ArrayOccluder3D
+# no fim do _ready (ver build_occluders).
+var occluder_caixas: Array = []
 
 # Camada visual exclusiva do 2o andar. O andar sai do cull_mask da camera do
 # jogador em vez de `visible = false`, porque o feed do CCTV compartilha o
@@ -70,16 +73,19 @@ const RETAG_AT := [30, 120, 300, 600]
 # mundo, nao dentro do no `upper`: so pelo pai, 95 portas e 70 objetos ficavam
 # de fora do culling. Acima da laje (o terreo termina em 4,20) e segundo andar.
 const UPPER_SLAB := 4.35
-# Oclusao por occluder: DESLIGADA por padrao. Ela esconde demais num interior
-# denso — com a porta aberta, o movel da sala sumia visto do vao, e aumentar a
-# folga so trocava um buraco por outro. O ganho medido (52% numa vista do 2o
-# andar, 3 a 5% nas outras) nao paga geometria sumindo. Fica como opcao.
-# Parede e laje grandes ganham um BoxOccluder3D e passam a esconder o
-# que esta atras delas. Olhar no eixo longo do predio custava o dobro de draw
-# calls porque o motor nao sabia que havia parede no caminho.
+# Oclusao por occluder: DESLIGADA por padrao ate ser medida de novo.
+# A versao antiga criava uma caixa por parede, cobrindo o vao da porta e da
+# janela junto — era isso que fazia o movel da sala sumir visto do vao aberto.
+# Agora e uma malha so, com os buracos (ver build_occluders).
 # So peca estrutural, e so se as duas maiores medidas passarem do minimo: um
 # occluder pequeno custa CPU e nao esconde nada.
-const OCCLUDER_KINDS := ["wall", "wall_cream", "wall_green", "wall_concrete", "ceiling", "upper_floor", "facade", "floor_reception", "floor_security", "floor_archive", "floor_concrete"]
+# O fechamento das salas internas continua dinamico, pelas proprias portas
+# (leaf_occluder em door.gd), que ocluem apenas quando fechadas.
+# Todas as pecas estruturais opacas entram. As paredes ja sao construidas em
+# pedacos em volta de cada vao (partition e window_wall), entao a malha gerada
+# tem os buracos de porta e de janela — e esse o ponto do ArrayOccluder3D em
+# vez de uma caixa por parede: a caixa tapava o proprio vao.
+const OCCLUDER_KINDS := ["facade", "wall", "wall_cream", "wall_green", "wall_concrete", "service_wall", "ceiling", "upper_floor"]
 const OCCLUDER_MIN := 1.6
 # Encolhe a caixa: um occluder maior que a parede esconde o que aparece na
 # quina dela.
@@ -296,6 +302,7 @@ func _ready() -> void:
 	upper.fuse_model(fuse_visual, Color(0.13, 0.09, 0.065))
 	preload("res://scripts/security_camera_layout.gd").install(self)
 	architecture.build()
+	build_occluders()
 	capture_building_power()
 	tag_upper_layer(self)
 	light_culling = preload("res://scripts/light_culling.gd").new()
@@ -362,21 +369,55 @@ func desk_glow(point: Vector3, color: Color) -> MeshInstance3D:
 	add_child(bulb)
 	return bulb
 
-func add_occluder(parent: Node3D, location: Vector3, size: Vector3) -> void:
+func add_occluder(_parent: Node3D, location: Vector3, size: Vector3) -> void:
 	var medidas := [size.x, size.y, size.z]
 	medidas.sort()
 	# medidas[1] e medidas[2] sao as duas maiores: e a area que tapa a vista.
 	if medidas[1] < OCCLUDER_MIN: return
-	var shape := BoxOccluder3D.new()
-	shape.size = Vector3(
-		maxf(size.x - OCCLUDER_FOLGA, 0.02),
-		maxf(size.y - OCCLUDER_FOLGA, 0.02),
-		maxf(size.z - OCCLUDER_FOLGA, 0.02))
+	occluder_caixas.append([location, size])
+
+# Um unico OccluderInstance3D com a malha real das paredes. A doc do Godot
+# chama isto de equivalente ao bake do editor para cenario feito por script
+# (ArrayOccluder3D, "useful for procedural generation from a script") — o bake
+# nao existe aqui porque o predio nasce em tempo de execucao.
+func build_occluders() -> void:
+	if occluder_caixas.is_empty(): return
+	var vertices := PackedVector3Array()
+	var indices := PackedInt32Array()
+	# Ordem dos 8 cantos: bit 0 = x, bit 1 = y, bit 2 = z.
+	const FACES := [
+		[0, 2, 3, 1], [4, 5, 7, 6],  # -z, +z
+		[0, 1, 5, 4], [2, 6, 7, 3],  # -y, +y
+		[0, 4, 6, 2], [1, 3, 7, 5],  # -x, +x
+	]
+	for caixa in occluder_caixas:
+		var centro: Vector3 = caixa[0]
+		var tamanho: Vector3 = caixa[1]
+		# Encolhe: um occluder do tamanho exato da parede esconde o que
+		# aparece raspando a quina dela.
+		var meio := Vector3(
+			maxf(tamanho.x - OCCLUDER_FOLGA, 0.02),
+			maxf(tamanho.y - OCCLUDER_FOLGA, 0.02),
+			maxf(tamanho.z - OCCLUDER_FOLGA, 0.02)) * 0.5
+		var base := vertices.size()
+		for canto in range(8):
+			vertices.append(centro + Vector3(
+				meio.x if canto & 1 else -meio.x,
+				meio.y if canto & 2 else -meio.y,
+				meio.z if canto & 4 else -meio.z))
+		for face in FACES:
+			# Duas faces por lado, uma em cada sentido: o rasterizador nao
+			# promete descartar costas, e uma parede vista do lado errado que
+			# nao oclui seria pior do que o custo destes triangulos.
+			for tri in [[0, 1, 2], [0, 2, 3], [0, 2, 1], [0, 3, 2]]:
+				for k in tri:
+					indices.append(base + int(face[k]))
+	var shape := ArrayOccluder3D.new()
+	shape.set_arrays(vertices, indices)
 	var instance := OccluderInstance3D.new()
 	instance.occluder = shape
-	instance.position = location
-	parent.add_child(instance)
-	occluders += 1
+	add_child(instance)
+	occluders = occluder_caixas.size()
 
 func wall(location: Vector3, size: Vector3) -> void:
 	var kind := "wall_cream" if location.z > 4 else ("wall_concrete" if location.x < -2 and location.z < -6 else "wall_green")

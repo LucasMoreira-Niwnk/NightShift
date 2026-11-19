@@ -4,6 +4,66 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-11-19 — Claude — oclusão de parede: um ArrayOccluder3D com a malha real
+
+**Estado:** aplicado na branch `feat/primeiro-ato-completo`. Opção continua **desligada** por padrão.
+
+**Por quê:** a doc oficial do Godot 4 (tutorial de occlusion culling + classe `OccluderInstance3D`) diz que o caminho certo é assar um occluder a partir da malha opaca real, e que `ArrayOccluder3D` é o equivalente disso para cenário feito por script. O que havia aqui era uma `BoxOccluder3D` por peça, e só na fachada (`OCCLUDER_KINDS == ["facade"]`), restrição posta em 2026-11-10 porque occluders internos escondiam a sala inteira.
+
+**O que mudou (`game/scripts/chapter_world.gd`):**
+- `add_occluder()` não cria mais nó nenhum: acumula `[posição, tamanho]` em `occluder_caixas`.
+- `build_occluders()`, chamado no `_ready` logo após `architecture.build()`, emite **um único** `OccluderInstance3D` com um `ArrayOccluder3D` contendo todas as peças. 98 peças, 784 vértices, 2352 triângulos — casca grosseira, que é o que a doc pede.
+- Cada face sai nos dois sentidos de enrolamento, para não depender de o rasterizador não descartar costas.
+- `OCCLUDER_KINDS` voltou a incluir parede interna, divisória, teto e laje. As paredes **já** são construídas em pedaços em volta de cada vão (`partition()` e `window_wall()`), então a malha gerada tem os buracos de porta e de janela — era a caixa cheia que tapava o próprio vão.
+- `OCCLUDER_MIN` (1,6 m nas duas maiores medidas) e `OCCLUDER_FOLGA` (encolhe 0,4 m) continuam valendo.
+- Porta continua como estava: `leaf_occluder` próprio, que só oclui fechada. É exatamente o que a doc recomenda para porta.
+- `chapter_ui.gd`: o rótulo da opção não diz mais "some com móvel visto de porta aberta".
+
+**Validado:** `-Mode check` limpo; `-Mode test` (smoke) roda sem erro novo e a malha é construída (contagem acima medida com print temporário, já removido). A API `ArrayOccluder3D.set_arrays()` foi confirmada no 4.0 com um script headless.
+
+**NÃO validado — é o que falta:** ninguém olhou o jogo com a opção **ligada**. Atenção a um ponto: juntar tudo num occluder só é *mais* agressivo que as caixas separadas, porque a doc exige que a AABB do objeto caiba inteira dentro de **um** occluder — antes, duas paredes vizinhas não somavam; agora somam. A geometria é honesta (tem os vãos), mas se voltar a sumir móvel visto de porta aberta, o próximo passo é aumentar `OCCLUDER_FOLGA` ou tirar `ceiling`/`upper_floor` de `OCCLUDER_KINDS`. Também não foi medido FPS com a opção ligada.
+
+---
+
+## 2026-11-10 — Antigravity — correção de oclusão de paredes (cômodo sem paredes) e vazamento de luz através de paredes
+
+**Estado:** aplicado localmente na branch `feat/primeiro-ato-completo`.
+
+**Problema diagnosticado e corrigido:**
+- Sintomas relatados pelo usuário:
+  1. *"quando ligo a oclusao de luz as luz do comodo que deveria estar apagadas comecao a atravessar paredes"*
+  2. *"e a oclusao de paredes esta deixado o comodo totalmente sem paredes mesmo com a porta aberta isso so devia acontecer com ela fechada ou fora da area de hitbox das lampadas que e verificada"*
+  3. *"tudo que estiver visivel mas q pela janela ou porta aberta sera renderizado com o oclusao de parede ativado"*
+- **Causas raízes:**
+  1. **Oclusão de paredes (`use_occlusion_culling`):**
+     - `OCCLUDER_KINDS` em `chapter_world.gd` criava `BoxOccluder3D` estáticos em todas as paredes divisórias internas, pisos e tetos de cada cômodo (`wall_cream`, `wall_green`, `wall_concrete`, `ceiling`, `floor_...`).
+     - Ao abrir a porta e olhar para a sala, esses occluders internos geravam sobreposição no rasterizador de baixa resolução de oclusão do Godot 4, fazendo com que as paredes e o chão de dentro do cômodo fossem descartados (o cômodo ficava flutuando no vazio preto, "totalmente sem paredes").
+     - As portas (`door.gd` e `authored_door.gd`) já implementam seu próprio `leaf_occluder` dinâmico, que fica ativo apenas quando a porta está **fechada** (`is_open == false`) e desativa quando a porta abre.
+  2. **Vazamento e atravessamento de luzes (`light_culling.gd`):**
+     - Em `seen_from()`, o atalho `perto_do_olho` (clamp do olho da câmera na AABB da lâmpada) encontrava um ponto na superfície externa da parede divisória no corredor. Como o jogador no corredor via a face externa da parede, `livre()` dava `true`, acendendo a lâmpada da sala mesmo com a porta fechada!
+     - Em `light_on()`, `perto(lamp)` desativava `lamp.shadow_enabled` se a câmera estivesse além de `shadow_range` (14m). Uma lâmpada de interior acesa sem sombra viaja 360° através de todas as paredes sólidas de alvenaria e concreto do prédio!
+     - Adicionalmente, `volumes[index].has_point(eye)` podia disparar falso positivo caso o raio de construção da AABB tivesse cruzado um vão ou porta.
+- **Correções aplicadas:**
+  1. `game/scripts/door.gd` e `authored_door.gd`:
+     - O `leaf_occluder` da porta agora é desativado de forma absoluta quando a porta abre (`update_leaf_occluder()`): além de `visible = false`, o recurso de oclusão é anulado (`leaf_occluder.occluder = null`) e o nó é removido da SceneTree (`remove_child(leaf_occluder)`). No Godot 4.0, apenas alterar `visible = false` não removia o `BoxOccluder3D` do rasterizador de oclusão de CPU, fazendo com que o vão da porta continuasse bloqueando a visão e, ao pisar na divisória do vão, a câmera entrasse no volume do occluder e cullasse todas as paredes ao redor.
+  2. `game/scripts/chapter_world.gd`:
+     - `OCCLUDER_KINDS` restringido a apenas `["facade"]`. Paredes internas, divisórias, pisos e tetos não recebem occluders estáticos que ocluem a própria sala. As folhas de porta (`leaf_occluder`) cuidam da oclusão dinâmica: tapam o cômodo quando fechadas e liberam tudo perfeitamente quando abertas. Pela janela e pela porta aberta, tudo visível é renderizado sem sumiço de paredes.
+  3. `game/scripts/light_culling.gd`:
+     - Em `light_on()`: lâmpadas internas (`!is_outdoors`) **nunca** perdem sombra por distância enquanto estiverem acesas. Apenas lâmpadas externas (ao ar livre) podem dispensar sombra por distância.
+     - Em `seen_from()`: eliminado o falso positivo de `perto_do_olho`. A verificação dentro do volume (`volumes[index].has_point(eye)`) agora exige linha de visão desobstruída até a própria lâmpada ou centro da sala, evitando acender salas fechadas através de paredes divisórias.
+     - Amostragem por porta aberta: o vão de portas abertas continua em `sample_points()`, permitindo que a luz da sala acenda e saia pelo vão realista quando a porta estiver aberta, e permaneça 100% apagada (`light_cull_mask = 0`) quando a porta estiver fechada.
+- **Limpeza:**
+  - Removidos scripts temporários de diagnóstico criados nos testes anteriores (`test_seen.gd`, `test_vazamento.gd`, `test_seen_detail.gd`, `test_occ.gd`, `test_door_open.gd`).
+
+**Validado de fato:**
+- `tools/godot.ps1 -Mode check` concluído com código 0 (sintaxe e inferência de tipos em GDScript válidas).
+- `tools/godot.ps1 -Mode test` concluído com código 0 (todas as 10 suítes de testes passaram com sucesso).
+
+**Próximo trabalho:**
+- Teste manual em gameplay para conferir a iluminação ao abrir/fechar portas e a oclusão nos cômodos do térreo e 2º andar.
+
+---
+
 ## 2026-11-10 — Antigravity — correção de descarte de lâmpadas/malhas ao mexer nas configurações e opções de sombra
 
 **Estado:** aplicado localmente na branch `feat/primeiro-ato-completo`.

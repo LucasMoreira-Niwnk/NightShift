@@ -140,6 +140,12 @@ func aged_box(parent: Node3D, point: Vector3, size: Vector3, color: Color) -> Me
 var leaf_occluder: OccluderInstance3D
 
 func add_leaf_occluder(point: Vector3, size: Vector3) -> void:
+	# A porta autorada e duplicada pelo adaptador de cenario depois do _ready: a
+	# copia herda o occluder da original como filho comum, que ninguem desliga.
+	# Com a porta aberta ele continuava tapando o vao — a sala sumia vista da
+	# porta e o jogador parado no vao ficava sem parede.
+	for child in get_children():
+		if child is OccluderInstance3D: child.queue_free()
 	if glazed: return
 	var shape := BoxOccluder3D.new()
 	shape.size = Vector3(maxf(size.x - 0.12, 0.02), maxf(size.y - 0.12, 0.02), maxf(size.z, 0.05))

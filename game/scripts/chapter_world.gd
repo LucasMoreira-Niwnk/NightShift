@@ -98,6 +98,11 @@ var tag_ticks := 0
 # Acima disto o jogador esta no 2o andar. Escadas contam como comodo proprio:
 # de dentro do vao os dois niveis aparecem juntos.
 const UPPER_FLOOR_Y := 2.0
+# Erro de silhueta, em pixels, que o LOD de malha aceita antes de trocar para a
+# versao mais pobre. O padrao do Godot e 1,0; os 50 modelos importados ja tem
+# LOD gerado, so trocavam tarde. Subir aqui corta poligono de longe; se der
+# para ver o modelo "pular", baixe.
+const LOD_LIMIAR := 4.0
 
 func _ready() -> void:
 	dressing = preload("res://scripts/set_dressing.gd").new()
@@ -307,6 +312,7 @@ func _ready() -> void:
 	preload("res://scripts/security_camera_layout.gd").install(self)
 	architecture.build()
 	build_occluders()
+	get_viewport().mesh_lod_threshold = LOD_LIMIAR
 	capture_building_power()
 	tag_upper_layer(self)
 	light_culling = preload("res://scripts/light_culling.gd").new()
@@ -430,9 +436,10 @@ func wall(location: Vector3, size: Vector3) -> void:
 		var lower := Vector3(size.x + 0.012, 1.05, size.z + 0.012)
 		var panel := Materials.architectural("wall_green")
 		panel.set_shader_parameter("tint", Color(0.3, 0.4, 0.35))
-		Art.box(self, Vector3(location.x, 0.525, location.z), lower, Color.WHITE, panel)
-		Art.box(self, Vector3(location.x, 0.08, location.z), Vector3(size.x + 0.035, 0.16, size.z + 0.035), Color(0.065, 0.085, 0.075))
-		Art.box(self, Vector3(location.x, 1.07, location.z), Vector3(size.x + 0.025, 0.055, size.z + 0.025), Color(0.09, 0.13, 0.12))
+		# Lambri, rodape e friso sao parede: o alcance de objetos nao os corta.
+		Art.box(self, Vector3(location.x, 0.525, location.z), lower, Color.WHITE, panel).set_meta("estrutura", true)
+		Art.box(self, Vector3(location.x, 0.08, location.z), Vector3(size.x + 0.035, 0.16, size.z + 0.035), Color(0.065, 0.085, 0.075)).set_meta("estrutura", true)
+		Art.box(self, Vector3(location.x, 1.07, location.z), Vector3(size.x + 0.025, 0.055, size.z + 0.025), Color(0.09, 0.13, 0.12)).set_meta("estrutura", true)
 
 func partition(x: float, start: float, end: float, opening: float) -> void:
 	wall(Vector3(x, 1.5, (start + opening - 0.75) / 2), Vector3(0.2, 3, opening - 0.75 - start))

@@ -21,9 +21,8 @@ extends Node
 # O que paga é o raio. A caixa serve para o raio ter o que mirar além do centro
 # da lâmpada: assim o facho que escapa por uma porta aberta mantém a luz acesa.
 
-# Lâmpadas revistas por quadro. 28 lâmpadas = ciclo completo a cada 4 quadros.
-const SLICE := 7
-# Quadros de tolerância antes de apagar: evita piscar ao cruzar uma porta.
+# Rodadas de tolerância antes de apagar (a CHECK_HZ): evita piscar ao cruzar
+# uma porta.
 const GRACE := 2
 const FULL_MASK := 0xFFFFF
 # Alem disto a lampada continua acesa, mas para de projetar sombra: a sombra de
@@ -44,6 +43,10 @@ var extra_angulo := 40.0
 # um arbusto de 0,33 m em cena tem 2,63 m de malha. Media errado, ficava de
 # fora. O limiar tambem subiu: o extintor da 0,80 m e caia bem na borda.
 const PROP_MAX := 1.2
+# Segunda faixa: movel (mesa, cadeira, armario) some no dobro do alcance. Peca
+# de parede, piso e teto nunca entra, mesmo pequena — o cabecote de 1,6 m
+# sobre a porta sumindo de longe abria um buraco na parede.
+const MEDIO_MAX := 3.0
 var prop_range := 14.0: set = set_prop_range
 const PROP_FADE := 2.0
 
@@ -66,6 +69,12 @@ const PERTO_DO_VIDRO := 3.0
 # remonta a lista: varrer 4400 malhas nao e coisa de fazer em laco.
 const REFRESH_AT := [30, 120, 300]
 var ticks := 0
+# Verificacao de luz e sombra roda a no maximo CHECK_HZ por segundo, nao a cada
+# quadro: a 150 fps eram 150 rodadas de raio por segundo para uma decisao que o
+# olho nao distingue de 15. Cada rodada revisa TODAS as lampadas, entao a
+# latencia de acender ao abrir uma porta fica em ~67 ms.
+const CHECK_HZ := 15.0
+var acumulado := 0.0
 
 var lamps: Array = []
 var volumes: Array = []
@@ -312,8 +321,11 @@ func update_doorways() -> void:
 			liberados[mesh] = mesh.visibility_range_end
 			mesh.visibility_range_end = 0.0
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	ticks += 1
+	acumulado += delta
+	if acumulado < 1.0 / CHECK_HZ and not REFRESH_AT.has(ticks): return
+	acumulado = 0.0
 	update_doorways()
 	update_exterior()
 	# O alcance dos objetos vale com a sombra do cenario ligada ou desligada,
@@ -326,7 +338,7 @@ func _process(_delta: float) -> void:
 	var cams := cameras()
 	var olho: Camera3D = cams[0] if cams.size() > 0 else null
 	var cctv: Camera3D = cams[1] if cams.size() > 1 else null
-	for step in range(SLICE):
+	for step in range(lamps.size()):
 		cursor = (cursor + 1) % lamps.size()
 		var pelo_jogador := seen_from(olho, cursor)
 		var so_cctv: bool = not pelo_jogador and seen_from(cctv, cursor)
@@ -348,8 +360,11 @@ func _process(_delta: float) -> void:
 # Roda junto da coleta: mesma varredura, custo zero a mais.
 func apply_prop_range(mesh: MeshInstance3D) -> void:
 	if mesh.mesh == null: return
-	if (mesh.global_transform * mesh.mesh.get_aabb()).size.length() > PROP_MAX: return
-	mesh.visibility_range_end = prop_range
+	var tamanho: float = (mesh.global_transform * mesh.mesh.get_aabb()).size.length()
+	if tamanho > MEDIO_MAX: return
+	# box() da arquitetura usa sempre um material do registro do mundo.
+	if game.world.materials.values().has(mesh.material_override) or mesh.has_meta("estrutura"): return
+	mesh.visibility_range_end = prop_range if tamanho <= PROP_MAX else prop_range * 2.0
 	mesh.visibility_range_end_margin = PROP_FADE
 	com_alcance.append(mesh)
 

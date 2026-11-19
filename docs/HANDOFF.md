@@ -4,6 +4,19 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-11-19 — Claude — sala sumindo pela porta aberta (occluder órfão), luz a 15 Hz, LOD e alcance de móvel
+
+**Parede/sala sumindo com o jogador no vão — causa raiz achada e corrigida.** Reproduzido com um bench temporário (câmera no vão de cada uma das 14 portas, 4 direções, oclusão ligada x desligada, `RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME`), já removido. Com **todas** as portas abertas, a oclusão ainda tirava até 34% dos objetos (Copa: 10969 → 7213). Listando os `OccluderInstance3D` vivos: as portas autoradas de `NovasSalas` (Almoxarifado, CopaFuncionarios, SalaPessoal) estavam `is_open == true` mas tinham um occluder no vão que **não era** o `leaf_occluder` delas. O adaptador de cenário duplica a porta autorada depois do `_ready`; a cópia herda o occluder como filho comum e ninguém mais o desliga. Correção em `door.gd` `add_leaf_occluder()`: apaga qualquer `OccluderInstance3D` filho antes de criar o próprio. Depois: pior vista 0,93 (a Copa ficou igual com e sem oclusão). O print de conferência saiu coberto pelo menu de pausa (o jogo pausa ao perder o foco), então a prova é a contagem, não a imagem.
+
+**Luz/sombra a 15 Hz** (`light_culling.gd`): `_process` só roda a verificação quando acumula 1/`CHECK_HZ` s (15). Em troca, cada rodada revisa **todas** as lâmpadas em vez de 7 por quadro — latência de acender ao abrir porta ≈ 67 ms. `SLICE` saiu. `GRACE` agora conta rodadas, não quadros. FPS não medido.
+
+**Polígonos** (`chapter_world.gd`): `mesh_lod_threshold = 4.0` no viewport (padrão 1,0). Os 50 modelos importados já tinham LOD gerado, só trocavam tarde. Não olhado em jogo: se o modelo "pular" visivelmente, baixar `LOD_LIMIAR`.
+
+**Alcance de objetos** (`light_culling.gd`): segunda faixa — até 3 m (`MEDIO_MAX`, móvel) some a `prop_range × 2`; até 1,2 m continua em `prop_range`. Peça de arquitetura nunca entra: material do registro `world.materials` ou meta `estrutura` (posta no lambri, rodapé e friso de `wall()`, que usam material próprio). Não olhado em jogo.
+
+**Commit só com os meus trechos:** `door.gd` e `light_culling.gd` têm alterações não commitadas do Antigravity; o índice recebeu HEAD + só as minhas edições. As dele continuam no disco, fora do commit.
+
+
 ## 2026-11-19 — Claude — oclusão de parede: um ArrayOccluder3D com a malha real
 
 **Estado:** aplicado na branch `feat/primeiro-ato-completo`. Opção continua **desligada** por padrão.

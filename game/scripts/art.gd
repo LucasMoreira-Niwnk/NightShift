@@ -71,9 +71,34 @@ static func select_radio_body(node: Node) -> void:
 		node.visible = node.name == "vintage_radio_transceiver" or node.name == "vintage_radio_transceiver_dial"
 	for child in node.get_children(): select_radio_body(child)
 
+# Cache por processo, guardado no Engine: GDScript 4.0 nao tem `static var`.
+# Material e malha iguais compartilhados deixam o Forward+ instanciar
+# automaticamente — com uma copia por objeto, cada caixa e cada modelo
+# importado virava um draw call proprio (medido: 3985 instancias, 2269
+# materiais, 3273 malhas, e so 80 cores distintas entre os materiais lisos).
+# Ninguem altera depois o material ou a malha devolvidos daqui: luminaria e
+# fixture duplicam antes de acender (lighting_fixture.gd, authored_fixture.gd).
+static func cache(name: String) -> Dictionary:
+	name = "cache_" + name
+	if not Engine.has_meta(name): Engine.set_meta(name, {})
+	return Engine.get_meta(name)
+
+# O Engine vive mais que o servidor de render: sem soltar o cache quando o
+# mundo sai, malha e material morriam depois dele e vazavam na saida.
+static func limpar_caches() -> void:
+	for name in Engine.get_meta_list():
+		if str(name).begins_with("cache_"): Engine.remove_meta(name)
+
 static func preserve_pbr(node: Node) -> void:
 	if node is MeshInstance3D:
+		var feitas := cache("art_pbr")
+		if feitas.has(node.mesh):
+			node.mesh = feitas[node.mesh]
+			for child in node.get_children(): preserve_pbr(child)
+			return
+		var fonte: Mesh = node.mesh
 		node.mesh = node.mesh.duplicate()
+		feitas[fonte] = node.mesh
 		for index in range(node.mesh.get_surface_count()):
 			var original := node.get_active_material(index) as StandardMaterial3D
 			if original == null: continue
@@ -103,8 +128,15 @@ static func mesh_bounds(node: Node3D, parent_transform: Transform3D) -> AABB:
 
 static func restyle(node: Node) -> void:
 	if node is MeshInstance3D:
+		var feitas := cache("art_restyle")
+		if feitas.has(node.mesh):
+			node.mesh = feitas[node.mesh]
+			for child in node.get_children(): restyle(child)
+			return
+		var fonte: Mesh = node.mesh
 		# Bake per-instance materials into a mesh copy instead of GLES overrides.
 		node.mesh = node.mesh.duplicate()
+		feitas[fonte] = node.mesh
 		for index in range(node.mesh.get_surface_count()):
 			var original := node.get_active_material(index) as StandardMaterial3D
 			if original == null: continue
@@ -128,15 +160,21 @@ static func restyle(node: Node) -> void:
 
 static func box(parent: Node3D, position: Vector3, dimensions: Vector3, color: Color, material: Material = null) -> MeshInstance3D:
 	var mesh := MeshInstance3D.new()
-	var geometry := BoxMesh.new()
-	geometry.size = dimensions
-	mesh.mesh = geometry
+	var malhas := cache("art_box_mesh")
+	if not malhas.has(dimensions):
+		var geometry := BoxMesh.new()
+		geometry.size = dimensions
+		malhas[dimensions] = geometry
+	mesh.mesh = malhas[dimensions]
 	mesh.position = position
 	if material == null:
-		var surface := StandardMaterial3D.new()
-		surface.albedo_color = color
-		surface.roughness = 0.8
-		material = surface
+		var cores := cache("art_box_cor")
+		if not cores.has(color):
+			var surface := StandardMaterial3D.new()
+			surface.albedo_color = color
+			surface.roughness = 0.8
+			cores[color] = surface
+		material = cores[color]
 	mesh.material_override = material
 	parent.add_child(mesh)
 	return mesh

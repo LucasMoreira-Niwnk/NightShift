@@ -4,6 +4,34 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-11-19 — Claude — draw calls: material e malha compartilhados
+
+**Medido antes de mexer** (bench temporário, 6 vistas fixas, já removido): 3985 instâncias, 2269 materiais únicos, 3273 malhas únicas — e só 80 aparências distintas entre os materiais lisos. O Forward+ só instancia automaticamente quando malha **e** material são o mesmo recurso, então quase cada peça era um draw call.
+
+**Três mudanças:**
+1. `art.gd`: `preserve_pbr()` e `restyle()` duplicavam a malha importada **por cópia** do modelo; agora a conversão é feita uma vez por malha de origem e compartilhada. `Art.box()` reaproveita `BoxMesh` por tamanho e material por cor.
+2. `chapter_world.gd` `box()`: mesma coisa — `BoxMesh` (com UV2) por tamanho, material liso por cor.
+3. `chapter_world.gd` `fundir_materiais()` + `caixa_unitaria()`, nas mesmas etiquetagens de `RETAG_AT`: funde `StandardMaterial3D` idênticos em todas as propriedades de armazenamento, e troca toda caixa lisa (sem textura, sem triplanar, sem filho, sem escala) pela caixa 1×1×1 comum escalada. 777 caixas lisas usavam 49 materiais. **Ficam de fora** emissivo (o blecaute alterna) e o fusível (`second_floor.gd` troca a cor dele). Material novo que for alterado em jogo precisa entrar nessa exceção, senão muda junto com os iguais.
+
+Cache fica no `Engine` (GDScript 4.0 não tem `static var`) e é solto em `chapter_world._exit_tree()` via `Art.limpar_caches()` — sem isso, 1781 malhas e 667 materiais vazavam na saída.
+
+**Resultado** (antes → depois, mesmo bench, vsync desligado):
+
+| vista | draw calls | fps |
+|---|---|---|
+| recepção | 2308 → 1603 | 213 → 219 |
+| corredor norte | 2524 → 1462 | 239 → 240 |
+| corredor sul | 4822 → 3113 | 155 → 155 |
+| segurança | 1535 → 1285 | 239 → 239 |
+| 2º andar | 4112 → 2879 | 180 → 186 |
+| rua | 4236 → 3039 | 180 → 204 |
+
+**Leitura honesta:** draw calls caíram 16–42%, mas o FPS só subiu de verdade na rua (+13%). Nas vistas internas o quadro não está preso em draw call — duas vistas param exatamente em 4,17 ms, cara de custo fixo (pós-processo/névoa volumétrica). Próximo passo é medir esse piso, não cortar mais draw call.
+
+**Visual:** prints antes/depois conferidos na recepção e no corredor. Uma diferença no corredor era o pisca rítmico das lâmpadas (rodar de novo deu igual ao antes). Luz assada não foi conferida com as caixas escaladas — a UV2 da caixa unitária é proporcional, mas rebake pode ser necessário.
+
+---
+
 ## 2026-11-19 — Claude — sala sumindo pela porta aberta (occluder órfão), luz a 15 Hz, LOD e alcance de móvel
 
 **Parede/sala sumindo com o jogador no vão — causa raiz achada e corrigida.** Reproduzido com um bench temporário (câmera no vão de cada uma das 14 portas, 4 direções, oclusão ligada x desligada, `RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME`), já removido. Com **todas** as portas abertas, a oclusão ainda tirava até 34% dos objetos (Copa: 10969 → 7213). Listando os `OccluderInstance3D` vivos: as portas autoradas de `NovasSalas` (Almoxarifado, CopaFuncionarios, SalaPessoal) estavam `is_open == true` mas tinham um occluder no vão que **não era** o `leaf_occluder` delas. O adaptador de cenário duplica a porta autorada depois do `_ready`; a cópia herda o occluder como filho comum e ninguém mais o desliga. Correção em `door.gd` `add_leaf_occluder()`: apaga qualquer `OccluderInstance3D` filho antes de criar o próprio. Depois: pior vista 0,93 (a Copa ficou igual com e sem oclusão). O print de conferência saiu coberto pelo menu de pausa (o jogo pausa ao perder o foco), então a prova é a contagem, não a imagem.

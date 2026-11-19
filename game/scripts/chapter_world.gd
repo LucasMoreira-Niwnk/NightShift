@@ -325,19 +325,26 @@ func _ready() -> void:
 
 func box(parent: Node3D, location: Vector3, size: Vector3, kind: String = "wall", collision: bool = true, color: Color = Color.WHITE) -> MeshInstance3D:
 	var mesh := MeshInstance3D.new()
-	var geometry := BoxMesh.new()
-	geometry.size = size
-	# UV2 de fabrica: sem ela o lightmap assado nao tem onde pousar. Em malha
-	# parametrica isto e so uma flag, nao custa memoria de vertice.
-	geometry.add_uv2 = true
-	mesh.mesh = geometry
+	var malhas := Art.cache("world_box_mesh")
+	if not malhas.has(size):
+		var geometry := BoxMesh.new()
+		geometry.size = size
+		# UV2 de fabrica: sem ela o lightmap assado nao tem onde pousar. Em malha
+		# parametrica isto e so uma flag, nao custa memoria de vertice.
+		geometry.add_uv2 = true
+		malhas[size] = geometry
+	mesh.mesh = malhas[size]
 	mesh.position = location
 	if materials.has(kind):
 		mesh.material_override = materials[kind]
 	else:
-		var material := StandardMaterial3D.new()
-		material.albedo_color = color
-		mesh.material_override = material
+		# Mesma cor, mesmo material: ver Art.cache.
+		var cores := Art.cache("world_box_cor")
+		if not cores.has(color):
+			var material := StandardMaterial3D.new()
+			material.albedo_color = color
+			cores[color] = material
+		mesh.material_override = cores[color]
 	parent.add_child(mesh)
 	if collision:
 		var body := StaticBody3D.new()
@@ -604,11 +611,57 @@ func set_interior_power(powered: bool) -> void:
 	if game.computer != null and game.computer.monitor_glow != null:
 		game.computer.monitor_glow.visible = powered and game.computer.monitor_power
 
+# Muitos caminhos criam StandardMaterial3D proprio por peca (fachada, cano,
+# figura, placa); os caches de Art.box nao alcancam todos. Aqui, uma vez por
+# etiquetagem, material liso IDENTICO em todas as propriedades passa a ser um
+# so — o Forward+ entao instancia as pecas iguais num draw call.
+# Fica de fora o que muda em jogo: emissivo (blecaute liga e desliga) e o
+# fusivel (second_floor.gd troca a cor dele). Material novo com essa regra
+# precisa entrar nesta lista, senao muda junto com os iguais.
+func fundir_materiais() -> void:
+	var vistos := {}
+	for mesh in find_children("*", "MeshInstance3D", true, false):
+		var material = mesh.material_override
+		if not material is StandardMaterial3D or material.emission_enabled: continue
+		if fuse_visual != null and fuse_visual.is_ancestor_of(mesh): continue
+		var partes := []
+		for propriedade in material.get_property_list():
+			if propriedade.usage & PROPERTY_USAGE_STORAGE: partes.append(material.get(propriedade.name))
+		var chave := str(partes)
+		if vistos.has(chave): mesh.material_override = vistos[chave]
+		else: vistos[chave] = material
+		caixa_unitaria(mesh)
+
+# Material igual so instancia com malha igual, e cada caixa tinha o proprio
+# tamanho. Caixa lisa (sem textura, que esticaria) vira a caixa 1x1x1 comum
+# escalada para o tamanho dela: medido, 777 caixas lisas usavam so 49
+# materiais. Quem le o tamanho usa global_transform * get_aabb(), que ja conta
+# a escala. Fica de fora caixa com filho (a escala passaria para ele) ou ja
+# escalada.
+func caixa_unitaria(mesh: MeshInstance3D) -> void:
+	if not mesh.mesh is BoxMesh or mesh.get_child_count() > 0: return
+	var material: StandardMaterial3D = mesh.material_override
+	if material.albedo_texture != null or material.normal_texture != null or material.uv1_triplanar: return
+	if not mesh.scale.is_equal_approx(Vector3.ONE): return
+	var tamanho: Vector3 = (mesh.mesh as BoxMesh).size
+	if tamanho.is_equal_approx(Vector3.ONE): return
+	var malhas := Art.cache("world_box_mesh")
+	if not malhas.has(Vector3.ONE):
+		var unidade := BoxMesh.new()
+		unidade.add_uv2 = true
+		malhas[Vector3.ONE] = unidade
+	mesh.mesh = malhas[Vector3.ONE]
+	mesh.scale = tamanho
+
+func _exit_tree() -> void:
+	Art.limpar_caches()
+
 func _process(delta: float) -> void:
 	tag_ticks += 1
 	if RETAG_AT.has(tag_ticks):
 		tag_upper_layer(self)
 		tag_exterior_layer()
+		fundir_materiais()
 	update_floor_culling()
 	if corridor_lights.is_empty(): return
 	rhythm_time += delta

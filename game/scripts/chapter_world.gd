@@ -81,11 +81,15 @@ const UPPER_SLAB := 4.35
 # occluder pequeno custa CPU e nao esconde nada.
 # O fechamento das salas internas continua dinamico, pelas proprias portas
 # (leaf_occluder em door.gd), que ocluem apenas quando fechadas.
-# Todas as pecas estruturais opacas entram. As paredes ja sao construidas em
-# pedacos em volta de cada vao (partition e window_wall), entao a malha gerada
-# tem os buracos de porta e de janela — e esse o ponto do ArrayOccluder3D em
-# vez de uma caixa por parede: a caixa tapava o proprio vao.
-const OCCLUDER_KINDS := ["facade", "wall", "wall_cream", "wall_green", "wall_concrete", "service_wall", "ceiling", "upper_floor"]
+# So a fachada. Ja foi tentado duas vezes incluir parede interna, teto e laje:
+# com uma caixa por peca (ate 2026-11-10) e com a malha real num
+# ArrayOccluder3D (2026-11-19). As duas sumiram com parede vista de dentro.
+# A malha tem os vaos certos — o problema e a regra do motor: a AABB do objeto
+# tem que caber inteira dentro do occluder, e juntar o predio todo numa malha
+# so faz paredes vizinhas somarem e engolirem o que esta a vista.
+# O fechamento das salas continua dinamico, pelas portas (leaf_occluder em
+# door.gd), que ocluem apenas quando fechadas.
+const OCCLUDER_KINDS := ["facade"]
 const OCCLUDER_MIN := 1.6
 # Encolhe a caixa: um occluder maior que a parede esconde o que aparece na
 # quina dela.

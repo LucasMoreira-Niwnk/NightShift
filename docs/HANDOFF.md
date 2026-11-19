@@ -21,7 +21,9 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 **Validado:** `-Mode check` limpo; `-Mode test` (smoke) roda sem erro novo e a malha é construída (contagem acima medida com print temporário, já removido). A API `ArrayOccluder3D.set_arrays()` foi confirmada no 4.0 com um script headless.
 
-**NÃO validado — é o que falta:** ninguém olhou o jogo com a opção **ligada**. Atenção a um ponto: juntar tudo num occluder só é *mais* agressivo que as caixas separadas, porque a doc exige que a AABB do objeto caiba inteira dentro de **um** occluder — antes, duas paredes vizinhas não somavam; agora somam. A geometria é honesta (tem os vãos), mas se voltar a sumir móvel visto de porta aberta, o próximo passo é aumentar `OCCLUDER_FOLGA` ou tirar `ceiling`/`upper_floor` de `OCCLUDER_KINDS`. Também não foi medido FPS com a opção ligada.
+**Testado pelo Lucas no mesmo dia: parede sumindo.** `OCCLUDER_KINDS` voltou a `["facade"]`. É a segunda tentativa de incluir parede interna, teto e laje que falha com o mesmo sintoma — a primeira foi com uma caixa por peça (revertida em 2026-11-10), esta foi com a malha real. A malha tem os vãos certos; o que derruba é a regra do motor de que a AABB do objeto precisa caber inteira dentro de **um** occluder: juntar o prédio numa malha só faz paredes vizinhas somarem e engolirem o que está à vista. **Não insista nisto sem antes olhar o buffer de oclusão no editor (Perspective > Display Advanced > Occlusion Culling Buffer) e descobrir qual peça está tapando o quê.**
+
+O `ArrayOccluder3D` ficou: a fachada agora é uma malha só em vez de uma caixa por peça. O FPS com a opção ligada não foi medido.
 
 ---
 

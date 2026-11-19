@@ -98,11 +98,6 @@ var tag_ticks := 0
 # Acima disto o jogador esta no 2o andar. Escadas contam como comodo proprio:
 # de dentro do vao os dois niveis aparecem juntos.
 const UPPER_FLOOR_Y := 2.0
-# Erro de silhueta, em pixels, que o LOD de malha aceita antes de trocar para a
-# versao mais pobre. O padrao do Godot e 1,0; os 50 modelos importados ja tem
-# LOD gerado, so trocavam tarde. Subir aqui corta poligono de longe; se der
-# para ver o modelo "pular", baixe.
-const LOD_LIMIAR := 4.0
 
 func _ready() -> void:
 	dressing = preload("res://scripts/set_dressing.gd").new()
@@ -312,7 +307,6 @@ func _ready() -> void:
 	preload("res://scripts/security_camera_layout.gd").install(self)
 	architecture.build()
 	build_occluders()
-	get_viewport().mesh_lod_threshold = LOD_LIMIAR
 	capture_building_power()
 	tag_upper_layer(self)
 	light_culling = preload("res://scripts/light_culling.gd").new()
@@ -620,7 +614,9 @@ func set_interior_power(powered: bool) -> void:
 # precisa entrar nesta lista, senao muda junto com os iguais.
 func fundir_materiais() -> void:
 	var vistos := {}
+	var trocas := trocas_de_folhagem()
 	for mesh in find_children("*", "MeshInstance3D", true, false):
+		if trocas.has(mesh.mesh): mesh.mesh = trocas[mesh.mesh]
 		var material = mesh.material_override
 		if not material is StandardMaterial3D or material.emission_enabled: continue
 		if fuse_visual != null and fuse_visual.is_ancestor_of(mesh): continue
@@ -631,6 +627,30 @@ func fundir_materiais() -> void:
 		if vistos.has(chave): mesh.material_override = vistos[chave]
 		else: vistos[chave] = material
 		caixa_unitaria(mesh)
+
+# Folhagem pesada -> versao leve gerada por tools/folhagem_leve.gd. A troca e
+# pela MALHA, nao pelo nome do no: o cenario editavel instancia o gltf direto,
+# sem passar por Art.external. A copia que preserve_pbr fez (material
+# convertido) ganha a versao leve com o mesmo material dela.
+const FOLHAGEM_LEVE := {
+	"res://assets/models/polyhaven/shrub_01/shrub_01_1k.gltf": "res://assets/models/polyhaven/shrub_01/shrub_01_leve.res",
+}
+
+func trocas_de_folhagem() -> Dictionary:
+	var trocas := Art.cache("folhagem")
+	for gltf in FOLHAGEM_LEVE:
+		var cena: Node = (load(gltf) as PackedScene).instantiate()
+		var fonte: Mesh = (cena.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
+		cena.free()
+		var leve: Mesh = load(FOLHAGEM_LEVE[gltf])
+		trocas[fonte] = leve
+		for nome in ["art_pbr", "art_restyle"]:
+			var copia: Mesh = Art.cache(nome).get(fonte)
+			if copia == null or trocas.has(copia): continue
+			var leve_copia: Mesh = leve.duplicate()
+			for s in leve_copia.get_surface_count(): leve_copia.surface_set_material(s, copia.surface_get_material(s))
+			trocas[copia] = leve_copia
+	return trocas
 
 # Material igual so instancia com malha igual, e cada caixa tinha o proprio
 # tamanho. Caixa lisa (sem textura, que esticaria) vira a caixa 1x1x1 comum

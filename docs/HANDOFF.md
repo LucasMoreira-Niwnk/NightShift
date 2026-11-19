@@ -4,6 +4,27 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-11-19 — Claude — o "custo fixo" do interior era o monitor; o peso real era folhagem
+
+**Os 4,17 ms que apareciam em várias vistas não são custo:** é 1/240 s. O monitor é de 240 Hz e o notebook tem duas placas (RTX 4060 + Radeon 610M; o Godot usa a NVIDIA), então a imagem passa pelo compositor do Windows, que segura o quadro na taxa da tela mesmo com vsync desligado. Na mesma vista, a GPU gastava só 2,0 ms. Desligar névoa volumétrica, glow, grão de filme, bolhas de névoa, todos os SubViewports (CCTV, mão, gravação), sombras ou cair para 50% de escala 3D não mudava o quadro — juntos, ~0,5 ms de GPU.
+
+**O peso real estava na vista do corredor sul** (olhando a recepção e a rua pela porta de vidro): 29 milhões de primitivas por quadro. Escondendo o exterior: 5,6 M, GPU 6,0 → 1,9 ms. Dentro do exterior, **`shrub_01_1k` (Poly Haven) sozinho: 52 cópias de 156 mil triângulos = 20 M das 29 M**. Pinheiros e os 608 pedaços de carro quase não pesam.
+
+**O LOD de malha não ajuda aqui, medido:** limiar em 1000 não tira nenhuma primitiva, nem com a malha original sem `duplicate()`. `ImporterMesh.generate_lods` no arbusto gera um nível só (59,6 mil) e só para tamanho de tela minúsculo — folhagem é feita de cartões soltos, que o simplificador não funde.
+
+**Correção:** `tools/folhagem_leve.gd` gera `shrub_01_leve.res` (988 KB): aquele nível do Godot como base + metade dos cartões removida inteira (silhueta fica, folhagem rareia) = **27,8 mil (−82%)**. `chapter_world.trocas_de_folhagem()` troca **pela malha, não pelo nome** — o cenário editável instancia o gltf direto, sem `Art.external` — e a cópia de `preserve_pbr` ganha a versão leve com o material convertido dela. Roda nas etiquetagens de `RETAG_AT`. Medido: 52/52 trocados.
+
+| vista | primitivas | GPU | quadro |
+|---|---|---|---|
+| corredor sul | 29,1 M → 13,2 M | 6,0 → 3,3 ms | 6,3 → 4,8 ms |
+| recepção | 17,9 M → 4,5 M | 4,2 → 2,1 ms | 4,6 → 4,1 ms (teto 240) |
+
+**Visual:** print de perto da floreira da entrada, original × leve: praticamente igual, só um pouco menos denso. A primeira medição depois da troca tem um soluço de compilação de shader (formato novo da malha); repetida, estabiliza.
+
+**Próximo, se quiser mais:** os 13 M restantes na vista pesada. Mesma técnica serve para outro modelo de folhagem, mas meça antes — pinheiro e carro não pesaram.
+
+---
+
 ## 2026-11-19 — Claude — draw calls: material e malha compartilhados
 
 **Medido antes de mexer** (bench temporário, 6 vistas fixas, já removido): 3985 instâncias, 2269 materiais únicos, 3273 malhas únicas — e só 80 aparências distintas entre os materiais lisos. O Forward+ só instancia automaticamente quando malha **e** material são o mesmo recurso, então quase cada peça era um draw call.
@@ -38,7 +59,7 @@ Cache fica no `Engine` (GDScript 4.0 não tem `static var`) e é solto em `chapt
 
 **Luz/sombra a 15 Hz** (`light_culling.gd`): `_process` só roda a verificação quando acumula 1/`CHECK_HZ` s (15). Em troca, cada rodada revisa **todas** as lâmpadas em vez de 7 por quadro — latência de acender ao abrir porta ≈ 67 ms. `SLICE` saiu. `GRACE` agora conta rodadas, não quadros. FPS não medido.
 
-**Polígonos** (`chapter_world.gd`): `mesh_lod_threshold = 4.0` no viewport (padrão 1,0). Os 50 modelos importados já tinham LOD gerado, só trocavam tarde. Não olhado em jogo: se o modelo "pular" visivelmente, baixar `LOD_LIMIAR`.
+**Polígonos** (`chapter_world.gd`): ~~`mesh_lod_threshold = 4.0`~~ — **removido no mesmo dia: não fazia nada.** Medido com o limiar em 1000: zero primitivas a menos. Ver a entrada "custo fixo e folhagem".
 
 **Alcance de objetos** (`light_culling.gd`): segunda faixa — até 3 m (`MEDIO_MAX`, móvel) some a `prop_range × 2`; até 1,2 m continua em `prop_range`. Peça de arquitetura nunca entra: material do registro `world.materials` ou meta `estrutura` (posta no lambri, rodapé e friso de `wall()`, que usam material próprio). Não olhado em jogo.
 

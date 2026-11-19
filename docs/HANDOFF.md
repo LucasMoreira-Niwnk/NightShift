@@ -17,6 +17,8 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 **Commit só com os meus trechos:** `door.gd` e `light_culling.gd` têm alterações não commitadas do Antigravity; o índice recebeu HEAD + só as minhas edições. As dele continuam no disco, fora do commit.
 
 
+---
+
 ## 2026-11-19 — Claude — oclusão de parede: um ArrayOccluder3D com a malha real
 
 **Estado:** aplicado na branch `feat/primeiro-ato-completo`. Opção continua **desligada** por padrão.

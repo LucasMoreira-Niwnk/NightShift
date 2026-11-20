@@ -4,6 +4,16 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-11-19 — Claude — Jogar.cmd acusava falha depois de uma partida normal
+
+Lucas viu "Nao foi possivel iniciar o jogo" com o jogo tendo rodado normal, fechando pelo X / Alt+F4. O lançador repassa o código de saída do Godot (`exit $LASTEXITCODE`) e o `.cmd` acusa qualquer código ≠ 0. Medido: sair pelo menu dá 0; fechar o console dá `0xC000013A`; o X da janela do jogo não consegui simular, mas é o relato dele. O log do jogo (`.local/AppData/.../logs/godot.log`) não tinha nenhum erro de script — só os vazamentos de sempre ao sair.
+
+`tools/godot.ps1` modo `run`: se o Godot rodou ≥ 15 s, o encerramento conta como normal (`exit 0`, com uma linha dizendo o código). Falha na abertura continua sendo acusada. Testado com um Godot falso via `NIGHTSHIFT_GODOT`: abertura com código 1 em 1 s → acusa; 16 s com `0xC000013A` → não acusa; 16 s com 0 → não acusa. Limite conhecido: crash no meio da partida também deixa de pausar o console.
+
+Commit só com o meu trecho: o arquivo tem alterações do Antigravity (modos `zoo` e remoção do BOM), que ficam no disco.
+
+---
+
 ## 2026-11-19 — Claude — CCTV: luzes nas miniaturas e resolução em fração da tela
 
 **Luzes apagando nas câmeras não selecionadas.** O terminal (`huds/security_console.gd`) tem três miniaturas, cada uma com lente (`Camera3D`) própria, mas `light_culling.cameras()` só conhecia o jogador e a `security_camera`. Tudo que só uma miniatura via era apagado. Além disso, fora do terminal o feed roda com `UPDATE_ONCE` a 6 Hz, que volta sozinho a `UPDATE_DISABLED`; como a lista exigia "não desligado", a câmera de segurança sumia dela quase o tempo todo. Agora: `security_camera` entra enquanto `monitor_power`, e cada lente de miniatura entra enquanto o preview dela está em `UPDATE_ALWAYS`. O teste "visto só pelo CCTV" percorre todas.

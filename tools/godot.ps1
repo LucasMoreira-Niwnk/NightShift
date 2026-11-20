@@ -122,7 +122,19 @@ function Prepare-Imports {
 if ($Mode -in @('run', 'prepare', 'check', 'test', 'shadows', 'export')) { Prepare-Imports }
 switch ($Mode) {
     'editor' { & $godotExecutable --path $projectDirectory --editor }
-    'run' { & $godotExecutable --path $projectDirectory }
+    'run' {
+        # Fechar a janela do jogo pelo X ou Alt+F4 devolve codigo diferente de
+        # zero no Godot 4.0, e o Jogar.cmd dizia 'Nao foi possivel iniciar o
+        # jogo' depois de uma partida normal. Se ele rodou alguns segundos,
+        # abriu: o encerramento conta como normal. Falha na abertura continua
+        # sendo acusada.
+        # ponytail: limiar de tempo; crash no meio da partida tambem sai como 0.
+        $inicio = Get-Date
+        & $godotExecutable --path $projectDirectory
+        if ($LASTEXITCODE -ne 0 -and ((Get-Date) - $inicio).TotalSeconds -ge 15) {
+            Write-Host "Jogo encerrado (codigo $LASTEXITCODE ao fechar a janela)."
+            exit 0
+        }
     'check' {
         foreach ($scriptFile in (Get-ChildItem -LiteralPath (Join-Path $projectDirectory 'scripts') -Filter '*.gd' -Recurse)) {
             # Use Godot's canonical resource path so class_name scripts are not

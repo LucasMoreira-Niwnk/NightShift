@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bygh5s5ipf6wh"
-path="res://.godot/imported/painted_wooden_bench_arm_1k.jpg-37a709f1e7a055e89d827d14239ef723.ctex"
+path.s3tc="res://.godot/imported/painted_wooden_bench_arm_1k.jpg-37a709f1e7a055e89d827d14239ef723.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/models/polyhaven/painted_wooden_bench/textures/painted_wooden_bench_arm_1k.jpg"
-dest_files=["res://.godot/imported/painted_wooden_bench_arm_1k.jpg-37a709f1e7a055e89d827d14239ef723.ctex"]
+dest_files=["res://.godot/imported/painted_wooden_bench_arm_1k.jpg-37a709f1e7a055e89d827d14239ef723.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
@@ -31,4 +32,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

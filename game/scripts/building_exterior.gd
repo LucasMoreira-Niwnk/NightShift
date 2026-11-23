@@ -188,13 +188,13 @@ func lamp(point: Vector3) -> void:
 	var light := OmniLight3D.new()
 	light.position = point + Vector3.UP * 4.75
 	light.light_color = Color(0.8, 0.67, 0.44)
-	light.light_energy = 3.8
+	light.light_energy = 5.2
 	light.omni_range = 17
 	light.shadow_enabled = true
 	light.shadow_bias = 0.04
 	add_child(light)
 	world.install_fixture(self,point,light,false,"street_lamp_01",Vector3(0.7,5.3,0.7))
-	world.box(self,point+Vector3.UP*2.6,Vector3(0.18,5.2,0.18),"metal").hide()
+	world.box(self,point+Vector3.UP*2.0,Vector3(0.18,4.0,0.18),"metal").hide()
 	reflector(point + Vector3.UP * 4.85)
 	bulb(point + Vector3.UP * 4.75)
 
@@ -213,6 +213,8 @@ func bulb(point: Vector3) -> void:
 	sphere.radial_segments = 12
 	sphere.rings = 6
 	var lamp_glass := MeshInstance3D.new()
+	lamp_glass.name = "StreetLampBulb"
+	lamp_glass.set_meta("emissive_bulb", true)
 	lamp_glass.mesh = sphere
 	lamp_glass.material_override = glass
 	lamp_glass.position = point
@@ -239,6 +241,8 @@ func reflector(point: Vector3) -> void:
 	# Sem cara traseira cortada: por baixo se ve o interior da cupula.
 	metal.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var cover := MeshInstance3D.new()
+	cover.name = "StreetLampReflector"
+	cover.set_meta("light_shaper", true)
 	cover.mesh = shell
 	cover.material_override = metal
 	cover.position = point

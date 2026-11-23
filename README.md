@@ -146,6 +146,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\godot.ps1 -Mode test
 
 O modo check analisa todos os scripts. O modo test abre uma janela temporária e verifica a progressão das oito cenas, os três puzzles, alcance de itens por raycast, renderização CCTV, checkpoints e conclusão. Ele usa posições controladas, sem simular uma partida inteira caminhando. Pré-visualizações são salvas em `.local/`. O percurso manual completo está em `docs/CHAPTER_1.md`.
 
+## Asset zoo
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\godot.ps1 -Mode zoo
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\godot.ps1 -Mode zoo-report
+```
+
+O modo zoo abre `scenes/zoo.tscn`: todos os 47 modelos de `assets/models` em grade, em escala real, com o mesmo ambiente do prédio e uma luz de apoio. Cada etiqueta mostra peso em fonte, peso no `.pck`, VRAM estimada de textura, triângulos, superfícies e texturas; o canto superior traz os totais. Câmera livre com WASD/Q/E e botão direito do mouse, `L` alterna as etiquetas, `Esc` sai. Serve para conferir arte e custo de uma vez após mexer em import, material ou iluminação. Mãos em primeira pessoa e o corpo do Mêmesis ficam de fora.
+
+O modo zoo-report faz a mesma medição sem janela e escreve `docs/asset-weights.md`, ordenado pelo peso no `.pck`. A VRAM é estimativa RGBA8 com mipmap, teto e não número exato: a compressão do `.ctex` reduz o valor real.
+
 ## Exportação
 
 Para gerar um executável, instale os export templates da mesma versão 4.0.stable pelo menu Editor > Manage Export Templates. Depois use Project > Export > Add > Windows Desktop. O editor não exige esses templates para rodar o projeto. Não há integração Steam nesta etapa.

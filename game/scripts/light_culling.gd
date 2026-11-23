@@ -49,6 +49,7 @@ const PROP_MAX := 1.2
 const MEDIO_MAX := 3.0
 var prop_range := 14.0: set = set_prop_range
 const PROP_FADE := 2.0
+const LightingFixtureScript := preload("res://scripts/lighting_fixture.gd")
 
 var game: Node
 var enabled := true: set = set_enabled
@@ -148,6 +149,8 @@ func lit_volume(space: PhysicsDirectSpaceState3D, lamp: Light3D) -> AABB:
 	# é estática, então isto roda uma vez e nunca mais.
 	var origin: Vector3 = lamp.global_position
 	var radius := reach(lamp)
+	if game != null and game.world != null and game.world.is_outdoors(origin):
+		return AABB(origin - Vector3(radius, radius, radius), Vector3(radius * 2.0, radius * 2.0, radius * 2.0))
 	var box := AABB(origin, Vector3.ZERO)
 	for axis in [Vector3.RIGHT, Vector3.LEFT, Vector3.UP, Vector3.DOWN, Vector3.FORWARD, Vector3.BACK]:
 		var target: Vector3 = origin + axis * radius
@@ -214,22 +217,20 @@ func sample_points(index: int) -> Array:
 
 func seen_from(camera: Camera3D, index: int) -> bool:
 	if camera == null: return false
-	# Camera dentro do volume iluminado: a luz chega nela por definicao, mesmo
-	# com o bulbo escondido atras de luminaria ou viga. Sem este teste a
-	# lampada apagava com o jogador parado embaixo do proprio facho, porque os
-	# pontos de amostra caem atras da camera ou contra o teto.
-	if volumes[index].has_point(camera.global_position): return true
+	var lamp: Light3D = lamps[index]
+	# Lampada externa e camera externa: visivel diretamente sem oclusao interna
+	if game != null and game.world != null and game.world.is_outdoors(camera.global_position) and game.world.is_outdoors(lamp.global_position):
+		if no_cone(camera, lamp.global_position) or lamp.global_position.distance_to(camera.global_position) < reach(lamp) + 10.0:
+			return true
 	var space: PhysicsDirectSpaceState3D = game.world.get_world_3d().direct_space_state
 	var eye: Vector3 = camera.global_position
-	# O pedaco do volume mais perto do olho vai primeiro: e o que aparece pelo
-	# vao de uma porta aberta. Sem ele, a lampada no fundo da sala so acendia
-	# depois de entrar, porque os cantos da caixa ficam atras da parede.
-	var box: AABB = volumes[index]
-	var perto_do_olho := Vector3(
-		clampf(eye.x, box.position.x, box.position.x + box.size.x),
-		clampf(eye.y, box.position.y, box.position.y + box.size.y),
-		clampf(eye.z, box.position.z, box.position.z + box.size.z))
-	if no_cone(camera, perto_do_olho) and livre(space, eye, perto_do_olho): return true
+	# Camera dentro do volume iluminado: se houver linha desobstruida ate a propria
+	# lampada ou o centro da sala, a luz alcanca a camera. A checagem de linha
+	# evita que a camera do outro lado de uma parede fina acenda a sala fechada.
+	if volumes[index].has_point(eye):
+		if livre(space, eye, lamp.global_position) or livre(space, eye, volumes[index].get_center()):
+			return true
+	# Pontos de amostragem no cone de visao (inclui lampada, centro, piso e vaos de portas abertas).
 	for point in sample_points(index):
 		if not no_cone(camera, point): continue
 		if livre(space, eye, point): return true
@@ -253,6 +254,21 @@ func seen(index: int) -> bool:
 # janela da sala, janela da fachada e a porta envidracada da entrada.
 const SALTOS := 3
 
+func is_transparent(corpo: Object) -> bool:
+	if corpo == null: return false
+	if corpo.has_meta("transparente") and bool(corpo.get_meta("transparente")): return true
+	if corpo is Node:
+		var p = (corpo as Node).get_parent()
+		if p is MeshInstance3D and p.material_override != null:
+			var mat = p.material_override
+			if mat is ShaderMaterial and mat.shader != null and "glass" in mat.shader.resource_path.to_lower():
+				corpo.set_meta("transparente", true)
+				return true
+			if mat is StandardMaterial3D and mat.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+				corpo.set_meta("transparente", true)
+				return true
+	return false
+
 func livre(space: PhysicsDirectSpaceState3D, eye: Vector3, point: Vector3) -> bool:
 	var origem := eye
 	for salto in range(SALTOS):
@@ -261,7 +277,7 @@ func livre(space: PhysicsDirectSpaceState3D, eye: Vector3, point: Vector3) -> bo
 		var hit: Dictionary = space.intersect_ray(query)
 		if hit.is_empty(): return true
 		var corpo = hit.get("collider")
-		if corpo == null or not corpo.has_meta("transparente"): return false
+		if corpo == null or not is_transparent(corpo): return false
 		# Recomeca logo depois do vidro, senao o proximo raio bate nele de novo.
 		origem = hit["position"] + (point - origem).normalized() * 0.05
 	return false
@@ -278,24 +294,44 @@ func perto(lamp: Light3D) -> bool:
 func light_on(index: int, on: bool) -> void:
 	var lamp: Light3D = lamps[index]
 	lamp.light_cull_mask = int(base_cull[index]) if on else 0
-	lamp.shadow_enabled = on and bool(base_shadow[index]) and perto(lamp)
+	# Lâmpadas internas nunca devem perder sombra enquanto acesas: sem sombra
+	# a luz atravessa todas as paredes sólidas do cômodo. O corte por distância
+	# de sombra só se aplica às lâmpadas externas (ao ar livre).
+	var is_ext: bool = game != null and game.world != null and game.world.is_outdoors(lamp.global_position)
+	var shadow_ok: bool = perto(lamp) if is_ext else true
+	lamp.shadow_enabled = on and bool(base_shadow[index]) and shadow_ok
 
 func set_enabled(value: bool) -> void:
 	enabled = value
-	if value: return
-	# Devolve tudo, inclusive a sombra das distantes: quem desliga a oclusao
-	# quer o estado original de volta, nao um meio-termo.
-	for index in range(lamps.size()):
-		grace[index] = GRACE
-		lamps[index].light_cull_mask = int(base_cull[index])
-		lamps[index].shadow_enabled = bool(base_shadow[index])
-		lamps[index].layers = int(base_layers[index])
+	if not value:
+		if game != null and game.world != null and game.world.architecture != null:
+			game.world.architecture.visible = true
+		for index in range(lamps.size()):
+			grace[index] = GRACE
+			lamps[index].light_cull_mask = int(base_cull[index])
+			lamps[index].shadow_enabled = bool(base_shadow[index])
+			lamps[index].layers = int(base_layers[index])
+		for mesh in com_alcance:
+			if is_instance_valid(mesh):
+				mesh.visibility_range_end = 0.0
+		com_alcance.clear()
+	else:
+		for index in range(lamps.size()):
+			grace[index] = GRACE
+			lamps[index].light_cull_mask = int(base_cull[index])
+			lamps[index].shadow_enabled = bool(base_shadow[index])
+			lamps[index].layers = int(base_layers[index])
+		if game != null and game.world != null:
+			collect_static()
 
 # So a conta do frustum, sem raio: se o vidro esta no quadro o exterior fica,
 # mesmo que uma parede esteja na frente dele. Perde um pouco de otimizacao e
 # nao arrisca sumir com a rua que o jogador esta vendo.
 func update_exterior() -> void:
 	if game.world.architecture == null or game.player == null: return
+	if not enabled:
+		game.world.architecture.visible = true
+		return
 	var mostra: bool = game.world.is_outdoors(game.player.global_position)
 	if not mostra:
 		for body in panes:
@@ -370,12 +406,36 @@ func _process(delta: float) -> void:
 		# So o CCTV enxerga: sai da vista do jogador em vez de atravessar parede.
 		lamp.layers = CCTV_ONLY if so_cctv else int(base_layers[cursor])
 
+func is_light_or_fixture(mesh: MeshInstance3D) -> bool:
+	if mesh.has_meta("light_shaper") or mesh.has_meta("emissive_bulb"): return true
+	var p: Node = mesh
+	while p != null and p != game.world:
+		if p.get_script() == LightingFixtureScript: return true
+		var n: String = p.name.to_lower()
+		if "lamp" in n or "fixture" in n or "reflector" in n or "bulb" in n: return true
+		p = p.get_parent()
+	if mesh.material_override is StandardMaterial3D and (mesh.material_override as StandardMaterial3D).emission_enabled:
+		return true
+	if mesh.mesh != null:
+		for i in range(mesh.mesh.get_surface_count()):
+			var mat = mesh.get_active_material(i)
+			if mat is StandardMaterial3D and (mat as StandardMaterial3D).emission_enabled:
+				return true
+	return false
+
 # A lista e montada na hora de desligar, nao no _ready do mundo: ali metade do
 # cenario ainda nao nasceu, e malhas efemeras (nevoa, puffs) morrem no meio do
 # turno, deixando referencia podre para tras.
 # Roda junto da coleta: mesma varredura, custo zero a mais.
 func apply_prop_range(mesh: MeshInstance3D) -> void:
+	if not enabled: return
 	if mesh.mesh == null: return
+	# Luminárias, bulbos e refletores nunca somem por corte de prop
+	if is_light_or_fixture(mesh): return
+	# Fachada externa e arquitetura visíveis de longe não somem por corte de prop
+	if game != null and game.world != null:
+		if game.world.architecture != null and game.world.architecture.is_ancestor_of(mesh): return
+		if game.world.is_outdoors(mesh.global_position): return
 	var tamanho: float = (mesh.global_transform * mesh.mesh.get_aabb()).size.length()
 	if tamanho > MEDIO_MAX: return
 	# box() da arquitetura usa sempre um material do registro do mundo.
@@ -386,6 +446,7 @@ func apply_prop_range(mesh: MeshInstance3D) -> void:
 
 # Mudar o alcance pelo menu tem de alcancar o que ja esta em cena.
 func set_prop_range(value: float) -> void:
+	if is_equal_approx(prop_range, value): return
 	prop_range = value
 	if game == null or game.world == null or lamps.is_empty(): return
 	collect_static()
@@ -408,7 +469,7 @@ func collect_static() -> void:
 	classifier.free()
 	panes.clear()
 	for body in game.world.find_children("*", "StaticBody3D", true, false):
-		if not body.has_meta("transparente"): continue
+		if not is_transparent(body): continue
 		# O ponto de teste e o centro do colisor, nao a origem do corpo: a porta
 		# de vidro nasce no chao, e um ponto no pe do jogador cai fora do campo
 		# de visao mesmo com a porta inteira na frente dele.
@@ -424,5 +485,9 @@ func set_static_shadows(value: bool) -> void:
 	if not value: collect_static()
 	var mode := GeometryInstance3D.SHADOW_CASTING_SETTING_ON if value else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for mesh in static_meshes:
-		if is_instance_valid(mesh): mesh.cast_shadow = mode
+		if is_instance_valid(mesh):
+			if mesh.has_meta("light_shaper") or "reflector" in mesh.name.to_lower():
+				mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+			else:
+				mesh.cast_shadow = mode
 	if value: static_meshes.clear()

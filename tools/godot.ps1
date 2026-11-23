@@ -1,5 +1,5 @@
-﻿param(
-    [ValidateSet('editor', 'run', 'check', 'test', 'prepare', 'shadows', 'export')]
+param(
+    [ValidateSet('editor', 'run', 'check', 'test', 'prepare', 'shadows', 'export', 'zoo', 'zoo-report')]
     [string]$Mode = 'editor',
     [switch]$Offline
 )
@@ -119,7 +119,7 @@ function Prepare-Imports {
         if ($null -ne $lock) { $lock.Dispose() }
     }
 }
-if ($Mode -in @('run', 'prepare', 'check', 'test', 'shadows', 'export')) { Prepare-Imports }
+if ($Mode -in @('run', 'prepare', 'check', 'test', 'shadows', 'export', 'zoo', 'zoo-report')) { Prepare-Imports }
 switch ($Mode) {
     'editor' { & $godotExecutable --path $projectDirectory --editor }
     'run' {
@@ -135,6 +135,7 @@ switch ($Mode) {
             Write-Host "Jogo encerrado (codigo $LASTEXITCODE ao fechar a janela)."
             exit 0
         }
+    }
     'check' {
         foreach ($scriptFile in (Get-ChildItem -LiteralPath (Join-Path $projectDirectory 'scripts') -Filter '*.gd' -Recurse)) {
             # Use Godot's canonical resource path so class_name scripts are not
@@ -150,6 +151,19 @@ switch ($Mode) {
     'shadows' { & $godotExecutable --disable-render-loop --path $projectDirectory -- --map-shadows }
     # Grava o predio estatico como cena, para assar o lightmap no editor.
     'export' { & $godotExecutable --disable-render-loop --path $projectDirectory -- --export-scene }
+    # Asset zoo: todos os modelos em grade, com o peso que cada um gera.
+    'zoo' { & $godotExecutable --path $projectDirectory 'res://scenes/zoo.tscn' }
+    # Mesma medicao, sem janela: imprime a tabela em docs/asset-weights.md.
+    'zoo-report' {
+        $reportPath = Join-Path $workspaceDirectory 'docs/asset-weights.md'
+        $saida = & $godotExecutable --headless --path $projectDirectory 'res://scenes/zoo.tscn' -- --zoo-report
+        if ($LASTEXITCODE -ne 0) { $saida; exit $LASTEXITCODE }
+        $tabela = $saida | Select-String -Pattern '^\|' | ForEach-Object { $_.Line }
+        if (-not $tabela) { $saida; throw 'zoo-report nao produziu tabela.' }
+        @('# Peso dos assets', '', ('Gerado por `tools\godot.ps1 -Mode zoo-report` em ' + (Get-Date -Format 'yyyy-MM-dd') + '.'), '') + $tabela |
+            Set-Content -LiteralPath $reportPath -Encoding UTF8
+        Write-Host ('Escrito ' + $reportPath)
+    }
     'prepare' { exit 0 }
 }
 exit $LASTEXITCODE

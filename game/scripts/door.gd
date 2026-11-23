@@ -108,7 +108,7 @@ func restore_open(value: bool) -> void:
 	handle.rotation.z = 0
 	is_open = value
 	set_collision_layer_value(1, not is_open)
-	if leaf_occluder != null: leaf_occluder.visible = not is_open
+	update_leaf_occluder()
 	set_collision_layer_value(2, true)
 	pivot.rotation.y = -PI / 2.0 if is_open else 0.0
 
@@ -121,7 +121,7 @@ func set_open(value: bool) -> void:
 	# The closed doorway is the interaction target even while the door is open.
 	# Disable physical obstruction, retaining ray detection on collision layer 2.
 	set_collision_layer_value(1, not is_open)
-	if leaf_occluder != null: leaf_occluder.visible = not is_open
+	update_leaf_occluder()
 	set_collision_layer_value(2, true)
 	animation = create_tween()
 	animation.tween_property(pivot, "rotation:y", -PI / 2.0 if is_open else 0.0, 0.35)
@@ -135,9 +135,11 @@ func aged_box(parent: Node3D, point: Vector3, size: Vector3, color: Color) -> Me
 	return mesh
 
 # A folha fechada tapa a sala inteira atras dela. O occluder fica no corpo da
-# porta, nao no `pivot`: parado, para o motor poder contar com ele, e some
-# quando a porta abre. Porta envidracada nao entra: atraves dela se ve.
+# porta, nao no `pivot`: parado, para o motor poder contar com ele.
+# Quando a porta abre, o recurso e anulado e o no e retirado da cena: no Godot 4,
+# apenas "visible = false" nao desativa o occluder no rasterizador de oclusao.
 var leaf_occluder: OccluderInstance3D
+var leaf_shape: BoxOccluder3D
 
 func add_leaf_occluder(point: Vector3, size: Vector3) -> void:
 	# A porta autorada e duplicada pelo adaptador de cenario depois do _ready: a
@@ -147,10 +149,22 @@ func add_leaf_occluder(point: Vector3, size: Vector3) -> void:
 	for child in get_children():
 		if child is OccluderInstance3D: child.queue_free()
 	if glazed: return
-	var shape := BoxOccluder3D.new()
-	shape.size = Vector3(maxf(size.x - 0.12, 0.02), maxf(size.y - 0.12, 0.02), maxf(size.z, 0.05))
+	leaf_shape = BoxOccluder3D.new()
+	leaf_shape.size = Vector3(maxf(size.x - 0.12, 0.02), maxf(size.y - 0.12, 0.02), maxf(size.z, 0.05))
 	leaf_occluder = OccluderInstance3D.new()
-	leaf_occluder.occluder = shape
 	leaf_occluder.position = point
 	add_child(leaf_occluder)
-	leaf_occluder.visible = not is_open
+	update_leaf_occluder()
+
+func update_leaf_occluder() -> void:
+	if leaf_occluder == null: return
+	if is_open:
+		leaf_occluder.occluder = null
+		leaf_occluder.visible = false
+		if leaf_occluder.get_parent() == self:
+			remove_child(leaf_occluder)
+	else:
+		leaf_occluder.occluder = leaf_shape
+		leaf_occluder.visible = true
+		if leaf_occluder.get_parent() == null:
+			add_child(leaf_occluder)

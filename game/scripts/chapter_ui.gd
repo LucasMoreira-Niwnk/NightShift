@@ -506,8 +506,13 @@ func show_light_settings() -> void:
 	label_at(column, Vector2.ZERO, "Medido nesta máquina: a recepção saiu de 34 para 244 fps com tudo isto ligado.", 16)
 	label_at(column, Vector2.ZERO, "— O QUE SOME DE VISTA", 16).modulate = Style.ACCENT
 	toggle_row("Oclusão de lâmpadas (linha de visão)", bool(values.get("light_culling", true)), func(on: bool): game.update_setting("light_culling", on))
-	toggle_row("Oclusão por parede — experimental, some com móvel visto de porta aberta", bool(values.get("occlusion_culling", false)), func(on: bool): game.update_setting("occlusion_culling", on))
+	toggle_row("Oclusão por parede — malha real com os vãos; confira se some algo", bool(values.get("occlusion_culling", false)), func(on: bool): game.update_setting("occlusion_culling", on))
 	toggle_row("Sombra do cenário (visual cheio, metade do FPS)", bool(values.get("static_shadows", false)), func(on: bool): game.update_setting("static_shadows", on))
+
+	label_at(column, Vector2.ZERO, "— RESOLUÇÃO DE SOMBRAS E LUZ", 16).modulate = Style.ACCENT
+	slider_row("Resolução do mapa de sombras (1024 a 4096)", float(values.get("shadow_resolution", 2048)), 1024.0, 4096.0, 1024.0, " px", func(v: float): game.update_setting("shadow_resolution", int(v)))
+	slider_row("Filtro de sombra (0=nítido/rápido, 1=suave, 2=alto)", float(values.get("shadow_filter_quality", 1)), 0.0, 3.0, 1.0, "", func(v: float): game.update_setting("shadow_filter_quality", int(v)))
+	slider_row("Resolução de render 3D (escala do mundo)", float(values.get("render_scale_3d", 1.0)) * 100.0, 50.0, 100.0, 5.0, " %", func(v: float): game.update_setting("render_scale_3d", v / 100.0))
 
 	label_at(column, Vector2.ZERO, "— ALCANCES", 16).modulate = Style.ACCENT
 	slider_row("Lâmpada projeta sombra até", float(values.get("shadow_range", 14.0)), 4.0, 40.0, 1.0, " m", func(v: float): game.update_setting("shadow_range", v))
@@ -521,7 +526,7 @@ func show_light_settings() -> void:
 	toggle_row("Usar luz e sombra assadas", bool(values.get("baked_light", false)), func(on: bool): game.update_setting("baked_light", on))
 	label_at(column, Vector2.ZERO, "%s  (%d lâmpadas, %d vidraças mapeadas)" % [assada.estado(), culling.lamps.size(), culling.panes.size()], 16)
 	button("Restaurar padrões", func():
-		for chave in ["light_culling", "occlusion_culling", "static_shadows", "shadow_range", "prop_range", "light_cone_extra", "cctv_hz", "cctv_resolucao"]:
+		for chave in ["light_culling", "occlusion_culling", "static_shadows", "shadow_range", "prop_range", "light_cone_extra", "cctv_hz", "cctv_resolucao", "shadow_resolution", "shadow_filter_quality", "render_scale_3d"]:
 			game.update_setting(chave, Settings.DEFAULTS[chave])
 		show_light_settings())
 	button("Voltar", show_settings)

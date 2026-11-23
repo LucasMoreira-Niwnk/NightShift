@@ -109,6 +109,8 @@ func apply_authored_scenery() -> void:
 		world.powered_materials.clear()
 		world.capture_building_power()
 		world.set_interior_power(world.interior_powered)
+		world.tag_upper_layer(world)
+		world.tag_exterior_layer()
 		scenery_applied = true
 	authored.free()
 

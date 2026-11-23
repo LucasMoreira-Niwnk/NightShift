@@ -18,6 +18,9 @@ const DEFAULTS := {
 	"cctv_hz": 6.0,
 	"cctv_resolucao": 0.2,
 	"baked_light": false,
+	"shadow_resolution": 2048,
+	"shadow_filter_quality": 1,
+	"render_scale_3d": 1.0,
 }
 
 static func load_all() -> Dictionary:
@@ -39,13 +42,26 @@ static func save_all(values: Dictionary) -> void:
 
 static func apply(game: Node, values: Dictionary) -> void:
 	if game.world != null and game.world.light_culling != null:
-		game.world.light_culling.enabled = bool(values.light_culling)
-		game.world.light_culling.static_shadows = bool(values.static_shadows)
-		game.world.light_culling.shadow_range = float(values.shadow_range)
-		game.world.light_culling.extra_angulo = float(values.light_cone_extra)
-		game.world.light_culling.prop_range = float(values.prop_range)
+		var lc = game.world.light_culling
+		var new_enabled: bool = bool(values.get("light_culling", true))
+		if lc.enabled != new_enabled:
+			lc.enabled = new_enabled
+		var new_static_shadows: bool = bool(values.get("static_shadows", false))
+		if lc.static_shadows != new_static_shadows:
+			lc.static_shadows = new_static_shadows
+		var new_shadow_range: float = float(values.get("shadow_range", 14.0))
+		if not is_equal_approx(lc.shadow_range, new_shadow_range):
+			lc.shadow_range = new_shadow_range
+		var new_extra_angle: float = float(values.get("light_cone_extra", 40.0))
+		if not is_equal_approx(lc.extra_angulo, new_extra_angle):
+			lc.extra_angulo = new_extra_angle
+		var new_prop_range: float = float(values.get("prop_range", 14.0))
+		if not is_equal_approx(lc.prop_range, new_prop_range):
+			lc.prop_range = new_prop_range
 		if game.world.is_inside_tree():
-			game.world.get_viewport().use_occlusion_culling = bool(values.occlusion_culling)
+			var new_occ: bool = bool(values.get("occlusion_culling", false))
+			if game.world.get_viewport().use_occlusion_culling != new_occ:
+				game.world.get_viewport().use_occlusion_culling = new_occ
 	if game.world != null and game.world.baked_light != null:
 		game.world.baked_light.aplicar(bool(values.baked_light))
 	if game.computer != null:
@@ -54,6 +70,20 @@ static func apply(game: Node, values: Dictionary) -> void:
 	if game.player != null:
 		game.player.sensitivity = BASE_SENSITIVITY * float(values.mouse_sensitivity)
 		game.player.invert_y = bool(values.invert_y)
+	var vp := game.get_viewport()
+	if vp != null:
+		var shadow_res: int = int(values.get("shadow_resolution", 2048))
+		if vp.positional_shadow_atlas_size != shadow_res:
+			vp.positional_shadow_atlas_size = shadow_res
+			vp.positional_shadow_atlas_16_bits = true
+			RenderingServer.directional_shadow_atlas_set_size(shadow_res, true)
+		var filter_q: int = int(values.get("shadow_filter_quality", 1))
+		RenderingServer.positional_soft_shadow_filter_set_quality(filter_q)
+		RenderingServer.directional_soft_shadow_filter_set_quality(filter_q)
+		var scale_3d: float = clampf(float(values.get("render_scale_3d", 1.0)), 0.5, 1.0)
+		if not is_equal_approx(vp.scaling_3d_scale, scale_3d):
+			vp.scaling_3d_scale = scale_3d
+			vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if scale_3d < 0.99 else Viewport.SCALING_3D_MODE_BILINEAR
 	# Testes automatizados nunca trocam o modo da janela de quem está rodando.
 	if OS.get_cmdline_user_args().has("--smoke-test"): return
 	var mode := DisplayServer.window_get_mode()

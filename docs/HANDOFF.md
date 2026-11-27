@@ -25,6 +25,160 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 4. Final B usa o próprio jogador, sem lanterna, como novo operador.
 5. Exportação de release não testada.
 6. Após a mesclagem: conferir em jogo os setores com a oclusão e o culling de luzes novos do colega.
+## 2026-11-27 — Claude — criatura do Tripo: esqueleto, manto que some e olhos acesos
+
+Três pedidos do Lucas, todos no terceiro vulto: esqueleto da cintura para cima, manto desaparecendo da cintura para o chão, e olhos brilhando.
+
+### Esqueleto, criado do zero
+
+A malha do Tripo não tem osso nenhum. O rig foi gerado fora do projeto (`scratchpad/prep/riggar.mjs`, **temporário**) com dez ossos: quadril, tronco, peito, cabeça, e ombro/braço/antebraço dos dois lados. Pesos por distância ao **segmento** de cada osso, não ao ponto — por ponto, um vértice no meio do antebraço fica equidistante do cotovelo e da mão e recebe peso errado.
+
+As alturas não foram chutadas: fatiei a malha e medi. Braços em y 1,70–1,80 indo até ±0,92; cabeça em 2,0; cintura em 1,30, onde o manto começa a abrir. Abaixo da cintura há um osso só, com o manto inteiro preso nele — some na transparência, e articular o que não se vê é trabalho jogado fora.
+
+**A malha também foi girada +90° em Y.** Ela olhava para **+X**, e o Godot espera **−Z**: do jeito que estava, `look_at` a deixava de lado e ela andaria de perfil. Isso só apareceu porque a fatia por altura mostrou o maior vão em Z, não em X.
+
+**Validado:** em three.js, dobrar `braco_dir` 40° e torcer o tronco 18° move a mão 0,41 e o capuz 0,02, e deixa a barra da saia em **exatamente 0**. Quatro poses renderizadas sem estiramento. No Godot, 10 ossos encontrados e pés em y=0.
+
+### O manto que some — e o bug que custou quatro execuções
+
+`shaders/memesis_malha.gdshader`, novo. Alfa por altura do vértice, com desfiamento por ruído em tiras verticais.
+
+**`depth_prepass_alpha` faz o Godot 4.0 IGNORAR o ALPHA por completo.** Com ele, dava para zerar o alfa do corpo inteiro e a criatura continuava sólida na tela. Trocado por `depth_draw_opaque`, funciona. Se o manto voltar a ficar sólido, olhe o `render_mode` antes de qualquer outra coisa.
+
+**Como quase me enganei, e isto é o mais útil daqui:** montei um par de controle (um quadro com desvanecimento, outro sem) e medi diferença de brilho de ~21% na barra. Concluí que funcionava e que só estava difícil de ver no escuro. **Era falso.** A criatura tem balanço procedural, então os braços estavam em posições diferentes entre os dois quadros — eu estava medindo a animação, não o alfa. O que desmascarou foi um teste que não depende de comparação fina: forçar alfa zero no corpo todo e exigir que ele **suma**. Não sumiu. Com um efeito sutil sobre fundo escuro, só vale teste de resultado extremo.
+
+Dois outros tropeços na captura: a janela do Godot nasce atrás e o jogo cai para **1 fps**, então quadros seguidos saem idênticos (quadro velho) — precisa de `window_move_to_foreground()`; e o jogo **pausa sozinho** ao perder foco, e os primeiros quadros saíram com o menu PAUSADO.
+
+**Sombra desligada na malha, de propósito:** o passe de sombra ignora o alfa, então a criatura projetava no chão a silhueta inteira e sólida — virava uma poça preta nos pés, justamente a metade que ela não tem mais.
+
+### Olhos
+
+Reaproveitam `shaders/memesis_olhos.gdshader`, o mesmo dos vultos de névoa, em dois quads presos por `BoneAttachment3D` ao osso da cabeça — acompanham quando ela se inclina. Não reaproveitei `memesis_olhos.gd`: aquele script faz o par orbitar o eixo para sempre encarar o observador, o que faz sentido num cilindro de névoa sem frente, e nenhum num rosto dentro de um capuz.
+
+### Dois defeitos que o Lucas viu e eu não
+
+**Via-se o INTERIOR do manto da cintura para cima.** O material entra na fila de transparentes assim que escreve ALPHA, e ali não há ordenação por pixel: com `cull_disabled`, as faces de trás desenhavam por cima das da frente e o manto aparecia virado do avesso. Trocado para `cull_back`. O `.glb` vinha marcado doubleSided e isso agora é descartado de propósito; o preço é que farrapo de face única some de um dos lados.
+
+**As brasas acendiam 8,5 cm ABAIXO dos olhos pintados.** Eu tinha escolhido a posição no olho. Medi direito: varri a textura atrás dos texels claros e quentes dentro do capuz e li a posição 3D dos vértices que caem neles — **y 2,025, z −0,155, x ±0,040**, com o osso da cabeça em y 2,02. O valor certo de altura era +0,005 e eu tinha posto −0,08. Quando a textura já traz o traçado do rosto, dá para **medir** onde o olho fica em vez de arbitrar.
+
+De quebra, errei a constante na primeira correção: `OLHO_SEPARACAO` é multiplicada por −1 e +1, não por ±0,5 como no `memesis_olhos.gd`, então é meia-distância. Pus 0,080 (a distância total medida) e teria dobrado o vão.
+
+**Validado:** no jogo, de frente as brasas caem no rosto; de costas e de lado a silhueta é sólida, sem interior aparecendo; o manto continua sumindo antes do chão. `-Mode check` limpo.
+
+### Estado
+
+
+**Validado:** `-Mode check` limpo; no jogo, 10 ossos, olhos montados, manto desaparecendo antes do chão, criatura sem sombra sólida. Entre 29 e 82 fps conforme a janela esteja atrás ou à frente — **nenhum desses números serve como medida de desempenho**, é build de depuração com captura de quadro.
+
+**Não validado:** a ronda em movimento (só capturei quadros parados) e o comportamento no interior, que é onde o projeto já estava apertado. Também não vi como o manto transparente se comporta contra parede clara — todos os testes foram no exterior noturno.
+
+**Andaime desfeito:** `_demo_criatura.gd`, `_check_mat.gd` e a entrada de autoload em `project.godot` foram removidos; `git status` do `project.godot` está vazio.
+
+---
+
+## 2026-11-27 — Claude — Mêmesis de malha trocado por um modelo do Tripo
+
+**O que aconteceu, na ordem:** o Lucas mandou remover a criatura de malha e o gerador `tools/webgpu-fog`, mantendo só os dois vultos volumétricos. Feito. Em seguida ele trouxe um `.glb` do Tripo para **substituir** a criatura removida, e ela voltou — com malha nova e script adaptado. O gerador continua apagado.
+
+### A malha nova
+
+Veio de `tripo_pbr_model_...meshopt.glb` (4,6 MB) na pasta Downloads. **Não dava para importar como estava:** o arquivo declara `EXT_meshopt_compression` e `KHR_mesh_quantization` como obrigatórias, e o Godot 4.0 não lê nenhuma das duas. Não é ajuste de importação, é formato que o motor não entende.
+
+Preparo feito fora do projeto, com `@gltf-transform` e `meshoptimizer`:
+
+| | antes | depois |
+|---|---|---|
+| triângulos | 374.839 | **24.997** (−93,3%) |
+| vértices | 221.707 | 24.305 |
+| compressão | meshopt + quantização | nenhuma |
+| arquivo | 4,63 MB | 1,19 MB |
+| altura | 0,98 un. | **2,2 m** |
+
+A redução de 93% não comeu a silhueta — conferi lado a lado no visor antes de instalar; capuz, manto e farrapos continuam legíveis, inclusive de perfil. As texturas foram reduzidas para 1024 e o Godot extraiu o conjunto PBR completo: `criatura_Color`, `criatura_NormalGL` e `criatura_ORM`, todas em `assets/models/`.
+
+**Armadilha do preparo, que custou uma rodada:** o escritor do gltf-transform **re-comprime em meshopt na saída** se a extensão continuar anexada ao documento — ou seja, o arquivo volta exatamente tão ilegível quanto entrou. Tem de rodar `dequantize()` e depois dar `dispose()` em `EXT_meshopt_compression` e `KHR_mesh_quantization` antes de escrever. O script de preparo ficou em `scratchpad/prep/preparar.mjs`, que é **temporário**; se for trocar a malha de novo, vale guardar.
+
+### O que ele não faz
+
+**Não tem esqueleto nem animação.** `rondar()` move o nó pelas salas, mas sem ciclo de caminhada — os braços ficam abertos e parados, ele desliza. Isso está escrito no cabeçalho do script. Os vultos de névoa também deslizam, então não destoa, mas não é a passada que a malha antiga tentava ter.
+
+### Código
+
+`game/scripts/memesis_malha.gd` reescrito a partir da versão que estava no git. Duas diferenças que importam:
+
+- **Sem `corpo.scale = Vector3.ONE * ALTURA`.** A malha já sai do preparo em metros; multiplicar de novo dava um vulto de 5 m.
+- **A origem do `.glb` fica no centro, não nos pés.** Em vez de cravar metade da altura, o script mede a caixa das malhas filhas e levanta por ela, então continua certo se a malha for trocada.
+
+Restaurados: `figure_mesh` em `chapter_world.gd`, os itens 3/4/5 do menu F5 em `main.gd`, a entrada em `light_culling.gd` e o rótulo em `shadow_map.gd`.
+
+**Validado em tela (27/11, fim da sessão):** o jogo foi aberto e a criatura invocada. Ela recebe a iluminação da cena — capuz e ombros pegam a luz da entrada, o resto fica em sombra, sem o chapado branco que o emissivo causava na malha antiga. Pés no chão, escala coerente com a porta do prédio, e o perfil se sustenta. **34 fps** na cena externa, em build de depuração e com captura de quadro ligada, então não é número de desempenho confiável — só diz que não derrubou o jogo. Os tiros ficaram no scratchpad, que é temporário.
+
+**Como foi capturado, caso precise repetir:** um autoload descartável (`_demo_criatura.gd`) invocava a criatura e salvava `get_viewport().get_texture().get_image()` em disco, com entrada temporária em `project.godot`. Os dois foram desfeitos depois — confira com `git status` que o `project.godot` voltou ao original. Esperar por TEMPO, não por contagem de quadros: o fade de abertura dura segundos e a 26 fps a contagem disparava no meio dele, e os primeiros tiros saíram quase pretos.
+
+**Validado:** script descartável em headless mediu, em espaço de mundo, **24.997 triângulos, 2,200 m de altura, 1,686 m de envergadura e pés em y = 0**. `tools\godot.ps1 -Mode check` passa limpo. **Não validado:** nada em tela dentro do jogo — não abri uma partida, então não sei como ele lê na iluminação do corredor nem a que custo de quadro.
+
+**Erro meu que vale registrar:** a primeira verificação comparou `corpo.position.y` (já com escala) contra a AABB local da `MeshInstance3D` (sem escala, porque a escala mora no nó raiz do `.glb`) e acusou a criatura 0,61 m enterrada. O script estava certo; a conta da verificação é que misturava dois espaços. Medir com `global_transform * get_aabb()` resolveu.
+
+**Reimportação:** valeu de novo a regra do 19/11 — apagar os caches em `.godot/imported/criatura*` e o `.glb.import` antes, e rodar o editor headless **sem `--quit`** com espera e `Kill()`. Os caches de 23/11 ainda estavam lá e serviriam a malha velha.
+
+---
+
+## 2026-11-19 — Claude — malha nova do Mêmesis, e o reimport que o headless não faz
+
+**O que mudou:** `game/assets/models/criatura.glb` trocado pelo modelo que o Lucas gerou em `tools/webgpu-fog` (`criatura(1).glb`, 926 KB, contra 1191 KB do de 6/11). Mesmo esqueleto e mesmo ciclo `andar`; 7710 vértices no glTF contra 11637 do anterior. O `.import` foi regerado e entra no commit junto.
+
+**A armadilha, que custou meia hora:** `--headless --editor --quit` **não reimporta cena** neste 4.0. Copiei o `.glb` novo, rodei o import de sempre, e o Godot continuou servindo a malha velha do cache — `.godot/imported/criatura.glb-*.scn` ainda com data de 6/11. Apagar só o cache piorou: o `--quit` também não o regenera, e aí o `.glb` deixou de carregar de vez. O que funciona é o editor headless **sem `--quit`**, com tempo para a varredura terminar:
+
+```powershell
+$p = Start-Process -FilePath $godot -ArgumentList ('--headless --path "{0}" --editor' -f $proj) -PassThru -NoNewWindow
+if (-not $p.WaitForExit(45000)) { $p.Kill() }
+```
+
+Godot 4.0 não tem `--import` (chegou no 4.1) nem `--quit-after`. Para PNG o `--quit` dá conta; para `.glb` não.
+
+**Validado:** script headless descartável que instancia o `.glb` e mede o que o motor entrega — 28692 vértices antes, **18040 depois**, 10 ossos, animação `andar` presente. A contagem do Godot não é a do glTF (costuras de UV/normal, tangentes e LODs dividem vértices), então o número que prova a troca é a diferença, não o valor absoluto. `-Mode check` em `memesis_malha.gd` limpo.
+
+**Não validado:** nada em tela. O Lucas relatou o vulto "meio bugado" antes da troca e o cabeçalho do `memesis_malha.gd` já avisa que o perfil lateral é inflado, porque a malha nasce de um desenho de frente — não investiguei se a malha nova melhora isso.
+
+**Segunda armadilha, a que estragava a arte: a textura embutida só é extraída UMA vez.** O Lucas viu o vulto branco, sem braços e furado de lado. Dois desses três eram a mesma causa: o `.glb` traz a imagem embutida, o Godot extrai para `assets/models/criatura_0.png` na primeira importação e **nunca reextrai** — o arquivo já existe. O modelo novo ficou com a textura de 6/11 colada, e como o material é `alphaMode: MASK`, é o alfa dela que recorta a silhueta: os braços do modelo novo caíam fora do alfa velho e sumiam. Corrigido apagando `criatura_0.png`, o `.import` dele e os caches, e reimportando pelo método acima. Conferido por md5: a textura mudou (`78b8218…` → `ad58328…`), 512×768 RGBA.
+
+**Corrigido na origem:** `tools/webgpu-fog` agora exporta a textura como **arquivo solto** em vez de embutida. O `.glb` sai com `images[0].uri = "criatura_0.png"` e o botão baixa os dois arquivos. Como PNG solto, a textura é um recurso normal do Godot e reimporta quando muda — a extração grudenta deixa de existir. Mexido em `mesh.js` (parâmetro `texturaExterna`) e `index.html` (dois downloads + aviso de onde pôr). **Validado no navegador:** o `.glb` gerado agora sai com `embutida: false` e `uri: "criatura_0.png"`, 1.345.772 bytes contra 1.449.264 com a imagem dentro, e os dois downloads disparam. Ao testar, lembre que módulo ES fica em cache por URL: recarregue com `?v=N` ou a edição em `mesh.js` não vale.
+
+**Criatura ignorando a luz do mapa — era o material, não o Godot.** O `.glb` saía com `emissiveTexture` + `emissiveFactor: [1,1,1]`, posto de propósito para "a névoa não sumir numa cena escura". Isso é brilho próprio a pleno: a malha ignorava as luzes do prédio e aparecia branca e chapada num corredor escuro. Tirado o emissivo, sobra só a cor base e ela recebe a iluminação da cena. Se sumir demais no escuro, o lugar de compensar é uma luz na cena, não a malha brilhar sozinha. **Vale só para exportações novas** — o `.glb` que está no projeto ainda é o emissivo.
+
+**Esqueleto plano: é por construção, não defeito.** Em `animacaoAndar` a rotação de cada osso é `[0, 0, sin(a), cos(a)]` — quaternion só com componente Z, ou seja giro no plano da imagem. E `cabeca(b)` devolve `z = 0` para todos. O rig nasce de um desenho de frente, então não há profundidade para animar: a caminhada é 2D por definição. Dar passada de verdade exige profundidade por osso, que o editor de esqueleto não tem — é trabalho de desenhar o rig em 3D, não ajuste.
+
+**Espessura: a curva em vez da escala crua.** `halfZ` era `esp * thick`, com `esp` variando por pixel. Como `thick` multiplica tudo junto, subi-lo o bastante para dar corpo aos braços inchava o tronco muito além do necessário — queixa do Lucas. Agora é `pow(esp, 0.55) * thick`: a potência < 1 levanta os finos bem mais que os grossos. Medido no navegador, com `inflate` em 0: `thick` 10 → Z 0,16 m (antes 0,10), 20 → 0,279, 35 → 0,46. A escala global continua linear em `thick`, o que mudou foi a proporção fino/grosso, então use um número **menor** que antes. Não medi a espessura do braço isolada — isso só olhando.
+
+**O que continua errado e é ajuste de slider, não de código:** o perfil lateral furado. A malha exportada tem **0,10 m de profundidade** contra 0,46 m da de 6/11 — uma laje. No gerador é o **espessura Z** (`thick`, hoje em 35; a exportação do Lucas saiu com ~10). **espessura XY** (`inflate`) está em 0, o que também afina os braços. Para o vulto ter corpo de lado, subir os dois e reexportar.
+
+**Instalado em 23/11 o primeiro `.glb` já com as duas correções** (textura solta + sem emissivo), exportado pelo Lucas: 616 KB + `criatura_0.png` de 342 KB, 512×768. Confirmado pelo que o motor entrega, não pelo arquivo: `emissivo=false`, `albedo_texture=true`, 19888 vértices, ciclo `andar`. **A profundidade continua 0,100 m** — a espessura Z foi exportada baixa, então o perfil lateral ainda é uma laje.
+
+**Erro meu que vale registrar:** tentei exportar pela própria página via script e instalei duas vezes uma textura em branco. A página perde a arte ao recarregar, e `texturaFrontal()` devolve um quadro quase branco quando não há arte carregada — `fracao opaca` enganou (contava alfa > 10 em pixels quase transparentes). O que denuncia é o **brilho médio onde é opaco**: 0,37 na textura boa contra ~1,0 na vazia. Quem exporta é o Lucas, na página, com a arte dele carregada; daqui dá para instalar e conferir, não gerar.
+
+**Para o próximo:** `criatura(2).glb` também está em `Downloads`, gerado 17 min depois e estruturalmente idêntico (mesmos 7710 vértices, mesmo rig). Se o (1) não agradar, trocar é copiar por cima e repetir o reimport acima.
+
+---
+
+## 2026-11-27 — Claude — GPU em 50% e FPS 47–140: picos de CPU da oclusão de lâmpadas
+
+Relato do Lucas: RTX em ~50% de uso, FPS oscilando entre 47 e 80, às vezes 140 — gargalo de CPU. Os benches anteriores tinham câmera parada e escondiam isso.
+
+**Medido com o jogador andando um percurso fixo e o perfil dele** (`.local/AppData`, sombra do cenário e oclusão por parede ligadas), desligando um sistema por vez: só `light_culling.gd` mudava a p95 (19,2 → 9,5 ms). **A causa era minha**, da mudança para 15 Hz em 2026-11-19: cada rodada revia as 32 lâmpadas de uma vez, ~10 ms de raio num quadro só, 15 vezes por segundo.
+
+Também medido: lâmpada **escondida** custa 190–310 µs (25 pontos de amostra × raio de ~8 µs, mais saltos por vidro); visível 14–72 µs; 26 a 31 das 32 estão escondidas em qualquer ponto. O raio já usa só a camada 1.
+
+**Mudanças em `light_culling.gd`:**
+- trabalho **espalhado**: cada quadro revisa `delta × CHECK_HZ × lâmpadas` (cada lâmpada continua a ≤ 15 Hz); quadro lento não acumula dívida;
+- **parado não custa nada**: mesma câmera (todas) e mesma assinatura de portas → para de revisar depois de `lâmpadas × (GRACE+1)` visitas;
+- **rodízio de pontos** (`RODIZIO = 4`): sempre lâmpada, centro e vãos abertos; dos outros 23, um quarto por visita. `GRACE` 2 → 5 para cobrir o rodízio sem piscar;
+- `update_doorways`/`update_exterior` com relógio próprio a 15 Hz.
+
+**Tentado e tirado:** rever lâmpada longe (>10 m) a 5 Hz. Somado ao rodízio, o poste da rua acendia ~800 ms depois de entrar na vista (bench de conferência pegou 3 erros em 896).
+
+**Validado:** custo medido direto, chamando `_process` do bench, andando: **0,65 ms/quadro (p95 1,0; máx 1,3)**. Conferência contra a verificação completa (25 pontos, sem rodízio) em 7 posições × 4 direções: **0 lâmpadas apagadas que deviam acender em 896**. Comparar médias entre execuções não serve aqui: o notebook varia o clock (o mesmo cenário deu 7,6 a 9,5 ms em rodadas diferentes).
+
+**O que sobra no perfil dele:** CPU de render ~6 ms com a sombra do cenário ligada (desligar dá ~2 ms de média a menos e GPU 3,3 → 2,2 ms). É escolha dele no menu.
 
 ---
 

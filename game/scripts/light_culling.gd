@@ -21,9 +21,10 @@ extends Node
 # O que paga é o raio. A caixa serve para o raio ter o que mirar além do centro
 # da lâmpada: assim o facho que escapa por uma porta aberta mantém a luz acesa.
 
-# Rodadas de tolerância antes de apagar (a CHECK_HZ): evita piscar ao cruzar
-# uma porta.
-const GRACE := 2
+# Visitas de tolerância antes de apagar: evita piscar ao cruzar uma porta, e
+# cobre o rodizio de pontos (RODIZIO visitas + 1) — uma lampada vista so por
+# um ponto raro nao apaga enquanto o rodizio nao volta a ele. ~330 ms a 15 Hz.
+const GRACE := 5
 const FULL_MASK := 0xFFFFF
 # Alem disto a lampada continua acesa, mas para de projetar sombra: a sombra de
 # um poste a 20 m nao se le e custa uma passada inteira sobre o cenario. Medido
@@ -70,12 +71,27 @@ const PERTO_DO_VIDRO := 3.0
 # remonta a lista: varrer 4400 malhas nao e coisa de fazer em laco.
 const REFRESH_AT := [30, 120, 300]
 var ticks := 0
-# Verificacao de luz e sombra roda a no maximo CHECK_HZ por segundo, nao a cada
+# Cada lampada e revista no maximo CHECK_HZ vezes por segundo, nao a cada
 # quadro: a 150 fps eram 150 rodadas de raio por segundo para uma decisao que o
-# olho nao distingue de 15. Cada rodada revisa TODAS as lampadas, entao a
-# latencia de acender ao abrir uma porta fica em ~67 ms.
+# olho nao distingue de 15. O trabalho e ESPALHADO pelos quadros (uma fatia de
+# lampadas por quadro, proporcional ao delta). A primeira versao revisava as 32
+# de uma vez a cada 1/15 s: medido com o jogador andando, isso dava picos de
+# 19 ms (p95) contra 9,5 ms sem o culling — a GPU ficava em 50% esperando.
 const CHECK_HZ := 15.0
 var acumulado := 0.0
+var relogio_vaos := 0.0
+# Medido: lampada escondida custa 190-310 us (25 pontos de amostra com raio, e
+# os saltos por vidro); visivel sai cedo, 14-72 us. De 32, 26 a 31 estao
+# escondidas em qualquer ponto do predio. Por isso:
+# - parado nao custa nada: mesma camera e mesmas portas, mesmo resultado. So
+#   para de revisar depois de voltas suficientes para a tolerancia assentar;
+# - rodizio de pontos de amostra (ver RODIZIO em seen_from).
+# Tentado e tirado: rever lampada longe a 5 Hz. Rendia pouco (predio compacto,
+# quase tudo a menos de 10 m) e, somado ao rodizio, o poste da rua acendia
+# ~800 ms depois de entrar na vista.
+var chave_cena := ""
+var revisoes_estaveis := 0
+var visitas: Array = []
 
 var lamps: Array = []
 var volumes: Array = []
@@ -215,7 +231,13 @@ func sample_points(index: int) -> Array:
 				box.position.z + box.size.z * (0.5 + j) / 3.0))
 	return pontos
 
-func seen_from(camera: Camera3D, index: int) -> bool:
+# Rodizio: com `janela` >= 0, testa sempre os pontos essenciais (lampada,
+# centro e vaos de porta aberta) e so um quarto dos demais, girando a cada
+# visita — escondida custava 25 raios, agora ~8. Todos passam em RODIZIO
+# visitas; GRACE cobre esse intervalo para nao piscar.
+const RODIZIO := 4
+
+func seen_from(camera: Camera3D, index: int, janela: int = -1) -> bool:
 	if camera == null: return false
 	var lamp: Light3D = lamps[index]
 	# Lampada externa e camera externa: visivel diretamente sem oclusao interna
@@ -231,7 +253,14 @@ func seen_from(camera: Camera3D, index: int) -> bool:
 		if livre(space, eye, lamp.global_position) or livre(space, eye, volumes[index].get_center()):
 			return true
 	# Pontos de amostragem no cone de visao (inclui lampada, centro, piso e vaos de portas abertas).
-	for point in sample_points(index):
+	var pontos := sample_points(index)
+	# Ordem de sample_points: 0 lampada, 1 centro, 2-15 cantos e faces, depois
+	# os vaos abertos, depois 9 do piso.
+	var vaos_fim := pontos.size() - 9
+	for i in pontos.size():
+		var essencial := i < 2 or (i >= 16 and i < vaos_fim)
+		if janela >= 0 and not essencial and i % RODIZIO != janela % RODIZIO: continue
+		var point: Vector3 = pontos[i]
 		if not no_cone(camera, point): continue
 		if livre(space, eye, point): return true
 	return false
@@ -370,11 +399,11 @@ func update_doorways() -> void:
 
 func _process(delta: float) -> void:
 	ticks += 1
-	acumulado += delta
-	if acumulado < 1.0 / CHECK_HZ and not REFRESH_AT.has(ticks): return
-	acumulado = 0.0
-	update_doorways()
-	update_exterior()
+	relogio_vaos += delta
+	if relogio_vaos >= 1.0 / CHECK_HZ:
+		relogio_vaos = 0.0
+		update_doorways()
+		update_exterior()
 	# O alcance dos objetos vale com a sombra do cenario ligada ou desligada,
 	# entao a varredura roda nos dois casos.
 	if REFRESH_AT.has(ticks):
@@ -385,13 +414,28 @@ func _process(delta: float) -> void:
 	var cams := cameras()
 	var olho: Camera3D = cams[0] if cams.size() > 0 else null
 	var cctv: Array = cams.slice(1)
-	for step in range(lamps.size()):
+	var chave := assinatura_portas
+	for c in cams: chave += str(c.global_transform)
+	if chave != chave_cena:
+		chave_cena = chave
+		revisoes_estaveis = 0
+	if revisoes_estaveis >= lamps.size() * (GRACE + 1): return
+	if visitas.size() != lamps.size():
+		visitas.resize(lamps.size())
+		visitas.fill(0)
+	acumulado += delta * CHECK_HZ * lamps.size()
+	var fatia := mini(int(acumulado), lamps.size())
+	# Quadro lento nao acumula divida: no maximo uma volta inteira por quadro.
+	acumulado = minf(acumulado - fatia, lamps.size())
+	for step in range(fatia):
 		cursor = (cursor + 1) % lamps.size()
-		var pelo_jogador := seen_from(olho, cursor)
+		revisoes_estaveis += 1
+		visitas[cursor] += 1
+		var pelo_jogador := seen_from(olho, cursor, visitas[cursor])
 		var so_cctv := false
 		if not pelo_jogador:
 			for lente in cctv:
-				if seen_from(lente, cursor):
+				if seen_from(lente, cursor, visitas[cursor]):
 					so_cctv = true
 					break
 		if pelo_jogador or so_cctv:

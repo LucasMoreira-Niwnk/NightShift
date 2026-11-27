@@ -244,8 +244,8 @@ func _ready() -> void:
 	add_child(figure_volume)
 	figure_volume.position = Vector3(0, 0, -13)
 	figure_volume.hide()
-	# Quarto vulto: malha de verdade, com esqueleto e ciclo de caminhada. Serve
-	# para ver o Mêmesis ANDANDO entre as salas, o que os de névoa não fazem.
+	# Terceiro vulto: malha de verdade. Os de nevoa nao tem corpo e de perto
+	# leem como ausencia; este sustenta a silhueta de qualquer angulo.
 	figure_mesh = preload("res://scripts/memesis_malha.gd").new()
 	add_child(figure_mesh)
 	figure_mesh.position = Vector3(0, 0, -13)
@@ -652,11 +652,16 @@ const FOLHAGEM_LEVE := {
 
 func trocas_de_folhagem() -> Dictionary:
 	var trocas := Art.cache("folhagem")
+	var fontes := Art.cache("folhagem_fonte")
 	for gltf in FOLHAGEM_LEVE:
-		var cena: Node = (load(gltf) as PackedScene).instantiate()
-		var fonte: Mesh = (cena.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
-		cena.free()
-		var leve: Mesh = load(FOLHAGEM_LEVE[gltf])
+		# A malha de origem e achada uma vez: instanciar o gltf a cada
+		# etiquetagem era um soluco de carga a toa.
+		if not fontes.has(gltf):
+			var cena: Node = (load(gltf) as PackedScene).instantiate()
+			fontes[gltf] = (cena.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
+			cena.free()
+		var fonte: Mesh = fontes[gltf]
+		var leve: Mesh = trocas[fonte] if trocas.has(fonte) else load(FOLHAGEM_LEVE[gltf])
 		trocas[fonte] = leve
 		for nome in ["art_pbr", "art_restyle"]:
 			var copia: Mesh = Art.cache(nome).get(fonte)

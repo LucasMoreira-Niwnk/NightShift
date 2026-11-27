@@ -89,7 +89,8 @@ var relogio_vaos := 0.0
 # Tentado e tirado: rever lampada longe a 5 Hz. Rendia pouco (predio compacto,
 # quase tudo a menos de 10 m) e, somado ao rodizio, o poste da rua acendia
 # ~800 ms depois de entrar na vista.
-var chave_cena := ""
+var cena_portas := ""
+var cena_cameras: Array = []
 var revisoes_estaveis := 0
 var visitas: Array = []
 
@@ -414,10 +415,17 @@ func _process(delta: float) -> void:
 	var cams := cameras()
 	var olho: Camera3D = cams[0] if cams.size() > 0 else null
 	var cctv: Array = cams.slice(1)
-	var chave := assinatura_portas
-	for c in cams: chave += str(c.global_transform)
-	if chave != chave_cena:
-		chave_cena = chave
+	# Comparacao direta, sem montar string por quadro.
+	var mudou := assinatura_portas != cena_portas or cams.size() != cena_cameras.size()
+	if not mudou:
+		for n in cams.size():
+			if not cams[n].global_transform.is_equal_approx(cena_cameras[n]):
+				mudou = true
+				break
+	if mudou:
+		cena_portas = assinatura_portas
+		cena_cameras.resize(cams.size())
+		for n in cams.size(): cena_cameras[n] = cams[n].global_transform
 		revisoes_estaveis = 0
 	if revisoes_estaveis >= lamps.size() * (GRACE + 1): return
 	if visitas.size() != lamps.size():

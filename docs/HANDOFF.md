@@ -160,6 +160,20 @@ Godot 4.0 não tem `--import` (chegou no 4.1) nem `--quit-after`. Para PNG o `--
 
 ---
 
+## 2026-11-27 — Claude — checklist de gargalo de CPU, item por item
+
+Conferido contra a lista que o Lucas trouxe:
+- **Agendamento de GPU (HAGS):** ligado na RTX 4060 (dxdiag: `Stable, Enabled: True`). O jogo usa ~3 ms de GPU; o HAGS não tem efeito mensurável aqui.
+- **Thread principal:** **é o gargalo.** Medido andando: uma thread do jogo a 96% de um núcleo, a seguinte a 2%; 24 núcleos lógicos, ~20% no total. Sem `thread_model` no `project.godot` = padrão do 4.0, render na mesma thread de scripts e física. O modo multi-thread do 4.0 travou numa sessão anterior.
+- **Readback da GPU:** duas `get_image()`, ambas pontuais (montagem do Mêmesis; troca de câmera no terminal). Nada por quadro.
+- **Pathfinding:** não existe (Mêmesis não usa navmesh).
+- **Física:** padrão (60 Hz, sem sub-steps), nenhum corpo rígido criado por script; ~1,5 ms medido.
+- **Alocação por quadro:** GDScript conta referência, não tem pausa de GC. Varridos todos os `_process` e o que eles chamam: `find_children`/`load` só nas 4 reetiquetagens; `memesis_olhos` guarda a busca; tablet só trabalha visível. Corrigidos dois meus: a chave de "parado" do `light_culling` montava string a cada quadro (agora compara transformação) e `trocas_de_folhagem` instanciava o gltf do arbusto nas 4 reetiquetagens (agora uma vez).
+
+**Achado colateral:** `Godot_v4.0-stable_win64_console.exe` é só um invólucro; o jogo roda no processo `Godot_v4.0-stable_win64.exe`. A preferência de GPU do Windows que vale é a desse (padrão), não a do console (que está em "economia") — o que eu disse antes sobre trocar a do console não muda nada.
+
+---
+
 ## 2026-11-27 — Claude — GPU em 50% e FPS 47–140: picos de CPU da oclusão de lâmpadas
 
 Relato do Lucas: RTX em ~50% de uso, FPS oscilando entre 47 e 80, às vezes 140 — gargalo de CPU. Os benches anteriores tinham câmera parada e escondiam isso.

@@ -160,6 +160,19 @@ Godot 4.0 não tem `--import` (chegou no 4.1) nem `--quit-after`. Para PNG o `--
 
 ---
 
+## 2026-11-27 — Claude — render em thread separada: não funciona no Godot 4.0
+
+Testado sem mexer no projeto, com `--render-thread separate` na linha de comando, o mesmo percurso andando e o perfil do Lucas, duas rodadas intercaladas:
+
+| modo | resultado |
+|---|---|
+| `safe` (padrão) | 113–117 fps, p95 ~12 ms; thread principal a ~100% de um núcleo |
+| `separate` | **trava nas duas rodadas**, código `0xC00000FD` (estouro de pilha), sem mensagem; antes de travar, a thread principal seguia a ~98% — o trabalho não saiu dela |
+
+Bate com o que se sabe do motor: crashes com Multi-Threaded relatados no 4.0 estável ([godot#61650](https://github.com/godotengine/godot/issues/61650)), e até a doc do 4.3 avisa que o modo "has several known bugs". **Não usar no 4.0.** Aliviar a thread principal de verdade passa por subir a versão do Godot (avaliar compatibilidade antes) ou cortar trabalho de render na CPU (a sombra do cenário é o maior item medido).
+
+---
+
 ## 2026-11-27 — Claude — checklist de gargalo de CPU, item por item
 
 Conferido contra a lista que o Lucas trouxe:

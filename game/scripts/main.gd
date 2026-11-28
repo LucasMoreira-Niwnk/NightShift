@@ -30,6 +30,7 @@ func _ready() -> void:
 	var authored := get_node_or_null("CenarioEditavel") as Node3D
 	if authored != null: authored.hide()
 	configure_input()
+	add_child(preload("res://scripts/fps_counter.gd").new())
 	chapter = preload("res://scripts/chapter.gd").new()
 	chapter.game = self
 	chapter.process_mode = Node.PROCESS_MODE_PAUSABLE

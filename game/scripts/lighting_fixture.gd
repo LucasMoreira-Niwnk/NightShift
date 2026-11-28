@@ -29,8 +29,15 @@ func _ready() -> void:
 				glow.append({"material":material,"albedo":material.albedo_color})
 	update_state()
 
+# Ultimo estado escrito: reescrever o material todo quadro, sem mudanca, era
+# trabalho de render jogado fora em cada luminaria do predio.
+var escrito := []
+
 func update_state() -> void:
 	var strength := clampf(source.light_energy/nominal,0,1) if is_instance_valid(source) and source.visible and world.interior_powered else 0.0
+	var agora := [strength, source.light_color if is_instance_valid(source) else Color.BLACK]
+	if agora == escrito: return
+	escrito = agora
 	for entry in glow:
 		if is_instance_valid(source): entry.material.emission = source.light_color
 		entry.material.emission_enabled = strength > 0.001

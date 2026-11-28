@@ -15,37 +15,40 @@ extends Node
 ##   metade é pior que nenhuma.
 ## ============================================================================
 
-const DADOS := "res://scenes/bake/predio.lmbake"
-const INDICE := "res://scenes/bake/predio-malhas.json"
+# Um mapa por parte do predio (terreo, segundo andar, area externa), gerados
+# por scene_export.gd: `<parte>.lmbake` e `<parte>-malhas.json`.
+const ExportScript := preload("res://scripts/scene_export.gd")
 # Metade do cenário é modelo importado, que não tem UV2 e por isso fica de fora
 # — continua recebendo luz real. Abaixo deste piso é que o bake está velho
 # demais para o cenário, e aí aplicar seria pior que não aplicar.
 const MINIMO := 0.4
 # Apagar a lampada cuja luz ja estaria no mapa renderia 116 -> 201 fps na
-# recepcao. Esta DESLIGADO porque, medido, este bake carrega quase nada: com as
-# lampadas apagadas a sala fica preta, e com elas acesas ligar a luz assada mal
-# muda a imagem. Qualidade baixa, um salto e lampada de energia 0,3 a 0,9 dao
-# um mapa fraco demais para substituir a luz real. Para ligar isto, primeiro um
-# bake mais forte — e conferir se o `uv2_triplanar` dos materiais do projeto
-# nao atrapalha a leitura do mapa.
+# recepcao. Esta DESLIGADO: com o bake antigo a sala ficava preta, e com o bake
+# por parte em qualidade alta a escolha foi manter a luz real somando.
 const APAGAR_COBERTAS := false
-# Tolerância ao casar posição, em metros.
-const TOLERANCIA := 0.02
 
 var game: Node
 var aplicado := false
 var casadas := 0
 var total := 0
-var lightmap: LightmapGI
+var lightmaps: Array = []
 var apagadas := 0
+# Parte -> texto curto do resultado, para a tela de configuracoes.
+var por_parte: Dictionary = {}
+
+func dados_de(parte: String) -> String: return ExportScript.PASTA + parte + ".lmbake"
+func indice_de(parte: String) -> String: return ExportScript.PASTA + parte + "-malhas.json"
 
 func disponivel() -> bool:
-	return ResourceLoader.exists(DADOS) and FileAccess.file_exists(ProjectSettings.globalize_path(INDICE))
+	for parte in ExportScript.PARTES:
+		if ResourceLoader.exists(dados_de(parte)) and FileAccess.file_exists(ProjectSettings.globalize_path(indice_de(parte))): return true
+	return false
 
 func estado() -> String:
-	if not disponivel(): return "Nenhum bake em disco. Gere com tools/godot.ps1 -Mode export e asse no editor."
-	if not aplicado: return "Bake em disco, desligado. %d de %d malhas casariam." % [casadas, total]
-	return "Luz assada ativa em %d de %d malhas; %d lâmpadas apagadas." % [casadas, total, apagadas]
+	if not disponivel(): return "Nenhum bake em disco. Gere com tools/godot.ps1 -Mode export e asse cada parte no editor."
+	var partes := ", ".join(por_parte.values()) if not por_parte.is_empty() else "ainda não montado"
+	if not aplicado: return "Bake em disco, desligado (%s)." % partes
+	return "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas apagadas." % [casadas, total, partes, apagadas]
 
 func aplicar(ligado: bool) -> void:
 	if ligado == aplicado: return
@@ -60,82 +63,89 @@ func limpar() -> void:
 	apagadas = 0
 	if game.world != null and game.world.light_culling != null:
 		game.world.light_culling.cobertas_pelo_bake.clear()
-	if lightmap != null and is_instance_valid(lightmap):
-		lightmap.queue_free()
-		lightmap = null
+	for lightmap in lightmaps:
+		if is_instance_valid(lightmap): lightmap.queue_free()
+	lightmaps.clear()
 
 # Posição gravada pelo exportador -> FILA de índices da fatia no atlas. Fila, e
-# não um índice só: 380 das 3559 malhas dividem a posição com outra (peças
+# não um índice só: centenas de malhas dividem a posição com outra (peças
 # empilhadas no mesmo ponto), e guardar uma só perdia o resto.
-var exportadas := 0
-
-func indice_por_posicao() -> Dictionary:
+func indice_por_posicao(parte: String) -> Array:
 	var mapa: Dictionary = {}
-	exportadas = 0
-	var arquivo := FileAccess.open(INDICE, FileAccess.READ)
-	if arquivo == null: return mapa
+	var arquivo := FileAccess.open(indice_de(parte), FileAccess.READ)
+	if arquivo == null: return [mapa, 0]
 	var lista = JSON.parse_string(arquivo.get_as_text())
-	if lista == null: return mapa
-	exportadas = lista.size()
+	if lista == null: return [mapa, 0]
 	for i in range(lista.size()):
 		var ponto: Array = lista[i]
 		var k := chave(Vector3(ponto[0], ponto[1], ponto[2]))
 		if not mapa.has(k): mapa[k] = []
 		mapa[k].append(i)
-	return mapa
+	return [mapa, lista.size()]
 
 func chave(ponto: Vector3) -> String:
 	return "%.2f|%.2f|%.2f" % [ponto.x, ponto.y, ponto.z]
 
 func montar() -> void:
-	var dados = load(DADOS)
-	if dados == null: return
-	var users: Array = dados.get("user_data")
-	if users == null or users.is_empty(): return
-	var mapa := indice_por_posicao()
-	total = exportadas
+	casadas = 0
+	total = 0
+	por_parte.clear()
+	var cenario: Array = game.world.find_children("*", "MeshInstance3D", true, false)
+	for parte in ExportScript.PARTES: montar_parte(parte, cenario)
+	aplicado = not lightmaps.is_empty()
+	if aplicado and APAGAR_COBERTAS: apagar_cobertas()
+
+func montar_parte(parte: String, cenario: Array) -> void:
+	if not ResourceLoader.exists(dados_de(parte)):
+		por_parte[parte] = "%s: sem bake" % parte
+		return
+	var dados = load(dados_de(parte))
+	var users: Array = dados.get("user_data") if dados != null else []
+	var lido := indice_por_posicao(parte)
+	var mapa: Dictionary = lido[0]
+	var exportadas: int = lido[1]
 	# O indice e o bake precisam vir da MESMA exportacao: a ordem dos usuarios
 	# no recurso e a ordem dos nos na cena exportada. Contagem diferente quer
 	# dizer que o cenario mudou depois de assar, e aplicar assim poria a fatia
 	# errada em cada malha — pior que nao aplicar.
-	var quantos_usuarios: int = users.size() / 4
-	if quantos_usuarios != total:
-		print("LUZ ASSADA: bake tem %d malhas e o cenario tem %d. Reexporte e asse de novo." % [quantos_usuarios, total])
+	if users.is_empty() or users.size() / 4 != exportadas:
+		print("LUZ ASSADA %s: bake tem %d malhas e o indice %d. Reexporte e asse de novo." % [parte, users.size() / 4, exportadas])
+		por_parte[parte] = "%s: bake velho" % parte
 		return
 	# Cada usuário ocupa quatro posições: caminho, escala de UV, fatia e
 	# sub-instância. É assim que o recurso guarda em disco.
-	var por_indice: Dictionary = {}
-	for i in range(0, users.size(), 4):
-		por_indice[i / 4] = [users[i + 1], users[i + 2], users[i + 3]]
-	lightmap = LightmapGI.new()
-	lightmap.name = "LuzAssada"
+	var lightmap := LightmapGI.new()
+	lightmap.name = "LuzAssada_" + parte
 	game.world.add_child(lightmap)
 	# Recurso novo, nao `duplicate()`: duplicar LightmapGIData derruba o Godot
 	# 4.0 na hora, sem mensagem. Aqui so a textura do atlas e reaproveitada.
 	var novo := LightmapGIData.new()
 	novo.light_texture = dados.light_texture
-	casadas = 0
-	for mesh in game.world.find_children("*", "MeshInstance3D", true, false):
+	var aqui := 0
+	for mesh in cenario:
+		# So malha parametrica tem UV2 aqui (ligada no box()). A importada
+		# precisaria de desdobramento, que so existe no editor — fica de fora.
+		if not (mesh.mesh is PrimitiveMesh): continue
+		if ExportScript.parte_da_malha(game.world, mesh) != parte: continue
 		var k := chave(mesh.global_position)
 		if not mapa.has(k) or mapa[k].is_empty(): continue
 		# Consome a fila: a mesma varredura, na mesma ordem, dá o mesmo pareamento
 		# para as malhas que dividem o ponto.
-		var indice: int = mapa[k].pop_front()
-		if not por_indice.has(indice): continue
-		# So malha parametrica tem UV2 aqui (ligada no box()). A importada
-		# precisaria de desdobramento, que so existe no editor — fica de fora.
-		if not (mesh.mesh is PrimitiveMesh): continue
-		var entrada: Array = por_indice[indice]
+		var i: int = mapa[k].pop_front() * 4
+		game.world.caixa_real(mesh)
 		mesh.gi_mode = GeometryInstance3D.GI_MODE_STATIC
-		novo.add_user(lightmap.get_path_to(mesh), entrada[0], int(entrada[1]), int(entrada[2]))
-		casadas += 1
-	if total > 0 and float(casadas) / float(total) < MINIMO:
-		print("LUZ ASSADA: só %d de %d malhas casaram; o bake está velho para este cenário." % [casadas, total])
-		limpar()
+		novo.add_user(lightmap.get_path_to(mesh), users[i + 1], int(users[i + 2]), int(users[i + 3]))
+		aqui += 1
+	if exportadas > 0 and float(aqui) / float(exportadas) < MINIMO:
+		print("LUZ ASSADA %s: só %d de %d malhas casaram; o bake está velho para este cenário." % [parte, aqui, exportadas])
+		por_parte[parte] = "%s: bake velho" % parte
+		lightmap.queue_free()
 		return
 	lightmap.light_data = novo
-	aplicado = true
-	if APAGAR_COBERTAS: apagar_cobertas()
+	lightmaps.append(lightmap)
+	casadas += aqui
+	total += exportadas
+	por_parte[parte] = "%s %d/%d" % [parte, aqui, exportadas]
 
 # A luz dessas lampadas ja esta no mapa. O corredor fica de fora: o pisca do
 # reator e personagem da casa, e com a lampada apagada ele sumiria.
@@ -151,7 +161,10 @@ func apagar_cobertas() -> void:
 
 # O blecaute tem de continuar escurecendo tudo: escondido, o no para de
 # contribuir, e a sala volta a depender so do que estiver aceso.
+# A area externa nao depende da energia do predio: o poste continua aceso.
 func _process(_delta: float) -> void:
-	if not aplicado or lightmap == null: return
+	if not aplicado: return
 	var ligado: bool = game.world.interior_powered
-	if lightmap.visible != ligado: lightmap.visible = ligado
+	for lightmap in lightmaps:
+		if lightmap.name == "LuzAssada_externa": continue
+		if lightmap.visible != ligado: lightmap.visible = ligado

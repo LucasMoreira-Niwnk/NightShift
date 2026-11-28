@@ -19,6 +19,10 @@ const MAX_ALPHA := 0.7
 
 var game: Node
 var casters: Array = []
+# A sombra da lanterna e recalculada a 15 Hz, nao todo quadro: um raycast por
+# objeto a cada quadro era o custo, e a 15 Hz o atraso nao se percebe.
+const HZ := 15.0
+var acumulado := 0.0
 
 func _ready() -> void:
 	for id in game.world.objects:
@@ -51,7 +55,10 @@ func build(source: Node3D) -> Dictionary:
 	if source is CollisionObject3D: exclude.append(source.get_rid())
 	return {"source": source, "shadow": shadow, "material": dark, "exclude": exclude}
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	acumulado += delta
+	if acumulado < 1.0 / HZ: return
+	acumulado = 0.0
 	var light: SpotLight3D = game.player.flashlight
 	var lit := light != null and light.is_visible_in_tree()
 	# o cone sai da propria lanterna: mudar spot_angle nao desencontra a sombra

@@ -553,17 +553,6 @@ func show_light_settings() -> void:
 	button("Voltar", show_settings)
 	button("Continuar", toggle_pause)
 
-# O bake existe em disco, mas ainda não é aplicável em jogo: o `LightmapGIData`
-# guarda o caminho de cada malha e não devolve a escala de UV nem a fatia do
-# atlas, então não há como reapontá-lo para as malhas criadas em código. Por
-# isso aqui é estado, não botão: botão que não faz nada é pior que nenhum.
-func estado_do_bake() -> String:
-	if not ResourceLoader.exists("res://scenes/bake/predio.lmbake"):
-		return "Nenhum bake encontrado. Gere com: tools/godot.ps1 -Mode export, depois assar no editor."
-	var dados = load("res://scenes/bake/predio.lmbake")
-	if dados == null: return "Bake encontrado, mas não foi possível ler."
-	return "Bake em disco: %d malhas no mapa. Ainda não é usado em jogo — o prédio é montado em código e o mapa está preso à cena exportada." % dados.get_user_count()
-
 func show_settings() -> void:
 	clear_panel()
 	title("CONFIGURAÇÕES")

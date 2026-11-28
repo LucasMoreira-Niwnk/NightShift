@@ -3,6 +3,7 @@ var source: Light3D
 var world: Node
 var nominal := 1.0
 var glow: Array = []
+var escrito := []
 
 func bind(lamp: Light3D, building: Node) -> void:
 	source = lamp
@@ -22,6 +23,10 @@ func update_state() -> void:
 	if not is_instance_valid(source) or world == null: return
 	var powered: bool = world.interior_powered and source.visible and source.light_energy>0.001
 	var strength := clampf(source.light_energy/nominal,0,1) if powered else 0.0
+	# So escreve quando muda: o material reescrito todo quadro custava a toa.
+	var agora := [powered, strength, source.light_color]
+	if agora == escrito: return
+	escrito = agora
 	for entry in glow:
 		var material: StandardMaterial3D = entry.material
 		material.emission_enabled = powered

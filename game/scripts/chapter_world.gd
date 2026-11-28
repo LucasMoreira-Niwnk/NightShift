@@ -25,6 +25,7 @@ const ROOM_DIP := 0.5
 var corridor_powered := false
 var interior_powered := true
 var rhythm_time := 0.0
+var ultima_batida := []
 var chair: StaticBody3D
 var figure: Node3D
 var figure_volume: Node3D
@@ -682,6 +683,8 @@ func caixa_unitaria(mesh: MeshInstance3D) -> void:
 	var material: StandardMaterial3D = mesh.material_override
 	if material.albedo_texture != null or material.normal_texture != null or material.uv1_triplanar: return
 	if not mesh.scale.is_equal_approx(Vector3.ONE): return
+	# Ja recebeu fatia do lightmap: a UV2 dela e a da caixa no tamanho real.
+	if mesh.gi_mode == GeometryInstance3D.GI_MODE_STATIC: return
 	var tamanho: Vector3 = (mesh.mesh as BoxMesh).size
 	if tamanho.is_equal_approx(Vector3.ONE): return
 	var malhas := Art.cache("world_box_mesh")
@@ -691,6 +694,23 @@ func caixa_unitaria(mesh: MeshInstance3D) -> void:
 		malhas[Vector3.ONE] = unidade
 	mesh.mesh = malhas[Vector3.ONE]
 	mesh.scale = tamanho
+
+# O inverso, para o lightmap: a UV2 da caixa unitaria da a mesma area do atlas
+# a toda face, e o bake mede o tamanho pela malha, nao pela escala — uma parede
+# de 10 m sairia com meia duzia de texels. Bake e jogo passam por aqui, entao
+# a UV2 assada e a aplicada sao a mesma.
+func caixa_real(mesh: MeshInstance3D) -> void:
+	if not mesh.mesh is BoxMesh or not (mesh.mesh as BoxMesh).size.is_equal_approx(Vector3.ONE): return
+	if mesh.scale.is_equal_approx(Vector3.ONE): return
+	var tamanho: Vector3 = mesh.scale.snapped(Vector3.ONE * 0.0001)
+	var malhas := Art.cache("world_box_mesh")
+	if not malhas.has(tamanho):
+		var geometry := BoxMesh.new()
+		geometry.size = tamanho
+		geometry.add_uv2 = true
+		malhas[tamanho] = geometry
+	mesh.mesh = malhas[tamanho]
+	mesh.scale = Vector3.ONE
 
 func _exit_tree() -> void:
 	Art.limpar_caches()
@@ -706,6 +726,11 @@ func _process(delta: float) -> void:
 	rhythm_time += delta
 	var step := int(rhythm_time / RHYTHM_STEP) % CORRIDOR_RHYTHM.length()
 	var beat := CORRIDOR_RHYTHM[step] == "*"
+	# So na virada da batida (ou da energia): escrever energia e visibilidade
+	# todo quadro mandava comando ao RenderingServer sem nada mudar.
+	var batida := [beat, corridor_powered, interior_powered]
+	if batida == ultima_batida: return
+	ultima_batida = batida
 	for light in corridor_lights:
 		light.visible = beat and corridor_powered and interior_powered
 	# Invertido em relacao ao corredor: onde o corredor acende, a sala cai.

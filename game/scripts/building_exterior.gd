@@ -268,6 +268,12 @@ func weather() -> void:
 	moon.light_color = Color(0.35, 0.49, 0.62)
 	moon.light_energy = 0.28
 	moon.shadow_enabled = true
+	# A sombra direcional e redesenhada todo quadro (o Godot 4.0 nao tem taxa
+	# por luz). O padrao, 4 cascatas ate 100 m, custava ~2,2 ms na calcada;
+	# 2 cascatas ate 40 m custa ~0,9 ms e a imagem nao muda (capturas
+	# .local/lua-cmp-*.png). Alem de 40 m a neblina ja come a sombra.
+	moon.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	moon.directional_shadow_max_distance = 40.0
 	add_child(moon)
 	# CPU particles work with Compatibility; rain stays outside the roof footprint.
 	for data in [[Vector3(0, 7, 27.5), Vector3(27, 1, 10.5)], [Vector3(21, 7, -8), Vector3(11, 1, 25)], [Vector3(-24, 7, -8), Vector3(6, 1, 25)], [Vector3(0, 7, -32), Vector3(28, 1, 6)]]:

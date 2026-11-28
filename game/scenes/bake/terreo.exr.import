@@ -2,16 +2,16 @@
 
 importer="2d_array_texture"
 type="CompressedTexture2DArray"
-uid="uid://db8q45er8pts2"
-path="res://.godot/imported/predio.exr-8c6ff4a6ce81f9ac85df870792490987.ctexarray"
+uid="uid://dksqwks5mdl8p"
+path="res://.godot/imported/terreo.exr-d136752351fd0522e410c13e2e34e6c2.ctexarray"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/bake/predio.exr"
-dest_files=["res://.godot/imported/predio.exr-8c6ff4a6ce81f9ac85df870792490987.ctexarray"]
+source_file="res://scenes/bake/terreo.exr"
+dest_files=["res://.godot/imported/terreo.exr-d136752351fd0522e410c13e2e34e6c2.ctexarray"]
 
 [params]
 
@@ -23,4 +23,4 @@ compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
 slices/horizontal=1
-slices/vertical=7
+slices/vertical=17

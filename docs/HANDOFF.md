@@ -25,6 +25,63 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 4. Final B usa o próprio jogador, sem lanterna, como novo operador.
 5. Exportação de release não testada.
 6. Após a mesclagem: conferir em jogo os setores com a oclusão e o culling de luzes novos do colega.
+## 2026-11-28 — Claude — Luz assada por parte, lua mais barata e escrita só quando muda
+
+### Lua: 2 cascatas até 40 m
+
+A sombra direcional é redesenhada todo quadro, e o Godot 4.0 não tem taxa de
+atualização por luz — 10 Hz não é possível. O que dá para reduzir é o tamanho
+de cada redesenho. Medido na calçada:
+
+| lua | fps | CPU render | GPU | draw calls |
+|---|---|---|---|---|
+| 4 cascatas, 100 m (antes) | 77 | 10,8 ms | 4,4 ms | 9282 |
+| **2 cascatas, 40 m (agora)** | **86** | **9,4 ms** | **4,0 ms** | **6940** |
+| sem sombra | 94 | 8,6 ms | 3,4 ms | 5353 |
+
+Capturas na calçada, no estacionamento e na recepção não mostram diferença
+(`.local/lua-cmp-*.png`). Restringir `light_cull_mask` da lua à camada externa
+não tirou nenhum draw call: no 4.0 a máscara não filtra quem projeta sombra.
+
+### Escrita só quando muda
+
+- `lighting_fixture.gd` / `authored_fixture.gd`: o material da luminária era
+  reescrito todo quadro; agora só quando força ou cor mudam.
+- `chapter_world.gd`: o pisca do corredor só escreve na virada da batida ou da
+  energia (antes: energia das salas e `visible` do corredor todo quadro).
+- `cast_shadows.gd`: sombra falsa da lanterna recalculada a 15 Hz.
+
+### Luz assada em três partes
+
+`scene_export.gd` grava `terreo`, `andar2` e `externa` separados, cada um com
+o seu `LightmapGI` (qualidade alta, 3 saltos, atlas até 4096). A malha vai
+para a parte pela camada (`EXTERIOR_LAYER`, depois `UPPER_LAYER`); a luz pela
+posição. `baked_light.gd` monta um `LightmapGI` por parte; o da área externa
+não segue a energia do prédio. A caixa unitária escalada volta ao tamanho real
+(`caixa_real`) no bake e no jogo: a UV2 da unitária dava a mesma área do atlas
+a toda face, e o bake não via o tamanho real.
+
+**O bake derrubava o driver da NVIDIA** (evento 153 do `nvlddmkm`, TDR: um
+despacho de GPU passou de 2 s). Resolvido em `project.godot` com
+`lightmapping/bake_performance/region_size=128`, `max_rays_per_pass=8` e
+`max_rays_per_probe_pass=16`: pedaços menores, mesma qualidade. Tempos:
+térreo ~16 min, 2º andar <1 min, externa ~31 min. A primeira queda levou junto
+outra janela do editor que estava aberta.
+
+Resultado medido em jogo: **1781 de 3559 malhas** recebem o mapa (térreo
+817/1859, 2º andar 221/247, externa 743/1453; o resto é modelo importado sem
+UV2). **Mas o mapa continua fraco.** Brilho médio da imagem sem → com luz
+assada: recepção 12,5→13,3, corredor 4,9→4,9, 2º andar 24,9→24,5, calçada
+19,3→20,2, estacionamento 17,5→17,7. Qualidade alta e 3 saltos não mudaram o
+quadro do bake antigo. Causas prováveis, não verificadas: energia das lâmpadas
+baixa (0,3–0,9) e materiais com `uv2_triplanar`.
+
+Os arquivos `predio.*` do bake único antigo foram removidos.
+
+**Validado:** as medições acima; `check` limpo; suítes OK (o "Parse JSON
+failed" depois do capítulo 2 não vem destas mudanças). **Não validado:** jogar
+em tela com a lanterna a 15 Hz; a causa da luz assada fraca.
+
 ## 2026-11-27 — Claude — criatura do Tripo: esqueleto, manto que some e olhos acesos
 
 Três pedidos do Lucas, todos no terceiro vulto: esqueleto da cintura para cima, manto desaparecendo da cintura para o chão, e olhos brilhando.

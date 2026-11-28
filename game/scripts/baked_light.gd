@@ -50,12 +50,24 @@ func estado() -> String:
 	if not aplicado: return "Bake em disco, desligado (%s)." % partes
 	return "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas apagadas." % [casadas, total, partes, apagadas]
 
+# Pedido de ligar que espera o cenario ficar pronto: o predio so termina de
+# trocar camadas e malhas na ultima etiquetagem (RETAG_AT). Montar antes disso
+# casava 637 de 1859 malhas no terreo e nenhuma na area externa.
+var pendente := false
+
+func pronto() -> bool:
+	return game.world != null and game.world.tag_ticks > game.world.RETAG_AT.max()
+
 func aplicar(ligado: bool) -> void:
+	pendente = false
 	if ligado == aplicado: return
 	if not ligado:
 		limpar()
 		return
 	if not disponivel(): return
+	if not pronto():
+		pendente = true
+		return
 	montar()
 
 func limpar() -> void:
@@ -78,13 +90,13 @@ func indice_por_posicao(parte: String) -> Array:
 	if lista == null: return [mapa, 0]
 	for i in range(lista.size()):
 		var ponto: Array = lista[i]
-		var k := chave(Vector3(ponto[0], ponto[1], ponto[2]))
+		var k := chave(Vector3(ponto[0], ponto[1], ponto[2]), Vector3(ponto[3], ponto[4], ponto[5]))
 		if not mapa.has(k): mapa[k] = []
 		mapa[k].append(i)
 	return [mapa, lista.size()]
 
-func chave(ponto: Vector3) -> String:
-	return "%.2f|%.2f|%.2f" % [ponto.x, ponto.y, ponto.z]
+func chave(ponto: Vector3, medida: Vector3) -> String:
+	return "%.2f|%.2f|%.2f|%.2f|%.2f|%.2f" % [ponto.x, ponto.y, ponto.z, medida.x, medida.y, medida.z]
 
 func montar() -> void:
 	casadas = 0
@@ -123,15 +135,17 @@ func montar_parte(parte: String, cenario: Array) -> void:
 	novo.light_texture = dados.light_texture
 	var aqui := 0
 	for mesh in cenario:
-		# So malha parametrica tem UV2 aqui (ligada no box()). A importada
-		# precisaria de desdobramento, que so existe no editor — fica de fora.
-		if not (mesh.mesh is PrimitiveMesh): continue
+		if mesh.mesh == null: continue
 		if ExportScript.parte_da_malha(game.world, mesh) != parte: continue
-		var k := chave(mesh.global_position)
+		var k := chave(mesh.global_position, ExportScript.medida(mesh))
 		if not mapa.has(k) or mapa[k].is_empty(): continue
-		# Consome a fila: a mesma varredura, na mesma ordem, dá o mesmo pareamento
-		# para as malhas que dividem o ponto.
+		# Consome a fila ANTES de filtrar: o exportador contou tambem os
+		# modelos importados, e pular um deles sem consumir entregava a fatia
+		# dele a peca seguinte no mesmo ponto.
 		var i: int = mapa[k].pop_front() * 4
+		# So malha parametrica tem UV2 aqui (ligada no box()). A importada
+		# precisaria de desdobramento, que so existe no editor - fica de fora.
+		if not (mesh.mesh is PrimitiveMesh): continue
 		game.world.caixa_real(mesh)
 		mesh.gi_mode = GeometryInstance3D.GI_MODE_STATIC
 		novo.add_user(lightmap.get_path_to(mesh), users[i + 1], int(users[i + 2]), int(users[i + 3]))
@@ -163,6 +177,9 @@ func apagar_cobertas() -> void:
 # contribuir, e a sala volta a depender so do que estiver aceso.
 # A area externa nao depende da energia do predio: o poste continua aceso.
 func _process(_delta: float) -> void:
+	if pendente and pronto():
+		pendente = false
+		montar()
 	if not aplicado: return
 	var ligado: bool = game.world.interior_powered
 	for lightmap in lightmaps:

@@ -25,6 +25,31 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 4. Final B usa o próprio jogador, sem lanterna, como novo operador.
 5. Exportação de release não testada.
 6. Após a mesclagem: conferir em jogo os setores com a oclusão e o culling de luzes novos do colega.
+## 2026-11-28 — Claude — Sombra assada no lugar errado: fatia trocada entre peças
+
+Relato: "sombra no lugar errado" com a luz assada ligada. Duas causas, as duas
+no reapontamento do mapa (`baked_light.gd`), nenhuma no bake:
+
+1. **Fatia trocada em ponto compartilhado.** O índice era só a posição. Onde
+   várias peças dividem o ponto, o exportador contava todas (inclusive modelo
+   importado) e o jogo pulava a importada *antes* de consumir a fila — a caixa
+   seguinte pegava a fatia dela e mostrava a sombra de outra peça. Medido: 55
+   pontos com peças de tamanhos diferentes, 429 peças em risco. Agora a chave é
+   posição **e tamanho no mundo** (`scene_export.medida`), e a fila é consumida
+   antes de filtrar.
+2. **Aplicado cedo demais.** Com a opção salva ligada, o mapa era montado na
+   abertura, antes da última etiquetagem (quadro 600): o térreo casava 637 de
+   1859 e a área externa nenhuma. Agora o pedido espera `tag_ticks` passar de
+   `RETAG_AT`.
+
+O índice foi regravado pelo exportador sem reassar: a ordem saiu idêntica nas
+3559 entradas, então o bake continua válido. Resultado: 1754 malhas casadas
+(térreo 812, 2º andar 219, externa 723), aplicado sozinho na abertura.
+
+**Validado:** contagens, ordem do índice, `check` limpo, capturas em recepção,
+segurança, 2º andar e calçada sem sombra fora do lugar (`.local/assada2-cmp.png`).
+**Não validado:** o ponto exato onde o relato viu a sombra — não foi informado.
+
 ## 2026-11-28 — Claude — Luz assada por parte, lua mais barata e escrita só quando muda
 
 ### Lua: 2 cascatas até 40 m

@@ -34,6 +34,11 @@ var game: Node
 # carregava a sua propria, e o arquivo explodia.
 var prontas: Dictionary = {}
 
+# Tamanho no mundo, igual antes e depois de `caixa_real`: a caixa unitaria
+# escalada e a caixa de tamanho real dao o mesmo numero.
+static func medida(mesh: MeshInstance3D) -> Vector3:
+	return mesh.get_aabb().size * mesh.global_transform.basis.get_scale()
+
 # A mesma regra vale aqui e em baked_light.gd: e ela que decide em qual mapa a
 # malha procura a sua fatia.
 static func parte_da_malha(world: Node, mesh: VisualInstance3D) -> String:
@@ -83,10 +88,14 @@ func exportar(parte: String) -> void:
 		copia.owner = raiz
 		copia.global_transform = mesh.global_transform
 		game.world.caixa_real(copia)
+		# Posicao E tamanho: so a posicao trocava a fatia entre pecas empilhadas
+		# no mesmo ponto, e a sombra de uma aparecia na outra.
+		var medida: Vector3 = medida(mesh)
 		posicoes.append([
 			snappedf(mesh.global_position.x, 0.001),
 			snappedf(mesh.global_position.y, 0.001),
-			snappedf(mesh.global_position.z, 0.001)])
+			snappedf(mesh.global_position.z, 0.001),
+			snappedf(medida.x, 0.001), snappedf(medida.y, 0.001), snappedf(medida.z, 0.001)])
 		malhas += 1
 	classificador.free()
 	var luzes := 0

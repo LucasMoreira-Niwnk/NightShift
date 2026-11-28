@@ -25,6 +25,53 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 4. Final B usa o próprio jogador, sem lanterna, como novo operador.
 5. Exportação de release não testada.
 6. Após a mesclagem: conferir em jogo os setores com a oclusão e o culling de luzes novos do colega.
+## 2026-11-28 — Claude — Migração para o Godot 4.7.2 com render em thread separada (branch feat/godot-4.7)
+
+Feito numa cópia (`git worktree` em `../game lucas-godot47`, branch
+`feat/godot-4.7`). O `main` e o branch do 4.0 não foram tocados. O executável
+fica em `.local/godot-4.7.2/` (assinatura válida da Prehensile Tales B.V.), e
+`.local/godot-path.txt` da cópia aponta para ele.
+
+### O que quebrou e como foi resolvido
+
+Só uma coisa: **a cenografia autorada deixou de se aplicar** (2 de 2810 nós).
+Os IDs de `cenario_editavel.tscn` são md5 do `str()` do transform calculado no
+4.0, e no 4.7 o mesmo transform sai diferente — `1.0` em vez de `1` e, pior, a
+6ª casa decimal muda (0,069231 → 0,06923) porque a conta de ponto flutuante não
+é a mesma. Não há como reproduzir o texto do 4.0. Solução: uma tabela gerada
+uma vez no 4.0, `scenes/cenario_ids_40.json` (2888 entradas), que liga a
+posição estrutural do nó (pai, tipo e ordem entre irmãos do mesmo tipo) ao ID
+antigo; `scenery_layout.gd` consulta a tabela antes de calcular o md5.
+Resultado: 2810 de 2810, igual ao 4.0.
+
+O resto veio limpo: `check` sem erro e as onze suítes passando. Os `.import`
+ganharam campos novos do 4.7 (reimportação normal). Malhas salvas no formato
+antigo são convertidas ao carregar, com aviso; somem se forem salvas de novo
+no editor.
+
+### Render em thread separada
+
+`rendering/driver/threads/thread_model=2` em `project.godot`. No 4.0 o mesmo
+modo travava com estouro de pilha (entrada de 2026-11-27); no 4.7 rodou sem
+queda. Mesmo percurso, mesmo perfil, duas rodadas:
+
+| | recepção | calçada | 2º andar |
+|---|---|---|---|
+| 4.0 | 214–218 fps | 139–141 | 222–228 |
+| 4.7, uma thread | 187–196 | 178–185 | 213–220 |
+| 4.7, render separado | 224–240 | 219–236 | 217–239 |
+
+240 fps é o teto do monitor de 240 Hz.
+
+### Não validado
+
+- **Visual:** parecido, não idêntico. Neblina da calçada mais clara, recepção
+  mais iluminada no 4.7 (`.local/v-cmp.png`, 4.0 à esquerda). Precisa de
+  ajuste de neblina/exposição.
+- **Luz assada:** o bake foi feito no 4.0; não conferi se o `LightmapGIData`
+  carrega no 4.7. O certo é reassar no 4.7 (lightmapper mais novo).
+- Jogar em tela; o editor do 4.7 não foi aberto neste projeto.
+
 ## 2026-11-28 — Claude — Sombra assada no lugar errado: fatia trocada entre peças
 
 Relato: "sombra no lugar errado" com a luz assada ligada. Duas causas, as duas

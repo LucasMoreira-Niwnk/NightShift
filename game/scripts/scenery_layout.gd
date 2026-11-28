@@ -10,6 +10,13 @@ var assets: Dictionary = {}
 var excluded: Array = []
 var reference_nodes: Array = []
 var containers: Array = []
+# Os IDs de cenario_editavel.tscn sao md5 do str() do transform calculado no
+# Godot 4.0. Em versao nova o mesmo transform sai com outra 6a casa decimal, e o
+# ID muda. Esta tabela (gerada uma vez no 4.0) liga a POSICAO ESTRUTURAL do no
+# na arvore - pai, tipo e ordem entre irmaos do mesmo tipo - ao ID do 4.0.
+const TABELA_40 := "res://scenes/cenario_ids_40.json"
+var mapa_40: Dictionary = {}
+var estruturas: Dictionary = {}
 
 func build_index(game: Node) -> void:
 	nodes.clear()
@@ -18,13 +25,19 @@ func build_index(game: Node) -> void:
 	reference_nodes = game.world.camera_mounts.duplicate()
 	reference_nodes.append_array([game.world.phone_display,game.world.upper.camera_chair,game.world.upper.warning,game.world.upper.window_shadow])
 	containers = [game.world,game.world.architecture,game.world.staircases,game.world.upper]
+	estruturas.clear()
+	if mapa_40.is_empty() and FileAccess.file_exists(TABELA_40):
+		var lido = JSON.parse_string(FileAccess.get_file_as_string(TABELA_40))
+		if lido is Dictionary: mapa_40 = lido
 	excluded = [game.world.figure,game.world.figure_volume,game.world.double,game.world.drifting_fog,game.world.chair_marks]
 	index_node(game.world,"world",false)
 	index_node(game.computer,"terminal",true)
 
-func index_node(node: Node, key: String, reference: bool) -> void:
+func index_node(node: Node, key: String, reference: bool, estrutura: String = "") -> void:
 	if node in excluded or not node is Node3D: return
+	if estrutura.is_empty(): estrutura = key
 	nodes[key] = node
+	estruturas[estrutura] = key
 	var path := node.scene_file_path
 	var script: Script = node.get_script()
 	var script_path := script.resource_path if script != null else ""
@@ -36,6 +49,7 @@ func index_node(node: Node, key: String, reference: bool) -> void:
 		assets[key] = true
 		return
 	var counts := {}
+	var tipos := {}
 	for child in node.get_children():
 		if not child is Node3D: continue
 		var child_script: Script = child.get_script()
@@ -45,7 +59,11 @@ func index_node(node: Node, key: String, reference: bool) -> void:
 		var digest := token.md5_text().left(16)
 		var ordinal: int = counts.get(digest,0)
 		counts[digest] = ordinal+1
-		index_node(child,key+"/"+digest+"_"+str(ordinal),false)
+		var tipo: String = child.get_class()+(child_script.resource_path if child_script != null else "")
+		var ordem: int = tipos.get(tipo,0)
+		tipos[tipo] = ordem+1
+		var lugar := estrutura+"/"+tipo+"#"+str(ordem)
+		index_node(child,mapa_40.get(lugar,key+"/"+digest+"_"+str(ordinal)),false,lugar)
 
 func apply(game: Node, authored: Node3D) -> void:
 	build_index(game)

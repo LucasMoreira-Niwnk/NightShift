@@ -25,6 +25,36 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 4. Final B usa o próprio jogador, sem lanterna, como novo operador.
 5. Exportação de release não testada.
 6. Após a mesclagem: conferir em jogo os setores com a oclusão e o culling de luzes novos do colega.
+## 2026-11-28 — Claude — Qualidade de objeto: teto de polígonos em % (4.7)
+
+Controle "Qualidade dos objetos (teto de polígonos)", 20 a 100%, em Qualidade
+de luz e sombra (`qualidade_objetos`, padrão 100%). `object_quality.gd` usa os
+níveis de detalhe que o import do 4.7 gera (100, 50, 25, 12%…): escolhe o mais
+detalhado que cabe no teto, faz dele a malha de perto e mantém os níveis
+abaixo, então a queda por distância parte desse valor. Passos discretos;
+folhagem pula de 100% para 15–27%. Ficam de fora malha com esqueleto ou blend
+shape e caixa paramétrica. **Só no 4.7:** no 4.0 os mesmos modelos têm 0 níveis.
+
+`shrub_01_leve.res` ganhou 5 níveis (`tools/folhagem_leve.gd` agora os gera);
+sem eles o teto não alcançava o arbusto, o maior peso de fora.
+
+Medido (o editor do 4.7 estava aberto, então fps absoluto saiu baixo; vale a
+comparação):
+
+| | recepção | estacionamento | calçada |
+|---|---|---|---|
+| 100% | 131 fps / 1,79 M prim. | 106 / 1,93 M | 121 / 1,11 M |
+| 50% | 156 / 0,73 M | 113 / 1,15 M | 144 / 0,75 M |
+| 20% | 177 / 0,26 M | 112 / 0,70 M | 147 / 0,48 M |
+
+Triângulos base na cena: 10,2 M → 5,2 M (50%) → 3,1 M (20%). A troca roda um
+modelo por quadro; o pior quadro é ~210 ms (o pinheirinho, 142 mil
+triângulos), uma vez por mudança de valor.
+
+**Validado:** números acima, capturas sem objeto quebrado
+(`.local/qo-cmp.png` na cópia 4.7), `check`, suítes. **Não validado:** de
+perto em tela.
+
 ## 2026-11-28 — Claude — Sombra da lua e das lâmpadas em resolução separada e mais baixa (4.7)
 
 Relato: sombra da lua e das lâmpadas nítida demais. A resolução era uma só

@@ -62,10 +62,15 @@ func salvar(arrays: Array, indices: PackedInt32Array, material: Material, caminh
 	var idx := PackedInt32Array()
 	for v in indices: idx.append(novo[v])
 	a[Mesh.ARRAY_INDEX] = idx
-	var m := ArrayMesh.new()
-	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
-	m.surface_set_material(0, material)
-	print("LODT salvo ", caminho, " ", ResourceSaver.save(m, caminho))
+	print("LODT salvo ", caminho, " ", ResourceSaver.save(com_lods(a, material), caminho))
+
+# Niveis de detalhe na malha leve: sem eles a qualidade de objeto
+# (object_quality.gd) e a queda por distancia nao alcancam o arbusto.
+static func com_lods(arrays: Array, material: Material) -> ArrayMesh:
+	var im := ImporterMesh.new()
+	im.add_surface(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, material, "")
+	im.generate_lods(60.0, 25.0, [])
+	return im.get_mesh()
 func _init():
 	var src: ArrayMesh = load("res://assets/models/polyhaven/shrub_01/shrub_01_1k.gltf").instantiate().find_children("*", "MeshInstance3D", true, false)[0].mesh
 	var arrays := src.surface_get_arrays(0)

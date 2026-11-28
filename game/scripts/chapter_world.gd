@@ -45,6 +45,7 @@ var camera_mounts: Array = []
 var drifting_fog: Node3D
 var light_culling: Node
 var baked_light: Node
+var object_quality: Node
 # Mascara do jogador guardada enquanto o terminal cobre a tela. Sem isto o
 # calculo abaixo partia da propria mascara ja zerada e nunca mais voltava: ao
 # sair das cameras a tela ficava preta.
@@ -331,6 +332,9 @@ func _ready() -> void:
 	baked_light = preload("res://scripts/baked_light.gd").new()
 	baked_light.game = game
 	add_child(baked_light)
+	object_quality = preload("res://scripts/object_quality.gd").new()
+	object_quality.game = game
+	add_child(object_quality)
 
 func box(parent: Node3D, location: Vector3, size: Vector3, kind: String = "wall", collision: bool = true, color: Color = Color.WHITE) -> MeshInstance3D:
 	var mesh := MeshInstance3D.new()

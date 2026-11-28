@@ -18,6 +18,8 @@ const DEFAULTS := {
 	"cctv_hz": 6.0,
 	"cctv_resolucao": 0.2,
 	"baked_light": false,
+	# Teto de poligonos dos modelos importados (object_quality.gd), 0,2 a 1.
+	"qualidade_objetos": 1.0,
 	# Lua e lampadas separadas, e mais baixas: 2048 deixava a sombra nitida
 	# demais para o clima do jogo. Chaves novas para o padrao valer tambem em
 	# perfil que ja tinha salvo `shadow_resolution`.
@@ -66,6 +68,8 @@ static func apply(game: Node, values: Dictionary) -> void:
 			var new_occ: bool = bool(values.get("occlusion_culling", false))
 			if game.world.get_viewport().use_occlusion_culling != new_occ:
 				game.world.get_viewport().use_occlusion_culling = new_occ
+	if game.world != null and game.world.object_quality != null:
+		game.world.object_quality.aplicar(float(values.get("qualidade_objetos", 1.0)))
 	if game.world != null and game.world.baked_light != null:
 		game.world.baked_light.aplicar(bool(values.baked_light))
 	if game.computer != null:

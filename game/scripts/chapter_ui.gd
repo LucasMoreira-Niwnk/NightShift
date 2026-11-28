@@ -531,7 +531,8 @@ func show_light_settings() -> void:
 	toggle_row("Sombra do cenário (visual cheio, metade do FPS)", bool(values.get("static_shadows", false)), func(on: bool): game.update_setting("static_shadows", on))
 
 	label_at(column, Vector2.ZERO, "— RESOLUÇÃO DE SOMBRAS E LUZ", 16).modulate = Style.ACCENT
-	slider_row("Resolução do mapa de sombras (1024 a 4096)", float(values.get("shadow_resolution", 2048)), 1024.0, 4096.0, 1024.0, " px", func(v: float): game.update_setting("shadow_resolution", int(v)))
+	slider_row("Resolução da sombra das lâmpadas", float(values.get("sombra_luzes", 1024)), 512.0, 4096.0, 512.0, " px", func(v: float): game.update_setting("sombra_luzes", int(v)))
+	slider_row("Resolução da sombra da lua", float(values.get("sombra_lua", 1024)), 512.0, 4096.0, 512.0, " px", func(v: float): game.update_setting("sombra_lua", int(v)))
 	slider_row("Filtro de sombra (0=nítido/rápido, 1=suave, 2=alto)", float(values.get("shadow_filter_quality", 1)), 0.0, 3.0, 1.0, "", func(v: float): game.update_setting("shadow_filter_quality", int(v)))
 	slider_row("Resolução de render 3D (escala do mundo)", float(values.get("render_scale_3d", 1.0)) * 100.0, 50.0, 100.0, 5.0, " %", func(v: float): game.update_setting("render_scale_3d", v / 100.0))
 
@@ -547,7 +548,7 @@ func show_light_settings() -> void:
 	toggle_row("Usar luz e sombra assadas", bool(values.get("baked_light", false)), func(on: bool): game.update_setting("baked_light", on))
 	label_at(column, Vector2.ZERO, "%s  (%d lâmpadas, %d vidraças mapeadas)" % [assada.estado(), culling.lamps.size(), culling.panes.size()], 16)
 	button("Restaurar padrões", func():
-		for chave in ["light_culling", "occlusion_culling", "static_shadows", "shadow_range", "prop_range", "light_cone_extra", "cctv_hz", "cctv_resolucao", "shadow_resolution", "shadow_filter_quality", "render_scale_3d"]:
+		for chave in ["light_culling", "occlusion_culling", "static_shadows", "shadow_range", "prop_range", "light_cone_extra", "cctv_hz", "cctv_resolucao", "sombra_luzes", "sombra_lua", "shadow_filter_quality", "render_scale_3d"]:
 			game.update_setting(chave, Settings.DEFAULTS[chave])
 		show_light_settings())
 	button("Voltar", show_settings)

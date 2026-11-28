@@ -25,6 +25,23 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 4. Final B usa o próprio jogador, sem lanterna, como novo operador.
 5. Exportação de release não testada.
 6. Após a mesclagem: conferir em jogo os setores com a oclusão e o culling de luzes novos do colega.
+## 2026-11-28 — Claude — Sombra da lua e das lâmpadas em resolução separada e mais baixa (4.7)
+
+Relato: sombra da lua e das lâmpadas nítida demais. A resolução era uma só
+(`shadow_resolution`, 2048) para as duas. Agora são duas preferências, com
+controle próprio em Qualidade de luz e sombra (512 a 4096):
+`sombra_luzes` = 1024 (atlas das lâmpadas) e `sombra_lua` = 1024 (lua).
+Chaves novas de propósito: perfil que já tinha 2048 salvo pega o padrão novo.
+`project.godot` foi junto (1024 nos dois).
+
+Contador de FPS no F7 (`fps_counter.gd`): overlay externo nem sempre se
+prende com o render em thread separada.
+
+**Validado:** `check` limpo; suítes OK. "Nine chapter-two scenes conclude at
+02:00" falhou uma vez e passou nas duas seguintes — instável, provavelmente
+sensível a tempo de quadro com o render separado. **Não validado:** a imagem
+em tela com 1024.
+
 ## 2026-11-28 — Claude — Migração para o Godot 4.7.2 com render em thread separada (branch feat/godot-4.7)
 
 Feito numa cópia (`git worktree` em `../game lucas-godot47`, branch

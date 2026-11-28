@@ -18,7 +18,11 @@ const DEFAULTS := {
 	"cctv_hz": 6.0,
 	"cctv_resolucao": 0.2,
 	"baked_light": false,
-	"shadow_resolution": 2048,
+	# Lua e lampadas separadas, e mais baixas: 2048 deixava a sombra nitida
+	# demais para o clima do jogo. Chaves novas para o padrao valer tambem em
+	# perfil que ja tinha salvo `shadow_resolution`.
+	"sombra_luzes": 1024,
+	"sombra_lua": 1024,
 	"shadow_filter_quality": 1,
 	"render_scale_3d": 1.0,
 }
@@ -72,11 +76,11 @@ static func apply(game: Node, values: Dictionary) -> void:
 		game.player.invert_y = bool(values.invert_y)
 	var vp := game.get_viewport()
 	if vp != null:
-		var shadow_res: int = int(values.get("shadow_resolution", 2048))
-		if vp.positional_shadow_atlas_size != shadow_res:
-			vp.positional_shadow_atlas_size = shadow_res
+		var luzes: int = int(values.get("sombra_luzes", 1024))
+		if vp.positional_shadow_atlas_size != luzes:
+			vp.positional_shadow_atlas_size = luzes
 			vp.positional_shadow_atlas_16_bits = true
-			RenderingServer.directional_shadow_atlas_set_size(shadow_res, true)
+		RenderingServer.directional_shadow_atlas_set_size(int(values.get("sombra_lua", 1024)), true)
 		var filter_q: int = int(values.get("shadow_filter_quality", 1))
 		RenderingServer.positional_soft_shadow_filter_set_quality(filter_q)
 		RenderingServer.directional_soft_shadow_filter_set_quality(filter_q)

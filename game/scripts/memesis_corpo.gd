@@ -225,7 +225,7 @@ func montar_fagulhas() -> void:
 	faiscas.mesh = QuadMesh.new()
 	faiscas.material_override = pele
 	faiscas.layers = OLHO_NU | CCTV_LAYER
-	add_child(faiscas)
+	add_child(preload("res://scripts/art.gd").para_gpu(faiscas))
 
 func curva_sumico() -> Curve:
 	var curva := Curve.new()

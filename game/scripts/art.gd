@@ -212,3 +212,17 @@ static func paper(parent: Node3D, size: Vector3, envelope: bool) -> void:
 
 static func imported(parent: Node3D, asset: String, point: Vector3, dimensions: Vector3, angle: float = 0) -> Node3D:
 	return load_fitted(parent,"res://assets/models/innerscene/"+asset+".glb",point,dimensions,angle,false)
+
+# Particula na GPU: as particulas sao configuradas como CPUParticles3D (API
+# mais simples e a mesma desde o 4.0) e convertidas aqui. A simulacao passa a
+# rodar na placa; a CPU nao toca mais em cada gota a cada quadro.
+static func para_gpu(cpu: CPUParticles3D) -> GPUParticles3D:
+	var gpu := GPUParticles3D.new()
+	gpu.convert_from_particles(cpu)
+	gpu.name = cpu.name
+	gpu.transform = cpu.transform
+	gpu.layers = cpu.layers
+	gpu.material_override = cpu.material_override
+	gpu.cast_shadow = cpu.cast_shadow
+	cpu.free()
+	return gpu

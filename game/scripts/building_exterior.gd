@@ -275,7 +275,7 @@ func weather() -> void:
 	moon.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	moon.directional_shadow_max_distance = 40.0
 	add_child(moon)
-	# CPU particles work with Compatibility; rain stays outside the roof footprint.
+	# Chuva na GPU (Art.para_gpu); fica fora da projecao do telhado.
 	for data in [[Vector3(0, 7, 27.5), Vector3(27, 1, 10.5)], [Vector3(21, 7, -8), Vector3(11, 1, 25)], [Vector3(-24, 7, -8), Vector3(6, 1, 25)], [Vector3(0, 7, -32), Vector3(28, 1, 6)]]:
 		var rain := CPUParticles3D.new()
 		rain.position = data[0]
@@ -295,7 +295,7 @@ func weather() -> void:
 		material.albedo_color = Color(0.23, 0.31, 0.35)
 		drop.material = material
 		rain.mesh = drop
-		add_child(rain)
+		add_child(Art.para_gpu(rain))
 
 
 func details() -> void:

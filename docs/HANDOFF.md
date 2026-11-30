@@ -25,6 +25,29 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 4. Final B usa o próprio jogador, sem lanterna, como novo operador.
 5. Exportação de release não testada.
 6. Após a mesclagem: conferir em jogo os setores com a oclusão e o culling de luzes novos do colega.
+## 2026-11-30 — Claude — O que dava para ir para a GPU foi (4.7)
+
+- **Chuva, fagulhas e baforadas da criatura**: `CPUParticles3D` → `GPUParticles3D`
+  por `Art.para_gpu()` (configura como CPU e converte com
+  `convert_from_particles`). Conferido: 0 partículas na CPU, 5 na GPU, todas
+  emitindo.
+- **Sombra da lanterna**: a sombra falsa (cópia preta por objeto, raycast na
+  CPU a 15 Hz) saiu; `cast_shadows.gd` agora só liga `shadow_enabled` na
+  lanterna, que o Forward+ do 4.7 projeta. Visual diferente: a sombra cai em
+  tudo, não só no chão.
+
+Ficou de fora, e por quê: bolhas de névoa já são `FogVolume` (a névoa é da
+GPU; o script só move 10 nós); física, raycast da oclusão de lâmpadas e
+culling são CPU no Godot; brilho das luminárias e pisca já só escrevem quando
+mudam e a energia da luz precisa ficar na CPU; respiração da criatura está em
+`memesis_malha.gd`, com mudança pendente do Antigravity.
+
+**Validado:** `check`, suítes, contagem de partículas, capturas com a
+lanterna (`.local/lanterna-cmp.png`). **Não validado:** ganho de fps — o
+Space Engineers estava aberto usando 90% da GPU, e as medições saíram baixas
+para tudo (esconder as partículas não mudou nada, então elas não pesam).
+Sombra da lanterna de perto, em jogo.
+
 ## 2026-11-30 — Claude — Qualidade de objeto travava ~54 s depois de abrir; agora é `lod_bias`
 
 Perfil da abertura (4.7, qualidade salva em 20%): do quadro 600 ao 1200 cada

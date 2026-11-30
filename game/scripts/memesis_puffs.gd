@@ -34,7 +34,7 @@ func _ready() -> void:
 	for data in PUFFS:
 		add_child(cloud(data[0], data[1], data[2], data[3], quad, skin))
 
-func cloud(spot: Vector3, radius: float, amount: int, size: float, quad: QuadMesh, skin: ShaderMaterial) -> CPUParticles3D:
+func cloud(spot: Vector3, radius: float, amount: int, size: float, quad: QuadMesh, skin: ShaderMaterial) -> GPUParticles3D:
 	var puffs := CPUParticles3D.new()
 	puffs.position = spot
 	puffs.amount = amount
@@ -54,4 +54,4 @@ func cloud(spot: Vector3, radius: float, amount: int, size: float, quad: QuadMes
 	puffs.mesh = quad
 	puffs.layers = CCTV_LAYER
 	if skin != null: puffs.material_override = skin
-	return puffs
+	return preload("res://scripts/art.gd").para_gpu(puffs)

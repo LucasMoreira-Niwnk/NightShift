@@ -25,6 +25,35 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 4. Final B usa o próprio jogador, sem lanterna, como novo operador.
 5. Exportação de release não testada.
 6. Após a mesclagem: conferir em jogo os setores com a oclusão e o culling de luzes novos do colega.
+## 2026-11-30 — Claude — Qualidade de objeto travava ~54 s depois de abrir; agora é `lod_bias`
+
+Perfil da abertura (4.7, qualidade salva em 20%): do quadro 600 ao 1200 cada
+quadro levava 60–90 ms. Era `object_quality.gd`: 628 modelos únicos, 60 a 190
+ms cada, ~54 s ao todo. A conversão em si custa 0,3 ms; o tempo era **ler a
+malha de volta da GPU** (`surface_get_arrays`/`mesh_get_surface`), que no
+render multi-thread para o quadro. Manter o formato de vértice não resolveu.
+
+Troquei a técnica: a qualidade agora só ajusta o `lod_bias` de cada objeto
+(`bias = 10^(2·(q−1))`: 100% → 1, 50% → 0,1, 20% → 0,025), calibrado pelas
+primitivas na recepção. Sem leitura de malha, sem malha nova, sem travada.
+Medido: recepção 1,79 M → 0,29 M primitivas em 20%, mediana do quadro 4,2 ms.
+Não é um teto exato em %, é uma curva.
+
+### Travadas que sobram (não mexidas)
+
+| quando | tempo | o quê |
+|---|---|---|
+| quadro 0 | 225 ms | carga da cena |
+| quadro 30 | 718 ms | etiquetagem do cenário (`RETAG_AT`): camadas + `fundir_materiais()` |
+| quadro 120 | 585 ms | idem |
+| quadro 300 | 590 ms | idem |
+| quadro 600 | 495 ms | idem |
+
+O monitor `Performance.TIME_PROCESS` não serve para medir script no 4.7 com
+render separado: ficou fixo em 364 ms com quadro de 4 ms.
+
+**Validado:** linha do tempo acima, `check`, suítes. **Não validado:** em tela.
+
 ## 2026-11-28 — Claude — Qualidade de objeto: teto de polígonos em % (4.7)
 
 Controle "Qualidade dos objetos (teto de polígonos)", 20 a 100%, em Qualidade

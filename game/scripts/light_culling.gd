@@ -147,6 +147,10 @@ func build() -> void:
 		# Lampada de fora ilumina so a geometria de fora.
 		if game.world.is_outdoors(lamp.global_position):
 			lamp.light_cull_mask = game.world.EXTERIOR_LAYER
+			# Paraboloide duplo: 2 desenhos da area externa por luz em vez dos 6
+			# do cubo. Medido no ponto de entrada: +225 chamadas por quadro contra
+			# +420. A deformacao perto do poste some na nevoa.
+			if lamp is OmniLight3D: lamp.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID
 		base_cull.append(lamp.light_cull_mask if lamp.light_cull_mask != 0 else FULL_MASK)
 
 # Luz presa a uma criatura que anda: nao entra na oclusao.

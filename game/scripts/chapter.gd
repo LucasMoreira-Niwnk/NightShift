@@ -17,6 +17,8 @@ var event_tweens: Array = []
 var documents: Array = []
 var transcript: Array = []
 var act_two = preload("res://scripts/chapter_two.gd").new()
+# Capítulos 3–5 e finais (estágios 19–45).
+var late = preload("res://scripts/late_chapters.gd").new()
 
 func collect_document(id: String, heading: String, content: String) -> void:
 	if not documents.has(id): documents.append(id)
@@ -26,6 +28,7 @@ func collect_document(id: String, heading: String, content: String) -> void:
 
 func _ready() -> void:
 	act_two.game = game
+	late.game = game
 	if OS.get_cmdline_user_args().has("--smoke-test"):
 		save_path = "user://chapter1-test.json"
 
@@ -33,6 +36,7 @@ func has_flag(id: String) -> bool:
 	return bool(flags.get(id, false))
 
 func objective() -> String:
+	if stage >= 19: return late.objective()
 	if stage >= 9: return act_two.objective()
 	match stage:
 		0:
@@ -69,6 +73,10 @@ func say(text: String) -> void:
 
 func interact(id: String) -> void:
 	if game.exploration != null and game.exploration.interact(id): return
+	if late.interact(id):
+		refresh()
+		save_game()
+		return
 	if stage >= 9 and act_two.interact(id):
 		refresh()
 		save_game()
@@ -171,6 +179,8 @@ func interact(id: String) -> void:
 func can_open(id: String) -> bool:
 	# ponytail: modo debug destranca tudo (F4), sem tocar nas regras do roteiro
 	if Engine.get_main_loop().has_meta("debug_free_roam"): return true
+	var verdict: int = late.can_open(id)
+	if verdict >= 0: return verdict == 1
 	if id == "stairs" or id == "upper_gate":
 		if stage == 15 or (stage < 9 and not has_flag("fault_inspected")) or stage == 9:
 			say("Leitor sem alimentação. Procure uma rota alternativa pela administração." if stage == 15 else "Acesso restrito. O crachá só libera a escada mediante ordem de manutenção ou inspeção.")
@@ -196,12 +206,17 @@ func _process(delta: float) -> void:
 	if game == null or game.player == null: return
 	elapsed += delta
 	act_two.tick(delta)
+	late.tick(delta)
 	if stage == 0 and has_flag("badge") and game.world.in_security(game.player.position):
 		advance(1)
 	if stage == 5 and entity_steps >= 3 and not pending_threat and game.computer.active and game.computer.selected == 1:
 		threat()
 
 func use_terminal() -> void:
+	if stage >= 19:
+		late.use_terminal()
+		refresh()
+		return
 	if stage >= 9:
 		refresh()
 		return
@@ -251,7 +266,14 @@ func report_anomaly(camera: int, category: int) -> bool:
 	save_game()
 	return true
 
+func camera_available(index: int) -> bool:
+	return index >= 0 and (index < 5 or late.available_cameras().has(index))
+
+func chapter_number() -> int:
+	return late.chapter_number()
+
 func camera_changed(index: int, previous: int) -> void:
+	late.camera_changed(index, previous)
 	if stage == 5 and has_flag("entity_report") and previous == 1 and index != 1 and entity_steps < 3:
 		entity_steps += 1
 		game.world.figure.position = entity_position()
@@ -392,7 +414,11 @@ func apply_world() -> void:
 	game.computer.signal_lost = false
 	game.computer.set_monitor_power((stage < 7 or stage >= 9) and has_flag("terminal_booted"))
 	act_two.apply_world()
-	if stage >= 9:
+	# Os setores sem registro existem desde o início (porta do subsolo trancada,
+	# porta do 3º andar oculta); o controlador decide o que aparece em cada estágio.
+	late.apply_world()
+	if stage >= 19: pass
+	elif stage >= 9:
 		game.world.set_time(["01:00", "01:01", "01:01", "01:02", "01:02", "01:23", "01:42", "01:51", "01:57", "02:00"][clampi(stage - 9, 0, 9)])
 
 func refresh() -> void:
@@ -415,6 +441,8 @@ func backup_path() -> String:
 	return save_path.get_basename() + ".bak.json"
 
 func save_game() -> bool:
+	# Durante um epílogo o checkpoint continua sendo o da decisão final.
+	if late.ending_active: return true
 	# Grava num arquivo temporário e só então troca pelo checkpoint: fechar o jogo
 	# ou faltar energia no meio da escrita não deixa um JSON truncado. A versão
 	# anterior fica como reserva e é usada se o checkpoint principal falhar.
@@ -440,7 +468,7 @@ func read_checkpoint(path: String):
 	var data = JSON.parse_string(file.get_as_text())
 	if not data is Dictionary or data.get("version") != SAVE_VERSION or not data.get("stage") is float:
 		return null
-	if int(data.stage) < 0 or int(data.stage) > 18 or not data.get("flags") is Dictionary or not data.get("position") is Array or data.position.size() != 3:
+	if int(data.stage) < 0 or int(data.stage) > 45 or not data.get("flags") is Dictionary or not data.get("position") is Array or data.position.size() != 3:
 		return null
 	if not data.get("verified") is Array or not data.get("history") is Array or not data.get("breakers") is Array or data.breakers.size() != 4:
 		return null
@@ -476,6 +504,8 @@ func load_game() -> bool:
 	game.ui.close_modal()
 	game.computer.close()
 	stage = int(data.stage)
+	# O epílogo não é salvo; um checkpoint dele volta à decisão final.
+	if stage == 45: stage = 44
 	flags = data.flags
 	if flags.get("power_sequence") is Array: flags.power_sequence = int_array(flags.power_sequence)
 	if flags.has("patch_port"): flags.patch_port = int(flags.patch_port)
@@ -507,10 +537,19 @@ func load_game() -> bool:
 	for id in game.world.doors:
 		game.world.doors[id].restore_open(bool(data.get("doors", {}).get(id, false)))
 	refresh()
-	say(("Checkpoint principal danificado — cópia de reserva carregada — " if from_backup else "Checkpoint carregado — ") + (preload("res://scripts/chapter_two_data.gd").TITLES[stage - 9] if stage >= 9 else Data.TITLES[stage]))
+	say(("Checkpoint principal danificado — cópia de reserva carregada — " if from_backup else "Checkpoint carregado — ") + checkpoint_title())
+	late.on_load()
 	if stage == 8: game.ui.show_ending()
 	if stage == 18: game.ui.show_ending(2)
+	if stage == 27: game.ui.show_ending(3)
+	if stage == 36: game.ui.show_ending(4)
 	return true
 
+func checkpoint_title() -> String:
+	if stage >= 19: return late.titles()[mini(late.scene_index(), 8)]
+	if stage >= 9: return preload("res://scripts/chapter_two_data.gd").TITLES[stage - 9]
+	return Data.TITLES[stage]
+
 func mains_available() -> bool:
-	return not ((stage == 4 and not has_flag("power")) or stage == 15)
+	# 34: modo de contenção do capítulo 4 (só as luzes de emergência ficam).
+	return not ((stage == 4 and not has_flag("power")) or stage == 15 or stage == 34)

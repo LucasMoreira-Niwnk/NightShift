@@ -41,6 +41,11 @@ var upper: Node3D
 var fuse_visual: Node3D
 var camera_mounts: Array = []
 var drifting_fog: Node3D
+# Setores sem registro (caps. 3–5) e luzes que não dependem da rede.
+var emergency_root: Node3D
+var emergency_lights: Array = []
+var research: Node3D
+var basement: Node3D
 
 # Camada visual exclusiva do 2o andar. O andar sai do cull_mask da camera do
 # jogador em vez de `visible = false`, porque o feed do CCTV compartilha o
@@ -253,6 +258,15 @@ func _ready() -> void:
 	fuse_visual.rotation.y = PI / 2
 	upper.fuse_model(fuse_visual, Color(0.13, 0.09, 0.065))
 	preload("res://scripts/security_camera_layout.gd").install(self)
+	emergency_root = Node3D.new()
+	emergency_root.name = "LuzesIndependentes"
+	add_child(emergency_root)
+	research = preload("res://scripts/research_floor.gd").new()
+	research.world = self
+	add_child(research)
+	basement = preload("res://scripts/basement.gd").new()
+	basement.world = self
+	add_child(basement)
 	architecture.build()
 	capture_building_power()
 	tag_upper_layer(upper)
@@ -524,6 +538,8 @@ func update_floor_culling() -> void:
 	game.player.camera.cull_mask = (mask | UPPER_LAYER) if sees_upper else (mask & ~UPPER_LAYER)
 
 func is_outdoors(point: Vector3) -> bool:
+	# Bolsões dos setores sem registro: sempre ambiente interno.
+	if absf(point.x) > 100: return false
 	if absf(point.x) < 8.15 and point.z > -16.15 and point.z < 12: return false
 	if absf(point.x) < 3.05 and point.z > -24.4 and point.z < -14: return false
 	if point.x > -14.5 and point.x < -8 and point.z > -10.7 and point.z < 3.2: return false
@@ -545,6 +561,7 @@ func capture_building_power() -> void:
 				powered_materials.append({"material": material})
 
 func independent_effect(node: Node) -> bool:
+	if emergency_root != null and emergency_root.is_ancestor_of(node): return true
 	return figure.is_ancestor_of(node) or (figure_volume != null and figure_volume.is_ancestor_of(node))
 
 func disable_fixture_shadows(fixture: Node3D) -> void:

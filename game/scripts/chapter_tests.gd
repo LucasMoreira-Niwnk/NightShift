@@ -25,7 +25,7 @@ func reachable(id: String, position: Vector3, height: float = 0.0) -> void:
 		print("RAY_DEBUG ", id, " collider=", game.player.ray.get_collider(), " player=", game.player.position)
 
 func run() -> void:
-	get_tree().create_timer(360).timeout.connect(func():
+	get_tree().create_timer(900).timeout.connect(func():
 		push_error("CHAPTER_TEST_TIMEOUT")
 		get_tree().quit(1))
 	var chapter: Node = game.chapter
@@ -33,6 +33,22 @@ func run() -> void:
 	expansion.game = game
 	expansion.test = self
 	await get_tree().create_timer(0.8).timeout
+	# Atalho de desenvolvimento: só os capítulos 3–5 (godot ... -- --smoke-test --late-only).
+	if OS.get_cmdline_user_args().has("--late-only"):
+		chapter.stage = 18
+		chapter.flags.c2_final_report_read = true
+		chapter.flags.future_event_resisted = true
+		chapter.flags.flashlight = true
+		chapter.flags.badge = true
+		chapter.flags.terminal_booted = true
+		chapter.apply_world()
+		var late_only = preload("res://scripts/late_chapters_tests.gd").new()
+		late_only.game = game
+		late_only.test = self
+		await late_only.run()
+		if failures == 0: print("LATE_CHAPTERS_TEST_OK (late-only)")
+		get_tree().quit(0 if failures == 0 else 1)
+		return
 	check(game.scenery_applied and game.get_node_or_null("CenarioEditavel") == null,"Editable scenery is applied without duplicate preview collisions")
 	preload("res://scripts/prop_layout_tests.gd").new().run(game,self)
 	check(game.player.is_on_floor(), "Player settles on entrance floor")
@@ -327,6 +343,11 @@ func run() -> void:
 	if failures == 0: print("CHAPTER1_TEST_OK: eight scenes, three puzzles, FPV hand, CCTV, reports, checkpoints, ending")
 	await expansion.run()
 	if failures == 0: print("CHAPTER2_TEST_OK: nine scenes, connected stairs, fuse quest, isolated recordings, both door choices, alternate route, checkpoints, ending")
+	var late_cases = preload("res://scripts/late_chapters_tests.gd").new()
+	late_cases.game = game
+	late_cases.test = self
+	await late_cases.run()
+	if failures == 0: print("LATE_CHAPTERS_TEST_OK: chapters 3-5, unregistered floor, loop, fake reception, basement, puzzles, three door choices, checkpoints, three endings")
 	get_tree().quit(0 if failures == 0 else 1)
 
 func capture(id: String) -> void:

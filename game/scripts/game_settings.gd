@@ -84,6 +84,12 @@ static func apply(game: Node, values: Dictionary) -> void:
 		if vp.positional_shadow_atlas_size != luzes:
 			vp.positional_shadow_atlas_size = luzes
 			vp.positional_shadow_atlas_16_bits = true
+		# Quadrantes iguais (4 sombras cada, 16 vagas para as 12 lampadas com
+		# sombra). No padrao do Godot (4/4/16/64) a lampada muda de quadrante
+		# conforme o tamanho na tela, e cada mudanca redesenha a sombra: andando
+		# o quadro ia de 4,2 para 8,7 ms. Iguais, ninguem muda: 5,9 ms andando.
+		for quadrante in range(4):
+			vp.set_positional_shadow_atlas_quadrant_subdiv(quadrante, Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_4)
 		RenderingServer.directional_shadow_atlas_set_size(int(values.get("sombra_lua", 1024)), true)
 		var filter_q: int = int(values.get("shadow_filter_quality", 1))
 		RenderingServer.positional_soft_shadow_filter_set_quality(filter_q)

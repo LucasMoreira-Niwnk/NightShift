@@ -25,6 +25,33 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 4. Final B usa o próprio jogador, sem lanterna, como novo operador.
 5. Exportação de release não testada.
 6. Após a mesclagem: conferir em jogo os setores com a oclusão e o culling de luzes novos do colega.
+## 2026-11-30 — Claude — FPS caía ao andar: mapa de sombras com quadrantes iguais (4.7)
+
+Relato: parado melhora, andando cai. Causa medida: no padrão do Godot os
+quadrantes do mapa de sombras das lâmpadas têm tamanhos diferentes (4/4/16/64
+vagas) e cada lâmpada vai para um quadrante conforme o tamanho que ocupa na
+tela. Andando, o tamanho muda, a lâmpada troca de quadrante e a sombra é
+redesenhada. Medido no caminho calçada → porta, Space Engineers fechado:
+
+| | chamadas por quadro | quadro (mediana) |
+|---|---|---|
+| parado | 1.750 | 4,2 ms |
+| andando, padrão | 5.256 | 8,6–11,5 ms |
+| andando, quadrantes iguais | 2.300 | 5,9–6,2 ms |
+| andando, sem oclusão de lâmpadas | 6.813 | 13,3 ms |
+
+`game_settings.gd` põe os 4 quadrantes em 4 vagas (16 no total; há 12
+lâmpadas com sombra). Cada sombra fica com 1/4 do lado do mapa: 256 px no
+padrão de 1024, 512 px se o controle subir para 2048. 1024/16 e 2048/4 e
+2048/16 custaram o mesmo andando.
+
+Antes disso: luzes de fora em paraboloide duplo (2 passadas em vez de 6), e
+partícula sem sombra.
+
+**Validado:** números acima, captura na marquise, `check`, suítes.
+**Não validado:** jogar em tela; se 16 vagas bastam em todo o prédio (se
+faltar, a lâmpada excedente fica sem sombra).
+
 ## 2026-11-30 — Claude — O que dava para ir para a GPU foi (4.7)
 
 - **Chuva, fagulhas e baforadas da criatura**: `CPUParticles3D` → `GPUParticles3D`

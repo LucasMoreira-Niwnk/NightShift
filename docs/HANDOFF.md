@@ -4,6 +4,30 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-11-30 — Claude — capítulos 3, 4 e 5, mapa dos setores e finais
+
+**Estado:** commitado em `feat/capitulos-3-5` e mesclado em `feat/primeiro-ato-completo` sobre os 39 commits de renderização/launcher do colega. Validado no Godot 4.0.stable desta máquina.
+
+**Fonte:** os roteiros que o Lucas trouxe de outra conversa (`Downloads/Nightshift`) foram copiados para `docs/narrative/` (LORE, CHAPTER_03–05, ENDINGS), `docs/testing/` e `docs/audit/`. O que foi implementado, as decisões e os limites estão em `docs/CHAPTERS_3_5.md`; o README ganhou a seção dos capítulos 3–5.
+
+**Mapa:** pavimento sem registro, corredor repetido, recepção reproduzida, subsolo, sala da CAM-00, três salas de transmissão e sala branca são gerados por código (`research_floor.gd`, `basement.gd`, `sector_kit.gd`) em bolsões fechados a 160 m do terreno, ligados por portas de transição. Não houve mudança na fachada, em `cenario_editavel.tscn` nem nas plantas dos dois pisos. Há duas peças novas no prédio real: o fechamento de concreto com porta na ponta norte da galeria a meia altura da escada de serviço (só a partir do estágio 20) e a porta "SUBSOLO" na face oeste da parede do almoxarifado, dentro da escada de serviço (trancada desde o capítulo 1). `aged_architecture.gdshader` só aplica fachada com `|x| < 60` (sem efeito no prédio).
+
+**Lógica:** `late_chapters.gd` (roteador), `chapter_three/four/five.gd`, `endings.gd`, `late_ui.gd`, `late_data.gd`. Estágios 19–45; `SAVE_VERSION` continua 1 (somente campos novos em `flags`), e `read_checkpoint` aceita até 45. Alterados: `chapter.gd`, `chapter_ui.gd`, `chapter_world.gd` (setores, `emergency_root`, `is_outdoors`), `computer.gd` e `security_console.gd` (CAM-06/07/08/00, `step_camera`, ações contextuais, gravação aninhada), `recording_player.gd`, `hud_tablet.gd`, `live_floor_map.gd`, `inventory.gd`, `main.gd` (`chapter.late.setup()`).
+
+**Validação executada:** `tools/godot.ps1 -Mode check` (código 0) e `-Mode test` (código 0), com os 11 marcadores: os 10 anteriores e `LATE_CHAPTERS_TEST_OK`. Logs: `.local/c35-final-check.log`, `.local/c35-final-test.log`. Capturas: `.local/chapter3-*.png`, `chapter4-*.png`, `chapter5-*.png`, `ending-a.png`, `ending-c.png`. Conferi pessoalmente as do loop, das transmissões e dos perfis. As demais não foram inspecionadas. Para iterar só nos capítulos novos: `Godot_v4.0-stable_win64_console.exe --disable-render-loop --path game -- --smoke-test --late-only` (prepara o estado do fim do capítulo 2 e roda `late_chapters_tests.gd`).
+
+**Correções feitas durante a validação:** o reset dos finais religava o subsolo durante o apagão do capítulo 1 (pego pelo teste antigo). O portal do 3º andar ficava visível antes do capítulo 3. Um `match` com `if` em linha no ramo engolia o ramo seguinte no Godot 4.0; troquei por blocos. A costura do corredor repetido deixava o jogador encostado na porta de trás. `exploration_tests.gd > cross_door` agora mantém a tecla pressionada a cada quadro. Foi a única mudança em teste de outro agente: o caso "stores" falhou uma vez por perda de foco da janela, e a geometria do almoxarifado não foi tocada.
+
+**Pendente / para o próximo agente:**
+1. Playtest manual dos três capítulos: ritmo, legibilidade de placas e monitores, enquadramento das CAM-06/07/08/00, disfarce da costura do loop (névoa), sustos e duração real (alvo 35–45 min cada).
+2. Opção de "redução de flashes" pedida no roteiro (ainda não existe nas configurações).
+3. Vozes continuam só legendadas; sussurro e ecos usam a estática posicional existente.
+4. Final B usa o próprio jogador, sem lanterna, como novo operador.
+5. Exportação de release não testada.
+6. Após a mesclagem: conferir em jogo os setores com a oclusão e o culling de luzes novos do colega.
+
+---
+
 ## 2026-11-19 — Claude — Jogar.cmd acusava falha depois de uma partida normal
 
 Lucas viu "Nao foi possivel iniciar o jogo" com o jogo tendo rodado normal, fechando pelo X / Alt+F4. O lançador repassa o código de saída do Godot (`exit $LASTEXITCODE`) e o `.cmd` acusa qualquer código ≠ 0. Medido: sair pelo menu dá 0; fechar o console dá `0xC000013A`; o X da janela do jogo não consegui simular, mas é o relato dele. O log do jogo (`.local/AppData/.../logs/godot.log`) não tinha nenhum erro de script — só os vazamentos de sempre ao sair.

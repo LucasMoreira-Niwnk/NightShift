@@ -14,6 +14,7 @@ var signature := ""
 var live_preview: TextureRect
 var preview_status: Label
 var entries: Dictionary = {}
+var floor_picker: OptionButton
 
 func label(parent: Node, text: String, font_size: int = 16) -> Label:
 	var item := Label.new()
@@ -68,6 +69,7 @@ func _ready() -> void:
 	left.add_child(tools)
 	var floors := OptionButton.new()
 	for text in ["Piso atual • automático","Térreo / exterior","2º andar"]: floors.add_item(text)
+	floor_picker = floors
 	floors.item_selected.connect(func(index: int): map.floor_mode = index-1)
 	tools.add_child(floors)
 	action(tools,"−",func(): map.zoom = maxf(1.0,map.zoom-0.5))
@@ -135,10 +137,13 @@ func read_entry(id: String) -> void:
 func _process(_delta: float) -> void:
 	if not is_visible_in_tree() or game == null: return
 	hint_label.text = game.chapter.objective()
-	state_label.text = "%s  /  %s  /  CAPÍTULO %d  /  LOCALIZAÇÃO ATUALIZADA" % [game.world.clocks[0].displayed_time,game.ui.zone_label.text,2 if game.chapter.stage >= 9 else 1]
+	state_label.text = "%s  /  %s  /  CAPÍTULO %d  /  LOCALIZAÇÃO ATUALIZADA" % [game.world.clocks[0].displayed_time,game.ui.zone_label.text,game.chapter.chapter_number()]
+	# Andares sem registro entram na lista só depois de liberados.
+	if game.chapter.stage >= 20 and floor_picker.item_count < 4: floor_picker.add_item("3º — SEM REGISTRO")
+	if game.chapter.stage >= 37 and floor_picker.item_count < 5: floor_picker.add_item("Subsolo")
 	var selected: int = game.computer.selected
-	var signal_ok: bool = game.computer.monitor_power and not (game.computer.signal_lost and selected == 1) and (selected < 3 or game.chapter.has_flag("cam04_restored"))
-	preview_status.text = "CAM-%02d / " % (selected+1) + ("AO VIVO" if signal_ok else "SEM SINAL / TERMINAL DESLIGADO" if not game.computer.monitor_power else "SEM SINAL")
+	var signal_ok: bool = game.computer.monitor_power and not (game.computer.signal_lost and selected == 1) and (not selected in [3, 4] or game.chapter.has_flag("cam04_restored"))
+	preview_status.text = "CAM-%s / " % game.computer.camera_names[selected].substr(0,2) + ("AO VIVO" if signal_ok else "SEM SINAL / TERMINAL DESLIGADO" if not game.computer.monitor_power else "SEM SINAL")
 	live_preview.texture = game.computer.feed.get_texture() if signal_ok else null
 	alert_label.text = game.chapter.history.back() if not game.chapter.history.is_empty() else "Nenhuma ocorrência registrada."
 	var current := str(game.chapter.documents) + str(game.chapter.stage) + str(game.chapter.history.size())

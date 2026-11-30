@@ -54,6 +54,16 @@ Após concluir a primeira hora, escolha **Continuar — Registros Incompletos**.
 
 Percurso, critérios, compatibilidade de saves e limites: [docs/CHAPTER_2.md](docs/CHAPTER_2.md). Para experimentar o reparo novo desde o início, use Nova partida; checkpoints antigos que já restauraram a energia continuam após essa tarefa.
 
+### Capítulos 3, 4 e 5 — O Funcionário Ausente, O Protocolo e Última Transmissão
+
+A tela de conclusão do capítulo 2 agora oferece **Continuar — O Funcionário Ausente**. Os checkpoints parados no fim do capítulo 2 abrem nessa tela. A noite segue até as 05h00, em três capítulos e três finais.
+
+- **Capítulo 3 (02h00–03h00):** o perfil de Henrique leva a um pavimento que não consta na planta. A partir desse capítulo, uma porta nova na galeria a meia altura da escada de serviço dá acesso ao setor. O capítulo inclui prontuários no RH, gravações de 2006 para pôr em ordem, a sala de observação com vidro, o teste 14, o ramal 000 e um corredor que se repete.
+- **Capítulo 4 (03h00–04h00):** o terminal fala como `VESPER//` (âmbar) e pode mentir; o tablet continua com as anotações de Daniel. Há três decisões possíveis na porta de emergência, a CAM-00, que imita o jogador, uma recepção reproduzida, a gravação real de Augusto, uma validação sem fim e o modo de contenção.
+- **Capítulo 5 (04h00–05h00):** o subsolo do Projeto MÍMESIS, aberto pela porta trancada desde o capítulo 1. Inclui laboratório, perfis preservados, três transmissões, o arquivo do Daniel original, a sala de manutenção (opcional) e o núcleo. Os finais **A** e **B** estão sempre disponíveis; o **C** exige as evidências e a exportação preparada. A decisão grava um checkpoint antes da confirmação.
+
+No terminal, as teclas 6, 7 e 8 mostram as câmeras CAM-06, CAM-07 e CAM-08, e a tecla 0 mostra a CAM-00, quando existirem. O tablet ganha as plantas "3º — SEM REGISTRO" e "Subsolo". Os setores novos são construídos por código (`research_floor.gd`, `basement.gd`) em áreas fechadas fora do terreno e se ligam ao prédio por portas de transição. A fachada e as plantas dos dois pisos não mudam. O percurso, as decisões de design, a cobertura de testes e os limites estão em [docs/CHAPTERS_3_5.md](docs/CHAPTERS_3_5.md); o roteiro fica em [docs/narrative/](docs/narrative/).
+
 ### Prédio empilhado e exterior
 
 O segundo andar ocupa a projeção do térreo, a 4,2 m de altura. A escada principal e a de serviço têm dois lances com retorno de 180°, patamar, corrimãos, fechamento lateral e colisão contínua. A rota de manutenção e os eventos dos dois capítulos acompanham essa implantação; CAM-04/CAM-05 e seus arquivos usam as posições das lentes no novo piso.

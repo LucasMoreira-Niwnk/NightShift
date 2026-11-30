@@ -55,6 +55,13 @@ var console: Control
 
 func _ready() -> void:
 	name = "SecurityComputer"
+	# CAM-06/07 (3º sem registro), CAM-08 (subsolo) e CAM-00 (simulada).
+	camera_names.append_array(["06 / PESQUISA — SEM REGISTRO", "07 / OBSERVAÇÃO", "08 / CONTENÇÃO — SUBSOLO", "00 / LOCALIZAÇÃO DESCONHECIDA"])
+	camera_positions = camera_positions.duplicate()
+	camera_targets = camera_targets.duplicate()
+	for pair in [preload("res://scripts/research_floor.gd").CAM06, preload("res://scripts/research_floor.gd").CAM07, preload("res://scripts/basement.gd").CAM08, preload("res://scripts/basement.gd").CAM00]:
+		camera_positions.append(pair[0])
+		camera_targets.append(pair[1])
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	feed = SubViewport.new()
 	feed.size = Vector2i(640, 360)
@@ -365,7 +372,14 @@ func close() -> void:
 	game.ui.get_child(0).show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if game.ui.modal or game.ui.paused or game.ui.ending else Input.MOUSE_MODE_CAPTURED
 
+# Percorre só as câmeras disponíveis no capítulo atual.
+func step_camera(delta: int) -> void:
+	var list: Array = [0, 1, 2, 3, 4] if chapter == null else chapter.late.available_cameras()
+	var cursor := list.find(selected)
+	select_camera(list[posmod(cursor + delta, list.size())] if cursor >= 0 else list[0])
+
 func select_camera(index: int) -> void:
+	if chapter != null and not chapter.camera_available(index): return
 	if recording != null and recording.active: stop_recording()
 	var previous := selected
 	if is_instance_valid(feed) and channel_screens.size() == 3 and monitor_power:
@@ -408,6 +422,7 @@ func update_status() -> void:
 func toggle_zoom() -> void:
 	var target: Camera3D = recording.camera if recording != null and recording.active else security_camera
 	target.fov = 42 if target.fov > 50 else 75
+	if target == security_camera and chapter != null: chapter.late.zoom_changed(target.fov < 50)
 
 func set_monitor_power(powered: bool) -> void:
 	monitor_power = powered
@@ -471,10 +486,10 @@ func _process(delta: float) -> void:
 		interference.material.set_shader_parameter("strength", strength)
 	if active:
 		channel_label.text = "● AO VIVO   /   CAM " + camera_names[selected]
-		clock_label.text = "14/11/2008   |   " + game.world.clocks[0].displayed_time + "   |   SINAL OK"
+		clock_label.text = "14/11/2008   |   " + game.world.clocks[0].displayed_time + "   |   " + ("SINAL SEM ORIGEM" if selected == 8 else "SINAL OK")
 		picture.modulate = Color.BLACK if signal_lost and selected == 1 else Color.WHITE
 		if signal_lost and selected == 1: clock_label.text = "SEM SINAL — MOVIMENTO DETECTADO NA SEGURANÇA"
-		if selected >= 3 and not chapter.has_flag("cam04_restored"):
+		if selected in [3, 4] and not chapter.has_flag("cam04_restored"):
 			picture.modulate = Color.BLACK
 			clock_label.text = "OFFLINE — ÚLTIMA TRANSMISSÃO CAM-04: 01:03:17" if chapter.stage >= 9 else "SEM SINAL — SETOR ADMINISTRATIVO"
 		if recording != null and recording.active:
@@ -488,12 +503,14 @@ func _input(event: InputEvent) -> void:
 	if not active or game.ui.modal or not event is InputEventKey or not event.pressed or event.echo:
 		return
 	match event.physical_keycode:
-		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5:
+		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8:
 			select_camera(event.physical_keycode - KEY_1)
+		KEY_0:
+			select_camera(8)
 		KEY_LEFT:
-			select_camera(selected - 1)
+			step_camera(-1)
 		KEY_RIGHT:
-			select_camera(selected + 1)
+			step_camera(1)
 		KEY_E:
 			close()
 		KEY_Z:

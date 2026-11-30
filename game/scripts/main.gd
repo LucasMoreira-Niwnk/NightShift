@@ -73,6 +73,7 @@ func _ready() -> void:
 	# Inicializa integrações de HUD (CRT, Scanlines, Tablet móvel e Demo)
 	setup_hud_integrations()
 
+	chapter.late.setup()
 	# Sem isto o estado da etapa 0 so chegava ao mundo no primeiro advance(), e o
 	# corredor ficava com a energia desligada ate a primeira interacao: as luzes
 	# so comecavam a piscar depois que o jogador mexia em alguma coisa.

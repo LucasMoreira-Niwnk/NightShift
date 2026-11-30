@@ -207,6 +207,8 @@ func _process(delta: float) -> void:
 	if game.exploration != null:
 		var explored_zone: String = game.exploration.zone(point)
 		if not explored_zone.is_empty(): zone = explored_zone
+	var sector_zone: String = game.chapter.late.zone(point) if game.chapter.late.prepared else ""
+	if not sector_zone.is_empty(): zone = sector_zone
 	zone_label.text = zone
 	time_label.text = game.world.clocks[0].displayed_time
 	light_label.text = "LANTERNA / NÃO COLETADA"
@@ -245,13 +247,32 @@ func label_at(parent: Node, location: Vector2, text: String, font_size: int) -> 
 	return label
 
 func update_objective(stage: int, text: String) -> void:
-	var second := stage >= 9
-	var scene := stage - 9 if second else stage
-	var titles: Array = preload("res://scripts/chapter_two_data.gd").TITLES if second else preload("res://scripts/chapter_data.gd").TITLES
-	chapter_label.text = "CAPÍTULO %d  /  %02d — %s" % [2 if second else 1, mini(scene + 1, 9 if second else 8), titles[scene].to_upper()]
+	var late_data = preload("res://scripts/late_data.gd")
+	var number := 1
+	var scene := stage
+	var scenes := 8
+	var titles: Array = preload("res://scripts/chapter_data.gd").TITLES
+	if stage >= 37:
+		number = 5
+		scene = stage - 37
+		titles = late_data.TITLES_5
+	elif stage >= 28:
+		number = 4
+		scene = stage - 28
+		titles = late_data.TITLES_4
+	elif stage >= 19:
+		number = 3
+		scene = stage - 19
+		titles = late_data.TITLES_3
+	elif stage >= 9:
+		number = 2
+		scene = stage - 9
+		scenes = 9
+		titles = preload("res://scripts/chapter_two_data.gd").TITLES
+	chapter_label.text = "CAPÍTULO %d  /  %02d — %s" % [number, mini(scene + 1, scenes), titles[mini(scene, titles.size() - 1)].to_upper()]
 	objective_label.text = text
 	for index in range(progress_segments.size()):
-		progress_segments[index].visible = second or index < 8
+		progress_segments[index].visible = index < scenes
 		progress_segments[index].color = Style.ACCENT if index <= scene else Color(0.14, 0.2, 0.18)
 
 func say(text: String) -> void:
@@ -431,7 +452,7 @@ func toggle_pause() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		return
 	clear_panel()
-	title("PAUSADO — " + ("Registros Incompletos" if game.chapter.stage >= 9 else "O Primeiro Turno"))
+	title("PAUSADO — " + preload("res://scripts/late_data.gd").CHAPTER_NAMES[game.chapter.chapter_number() - 1])
 	for child in panel.get_parent().get_children():
 		if child != panel and child is CanvasItem: child.hide()
 	modal_shade.show()
@@ -613,9 +634,18 @@ func show_ending(chapter_number: int = 1) -> void:
 		title("CAPÍTULO 1 CONCLUÍDO\nO Primeiro Turno")
 		text_body("01:00\n\nAugusto: 'Isso aconteceu da última vez também.'\n\nA noite continua no segundo andar.")
 		button("Continuar — Registros Incompletos", func(): game.chapter.act_two.begin())
-	else:
+	elif chapter_number == 2:
 		title("CAPÍTULO 2 CONCLUÍDO\nRegistros Incompletos")
 		text_body("02:00\nPERFIL COMPORTAMENTAL: 68%\nREFERÊNCIA: HENRIQUE ALMEIDA\n\nAugusto: 'Estamos apenas observando.'\n\nPróximo capítulo: O Funcionário Ausente")
+		button("Continuar — O Funcionário Ausente", func(): game.chapter.late.three.begin())
+	elif chapter_number == 3:
+		title("CAPÍTULO 3 CONCLUÍDO\nO Funcionário Ausente")
+		text_body("03:00\nPERFIL COMPORTAMENTAL: %d%%\nREFERÊNCIA: HENRIQUE ALMEIDA\nOBSERVAÇÃO: OPERADOR INTERROMPEU TESTE 14.\n\nHenrique: 'Ele está aprendendo a ser você.'\n\nPróximo capítulo: O Protocolo" % game.chapter.late.correspondence())
+		button("Continuar — O Protocolo", func(): game.chapter.late.four.begin())
+	else:
+		title("CAPÍTULO 4 CONCLUÍDO\nO Protocolo")
+		text_body("04:00\nCORRESPONDÊNCIA: %d%%\nACESSO AO SUBSOLO: AUTORIZADO\n\nMÍMESIS: 'Preciso que você compreenda o que significa sair.'\n\nPróximo capítulo: Última Transmissão" % game.chapter.late.correspondence())
+		button("Continuar — Última Transmissão", func(): game.chapter.late.five.begin())
 	button("Jogar novamente", func(): get_tree().reload_current_scene())
 	button("Sair", func(): get_tree().quit())
 	panel.show()

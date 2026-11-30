@@ -6,8 +6,12 @@ func cross_door(game: Node, test: Node, id: String, start: Vector3, action: Stri
 	game.player.rotation = Vector3.ZERO
 	game.world.doors[id].restore_open(true)
 	await game.get_tree().physics_frame
-	Input.action_press(action)
-	await game.get_tree().create_timer(0.7).timeout
+	# Mantém a tecla pressionada a cada quadro: o Godot solta ações sintéticas
+	# quando a janela do teste perde o foco (mesmo cuidado de chapter_two_tests).
+	var walk_until: int = Time.get_ticks_msec() + 700
+	while Time.get_ticks_msec() < walk_until:
+		Input.action_press(action)
+		await game.get_tree().physics_frame
 	Input.action_release(action)
 	await game.get_tree().create_timer(0.15).timeout
 	var point: Vector3 = game.player.position

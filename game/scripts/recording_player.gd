@@ -29,6 +29,7 @@ func _ready() -> void:
 func play(clip: String) -> void:
 	stop()
 	kind = clip
+	duration = 8.0
 	elapsed = 0
 	delivered = false
 	paused = false
@@ -44,7 +45,9 @@ func play(clip: String) -> void:
 	camera.fov = 75
 	viewport.add_child(camera)
 	camera.current = true
-	if kind == "tomorrow":
+	if game.chapter.late.owns_recording(kind):
+		game.chapter.late.setup_recording(self, kind)
+	elif kind == "tomorrow":
 		camera.position = Layout.POSITIONS[0]
 		camera.look_at(Layout.TARGETS[0])
 		actors.append(game.world.humanoid(Color(0.45, 0.6, 0.52), scene))
@@ -89,6 +92,9 @@ func seek(value: float) -> void:
 	pose()
 
 func pose() -> void:
+	if game.chapter.late.owns_recording(kind):
+		game.chapter.late.pose_recording(self)
+		return
 	if kind == "future":
 		actors[0].position = Building.upper_point(Vector3(lerpf(-4, 0.8, clampf(elapsed / 4, 0, 1)), 4.2, -42))
 		door_pivot.rotation.y = lerpf(-PI / 2, 0, clampf((elapsed - 4) / 0.65, 0, 1))
@@ -101,6 +107,7 @@ func pose() -> void:
 		actors[0].position = Vector3(lerpf(0, -2.7, clampf((elapsed - 1) / 4, 0, 1)), 0, lerpf(11, 8.2, clampf((elapsed - 1) / 4, 0, 1)))
 
 func label() -> String:
+	if game.chapter.late.owns_recording(kind): return game.chapter.late.recording_label(self)
 	match kind:
 		"future": return "ARQUIVO CAM-04 / 14/11/2008 / 01:03:%02d" % (17 + int(elapsed))
 		"meeting": return "ARQUIVO CAM-05 / 14/11/2008 / ACESSOS 23h35–23h39"
@@ -112,4 +119,5 @@ func _process(delta: float) -> void:
 	pose()
 	if elapsed >= duration and not delivered:
 		delivered = true
-		game.chapter.act_two.recording_finished(kind)
+		if game.chapter.late.owns_recording(kind): game.chapter.late.recording_finished(kind)
+		else: game.chapter.act_two.recording_finished(kind)

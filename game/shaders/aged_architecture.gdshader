@@ -72,7 +72,10 @@ void fragment() {
  }
  bool main_shell=(wp.x>7.75 && wn.x>0.7) || (wp.x < -7.75 && wn.x < -0.7 && (wp.z>3.2 || wp.z< -10.7)) || (wp.z>9.85 && wn.z>0.7) || (wp.z < -15.8 && wn.z < -0.7);
  bool stair_shell=(wp.z< -16.0 && abs(wp.x)>2.85 && abs(wp.x)<3.2 && wn.x*wp.x>0.7) || (wp.x< -8.2 && ((wp.z< -10.4 && wn.z< -0.7) || (wp.z>2.85 && wn.z>0.7) || (wp.x< -14.1 && wn.x< -0.7)));
- bool exterior=force_facade || (facade_faces && (main_shell || stair_shell));
+ // Setores sem registro ficam em bolsões a 160 m do prédio: lá dentro
+ // nenhuma face é fachada, mesmo com x além do contorno do edifício.
+ bool on_site=abs(wp.x)<60.0;
+ bool exterior=force_facade || (facade_faces && on_site && (main_shell || stair_shell));
  float dirt=0.0;
  if(exterior) {
   // Faded mineral render, with local water tracks rather than a dark soot coat.

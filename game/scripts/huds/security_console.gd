@@ -22,6 +22,9 @@ var message: Label
 var inspection: HBoxContainer
 var observations: OptionButton
 var chapter_row: HBoxContainer
+var late_row: HFlowContainer
+var late_signature := ""
+var nested_frames: Array = []
 var seek: HSlider
 var playback: Button
 var alert_button: Button
@@ -134,8 +137,8 @@ func _ready() -> void:
 	var actions := HFlowContainer.new()
 	column.add_child(actions)
 	button(actions,"▶ REPORTAR INCIDENTE",open_report)
-	button(actions,"◀ CÂMERA",func(): computer.select_camera(computer.selected-1))
-	button(actions,"CÂMERA ▶",func(): computer.select_camera(computer.selected+1))
+	button(actions,"◀ CÂMERA",func(): computer.step_camera(-1))
+	button(actions,"CÂMERA ▶",func(): computer.step_camera(1))
 	button(actions,"RELATÓRIO DO TURNO",func(): game.ui.document("Ocorrências do turno","\n".join(game.chapter.history) if not game.chapter.history.is_empty() else "Nenhuma ocorrência registrada."))
 	button(actions,"RAMAL 000",func(): game.chapter.interact("phone"))
 	button(actions,"Zoom [Z]",computer.toggle_zoom)
@@ -160,6 +163,21 @@ func _ready() -> void:
 	seek.step = 0.05
 	seek.value_changed.connect(func(value: float): computer.recording.seek(value))
 	chapter_row.add_child(seek)
+	late_row = HFlowContainer.new()
+	column.add_child(late_row)
+	# Gravação infinita (cap. 3): a mesma imagem dentro dela mesma, em 2D.
+	for level in range(3):
+		var frame := TextureRect.new()
+		frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		frame.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		frame.anchor_left = 0.2 + level * 0.11
+		frame.anchor_right = 0.78 - level * 0.06
+		frame.anchor_top = 0.16 + level * 0.1
+		frame.anchor_bottom = 0.74 - level * 0.06
+		frame.modulate = Color(1, 1, 1, 0.92)
+		frame.hide()
+		nested_frames.append(frame)
 	var scan := ColorRect.new()
 	scan.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scan.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -224,7 +242,7 @@ func _process(delta: float) -> void:
 	header.modulate = accent
 	clock.modulate = accent
 	clock.text = "OPERADOR: REIS, D.  |  " + game.world.clocks[0].displayed_time
-	channel_ids = [0,1,2] if computer.selected < 3 else [3,4,0]
+	channel_ids = channel_triplet()
 	for i in range(3):
 		var id: int = channel_ids[i]
 		previews[i].render_target_update_mode = SubViewport.UPDATE_DISABLED if id == computer.selected else SubViewport.UPDATE_ALWAYS
@@ -233,7 +251,7 @@ func _process(delta: float) -> void:
 		titles[i].text = "● CAM-" + computer.camera_names[id]
 		titles[i].modulate = accent
 		images[i].texture = computer.picture.texture if id == computer.selected else previews[i].get_texture()
-		var offline: bool = (computer.signal_lost and id == 1) or (id >= 3 and not chapter.has_flag("cam04_restored"))
+		var offline: bool = (computer.signal_lost and id == 1) or (id in [3, 4] and not chapter.has_flag("cam04_restored"))
 		images[i].modulate = Color.BLACK if offline else Color.WHITE
 		reflections[i].visible = computer.reflection.visible and id == computer.selected
 		interference_masks[i].visible = id == computer.selected
@@ -248,7 +266,7 @@ func _process(delta: float) -> void:
 	patrol.text = "STATUS DA RONDA\n"
 	for i in range(3): patrol.text += "%s %s  " % [["Recepção","Corredor","Arquivo"][i],"✓" if chapter.verified.has(i) else "○"]
 	message.text = feedback if not feedback.is_empty() else game.ui.subtitle.text
-	message.modulate = accent if contaminated else Color("b7c9bc")
+	message.modulate = accent if contaminated else (Color("e0a040") if message.text.begins_with("VESPER//") else Color("b7c9bc"))
 	if contaminated:
 		message.text = "MÊMESIS / TRANSMISSÃO INTERCEPTADA\n" + (contamination_text if not contamination_text.is_empty() else "OPERADOR: DANIEL REIS\nLOCALIZAÇÃO DUPLICADA — RECEPÇÃO / SEGURANÇA")
 	inspection.visible = chapter.stage == 1
@@ -260,4 +278,44 @@ func _process(delta: float) -> void:
 	pause_button.visible = computer.recording.active
 	seek.visible = computer.recording.active
 	if computer.recording.active: seek.set_value_no_signal(computer.recording.elapsed)
+	update_late_row()
+	update_nested()
+
+func channel_triplet() -> Array:
+	if computer.selected < 3: return [0, 1, 2]
+	if computer.selected in [3, 4]: return [3, 4, 0]
+	var list: Array = game.chapter.late.available_cameras()
+	var start := list.find(computer.selected)
+	var result := []
+	for offset in range(3):
+		var id: int = list[posmod(start + offset, list.size())]
+		if not result.has(id): result.append(id)
+	while result.size() < 3: result.append(0)
+	return result
+
+func update_late_row() -> void:
+	var actions: Array = game.chapter.late.terminal_actions()
+	var signature := ""
+	for action in actions: signature += str(action[0]) + "|"
+	late_row.visible = not actions.is_empty()
+	if signature == late_signature: return
+	late_signature = signature
+	for child in late_row.get_children():
+		late_row.remove_child(child)
+		child.queue_free()
+	for action in actions:
+		var item := button(late_row, action[0], action[1])
+		item.modulate = Color("e0a040") if str(action[0]).begins_with("VESPER//") else Color.WHITE
+
+func update_nested() -> void:
+	var showing: bool = computer.recording.active and computer.recording.kind == "infinite"
+	var target: Control = null
+	for i in range(3):
+		if channel_ids[i] == computer.selected: target = images[i]
+	for frame in nested_frames:
+		if showing and target != null and frame.get_parent() != target:
+			if frame.get_parent() != null: frame.get_parent().remove_child(frame)
+			target.add_child(frame)
+		frame.visible = showing and target != null
+		frame.texture = computer.picture.texture
 	# Reflection and interference use the existing event materials, not demo effects.

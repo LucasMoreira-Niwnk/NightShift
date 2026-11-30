@@ -223,6 +223,9 @@ static func para_gpu(cpu: CPUParticles3D) -> GPUParticles3D:
 	gpu.transform = cpu.transform
 	gpu.layers = cpu.layers
 	gpu.material_override = cpu.material_override
-	gpu.cast_shadow = cpu.cast_shadow
+	# Particula nunca projeta sombra: gota caindo no alcance de um poste fazia
+	# a sombra em cubo dele (6 desenhos da area externa) ser refeita todo
+	# quadro, em vez de ficar guardada.
+	gpu.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	cpu.free()
 	return gpu

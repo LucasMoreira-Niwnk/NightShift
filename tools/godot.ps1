@@ -1,7 +1,10 @@
 param(
     [ValidateSet('editor', 'run', 'check', 'test', 'prepare', 'shadows', 'export', 'zoo', 'zoo-report')]
     [string]$Mode = 'editor',
-    [switch]$Offline
+    [switch]$Offline,
+    # Jogar.cmd: comeca direto no capitulo (2 a 5); 1 ou 0 e o inicio normal.
+    [ValidateRange(0, 5)]
+    [int]$Capitulo = 0
 )
 $ErrorActionPreference = 'Stop'
 $workspaceDirectory = Split-Path $PSScriptRoot -Parent
@@ -130,7 +133,9 @@ switch ($Mode) {
         # sendo acusada.
         # ponytail: limiar de tempo; crash no meio da partida tambem sai como 0.
         $inicio = Get-Date
-        & $godotExecutable --path $projectDirectory
+        $argumentos = @('--path', $projectDirectory)
+        if ($Capitulo -ge 2) { $argumentos += @('--', "--capitulo=$Capitulo") }
+        & $godotExecutable @argumentos
         if ($LASTEXITCODE -ne 0 -and ((Get-Date) - $inicio).TotalSeconds -ge 15) {
             Write-Host "Jogo encerrado (codigo $LASTEXITCODE ao fechar a janela)."
             exit 0

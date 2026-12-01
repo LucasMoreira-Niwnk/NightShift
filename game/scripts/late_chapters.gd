@@ -68,6 +68,20 @@ func setup() -> void:
 	game.world.doors.research_gate.override_action = func() -> bool: return three.gate_override()
 	game.world.doors.security.operated.connect(func(opened: bool): four.security_door(opened))
 	prepared = true
+	# Atalho do Jogar.cmd: --capitulo=N comeca direto no capitulo N.
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--capitulo="): call_deferred("pular_para", int(arg.get_slice("=", 1)))
+
+func pular_para(numero: int) -> void:
+	match numero:
+		2:
+			# O cap. 1 termina na segurança; o 2 não teleporta.
+			teleport(Vector3(-6.5, 0.05, 0.6), 0)
+			game.chapter.act_two.begin()
+		3: three.begin()
+		4: four.begin()
+		5: five.begin()
+	print("CAPITULO_INICIAL ", numero, " stage=", game.chapter.stage, " pos=", game.player.global_position)
 
 # Peças no prédio real usadas pelos capítulos 4 e 5: visor da porta de
 # emergência, luminária de mesa interativa, luzes vermelhas da rota de

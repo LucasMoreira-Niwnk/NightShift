@@ -8,6 +8,12 @@ var titles: Array = []
 var statuses: Array = []
 var previews: Array = []
 var lenses: Array = []
+# Miniaturas em revezamento, na taxa do CCTV: cada uma e uma passada 3D
+# completa (com sombras); sempre ligadas, o terminal aberto ia de 4 a 11 ms.
+var lentes_ativas := [false, false, false]
+var vez := 0
+var relogio_miniaturas := 0.0
+var estava_aberto := false
 var reflections: Array = []
 var interference_masks: Array = []
 var contaminated_labels: Array = []
@@ -232,8 +238,19 @@ func _process(delta: float) -> void:
 	var tamanho: Vector2i = computer.tamanho_cctv()
 	for viewport in previews:
 		if viewport.size != tamanho: viewport.size = tamanho
-		viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS if running else SubViewport.UPDATE_DISABLED
-	if not running: return
+	var abriu := running and not estava_aberto
+	estava_aberto = running
+	if not running:
+		lentes_ativas.fill(false)
+		for viewport in previews: viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		return
+	# Uma miniatura por vez, cada uma em feed_hz; ao abrir, as tres de uma vez.
+	relogio_miniaturas += delta
+	var atualiza := -1
+	if relogio_miniaturas >= 1.0 / (maxf(computer.feed_hz, 0.5) * 3.0):
+		relogio_miniaturas = 0.0
+		vez = (vez + 1) % 3
+		atualiza = vez
 	feedback_age = maxf(0.0,feedback_age-delta)
 	if feedback_age == 0.0: feedback = ""
 	var chapter: Node = game.chapter
@@ -245,7 +262,11 @@ func _process(delta: float) -> void:
 	channel_ids = channel_triplet()
 	for i in range(3):
 		var id: int = channel_ids[i]
-		previews[i].render_target_update_mode = SubViewport.UPDATE_DISABLED if id == computer.selected else SubViewport.UPDATE_ALWAYS
+		lentes_ativas[i] = id != computer.selected
+		if lentes_ativas[i] and (abriu or i == atualiza):
+			previews[i].render_target_update_mode = SubViewport.UPDATE_ONCE
+		elif not lentes_ativas[i]:
+			previews[i].render_target_update_mode = SubViewport.UPDATE_DISABLED
 		lenses[i].position = computer.camera_positions[id]
 		lenses[i].look_at(computer.camera_targets[id],Vector3.UP)
 		titles[i].text = "● CAM-" + computer.camera_names[id]

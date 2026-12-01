@@ -192,7 +192,8 @@ func cameras() -> Array:
 	# camera selecionada via ficava aceso; o resto das miniaturas escurecia.
 	if pc.console != null:
 		for i in pc.console.previews.size():
-			if pc.console.previews[i].render_target_update_mode == SubViewport.UPDATE_ALWAYS:
+			# Atualizam em revezamento (UPDATE_ONCE): vale a lente ativa, nao o modo.
+			if pc.console.lentes_ativas[i]:
 				list.append(pc.console.lenses[i])
 	return list
 

@@ -4,6 +4,28 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-01 — Claude — subsolo medido; terminal da segurança mais barato
+
+**Estado:** commitado no 4.0 e no 4.7.
+
+**Lentidão relatada depois do subsolo:** o G-Helper estava no modo Silencioso. Com o processador limitado, a GPU ficava em 2% de uso e o jogo inteiro caía para 25–45 fps, com ou sem subsolo. No modo normal, o 4.7 fica a 4,2 ms (limite de 240 fps) no prédio, no subsolo e depois de voltar. Uma reprodução do capítulo 5 inteiro (quadro, perfis, transmissões, simulação, arquivo original, terminal do laboratório) não deixa SubViewport nem luz extra ligados depois da volta. O subsolo desenha de 40 a 250 objetos, contra cerca de 1000 no prédio; não precisou de mudança.
+
+**Terminal da segurança aberto:** as duas miniaturas não selecionadas eram `UPDATE_ALWAYS`, ou seja, duas passadas 3D completas com sombras por quadro, além do feed principal. Agora atualizam em revezamento, uma por quadro, cada uma na taxa do CCTV (`feed_hz`), com as três de uma vez ao abrir (`huds/security_console.gd`). `light_culling.gd` passou a contar a lente pela flag `lentes_ativas`, e não mais pelo modo do viewport. Antes disso, uma lente em `UPDATE_ONCE` sairia da lista e as luzes da miniatura apagariam. Medido com o terminal aberto: 4.7 de 11,1 para 4,0 ms; 4.0 em 6,2 ms (igual ao prédio).
+
+**Não validado:** a fluidez visual das miniaturas a 6 Hz não foi conferida a olho.
+
+---
+
+## 2026-12-01 — Claude — Jogar.cmd começa direto em um capítulo
+
+**Estado:** commitado no 4.0 (`feat/primeiro-ato-completo`) e no 4.7 (`feat/godot-4.7`), mesmos arquivos.
+
+O `Jogar.cmd` agora mostra um menu de 1 a 5 (padrão 1 após 10 s). Ele passa `-Capitulo N` ao `tools/godot.ps1`, que repassa `-- --capitulo=N` ao jogo. Em `late_chapters.gd`, `setup()` lê o argumento e `pular_para(N)` chama o `begin()` do capítulo: 2 (segundo andar; antes teleporta para a segurança, onde o cap. 1 termina), 3 (setor de pesquisa sem registro), 4 (pesquisa / recepção falsa) e 5 (subsolo e simulação). Não há flags dos capítulos anteriores, então escolhas antigas (ramal 000, porta de emergência etc.) contam como não feitas.
+
+**Validação:** headless, `--capitulo=2..5`, com o log `CAPITULO_INICIAL`: estágios 9/19/28/37 e posição correta. Não foi testado jogando pelo menu.
+
+---
+
 ## 2026-12-01 — Claude — Atualização (capítulos 3–5) conferida: otimizações intactas
 
 Houve `git pull --rebase` trazendo o merge `feat/capitulos-3-5`; os commits

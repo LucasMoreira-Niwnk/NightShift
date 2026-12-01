@@ -4,6 +4,21 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-01 — Claude — Atualização (capítulos 3–5) conferida: otimizações intactas
+
+Houve `git pull --rebase` trazendo o merge `feat/capitulos-3-5`; os commits
+locais foram reaplicados por cima, três com conflito resolvido à mão.
+`git range-diff` dos commits antes/depois: código idêntico, só o HANDOFF mudou
+de lugar. O merge só acrescenta (setores, CAM-06 a 08, finais) e não remove
+linha das otimizações. Procurado no código atual: 16 otimizações presentes no
+4.0 e no 4.7, mais 12 só do 4.7 — nenhuma faltando.
+
+Suítes: 4.0 passa todas, inclusive `LATE_CHAPTERS_TEST_OK`. No 4.7 falhava
+"Service doorway reached by walking from administration": o gatilho roda no
+`_process` do capítulo e o teste conferia logo depois da física. O sinal
+`process_frame` sai antes dos `_process` do quadro, então `walk()` agora
+espera dois quadros de processo. Com isso as 12 suítes passam no 4.7.
+
 ## 2026-11-30 — Claude — capítulos 3, 4 e 5, mapa dos setores e finais
 
 **Estado:** commitado em `feat/capitulos-3-5` e mesclado em `feat/primeiro-ato-completo` sobre os 39 commits de renderização/launcher do colega. Validado no Godot 4.0.stable desta máquina.

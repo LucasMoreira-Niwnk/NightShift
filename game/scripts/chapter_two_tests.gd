@@ -13,6 +13,12 @@ func walk(action: String, seconds: float) -> void:
 		Input.action_press(action)
 		await game.get_tree().physics_frame
 	Input.action_release(action)
+	# Dois quadros de processo depois da fisica: os gatilhos de lugar (ex.:
+	# service_crossed) rodam no _process do capitulo, e o sinal process_frame
+	# sai ANTES dos _process do quadro. No 4.7 a ordem com a fisica mudou e o
+	# teste conferia antes do gatilho rodar.
+	await game.get_tree().process_frame
+	await game.get_tree().process_frame
 	print("ROUTE ", action, " ", game.player.position)
 
 func stairs_up() -> void:

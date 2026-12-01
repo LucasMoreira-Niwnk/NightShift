@@ -4,29 +4,30 @@ extends RefCounted
 
 const PATH := "user://settings.cfg"
 const BASE_SENSITIVITY := 0.0025
+# Padroes escolhidos pelo Lucas na tela de Qualidade de luz e sombra (2026-12-01).
 const DEFAULTS := {
 	"mouse_sensitivity": 1.0,
 	"invert_y": false,
 	"fullscreen": false,
 	"pause_on_focus_loss": true,
 	"light_culling": true,
-	"static_shadows": false,
-	"occlusion_culling": false,
+	"static_shadows": true,
+	"occlusion_culling": true,
 	"shadow_range": 14.0,
 	"light_cone_extra": 40.0,
-	"prop_range": 14.0,
+	"prop_range": 9.0,
 	"cctv_hz": 6.0,
 	"cctv_resolucao": 0.2,
 	"baked_light": false,
 	# Teto de poligonos dos modelos importados (object_quality.gd), 0,2 a 1.
-	"qualidade_objetos": 1.0,
+	"qualidade_objetos": 0.35,
 	# Lua e lampadas separadas, e mais baixas: 2048 deixava a sombra nitida
 	# demais para o clima do jogo. Chaves novas para o padrao valer tambem em
 	# perfil que ja tinha salvo `shadow_resolution`.
 	"sombra_luzes": 1024,
-	"sombra_lua": 1024,
-	"shadow_filter_quality": 1,
-	"render_scale_3d": 1.0,
+	"sombra_lua": 512,
+	"shadow_filter_quality": 2,
+	"render_scale_3d": 0.9,
 }
 
 static func load_all() -> Dictionary:

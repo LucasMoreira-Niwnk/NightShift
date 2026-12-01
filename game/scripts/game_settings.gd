@@ -4,23 +4,24 @@ extends RefCounted
 
 const PATH := "user://settings.cfg"
 const BASE_SENSITIVITY := 0.0025
+# Padroes escolhidos pelo Lucas na tela de Qualidade de luz e sombra (2026-12-01).
 const DEFAULTS := {
 	"mouse_sensitivity": 1.0,
 	"invert_y": false,
 	"fullscreen": false,
 	"pause_on_focus_loss": true,
 	"light_culling": true,
-	"static_shadows": false,
-	"occlusion_culling": false,
+	"static_shadows": true,
+	"occlusion_culling": true,
 	"shadow_range": 14.0,
 	"light_cone_extra": 40.0,
-	"prop_range": 14.0,
+	"prop_range": 9.0,
 	"cctv_hz": 6.0,
 	"cctv_resolucao": 0.2,
 	"baked_light": false,
-	"shadow_resolution": 2048,
-	"shadow_filter_quality": 1,
-	"render_scale_3d": 1.0,
+	"shadow_resolution": 1024,
+	"shadow_filter_quality": 2,
+	"render_scale_3d": 0.9,
 }
 
 static func load_all() -> Dictionary:

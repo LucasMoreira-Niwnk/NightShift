@@ -181,7 +181,7 @@ func abandoned_site(parent: Node3D) -> void:
 	# Keep the entrance, maintenance route and all door clearances free.
 	for side in [-1.0,1.0]:
 		for z in [-13.0,-9.5,-6.0,-2.5,1.0,4.5,8.0,11.0]:
-			plant(root,Vector3(side*(14.6 if side<0 and z<3 else 8.45),0,z),rng.randf_range(0.35,0.65),int(abs(z)*30)+19,false)
+			plant(root,Vector3(side*(14.6 if side<0 and z<3 else 8.8),0,z),rng.randf_range(0.35,0.65),int(abs(z)*30)+19,false)
 		for z in [16.0,20.5,26.5]:
 			plant(root,Vector3(side*9.2,-0.02,z),0.55,int(z*20),false)
 		for center in [Vector3(side*7.6,0.02,12.6),Vector3(side*9.0,0.01,21.3),Vector3(side*20.5,-0.01,25.2)]:

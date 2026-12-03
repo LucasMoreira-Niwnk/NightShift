@@ -131,7 +131,7 @@ func install_building_details() -> void:
 		world.emergency_lights.append(red)
 	occupant = world.humanoid(Color(0.19, 0.28, 0.24))
 	world.upper.mesh_layers(occupant, 1)
-	occupant.position = Vector3(-6.1, -0.32, 1.55)
+	occupant.position = Vector3(-5.15, -0.32, 0.2)
 	occupant.scale = Vector3(1, 0.86, 1)
 	occupant.hide()
 

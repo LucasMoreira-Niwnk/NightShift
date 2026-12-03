@@ -4,6 +4,45 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-03 (2) — Claude — revisão de posição dos assets do mapa
+
+**Estado:** aplicado em `feat/primeiro-ato-completo`, **não commitado** (junto com a HUD da entrada abaixo).
+
+**Ferramentas novas:** `prop_audit.gd` (`-- --smoke-test --prop-audit`) mede cada instância de modelo importado no mundo montado. Ela aponta peça flutuando ou enterrada, atravessando parede, invadindo outro objeto ou no vão de porta, e grava `.local/prop-audit.md`. `ui_capture.gd > rooms` (`--room-capture`) grava um quadro por cômodo (`.local/room-*.png`, 28 cômodos do prédio e dos setores).
+
+**Corrigido:**
+- Cópias manuais em `cenario_editavel.tscn` (feitas com Ctrl+D): as duas estantes duplicadas na segurança estavam 47 cm dentro da parede da recepção e foram encostadas nela, com os livros. O vaso duplicado flutuava a 1,17 m dentro da parede e foi para o canto da recepção junto à janela; os outros dois cantos já tinham gaveteiro e cabideiro copiados.
+- Duplicatas Kenney (lixeira da segurança, três caixas da técnica, caixa aberta da segurança): ficavam uma dentro da outra com as versões fotográficas de `ambientacao.tscn` e saíram de `chapter_world.gd`.
+- Exterior: os arbustos da fundação atravessavam a fachada (x 8,45 → 8,8, `set_dressing.gd`); a lixeira externa estava dentro de um arbusto e foi para (7,9; 17,4), com a colisão; os pinheiros atravessavam a grade (x ±28 → ±26,6).
+- Segurança: a cadeira do operador estava solta no meio da sala, a 2 m do console. Agora fica afastada da mesa e virada para ela (`ambientacao.tscn`). O ocupante do cap. 4, o Henrique da gravação D e o giro da cadeira acompanham a nova posição.
+- Setores: na sala da CAM-00, a mesa e a luminária bloqueavam a porta de saída e foram para o canto noroeste. A CAM-07, a CAM-00 e o quadro do 3º andar se afastaram da parede. A recepção reproduzida ganhou o banco e o vaso da real.
+
+**Resultado da auditoria:** 33 de 281 marcações restantes, todas esperadas: livros nas prateleiras (a estante não tem colisão nas tábuas), a cadeira duplicada que só a CCTV vê e o quadro de força embutido na parede.
+
+**Validação:** `-Mode check` e `-Mode test` com código 0 e 11 marcadores. Conferi as capturas dos cômodos depois das mudanças.
+
+**Não feito / para decidir:** o brilho da luminária de mesa da segurança vira um disco laranja enorme se a câmera encostar nele (efeito do colega, não mexi). Também não revisei o cenário de longe, além da grade (prédios da rua).
+
+---
+
+## 2026-12-03 — Claude — HUD de jogo, documentos legíveis e menu principal
+
+**Estado:** aplicado em `feat/primeiro-ato-completo` (4.0), **não commitado**. Não aplicado na `feat/godot-4.7`.
+
+**Bug relatado (documento sem texto):** o painel modal ganhou uma rolagem externa, e `text_body`, o diário, a bolsa e a planta de parede tinham uma rolagem própria dentro dela. No Godot 4.0, a interna colapsava para altura zero, e o título aparecia sem o texto. Agora a coluna recebe a altura visível a cada quadro (`chapter_ui._process`), `text_body` não cria rolagem aninhada e a planta tem altura mínima.
+
+**Interface (`ui_style.gd`, `chapter_ui.gd`):** tema próprio com Bahnschrift (`SystemFont`, sem download), Courier New nos documentos e acento âmbar. HUD: relógio/zona/lanterna no canto direito; aviso de cena e de objetivo que aparece e some (`show_banner`, `replay_objective`); tecla E desenhada sob a mira; legenda de cinema com o falante em âmbar (`caption_bbcode`); vinheta; atalhos em teclas no início do turno. Documentos viram folha de papel datilografada. A pausa virou menu lateral (com diário e "Menu principal"). Os botões ficam alinhados à esquerda. Os nomes públicos (`hint`, `subtitle`, `panel`, `column`, `modal`, `paused`…) não mudaram. O aviso de interação deixou de usar `hud_minimal.tscn` (segue só na demo do F1). O tablet esconde a HUD do turno enquanto está aberto.
+
+**Menu principal (`main_menu.gd`, `main.gd`):** abre sobre o estacionamento na chuva, com Novo turno (abertura + objetivo), Continuar, Capítulos 1–5 (usa `late.pular_para`), Configurações (o botão "Continuar" das telas de configuração vira "Voltar ao menu" via `ui.resume_override`) e Sair. Não aparece com `--smoke-test`, `--export-scene`, `--map-shadows` nem `--capitulo=N`. O `Jogar.cmd` deixou de perguntar o capítulo (o menu faz isso); `godot.ps1 -Capitulo N` continua.
+
+**Armadilha encontrada:** `await preload(...).new().run()` num RefCounted temporário morre no primeiro `await` no Godot 4.0. O teste fica esperando para sempre, sem erro. Guarde a instância numa variável.
+
+**Validação:** capturas `--ui-capture` (`.local/ui-*.png`, novo `ui_capture.gd`) conferidas por mim: menu, capítulos, configurações pelo menu, HUD, documento, diário, bolsa, pausa, configurações e tablet. `-Mode check` (código 0) e `-Mode test` (código 0, os 11 marcadores).
+
+**Não validado:** jogar com mouse e teclado (foco dos botões, Esc no menu, troca de resolução), legibilidade em monitores menores que 1280×720 e no 4.7. No título "CONFIGURAÇÕES" com a fonte encorpada, o til do Õ pareceu sumir na captura; vale conferir a olho.
+
+---
+
 ## 2026-12-01 — Claude — subsolo medido; terminal da segurança mais barato
 
 **Estado:** commitado no 4.0 e no 4.7.

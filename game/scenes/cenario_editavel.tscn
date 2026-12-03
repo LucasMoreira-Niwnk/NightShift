@@ -32080,7 +32080,7 @@ metadata/vesper_source_id = "world/73a78b45f53b394b_0/a6c9337a0a9a2195_0"
 metadata/vesper_asset = true
 
 [node name="potted_plant_01_1k_1774" type="Node3D" parent="Predio/Terreo_Recepcao/potted_plant_01_1kModel_1772" instance=ExtResource("41_xv5ql")]
-transform = Transform3D(0.93635, 0, 0, 0, 0.740651, 0, -2.98023e-08, 0, 0.868104, 9.9785, 1.18471, -4.01973)
+transform = Transform3D(0.93635, 0, 0, 0, 0.740651, 0, -2.98023e-08, 0, 0.868104, 11.582, 0.0101518, -7.1211)
 metadata/vesper_source_id = "world/73a78b45f53b394b_0/a6c9337a0a9a2195_0"
 metadata/vesper_asset = true
 
@@ -33747,12 +33747,12 @@ metadata/vesper_source_id = "world/37d1a56ddbe27133_0/4e3497a4c3298e94_0/6883325
 metadata/vesper_asset = true
 
 [node name="wooden_bookshelf_worn_1k_1723" type="Node3D" parent="Predio/Terreo_Arquivo/AgedArchiveShelf_1720/wooden_bookshelf_worn_1kModel_1721" instance=ExtResource("51_axynq")]
-transform = Transform3D(-0.000893653, 0, -0.946151, 0, 1.00802, 0, 0.764219, 0, -0.0011064, 7.67304, 6.00829e-08, 13.4541)
+transform = Transform3D(-0.000893653, 0, -0.946151, 0, 1.00802, 0, 0.764219, 0, -0.0011064, 7.10304, 6.00829e-08, 13.4541)
 metadata/vesper_source_id = "world/37d1a56ddbe27133_0/4e3497a4c3298e94_0/6883325f63847e1e_0"
 metadata/vesper_asset = true
 
 [node name="wooden_bookshelf_worn_1k_1724" type="Node3D" parent="Predio/Terreo_Arquivo/AgedArchiveShelf_1720/wooden_bookshelf_worn_1kModel_1721" instance=ExtResource("51_axynq")]
-transform = Transform3D(-0.000893653, 0, -0.946151, 0, 1.00802, 0, 0.764219, 0, -0.0011064, 7.67304, 6.00829e-08, 14.4274)
+transform = Transform3D(-0.000893653, 0, -0.946151, 0, 1.00802, 0, 0.764219, 0, -0.0011064, 7.10304, 6.00829e-08, 14.4274)
 metadata/vesper_source_id = "world/37d1a56ddbe27133_0/4e3497a4c3298e94_0/6883325f63847e1e_0"
 metadata/vesper_asset = true
 
@@ -33809,7 +33809,7 @@ metadata/vesper_shelf_top = 1.665
 transform = Transform3D(1.9046, 0, 0, 0, 0.9266, 0, 0, 0, 1.4105, -0.48821, 1.36623e-08, -0.0274502)
 
 [node name="VolumesAlinhados_13" type="Node3D" parent="Predio/Terreo_Arquivo/AgedArchiveShelf_1720/wooden_bookshelf_worn_1kModel_1721"]
-transform = Transform3D(-0.000893653, 0, -0.946151, 0, 1.00802, 0, 0.764219, 0, -0.0011064, 7.67304, 6.00829e-08, 13.4541)
+transform = Transform3D(-0.000893653, 0, -0.946151, 0, 1.00802, 0, 0.764219, 0, -0.0011064, 7.10304, 6.00829e-08, 13.4541)
 metadata/vesper_prop = "shelf_volumes"
 
 [node name="book_encyclopedia_set_01_Real_14" type="Node3D" parent="Predio/Terreo_Arquivo/AgedArchiveShelf_1720/wooden_bookshelf_worn_1kModel_1721/VolumesAlinhados_13"]
@@ -33861,7 +33861,7 @@ metadata/vesper_shelf_top = 1.665
 transform = Transform3D(1.9046, 0, 0, 0, 0.9266, 0, 0, 0, 1.4105, -0.48821, 1.36623e-08, -0.0274502)
 
 [node name="VolumesAlinhados_20" type="Node3D" parent="Predio/Terreo_Arquivo/AgedArchiveShelf_1720/wooden_bookshelf_worn_1kModel_1721"]
-transform = Transform3D(-0.000893653, 0, -0.946151, 0, 1.00802, 0, 0.764219, 0, -0.0011064, 7.67304, 6.00829e-08, 14.4274)
+transform = Transform3D(-0.000893653, 0, -0.946151, 0, 1.00802, 0, 0.764219, 0, -0.0011064, 7.10304, 6.00829e-08, 14.4274)
 metadata/vesper_prop = "shelf_volumes"
 
 [node name="book_encyclopedia_set_01_Real_21" type="Node3D" parent="Predio/Terreo_Arquivo/AgedArchiveShelf_1720/wooden_bookshelf_worn_1kModel_1721/VolumesAlinhados_20"]

@@ -428,12 +428,12 @@ func end_containment() -> void:
 		game.chapter.save_game()
 		game.world.figure.hide()
 		var occupant: Node3D = late.occupant
-		occupant.rotation.y = PI / 2
+		occupant.rotation.y = -2.37
 		occupant.show()
 		late.say("[Alguém está sentado na cadeira do operador, de costas.]")
 		var tween := game.create_tween()
 		game.chapter.event_tweens.append(tween)
-		tween.tween_property(occupant, "rotation:y", PI / 2 + 2.3, 2.6)
+		tween.tween_property(occupant, "rotation:y", -2.37 + 2.3, 2.6)
 		await late.timer(2.8)
 		if token != game.chapter.event_generation:
 			occupant_running = false
@@ -448,7 +448,7 @@ func end_containment() -> void:
 		if token != game.chapter.event_generation:
 			occupant_running = false
 			return
-		var chair: Node3D = game.world.find_child("chairDeskModel", false, false)
+		var chair: Node3D = game.world.get_node_or_null("Ambientacao/AmbientacaoTerreo/Seguranca/Cadeira")
 		if chair != null:
 			var spin := game.create_tween()
 			spin.tween_property(chair, "rotation:y", chair.rotation.y + TAU, 2.2).set_ease(Tween.EASE_OUT)

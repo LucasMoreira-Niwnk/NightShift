@@ -16,7 +16,7 @@ const FAKE_ARRIVAL := FAKE + Vector3(0, 0.05, 5.0)
 const FAKE_RETURN := RESEARCH + Vector3(0, 0.05, -12.4)
 # Câmeras dos setores: CAM-06 corredor de pesquisa, CAM-07 sala de observação.
 const CAM06 := [RESEARCH + Vector3(1.1, 2.7, 7.4), RESEARCH + Vector3(-0.2, 1.0, -12)]
-const CAM07 := [RESEARCH + Vector3(7.6, 2.7, 4.6), RESEARCH + Vector3(3.6, 0.9, -1.6)]
+const CAM07 := [RESEARCH + Vector3(7.4, 2.7, 4.4), RESEARCH + Vector3(3.6, 0.9, -1.6)]
 
 var world: Node3D
 var kit: Kit
@@ -347,7 +347,7 @@ func corridor_details() -> void:
 			var frame := Art.box(root_research, Vector3(side * 1.38, 1.65, z), Vector3(0.03, 0.42, 0.34), Color(0.16, 0.13, 0.09))
 			frame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			Art.box(root_research, Vector3(side * 1.36, 1.65, z), Vector3(0.012, 0.32, 0.25), Color(0.45, 0.47, 0.42))
-	var breakers := kit.item("research_breakers", "Abrir quadro de manutenção do andar", Vector3(1.32, 1.45, -12.2), Vector3(0.25, 0.9, 0.7), "")
+	var breakers := kit.item("research_breakers", "Abrir quadro de manutenção do andar", Vector3(1.24, 1.45, -12.2), Vector3(0.25, 0.9, 0.7), "")
 	Art.external(breakers, "power_box_01", Vector3(0, -0.45, 0), Vector3(0.22, 0.9, 0.7), -PI / 2)
 	kit.plaque("QUADRO 3º — TERMINAIS / ILUMINAÇÃO", Vector3(1.38, 2.1, -12.2), PI / 2, 0.0009)
 	breaker_hint = OmniLight3D.new()
@@ -495,6 +495,10 @@ func build_fake_reception() -> void:
 	clock.set_time("23:57")
 	fake.plaque("PORTARIA · TÉRREO\nIDENTIFICAÇÃO E ENTREGA DE CHAVES", Vector3(-4.8, 2.6, 4.18), 0, 0.0013)
 	world.dressing.plant(root_fake, Vector3(4.8, 0, 10.8), 1.0, 12)
+	# Mesmos móveis da recepção real: banco de espera e vaso junto à parede.
+	Art.external(root_fake, "painted_wooden_bench", Vector3(6.6, 0, 4.42), Vector3(1.165, 0.889, 0.497))
+	fake.box(Vector3(6.6, 0.44, 4.42), Vector3(1.165, 0.889, 0.497), "metal").hide()
+	Art.external(root_fake, "potted_plant_01", Vector3(4.8, 0, 5.0), Vector3(0.6, 0.9, 0.6))
 	fake.light(Vector3(0, 2.75, 8), Color(0.92, 0.79, 0.6), 0.85, 8.0, true)
 	fake.light(Vector3(-4.5, 2.75, 8), Color(0.92, 0.79, 0.6), 0.5, 5.0)
 	var ids := ["envelope_017", "envelope_018", "envelope_019", "envelope_020"]

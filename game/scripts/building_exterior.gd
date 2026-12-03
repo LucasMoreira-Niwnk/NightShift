@@ -144,7 +144,8 @@ func grounds() -> void:
 		box(Vector3(x, 0.075, 17.5), Vector3(2.5, 0.15, 0.18), Color(0.24, 0.26, 0.23))
 	car(Vector3(-19, 0, 20), Color(0.19, 0.24, 0.22))
 	car(Vector3(18, 0, 20), Color(0.12, 0.14, 0.18))
-	for x in [-28.0, 28.0]:
+	# Copa de até 2,5 m de raio: afastadas da grade (x = ±30) para não a atravessar.
+	for x in [-26.6, 26.6]:
 		for z in [-30.0, -12.0, 7.0, 25.0]: tree(Vector3(x, 0, z))
 	# Perimeter is physical, including behind the new stair towers.
 	for x in [-30.0, 30.0]: fence(Vector3(x, 1.1, 0), 78, PI / 2)
@@ -307,8 +308,8 @@ func details() -> void:
 		Art.model(self,"bench",Vector3(x,0,18.55),Vector3(2.05,1.3,0.85))
 		world.box(self, Vector3(x, 0.48, 18.55), Vector3(2.1, 0.96, 0.85), "metal").hide()
 	# Water is blended into the ground material, without raised opaque discs.
-	Art.model(self, "trashcan", Vector3(8.8, 0, 16), Vector3(0.65, 1.0, 0.65))
-	box(Vector3(8.8, 0.45, 16), Vector3(0.55, 0.9, 0.55), Color(0.1, 0.15, 0.12)).hide()
+	Art.model(self, "trashcan", Vector3(7.9, 0, 17.4), Vector3(0.65, 1.0, 0.65))
+	box(Vector3(7.9, 0.45, 17.4), Vector3(0.55, 0.9, 0.55), Color(0.1, 0.15, 0.12)).hide()
 	box(Vector3(8.22, 1.1, 5), Vector3(0.25, 1.1, 0.7), Color(0.2, 0.27, 0.23))
 	for z in [4.78, 5.22]: world.staircases.pipe(Vector3(8.25, 0, z), Vector3(8.25, 2.7, z), 0.025, Color(0.25, 0.3, 0.26))
 	var plaque: Label3D = world.add_sign("EDIFÍCIO VESPER\nPÁTIO EXCLUSIVO DE FUNCIONÁRIOS\nVISITANTES: APRESENTAR-SE À PORTARIA", Vector3(9, 1.7, 23))

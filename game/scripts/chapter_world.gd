@@ -205,12 +205,11 @@ func _ready() -> void:
 	desk_glow(Vector3(-7.25, 1.58, -1.21), Color(1, 0.8, 0.53))
 	dressing.plant(self, Vector3(4.8, 0, 10.8), 1.0, 12)
 	box(self, Vector3(4.8, 0.3, 10.8), Vector3(0.5, 0.6, 0.5), "metal").hide()
-	Art.model(self, "trashcan", Vector3(-7.35, 0, 2.9), Vector3(0.38, 0.65, 0.38))
+	# Lixeira e caixas Kenney da segurança e da técnica foram substituídas pelas
+	# versões fotográficas de ambientacao.tscn, no mesmo lugar: as duas juntas
+	# ficavam uma dentro da outra.
 	Art.model(self, "coatRackStanding", Vector3(4.8, 0, 5), Vector3(0.6, 1.8, 0.6))
 	box(self, Vector3(4.8, 0.8, 5), Vector3(0.35, 1.6, 0.35), "metal").hide()
-	for index in range(3):
-		Art.model(self, "cardboardBoxClosed", Vector3(-6.8 + index * 0.7, 0, -13.55), Vector3(0.55, 0.6, 0.55))
-		box(self, Vector3(-6.8 + index * 0.7, 0.3, -13.55), Vector3(0.55, 0.6, 0.55), "metal").hide()
 	# Imported dressing stays against walls and outside the walking routes.
 	Art.external(self,"korean_fire_extinguisher_01",Vector3(1.65,0.15,5.0),Vector3(0.25,0.65,0.24))
 	Art.external(self,"plastic_broom",Vector3(-7.55,0,-12.6),Vector3(0.35,1.4,0.18))
@@ -218,7 +217,6 @@ func _ready() -> void:
 	Art.external(self,"stationery_supplies",Vector3(-3.9,1.08,7.5),Vector3(0.3,0.16,0.22))
 	Art.external(self,"office_notepads",Vector3(6.1,1.08,-7.9),Vector3(0.3,0.06,0.25))
 	Art.external(self,"clipboard",Vector3(-3.95,1.08,-1.3),Vector3(0.2,0.035,0.29))
-	Art.model(self,"cardboardBoxOpen",Vector3(-3.3,0,3.5),Vector3(0.6,0.5,0.55))
 	add_floor_plan(Vector3(-4.8, 1.55, 4.14), 0, "reception")
 	add_floor_plan(Vector3(-4.4, 1.55, -1.86), 0, "security")
 	add_clock(Vector3(-2.9, 2.28, 4.14))

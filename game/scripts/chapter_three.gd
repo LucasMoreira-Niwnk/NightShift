@@ -210,9 +210,9 @@ func pose_recording(player: Node) -> void:
 			else:
 				player.camera.position = Vector3(-7.5, 2.7, 3.5)
 				player.camera.look_at(Vector3(-5, 1, 0))
-			henrique.position = Vector3(-6.1, -0.32, 1.5)
+			henrique.position = Vector3(-5.15, -0.32, 0.2)
 			henrique.scale = Vector3(1, 0.86, 1)
-			henrique.rotation.y = PI
+			henrique.rotation.y = -2.37
 			second.position = Research.RESEARCH + Vector3(2.6, 0, 1.0)
 			second.rotation.y = -PI / 2
 		"infinite":

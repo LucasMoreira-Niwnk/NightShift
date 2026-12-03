@@ -33,6 +33,25 @@ func run() -> void:
 	expansion.game = game
 	expansion.test = self
 	await get_tree().create_timer(0.8).timeout
+	# Auditoria de posicionamento dos assets (godot ... -- --smoke-test --prop-audit).
+	if OS.get_cmdline_user_args().has("--prop-audit"):
+		await get_tree().create_timer(1.5).timeout
+		var audit = preload("res://scripts/prop_audit.gd").new()
+		audit.run(game)
+		get_tree().quit(0)
+		return
+	if OS.get_cmdline_user_args().has("--room-capture"):
+		var room_cases = preload("res://scripts/ui_capture.gd").new()
+		await room_cases.rooms(game, self)
+		get_tree().quit(0)
+		return
+	# Capturas da interface para revisão visual (godot ... -- --smoke-test --ui-capture).
+	if OS.get_cmdline_user_args().has("--ui-capture"):
+		# Referência guardada: um RefCounted temporário morre no primeiro await.
+		var ui_cases = preload("res://scripts/ui_capture.gd").new()
+		await ui_cases.run(game, self)
+		get_tree().quit(0 if failures == 0 else 1)
+		return
 	# Atalho de desenvolvimento: só os capítulos 3–5 (godot ... -- --smoke-test --late-only).
 	if OS.get_cmdline_user_args().has("--late-only"):
 		chapter.stage = 18

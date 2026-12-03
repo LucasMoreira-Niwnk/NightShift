@@ -14,7 +14,7 @@ const CONTROL_POINT := BASE + Vector3(4.5, 0.05, 1.0)
 const SIM_ARRIVAL := SIM + Vector3(-0.6, 0.05, 1.7)
 const WHITE_ARRIVAL := WHITE + Vector3(0, 0.05, 2.0)
 const CAM08 := [BASE + Vector3(1.1, 2.7, 7.4), BASE + Vector3(-0.2, 1.0, -18)]
-const CAM00 := [SIM + Vector3(2.7, 2.6, 2.7), SIM + Vector3(-0.2, 0.9, -0.3)]
+const CAM00 := [SIM + Vector3(2.45, 2.6, 2.45), SIM + Vector3(-0.2, 0.9, -0.3)]
 # Porta do subsolo no térreo: face oeste da parede do almoxarifado, dentro da
 # escada de serviço. Trancada desde o capítulo 1.
 const DOOR_POINT := Vector3(-8.22, 0, -4)
@@ -390,15 +390,16 @@ func build_simulation() -> void:
 	world.emergency_root.add_child(sim_light)
 	sim_light.global_position = SIM + Vector3(0, 2.7, 0)
 	Art.box(root_sim, Vector3(0, 2.95, 0), Vector3(0.6, 0.06, 0.25), Color(0.85, 0.85, 0.8))
-	sim.table(Vector3(-2.2, 0, 2.2), Vector2(1.0, 0.8))
-	Art.external(root_sim, "desk_lamp_arm_01", Vector3(-2.2, 1.08, 2.2), Vector3(0.4, 0.65, 0.35))
+	# Mesa no canto noroeste: longe da porta de saída e dentro do quadro da CAM-00.
+	sim.table(Vector3(-2.2, 0, -2.2), Vector2(1.0, 0.8))
+	Art.external(root_sim, "desk_lamp_arm_01", Vector3(-2.2, 1.08, -2.2), Vector3(0.4, 0.65, 0.35))
 	sim_lamp = OmniLight3D.new()
 	sim_lamp.light_color = Color(1, 0.8, 0.53)
 	sim_lamp.light_energy = 0.7
 	sim_lamp.omni_range = 2.4
 	world.emergency_root.add_child(sim_lamp)
-	sim_lamp.global_position = SIM + Vector3(-2.1, 1.65, 2.0)
-	sim_lamp_glow = sim.screen(root_sim, Vector3(-2.1, 1.6, 2.05), Vector2(0.08, 0.08), Color(1, 0.85, 0.6), 0)
+	sim_lamp.global_position = SIM + Vector3(-2.1, 1.65, -2.0)
+	sim_lamp_glow = sim.screen(root_sim, Vector3(-2.1, 1.6, -1.95), Vector2(0.08, 0.08), Color(1, 0.85, 0.6), 0)
 	# Uma porta fora do quadro: só o rangido aparece na transmissão.
 	Art.box(root_sim, Vector3(2.98, 1.25, -1.6), Vector3(0.05, 2.5, 1.4), Color(0.25, 0.27, 0.24))
 	sim_figure = world.humanoid(Color(0.08, 0.09, 0.09), root_sim)

@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8xunw7uprj6n"
-path="res://.godot/imported/criatura_0.png-1f245e165f24619cc3cf011b1eaf28c3.ctex"
+uid="uid://ckrj6tqhk5fa5"
+path="res://.godot/imported/criatura_NormalGL_6015c887-1147-4737-9aef-f2b77686fbc6.png-b509faa6148bf382a927b151f839395e.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,8 +11,8 @@ generator_parameters={}
 
 [deps]
 
-source_file="res://assets/models/criatura_0.png"
-dest_files=["res://.godot/imported/criatura_0.png-1f245e165f24619cc3cf011b1eaf28c3.ctex"]
+source_file="res://assets/models/criatura_NormalGL_6015c887-1147-4737-9aef-f2b77686fbc6.png"
+dest_files=["res://.godot/imported/criatura_NormalGL_6015c887-1147-4737-9aef-f2b77686fbc6.png-b509faa6148bf382a927b151f839395e.ctex"]
 
 [params]
 

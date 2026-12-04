@@ -45,6 +45,7 @@ var camera_mounts: Array = []
 var drifting_fog: Node3D
 var light_culling: Node
 var baked_light: Node
+var filters: Node
 # Mascara do jogador guardada enquanto o terminal cobre a tela. Sem isto o
 # calculo abaixo partia da propria mascara ja zerada e nunca mais voltava: ao
 # sair das cameras a tela ficava preta.
@@ -291,6 +292,11 @@ func _ready() -> void:
 	environment.environment.glow_intensity = 0.55
 	environment.environment.glow_bloom = 0.05
 	add_child(environment)
+	# Filtros de imagem escolhidos em Configuracoes > Qualidade de luz.
+	filters = preload("res://scripts/screen_filters.gd").new()
+	filters.game = game
+	filters.environment = environment.environment
+	add_child(filters)
 	# Bolhas de nevoa vagando num raio de 10 m do jogador: clima sem custo de
 	# geometria. Depende do volumetric_fog_enabled ligado acima.
 	drifting_fog = preload("res://scripts/drifting_fog.gd").new()

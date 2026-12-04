@@ -9,7 +9,7 @@ Capítulo jogável de terror psicológico 3D em primeira pessoa para Windows, fe
 - Clique em `Jogar.cmd` para atualizar a branch atual, preparar o cache e abrir o menu principal do jogo. Se houver divergência entre commits locais e remotos ou falha de conexão, o inicializador avisa e usa a versão local; a integração deve ser resolvida antes da publicação.
 - WASD move, mouse olha, E interage com portas e computador. F liga/desliga a lanterna. Esc pausa e libera o mouse.
 - Esc > Configurações > **Controles e vídeo** ajusta sensibilidade do mouse, eixo vertical invertido, tela cheia e pausa automática ao trocar de janela (Alt+Tab). As preferências ficam em `user://settings.cfg`; o volume continua em `user://audio.cfg`.
-- F1 (demo da HUD), F3/F5 (vulto na frente da câmera) e F4 (portas destrancadas e voo livre) são ferramentas de desenvolvimento: funcionam pelo editor e pelo launcher (build de debug) e ficam desativadas em exports de release. F2 alterna o grão de filme.
+- F1 (demo da HUD), F3/F5 (vulto na frente da câmera) e F4 (portas destrancadas e voo livre) são ferramentas de desenvolvimento: funcionam pelo editor e pelo launcher (build de debug) e ficam desativadas em exports de release.
 
 ### Editar o cenário visualmente
 

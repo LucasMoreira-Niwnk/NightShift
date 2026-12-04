@@ -12,7 +12,7 @@ const ROW_WIDTH := 14.0 # largura da fileira antes de quebrar linha, em metros
 const LABEL_HEIGHT := 0.22
 
 # Pastas cujos modelos nao sao props de cenario: maos em primeira pessoa e o
-# corpo do Memesis tem escala/rig proprios e sujariam a comparacao.
+# corpo do Memesis tem escala propria e sujariam a comparacao.
 const SKIP := ["wrad_arms", "criatura.glb"]
 
 var _fichas: Array[Dictionary] = []

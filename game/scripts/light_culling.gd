@@ -219,7 +219,7 @@ func sample_points(index: int) -> Array:
 	# entrar, porque a lampada e os cantos do volume ficam atras da parede.
 	for id in game.world.doors:
 		var porta = game.world.doors[id]
-		if not is_instance_valid(porta) or not porta.is_open: continue
+		if not is_instance_valid(porta) or not (porta.is_open or porta.moving): continue
 		var vao: Vector3 = porta.global_position + Vector3.UP * 1.2
 		if volumes[index].grow(0.6).has_point(vao): pontos.append(vao)
 	# Grade no piso do volume: a poca de luz no chao e o que se enxerga pelo vao
@@ -384,7 +384,7 @@ func update_doorways() -> void:
 	var assinatura := ""
 	for id in game.world.doors:
 		var porta = game.world.doors[id]
-		if is_instance_valid(porta) and porta.is_open: assinatura += str(id) + ","
+		if is_instance_valid(porta) and (porta.is_open or porta.moving): assinatura += str(id) + ","
 	if assinatura == assinatura_portas: return
 	assinatura_portas = assinatura
 	for mesh in liberados:
@@ -392,7 +392,7 @@ func update_doorways() -> void:
 	liberados.clear()
 	for id in game.world.doors:
 		var porta = game.world.doors[id]
-		if not is_instance_valid(porta) or not porta.is_open: continue
+		if not is_instance_valid(porta) or not (porta.is_open or porta.moving): continue
 		for mesh in com_alcance:
 			if not is_instance_valid(mesh) or mesh.visibility_range_end <= 0.0: continue
 			if mesh.global_position.distance_to(porta.global_position) > VAO_RAIO: continue

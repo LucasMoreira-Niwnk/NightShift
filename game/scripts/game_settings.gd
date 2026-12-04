@@ -22,6 +22,7 @@ const DEFAULTS := {
 	"shadow_resolution": 1024,
 	"shadow_filter_quality": 2,
 	"render_scale_3d": 0.9,
+	"filtro": "nenhum",
 }
 
 static func load_all() -> Dictionary:
@@ -65,6 +66,8 @@ static func apply(game: Node, values: Dictionary) -> void:
 				game.world.get_viewport().use_occlusion_culling = new_occ
 	if game.world != null and game.world.baked_light != null:
 		game.world.baked_light.aplicar(bool(values.baked_light))
+	if game.world != null and game.world.filters != null:
+		game.world.filters.aplicar(String(values.get("filtro", "nenhum")))
 	if game.computer != null:
 		game.computer.feed_hz = float(values.cctv_hz)
 		game.computer.cctv_escala = float(values.get("cctv_resolucao", 0.2))

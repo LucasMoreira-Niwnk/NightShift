@@ -30,7 +30,6 @@ sombra em tempo real à toa.
 | dono — motivo | malhas |
 |---|---|
 | interactable.gd — objeto interativo da história | 4 |
-| memesis_malha.gd — Mêmesis de malha (anda) | 1 |
 | memesis_olhos.gd — vulto de névoa | 2 |
 | memesis_olhos.gd — vulto volumétrico | 2 |
 | objeto: access_log — objeto interativo da história | 6 |

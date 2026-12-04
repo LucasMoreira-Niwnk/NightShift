@@ -121,12 +121,16 @@ func set_open(value: bool) -> void:
 	# The closed doorway is the interaction target even while the door is open.
 	# Disable physical obstruction, retaining ray detection on collision layer 2.
 	set_collision_layer_value(1, not is_open)
-	update_leaf_occluder()
+	# Abrindo, o occluder sai na hora. Fechando, so depois da folha chegar: antes
+	# ele tapava a sala com a porta ainda entreaberta e os objetos sumiam no vao.
+	if value: update_leaf_occluder()
 	set_collision_layer_value(2, true)
 	animation = create_tween()
 	animation.tween_property(pivot, "rotation:y", -PI / 2.0 if is_open else 0.0, 0.35)
 	await animation.finished
-	if not value: operated.emit(false)
+	if not value:
+		update_leaf_occluder()
+		operated.emit(false)
 	moving = false
 
 func aged_box(parent: Node3D, point: Vector3, size: Vector3, color: Color) -> MeshInstance3D:

@@ -543,8 +543,11 @@ func set_static_shadows(value: bool) -> void:
 	var mode := GeometryInstance3D.SHADOW_CASTING_SETTING_ON if value else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for mesh in static_meshes:
 		if is_instance_valid(mesh):
+			# Guarda a sombra de origem antes de desligar: religando, 386 pecas
+			# feitas para nao projetar sombra passavam a projetar ate fechar o jogo.
+			if not mesh.has_meta("sombra_original"): mesh.set_meta("sombra_original", mesh.cast_shadow)
 			if mesh.has_meta("light_shaper") or "reflector" in mesh.name.to_lower():
 				mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 			else:
-				mesh.cast_shadow = mode
+				mesh.cast_shadow = mesh.get_meta("sombra_original") if value else mode
 	if value: static_meshes.clear()

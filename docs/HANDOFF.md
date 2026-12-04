@@ -4,6 +4,18 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-04 — Claude — quais configurações pedem reinício (nenhuma) e sombra do cenário ao religar
+
+**Estado:** commitado no 4.0 e no 4.7.
+
+**Verificação:** um script temporário trocou cada configuração no meio do jogo pelo caminho real (`main.update_setting`), conferiu o efeito, voltou ao valor anterior e conferiu de novo. Resultado no 4.0 e no 4.7: **nenhuma pede reinício.** Com efeito medido: sensibilidade, inverter Y, oclusão de lâmpadas, sombra do cenário, oclusão por parede, alcance da sombra, folga do cone, alcance dos objetos, Hz e resolução do CCTV, luz assada (0 → 3 LightmapGI → 0), escala 3D, resolução da sombra (4.0), sombra das lâmpadas e qualidade dos objetos (4.7). Sem leitura de volta no Godot, conferidas só no código: filtro de sombra (`RenderingServer.*_soft_shadow_filter_set_quality`), sombra da lua (`directional_shadow_atlas_set_size`) e o filtro de imagem (o perfil já estava em "anime"). Tela cheia também é aplicada na hora (`window_set_mode`); não foi trocada no teste para não mexer na janela.
+
+**Bug achado:** "Sombra do cenário" desligada e religada deixava 386 peças, feitas para não projetar sombra, projetando até fechar o jogo (615 → 229 malhas sem sombra). `light_culling.gd > set_static_shadows` agora guarda `sombra_original` em meta antes de desligar e a devolve ao religar. Medido no 4.0 com e sem a correção: 615 → 615 contra 615 → 229.
+
+**Observação:** o teste grava `settings.cfg` pelo caminho real; o arquivo do Lucas (`.local/AppData/.../settings.cfg`) foi salvo antes e restaurado depois.
+
+---
+
 ## 2026-12-04 — Claude — menus e HUD do 4.0 trazidos para o 4.7
 
 **Estado:** não commitado no `feat/godot-4.7`. Aplicado com `git cherry-pick -n cc2ad62` ("HUD de jogo, documentos legíveis e menu principal", do 4.0).
@@ -20,7 +32,7 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ## 2026-12-04 — Claude — fechar a porta não some mais com a sala antes da hora
 
-**Estado:** aplicado no 4.0 e no 4.7, sem commit.
+**Estado:** commitado no 4.0 e no 4.7.
 
 **Sintoma (Lucas):** ao fechar uma porta, os objetos da sala sumiam antes de a folha chegar.
 

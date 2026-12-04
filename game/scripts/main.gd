@@ -118,12 +118,13 @@ func apply_authored_scenery() -> void:
 
 
 func setup_hud_integrations() -> void:
-	# 1. Overlay global: grao de filme. O que Daniel ve nao e um monitor, entao
-	# nao ha curva nem varredura aqui — o tubo CRT fica nas telas de computador.
+	# 1. Camada de overlay da imagem, hoje vazia: o grao de filme saiu a pedido
+	# do Lucas, junto com o F2 que o ligava. Ela fica porque endings.gd e
+	# late_chapters.gd ainda a escondem e mostram no final C (e o teste confere).
+	# ponytail: camada sem conteudo; remover junto com essas referencias.
 	crt_overlay_layer = CanvasLayer.new()
 	crt_overlay_layer.layer = 8
 	add_child(crt_overlay_layer)
-	crt_overlay_layer.add_child(overlay_rect("res://shaders/film_grain.gdshader"))
 
 	# 2. HUD minimalista de exploração (relógio, prompt e bateria da lanterna)
 	var minimal_scene = load("res://scenes/huds/hud_minimal.tscn")
@@ -242,10 +243,6 @@ func _input(event: InputEvent) -> void:
 		elif debug_tools and event.physical_keycode == KEY_F4:
 			toggle_debug_free_roam()
 			get_viewport().set_input_as_handled()
-		elif event.physical_keycode == KEY_F2:
-			if crt_overlay_layer:
-				crt_overlay_layer.visible = !crt_overlay_layer.visible
-			get_viewport().set_input_as_handled()
 
 ## Lista do F5: nome, dica e o que fazer ao escolher.
 var lista_memesis: CanvasLayer = null
@@ -317,14 +314,14 @@ func _memesis_disponiveis() -> Array:
 	if world.figure_mesh != null and world.figure_mesh.corpo != null:
 		itens.append({
 			"nome": "3 · Criatura de malha — parada",
-			"dica": "criatura.glb com esqueleto, plantada na sua frente.",
+			"dica": "criatura.glb plantada na sua frente. Nao tem esqueleto: fica parada.",
 			"acao": func():
 				world.figure_mesh.chamar_para_frente(player.camera)
 				_escolhido("criatura de malha na sua frente"),
 		})
 		itens.append({
 			"nome": "4 · Criatura de malha — rondando as salas",
-			"dica": "Anda pelo corredor e entra na segurança, arquivo e sala técnica.",
+			"dica": "Desliza pelo corredor e entra na seguranca, arquivo e sala tecnica.",
 			"acao": func():
 				world.figure_mesh.rondar()
 				_escolhido("criatura rondando: comece pela boca do corredor"),
@@ -338,9 +335,9 @@ func _memesis_disponiveis() -> Array:
 		})
 	else:
 		itens.append({
-			"nome": "— criatura de malha indisponível",
-			"dica": "Falta assets/models/criatura.glb (exporte em tools/webgpu-fog).",
-			"acao": func(): _escolhido("criatura.glb não está no projeto"),
+			"nome": "— criatura de malha indisponivel",
+			"dica": "Falta assets/models/criatura.glb.",
+			"acao": func(): _escolhido("criatura.glb nao esta no projeto"),
 		})
 	return itens
 

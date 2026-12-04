@@ -38,7 +38,7 @@ func reason(mesh: MeshInstance3D) -> String:
 		if derives(node.get_script(), Item): return "objeto interativo da história"
 		if node == game.world.get("figure"): return "vulto de névoa"
 		if node == game.world.get("figure_volume"): return "vulto volumétrico"
-		if node == game.world.get("figure_mesh"): return "Mêmesis de malha (anda)"
+		if node == game.world.get("figure_mesh"): return "Mêmesis de malha"
 		if node == game.world.get("drifting_fog"): return "bolha de névoa"
 		node = node.get_parent()
 	return ""

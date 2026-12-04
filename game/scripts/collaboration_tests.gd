@@ -41,8 +41,10 @@ func run(game: Node, test: Node) -> void:
 	test.check(door.is_open and not door.moving and not door.get_collision_layer_value(1),"Door remains open while player stands in doorway")
 	game.player.global_position = door.to_global(Vector3(0,0,1.2))
 	door.interact()
+	test.check(door.moving and (door.leaf_occluder == null or not door.leaf_occluder.is_inside_tree()),"Closing door keeps the room visible until the leaf arrives")
 	await game.get_tree().create_timer(0.45).timeout
 	test.check(not door.is_open and not door.moving and door.get_collision_layer_value(1),"Player can close door after leaving doorway")
+	test.check(door.leaf_occluder == null or door.leaf_occluder.is_inside_tree(),"Closed door occludes the room again")
 	# Restore state through the real loader, then return to the smoke-test path.
 	write_text(chapter.save_path,JSON.stringify(original))
 	test.check(chapter.load_game(),"Collaboration cases restore original world state")

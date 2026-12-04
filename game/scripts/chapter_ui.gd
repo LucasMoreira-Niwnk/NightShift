@@ -548,8 +548,18 @@ func show_light_settings() -> void:
 	var assada = game.world.baked_light
 	toggle_row("Usar luz e sombra assadas", bool(values.get("baked_light", false)), func(on: bool): game.update_setting("baked_light", on))
 	label_at(column, Vector2.ZERO, "%s  (%d lâmpadas, %d vidraças mapeadas)" % [assada.estado(), culling.lamps.size(), culling.panes.size()], 16)
+
+	label_at(column, Vector2.ZERO, "— FILTROS", 16).modulate = Style.ACCENT
+	var filtros := HBoxContainer.new()
+	column.add_child(filtros)
+	var escolhido := String(values.get("filtro", "nenhum"))
+	for chave in game.world.filters.NOMES:
+		var rotulo: String = game.world.filters.NOMES[chave]
+		button(("● " if chave == escolhido else "") + rotulo, func():
+			game.update_setting("filtro", chave)
+			show_light_settings(), filtros)
 	button("Restaurar padrões", func():
-		for chave in ["light_culling", "occlusion_culling", "static_shadows", "shadow_range", "prop_range", "light_cone_extra", "cctv_hz", "cctv_resolucao", "sombra_luzes", "sombra_lua", "qualidade_objetos", "shadow_filter_quality", "render_scale_3d"]:
+		for chave in ["light_culling", "occlusion_culling", "static_shadows", "shadow_range", "prop_range", "light_cone_extra", "cctv_hz", "cctv_resolucao", "sombra_luzes", "sombra_lua", "qualidade_objetos", "shadow_filter_quality", "render_scale_3d", "filtro"]:
 			game.update_setting(chave, Settings.DEFAULTS[chave])
 		show_light_settings())
 	button("Voltar", show_settings)

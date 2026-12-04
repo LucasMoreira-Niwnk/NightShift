@@ -4,6 +4,72 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-04 — Claude — fechar a porta não some mais com a sala antes da hora
+
+**Estado:** aplicado no 4.0 e no 4.7, sem commit.
+
+**Sintoma (Lucas):** ao fechar uma porta, os objetos da sala sumiam antes de a folha chegar.
+
+**Causa:** `door.gd > set_open(false)` religava o occluder da folha fechada no início da animação de 0,35 s. Com isso, a oclusão escondia a sala com a porta ainda entreaberta. `light_culling.gd > update_doorways` também devolvia na hora o alcance (`prop_range`) dos objetos perto do vão.
+
+**Correção:** ao fechar, o occluder só volta depois que a animação termina; ao abrir, continua saindo na hora. Em `light_culling.gd`, uma porta com `moving` conta como aberta nos três pontos que liam `is_open`: a liberação do vão, a assinatura das portas e o ponto de amostragem das lâmpadas pelo vão. `collaboration_tests.gd` ganhou duas checagens: sem occluder durante o fechamento e com occluder depois dele.
+
+**Não validado:** não foi conferido a olho no jogo.
+
+---
+
+## 2026-12-04 — Claude — grão de filme e tecla F2 removidos
+
+**Estado:** não commitado. Mesma mudança no 4.0 e no 4.7.
+
+A pedido do Lucas, o grão de filme saiu do jogo:
+- apagados `film_grain.gdshader` e, no 4.7, o `.uid`;
+- `main.gd` não adiciona mais o retângulo do grão e perdeu o ramo `KEY_F2`, que só ligava e desligava esse efeito;
+- o README parou de citar o F2.
+
+A camada `crt_overlay_layer` (camada 8) ficou vazia de propósito: `endings.gd` e `late_chapters.gd` ainda a escondem e mostram no final C, e `late_chapters_tests.gd` confere isso. Ela pode sair junto com essas três referências.
+
+O `main.gd` dos dois worktrees já tinha edição não commitada de outra sessão. Mexi só no bloco do overlay e no ramo do F2. `docs/BUILDING_LAYOUT.md` menciona o grão numa captura antiga e ficou como está.
+
+**Não testado:** o Lucas pediu para não rodar e vai testar ele mesmo.
+
+---
+
+## 2026-12-04 — Claude — Filtros de imagem (Qualidade de luz > Filtros)
+
+**Estado:** não commitado. Mesmos arquivos no 4.0 (`feat/primeiro-ato-completo`) e no 4.7 (`feat/godot-4.7`). A única diferença é a lista do "Restaurar padrões" em `chapter_ui.gd`, que no 4.7 já tinha chaves próprias (`sombra_luzes`, `sombra_lua`, `qualidade_objetos`). No 4.7 entram também `screen_filters.gd.uid` e `anime_compositing.gdshader.uid`.
+
+**O que é:** nova seção "— FILTROS" no fim de Configurações > Qualidade de luz, com botões "Nenhum (padrão)" e "Anime — composição". A escolha é a chave `filtro` em `user://settings.cfg` (padrão `"nenhum"`) e entra em "Restaurar padrões".
+
+**Como funciona:** `screen_filters.gd`, criado em `chapter_world.gd` logo depois do `WorldEnvironment` (`world.filters`) e aplicado por `game_settings.gd`. Na primeira troca ele guarda os valores originais do `Environment` que algum filtro mexe (`PROPRIEDADES`) e os restaura antes de aplicar outro filtro. "Nenhum" devolve exatamente o visual de terror de antes. Para adicionar um filtro: uma entrada em `NOMES` e um ramo em `aplicar()`.
+
+**Filtro Anime (versão para terror):** parte da composição (撮影) das três referências do Lucas (cenas de anime, exterior e tribunal), mas escurece em vez de clarear. Tudo é nativo, exceto o passe de tela:
+- `adjustment`: brilho 0.85, contraste 1.0, saturação 1.05. O preto levantado das referências saiu;
+- glow como difusão contida (limiar 0.8, intensidade 0.55, mistura em tela);
+- névoa de profundidade quase preta (cor 0.09/0.08/0.07, densidade 0.02): o que está longe afunda no escuro, o inverso da névoa clara das referências;
+- tonemap filmic;
+- profundidade de campo na câmera do jogador (`CameraAttributesPractical`), na escala do corredor principal (20 m). O desfoque começa a 4,5 m e fica cheio por volta de 24,5 m, o fundo do corredor visto da recepção. As câmeras do CCTV não recebem desfoque;
+- `anime_compositing.gdshader` na camada 7, abaixo do grão (8) e do HUD (10+). Faz a aberração cromática radial (`aberration` 0.0016, cerca de 2 px no canto em 1280 e nula no centro), um véu mínimo no topo e o pé da tela escurecido.
+
+O sombreamento chapado dos personagens (cel shading) é material, não filtro, e ficou de fora.
+
+**Calibragem, na ordem em que o Lucas pediu:**
+1. Névoa clara a 0.35 de energia e densidade 0.018 virava véu cinza no prédio escuro. Baixei para 0.1 e 0.01.
+2. Transição do desfoque de 4 m para 16 m: borrava as portas cedo demais.
+3. Transição de 16 m para 20 m, terminando no fim do corredor.
+4. "Muito claro pra terror": troquei por preto sem levantar e névoa escura. Medido com a cena congelada (o pisca das lâmpadas do corredor muda a luminância entre capturas e invalida a comparação solta), o filtro fica em 91% da luminância média do jogo sem filtro. Antes dessa mudança dava 100%.
+5. "Quase não vejo a aberração": a versão anterior não tinha aberração nenhuma. A única do jogo era a do tubo CRT. Foi criada com 0.008.
+6. "Suavize a aberração e comece o desfoque 50% mais longe": aberração de 0.008 para 0.005; início do desfoque de 3 m para 4,5 m, mantendo a transição de 20 m.
+7. "Aberração a ~2 px no canto, desfoque com menos força final": aberração 0.0016; `dof_blur_amount` de 0.08 para 0.05. **Não testado**: o Lucas pediu para não rodar e vai testar ele mesmo.
+
+**Validado:** em execução, `aplicar("anime")` liga ajuste, glow 0.72, névoa, DOF e degradê; `aplicar("nenhum")` volta glow para 1.10 e desliga o resto. Capturas da recepção com e sem filtro e da tela de configurações, conferidas por mim. `tools/godot.ps1 -Mode check` com código 0. `-Mode test` com código 0 e os 11 marcadores `_OK`. Na mesma saída aparece `ERROR: Parse JSON failed. Error at line 0: Expected key`. Não investiguei a origem. O filtro não lê JSON, e o working tree tem trabalho em andamento de outra sessão (modelo da criatura, `shadow_map.gd`).
+
+**Validado no 4.7 (Godot 4.7.2):** a mesma sonda dá os mesmos valores ao ligar e desligar. Capturas da recepção e da tela, conferidas por mim. A névoa no fundo do corredor sai um pouco mais densa que no 4.0, mas ainda lê como neblina. `-Mode check` com código 0, e ele gerou os dois `.uid`. `-Mode test` com código 0 e os 11 marcadores `_OK`. A saída também traz 55 linhas `Condition "p_image.is_null() || p_image->is_empty()"`, 5 `Condition "p_name.is_empty()"` e o mesmo `Parse JSON failed` do 4.0. Não investiguei. O filtro não cria imagem, não usa nome vazio e não lê JSON.
+
+**Não validado:** olhei só a recepção. Exterior, subsolo, terminal e o Mêmesis (o glow mais baixo pode acender mais a franja dele) não foram conferidos com o filtro ligado. Não medi o custo do DOF em fps.
+
+---
+
 ## 2026-12-01 — Claude — subsolo medido; terminal da segurança mais barato
 
 **Estado:** commitado no 4.0 e no 4.7.

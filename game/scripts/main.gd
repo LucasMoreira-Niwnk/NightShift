@@ -14,6 +14,7 @@ var exploration: Node
 
 var tablet_hud: Control = null
 var hud_minimal: Control = null
+var main_menu: CanvasLayer = null
 var crt_overlay_layer: CanvasLayer = null
 var hud_demo_instance: Control = null
 var hud_demo_layer: CanvasLayer = null
@@ -82,6 +83,15 @@ func _ready() -> void:
 	chapter.refresh()
 	ui.say("14 de novembro de 2008 — 23h57\nEdifício Vesper. Daniel Reis, seu primeiro turno começa agora.\n[Tab] Tablet  |  [I] Bolsa de serviço  |  [J] Diário")
 	call_deferred("apply_authored_scenery")
+	# Menu principal antes do turno. Testes, ferramentas e o atalho
+	# --capitulo=N (Jogar.cmd -Capitulo) entram direto no jogo.
+	main_menu = preload("res://scripts/main_menu.gd").new()
+	main_menu.game = self
+	add_child(main_menu)
+	var direto := false
+	for arg in OS.get_cmdline_user_args():
+		if arg in ["--smoke-test", "--export-scene", "--map-shadows"] or arg.begins_with("--capitulo="): direto = true
+	if not direto: main_menu.show_menu()
 	if OS.get_cmdline_user_args().has("--export-scene"):
 		var exportador := preload("res://scripts/scene_export.gd").new()
 		exportador.game = self
@@ -126,17 +136,8 @@ func setup_hud_integrations() -> void:
 	crt_overlay_layer.layer = 8
 	add_child(crt_overlay_layer)
 
-	# 2. HUD minimalista de exploração (relógio, prompt e bateria da lanterna)
-	var minimal_scene = load("res://scenes/huds/hud_minimal.tscn")
-	if minimal_scene:
-		var minimal_layer := CanvasLayer.new()
-		minimal_layer.layer = 15
-		add_child(minimal_layer)
-		hud_minimal = minimal_scene.instantiate()
-		minimal_layer.add_child(hud_minimal)
-		# ponytail: relogio e bateria ja vivem no card do chapter_ui; aqui so o prompt
-		hud_minimal.get_node("TopLeft").visible = false
-		hud_minimal.get_node("TopRight").visible = false
+	# 2. O aviso de interação (tecla E) agora vive na HUD do chapter_ui, junto
+	# do relógio e da legenda. hud_minimal.tscn segue só na demo do F1.
 
 	# 3. Tablet de Segurança de Daniel (Planta Baixa 2D & Checklist - Tecla Tab ou M)
 	var tablet_scene = load("res://scenes/huds/hud_tablet.tscn")
@@ -185,6 +186,7 @@ func pause_on_focus_loss() -> void:
 	if not bool(settings.get("pause_on_focus_loss", true)): return
 	if OS.get_cmdline_user_args().has("--smoke-test"): return
 	if ui.ending or ui.paused or ui.modal or computer.active: return
+	if main_menu != null and main_menu.active: return
 	if tablet_hud != null and tablet_hud.visible: return
 	if hud_demo_layer != null and hud_demo_layer.visible: return
 	ui.toggle_pause()
@@ -196,6 +198,8 @@ func set_player_control(enabled: bool) -> void:
 
 func _input(event: InputEvent) -> void:
 	if ui == null or ui.ending: return
+	# O menu principal trata as próprias teclas.
+	if main_menu != null and main_menu.visible: return
 	if event.is_action_pressed("ui_cancel"):
 		if hud_demo_layer != null and hud_demo_layer.visible:
 			toggle_hud_demo()
@@ -394,6 +398,8 @@ func toggle_tablet() -> void:
 		return
 	var is_open = not tablet_hud.visible
 	tablet_hud.visible = is_open
+	# A HUD do turno não aparece por trás do tablet.
+	ui.get_child(0).visible = not is_open
 	if is_open: tablet_hud._process(0.0)
 	set_player_control(not is_open)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if is_open else Input.MOUSE_MODE_CAPTURED

@@ -4,6 +4,20 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-04 — Claude — menus e HUD do 4.0 trazidos para o 4.7
+
+**Estado:** não commitado no `feat/godot-4.7`. Aplicado com `git cherry-pick -n cc2ad62` ("HUD de jogo, documentos legíveis e menu principal", do 4.0).
+
+**Entrou:** `main_menu.gd`, que é novo (menu sobre o estacionamento: novo turno, continuar, capítulos 1–5, configurações, sair). Também `ui_style.gd` (tema Bahnschrift/Courier New com acento âmbar), `chapter_ui.gd` (aviso de cena e objetivo, tecla E desenhada, legenda de cinema, documento datilografado, pausa lateral, tablet escondendo a HUD do turno e a correção da rolagem que zerava a altura dos documentos), `main.gd`, `Jogar.cmd` e `README.md`.
+
+**Conferido:** o cherry-pick mesclou sozinho `README.md`, `chapter_ui.gd` e `main.gd`, sem conflito. Comparei o resultado com o `HEAD` do 4.0. A única diferença é o que já era só do 4.7: os controles de sombra (`sombra_luzes`, `sombra_lua`, `qualidade_objetos`), essas chaves no "Restaurar padrões" e o `fps_counter.gd` no `main.gd`. `tools/godot.ps1 -Mode check` no 4.7.2 terminou com código 0 e gerou `main_menu.gd.uid`, que precisa entrar no commit.
+
+**Não trazido:** o `de1b3dd` do 4.0 (revisão de posição dos assets do mapa, `prop_audit.gd`), porque é cenário, não menu nem HUD.
+
+**Não testado:** `-Mode test` não rodou, e o menu não foi aberto em execução no 4.7. O Lucas vai testar.
+
+---
+
 ## 2026-12-04 — Claude — fechar a porta não some mais com a sala antes da hora
 
 **Estado:** aplicado no 4.0 e no 4.7, sem commit.

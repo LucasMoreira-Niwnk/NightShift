@@ -30,139 +30,193 @@ var ending := false
 var final_document := false
 var breaker_buttons: Array = []
 
+# HUD de jogo: aviso de objetivo/cena, legenda de cinema e leitura em papel.
+var scroll: ScrollContainer
+var caption_text: RichTextLabel
+var caption_source := ""
+var banner: PanelContainer
+var banner_kicker: Label
+var banner_body: Label
+var banner_age := 99.0
+var banner_hold := 0.0
+var last_objective := ""
+var last_scene := ""
+var mono: Font
+var mono_bold: Font
+var display: Font
+# O menu principal troca o "Continuar" das configurações por "voltar ao menu".
+var resume_override: Callable
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 10
+	mono = Style.mono_font()
+	var bold := FontVariation.new()
+	bold.base_font = mono
+	bold.variation_embolden = 0.9
+	mono_bold = bold
+	display = Style.display_font(3, 0.7)
 	var root := Control.new()
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.theme = Style.theme()
 	add_child(root)
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var vignette := ColorRect.new()
+	vignette.name = "Vignette"
+	vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var shade := ShaderMaterial.new()
+	shade.shader = Shader.new()
+	shade.shader.code = "shader_type canvas_item; void fragment(){ vec2 p = UV - 0.5; p.x *= 1.6; float v = smoothstep(0.42, 0.95, length(p)); COLOR = vec4(0.0, 0.0, 0.0, v * 0.55); }"
+	vignette.material = shade
+	root.add_child(vignette)
+	vignette.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# Dados da missão: continuam existindo (tablet, testes), mas a tela mostra
+	# só o aviso que aparece e some.
 	var mission := hud_card(root)
 	mission.name = "MissionData"
 	mission.hide()
-	mission.position = Vector2(24, 24)
-	mission.size = Vector2(540, 148)
 	var mission_column := VBoxContainer.new()
-	mission_column.add_theme_constant_override("separation", 8)
 	mission.add_child(mission_column)
-	var brand := label_at(mission_column, Vector2.ZERO, "VESPER  /  VIGILÂNCIA NOTURNA", 12)
-	brand.modulate = Style.ACCENT
 	chapter_label = label_at(mission_column, Vector2.ZERO, "", 15)
-	chapter_label.modulate = Style.MUTED
 	objective_label = label_at(mission_column, Vector2.ZERO, "", 18)
-	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	objective_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	subtitle = label_at(mission_column, Vector2.ZERO, "", 18)
 	var progress := HBoxContainer.new()
-	progress.add_theme_constant_override("separation", 6)
 	mission_column.add_child(progress)
 	for index in range(9):
 		var segment := ColorRect.new()
-		segment.custom_minimum_size = Vector2(0, 3)
-		segment.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		segment.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		segment.custom_minimum_size = Vector2(12, 3)
 		progress.add_child(segment)
 		progress_segments.append(segment)
+	banner = hud_card(root)
+	banner.name = "Banner"
+	banner.add_theme_stylebox_override("panel", Style.strip(Color(0, 0, 0, 0.62), Style.ACCENT, 4))
+	banner.position = Vector2(36, 34)
+	banner.custom_minimum_size = Vector2(440, 0)
+	var banner_column := VBoxContainer.new()
+	banner_column.add_theme_constant_override("separation", 4)
+	banner.add_child(banner_column)
+	banner_kicker = label_at(banner_column, Vector2.ZERO, "", 13)
+	banner_kicker.add_theme_font_override("font", Style.display_font(2, 0.5))
+	banner_kicker.modulate = Style.ACCENT
+	banner_body = label_at(banner_column, Vector2.ZERO, "", 19)
+	banner_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	banner_body.custom_minimum_size.x = 400
+	banner.modulate.a = 0.0
 	var status := hud_card(root)
 	status_card = status
-	status.add_theme_stylebox_override("panel", Style.card(Color(0.02,0.03,0.03,0.4),2))
+	var status_style := StyleBoxFlat.new()
+	status_style.bg_color = Color(0, 0, 0, 0.42)
+	status_style.border_color = Style.ACCENT
+	status_style.border_width_right = 3
+	status_style.content_margin_left = 20
+	status_style.content_margin_right = 18
+	status_style.content_margin_top = 10
+	status_style.content_margin_bottom = 10
+	status.add_theme_stylebox_override("panel", status_style)
 	status.anchor_left = 1
 	status.anchor_right = 1
-	status.offset_left = -244
-	status.offset_right = -24
-	status.offset_top = 24
-	status.offset_bottom = 126
+	status.offset_left = -270
+	status.offset_right = -30
+	status.offset_top = 30
+	status.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	var status_column := VBoxContainer.new()
+	status_column.add_theme_constant_override("separation", 0)
 	status.add_child(status_column)
-	zone_label = label_at(status_column, Vector2.ZERO, "RECEPÇÃO", 12)
+	zone_label = label_at(status_column, Vector2.ZERO, "RECEPÇÃO", 13)
+	zone_label.add_theme_font_override("font", Style.display_font(2, 0.3))
 	zone_label.modulate = Style.MUTED
-	time_label = label_at(status_column, Vector2.ZERO, "23:57", 28)
-	light_label = label_at(status_column, Vector2.ZERO, "LANTERNA / NÃO COLETADA", 11)
+	time_label = label_at(status_column, Vector2.ZERO, "23:57", 40)
+	time_label.add_theme_font_override("font", display)
+	light_label = label_at(status_column, Vector2.ZERO, "LANTERNA / NÃO COLETADA", 12)
+	light_label.add_theme_font_override("font", Style.display_font(2, 0.3))
 	light_label.modulate = Style.ACCENT
+	for item in [zone_label, time_label, light_label]: item.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	inventory_label = Label.new()
 	var inventory := hud_card(root)
 	inventory_card = inventory
 	inventory.hide()
-	inventory.anchor_top = 1
-	inventory.anchor_bottom = 1
-	inventory.offset_left = 24
-	inventory.offset_right = 270
-	inventory.offset_top = -96
-	inventory.offset_bottom = -40
 	inventory.add_child(inventory_label)
-	inventory_label.add_theme_font_size_override("font_size", 12)
-	inventory_label.modulate = Style.MUTED
-	var controls := label_at(root, Vector2.ZERO, "[Tab] Tablet     [I] Bolsa de serviço     [J] Diário", 11)
-	controls_hint = controls
-	controls.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	controls.offset_left = 24
-	controls.offset_top = -26
-	controls.modulate = Style.MUTED
+	controls_hint = keycap_row(root, [["TAB", "Tablet"], ["I", "Bolsa"], ["J", "Diário"], ["F", "Lanterna"], ["ESC", "Pausa"]])
+	controls_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	controls_hint.offset_left = 34
+	controls_hint.offset_top = -58
+	controls_hint.offset_bottom = -28
 	prompt_card = hud_card(root)
+	prompt_card.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	prompt_card.anchor_left = 0.5
 	prompt_card.anchor_right = 0.5
 	prompt_card.anchor_top = 0.5
 	prompt_card.anchor_bottom = 0.5
-	prompt_card.offset_left = -235
-	prompt_card.offset_right = 235
-	prompt_card.offset_top = 38
-	prompt_card.offset_bottom = 84
+	prompt_card.offset_left = -260
+	prompt_card.offset_right = 260
+	prompt_card.offset_top = 30
+	prompt_card.offset_bottom = 70
+	var prompt_center := CenterContainer.new()
+	prompt_card.add_child(prompt_center)
 	var prompt_row := HBoxContainer.new()
-	prompt_row.add_theme_constant_override("separation", 14)
-	prompt_card.add_child(prompt_row)
-	var key := label_at(prompt_row, Vector2.ZERO, "[E]", 20)
-	key.modulate = Style.ACCENT
-	hint = label_at(prompt_row, Vector2.ZERO, "", 18)
-	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	prompt_row.add_theme_constant_override("separation", 12)
+	prompt_center.add_child(prompt_row)
+	prompt_row.add_child(keycap("E"))
+	hint = label_at(prompt_row, Vector2.ZERO, "", 19)
 	reticle = preload("res://scripts/reticle.gd").new()
 	root.add_child(reticle)
 	reticle.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	caption_card = hud_card(root)
-	caption_card.anchor_left = 0.25
+	var caption_style := StyleBoxFlat.new()
+	caption_style.bg_color = Color(0, 0, 0, 0.58)
+	caption_style.set_corner_radius_all(3)
+	caption_style.content_margin_left = 26
+	caption_style.content_margin_right = 26
+	caption_style.content_margin_top = 12
+	caption_style.content_margin_bottom = 12
+	caption_card.add_theme_stylebox_override("panel", caption_style)
+	caption_card.anchor_left = 0.18
 	caption_card.anchor_right = 0.82
 	caption_card.anchor_top = 1
 	caption_card.anchor_bottom = 1
-	caption_card.offset_top = -128
-	caption_card.offset_bottom = -48
-	caption_card.offset_left = 0
-	caption_card.offset_right = 0
-	var caption_column := VBoxContainer.new()
-	caption_column.add_theme_constant_override("separation", 5)
-	caption_card.add_child(caption_column)
-	var caption_title := label_at(caption_column, Vector2.ZERO, "REGISTRO DO TURNO", 11)
-	caption_title.modulate = Style.ACCENT
-	subtitle = label_at(caption_column, Vector2.ZERO, "", 18)
-	subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	caption_card.offset_top = -170
+	caption_card.offset_bottom = -64
+	caption_card.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	caption_text = RichTextLabel.new()
+	caption_text.bbcode_enabled = true
+	# Altura fixa: RichTextLabel com fit_content dentro de contêiner entra em
+	# laço de redimensionamento no Godot 4.0 e congela o jogo.
+	caption_text.fit_content = false
+	caption_text.scroll_active = false
+	caption_text.custom_minimum_size = Vector2(0, 82)
+	caption_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	caption_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caption_text.add_theme_font_size_override("normal_font_size", 21)
+	caption_text.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	caption_text.add_theme_constant_override("shadow_offset_x", 2)
+	caption_text.add_theme_constant_override("shadow_offset_y", 2)
+	caption_card.add_child(caption_text)
 	modal_shade = ColorRect.new()
-	modal_shade.color = Color(0.005, 0.012, 0.012, 0.78)
+	modal_shade.color = Color(0.01, 0.012, 0.014, 0.84)
 	root.add_child(modal_shade)
 	modal_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	modal_shade.hide()
 	panel = PanelContainer.new()
 	root.add_child(panel)
-	panel.anchor_left = 0.15
-	panel.anchor_right = 0.85
-	panel.anchor_top = 0.12
-	panel.anchor_bottom = 0.88
 	var margin := MarginContainer.new()
 	for edge in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + edge, 24)
+		margin.add_theme_constant_override("margin_" + edge, 26)
 	panel.add_child(margin)
-	# PanelContainer cresce ate caber o conteudo, entao uma tela cheia de
-	# controles passava da borda e sumia fora do monitor. Com a rolagem no
-	# meio, o painel para no tamanho das ancoras em qualquer resolucao.
-	var scroll := ScrollContainer.new()
+	# PanelContainer cresce até caber o conteúdo; a rolagem externa segura o
+	# painel no tamanho das âncoras. A coluna recebe a altura visível em
+	# _process: sem isso, listas e textos com rolagem própria colapsavam para
+	# altura zero (era o "documento sem texto").
+	scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	margin.add_child(scroll)
 	column = VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_theme_constant_override("separation", 12)
 	scroll.add_child(column)
+	clear_panel()
 	panel.hide()
-	if not OS.get_cmdline_user_args().has("--smoke-test"):
-		opening()
 
+# Abertura do turno. O menu principal chama ao começar uma partida nova.
 func opening() -> void:
 	var shade := ColorRect.new()
 	shade.color = Color.BLACK
@@ -170,15 +224,17 @@ func opening() -> void:
 	add_child(shade)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var caption := Label.new()
-	caption.text = "14 de novembro de 2008 — 23h57\nEdifício Vesper, Setor Administrativo."
+	caption.text = "14 DE NOVEMBRO DE 2008 — 23H57\nEDIFÍCIO VESPER · SETOR ADMINISTRATIVO"
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	caption.add_theme_font_size_override("font_size", 24)
+	caption.add_theme_font_override("font", Style.display_font(6, 0.4))
+	caption.add_theme_font_size_override("font_size", 26)
+	caption.add_theme_color_override("font_color", Style.TEXT)
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shade.add_child(caption)
 	caption.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var tween := create_tween()
-	tween.tween_interval(0.8)
+	tween.tween_interval(1.4)
 	tween.tween_property(shade, "modulate:a", 0.0, 2.5)
 	tween.tween_callback(shade.queue_free)
 
@@ -188,8 +244,37 @@ func hud_card(parent: Control) -> PanelContainer:
 	parent.add_child(card)
 	return card
 
+func keycap(key: String, dark: bool = false) -> PanelContainer:
+	var cap := PanelContainer.new()
+	cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cap.add_theme_stylebox_override("panel", Style.keycap(dark))
+	var label := Label.new()
+	label.text = key
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_override("font", Style.display_font(1, 0.6))
+	label.add_theme_font_size_override("font_size", 15)
+	label.add_theme_color_override("font_color", Style.TEXT if dark else Color(0.08, 0.08, 0.08))
+	cap.custom_minimum_size = Vector2(30, 28)
+	cap.add_child(label)
+	return cap
+
+func keycap_row(parent: Control, keys: Array) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 10)
+	parent.add_child(row)
+	for entry in keys:
+		row.add_child(keycap(entry[0]))
+		var text := label_at(row, Vector2.ZERO, entry[1] + "   ", 15)
+		text.modulate = Style.MUTED
+	return row
+
 func _process(delta: float) -> void:
 	message_age += delta
+	banner_age += delta
+	if panel.visible:
+		var room: float = maxf(scroll.size.y - 16.0, 0.0)
+		if absf(column.custom_minimum_size.y - room) > 1.0: column.custom_minimum_size.y = room
 	if game.player == null or game.chapter == null: return
 	var point: Vector3 = game.player.position
 	var zone := "CORREDOR PRINCIPAL"
@@ -211,31 +296,51 @@ func _process(delta: float) -> void:
 	if not sector_zone.is_empty(): zone = sector_zone
 	zone_label.text = zone
 	time_label.text = game.world.clocks[0].displayed_time
-	light_label.text = "LANTERNA / NÃO COLETADA"
+	light_label.text = "LANTERNA · NÃO COLETADA"
 	if game.player.has_flashlight and game.player.flashlight:
-		light_label.text = "LANTERNA / " + ("LIGADA" if game.player.flashlight.visible else "DESLIGADA")
-	inventory_label.text = "SEM EQUIPAMENTO"
-	if game.chapter.has_flag("badge"):
-		inventory_label.text = "CRACHÁ  ·  CHAVE"
-	if game.player.has_flashlight: inventory_label.text += "  ·  LANTERNA"
-	if game.chapter.has_flag("fuse20_owned"): inventory_label.text += "\nFUSÍVEL 20 A"
-	elif game.chapter.has_flag("fuse10_owned"): inventory_label.text += "\nFUSÍVEL 10 A"
-	elif game.chapter.has_flag("burnt_fuse_removed") and not game.chapter.has_flag("fuse_replaced"): inventory_label.text += "\nCARTUCHO QUEIMADO"
+		light_label.text = "LANTERNA · " + ("LIGADA" if game.player.flashlight.visible else "DESLIGADA")
 	inventory_card.hide()
-	controls_hint.visible = not modal and not paused and not ending and game.chapter.elapsed < 28
-	if not modal and not paused and not ending:
-		# o prompt agora vive no hud_minimal; o card antigo some para nao duplicar
+	var free_view: bool = not modal and not paused and not ending
+	controls_hint.visible = free_view and game.chapter.elapsed < 40
+	if subtitle.text != caption_source:
+		caption_source = subtitle.text
+		caption_text.text = caption_bbcode(caption_source)
+	if free_view:
 		reticle.hovering = not hint.text.is_empty()
-		prompt_card.visible = reticle.hovering and game.hud_minimal == null
+		prompt_card.visible = reticle.hovering and game.player.controls_enabled
 		caption_card.visible = not subtitle.text.is_empty() and message_age < 16
 		caption_card.modulate.a = clampf((16 - message_age) / 2.0, 0, 1)
+		var fade_in := clampf(banner_age / 0.35, 0, 1)
+		var fade_out := clampf((banner_hold + 0.8 - banner_age) / 0.8, 0, 1)
+		banner.modulate.a = minf(fade_in, fade_out)
+		banner.visible = banner.modulate.a > 0.01
+
+# Legenda de cinema: quem fala em âmbar, descrições entre colchetes
+# esmaecidas, mensagens do prédio (VESPER//) em âmbar inteiro.
+func caption_bbcode(text: String) -> String:
+	var result := []
+	for raw in text.split("\n"):
+		var line: String = raw
+		var safe := line.replace("[", "[lb]")
+		var colon := line.find(": ")
+		if line.begins_with("VESPER//") or line.begins_with("MÍMESIS//"):
+			result.append("[color=#%s]%s[/color]" % [Style.ACCENT.to_html(false), safe])
+		elif line.begins_with("[") or line.begins_with("("):
+			result.append("[color=#%s]%s[/color]" % [Color(0.72, 0.76, 0.74).to_html(false), safe])
+		elif colon > 0 and colon < 32 and line.substr(0, colon).find(".") < 0:
+			var who := line.substr(0, colon).replace("[", "[lb]")
+			var said := line.substr(colon + 2).replace("[", "[lb]")
+			result.append("[color=#%s]%s[/color]   %s" % [Style.ACCENT.to_html(false), who.to_upper(), said])
+		else:
+			result.append(safe)
+	return "[center]" + "\n".join(result) + "[/center]"
 
 func label_at(parent: Node, location: Vector2, text: String, font_size: int) -> Label:
 	var label := Label.new()
 	label.text = text
 	label.position = location
 	label.add_theme_font_size_override("font_size", font_size)
-	label.add_theme_color_override("font_shadow_color", Color.BLACK)
+	label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.85))
 	label.add_theme_constant_override("shadow_offset_x", 2)
 	label.add_theme_constant_override("shadow_offset_y", 2)
 	# Texto dentro do painel quebra linha: sem isto a frase longa empurra a
@@ -245,6 +350,16 @@ func label_at(parent: Node, location: Vector2, text: String, font_size: int) -> 
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(label)
 	return label
+
+func show_banner(kicker: String, body: String, seconds: float = 6.0) -> void:
+	banner_kicker.text = kicker
+	banner_body.text = body
+	banner_hold = seconds
+	banner_age = 0.0
+
+# Reapresenta o objetivo atual (ao começar pelo menu, ao fechar o tablet).
+func replay_objective() -> void:
+	show_banner(chapter_label.text, objective_label.text, 7.0)
 
 func update_objective(stage: int, text: String) -> void:
 	var late_data = preload("res://scripts/late_data.gd")
@@ -274,6 +389,13 @@ func update_objective(stage: int, text: String) -> void:
 	for index in range(progress_segments.size()):
 		progress_segments[index].visible = index < scenes
 		progress_segments[index].color = Style.ACCENT if index <= scene else Color(0.14, 0.2, 0.18)
+	if chapter_label.text != last_scene:
+		last_scene = chapter_label.text
+		last_objective = text
+		show_banner(chapter_label.text, text, 7.0)
+	elif text != last_objective:
+		last_objective = text
+		show_banner("OBJETIVO ATUALIZADO", text, 6.0)
 
 func say(text: String) -> void:
 	subtitle.text = text
@@ -282,34 +404,52 @@ func say(text: String) -> void:
 func clear_panel() -> void:
 	panel.anchor_left = 0.15
 	panel.anchor_right = 0.85
-	panel.anchor_top = 0.12
-	panel.anchor_bottom = 0.88
+	panel.anchor_top = 0.1
+	panel.anchor_bottom = 0.9
+	panel.offset_left = 0
+	panel.offset_right = 0
+	panel.offset_top = 0
+	panel.offset_bottom = 0
+	panel.remove_theme_stylebox_override("panel")
+	column.custom_minimum_size.y = 0
 	for child in column.get_children():
 		column.remove_child(child)
 		child.queue_free()
 
 func title(text: String) -> void:
-	label_at(column, Vector2.ZERO, text, 26)
+	var head := label_at(column, Vector2.ZERO, text, 30)
+	head.add_theme_font_override("font", display)
+	var rule := ColorRect.new()
+	rule.color = Style.ACCENT
+	rule.custom_minimum_size = Vector2(120, 2)
+	rule.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	column.add_child(rule)
 
 func button(text: String, callback: Callable, parent: Node = null) -> Button:
 	var control := Button.new()
 	control.text = text
-	control.custom_minimum_size.y = 36
+	control.custom_minimum_size.y = 40
+	control.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	control.pressed.connect(callback)
 	if parent == null: parent = column
 	parent.add_child(control)
 	return control
 
+# Item grande de menu, alinhado à esquerda (pausa e menu principal).
+func menu_button(text: String, callback: Callable, parent: Node = null) -> Button:
+	var control := button(text, callback, parent)
+	control.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	control.custom_minimum_size.y = 44
+	control.add_theme_font_size_override("font_size", 20)
+	return control
+
 func text_body(text: String) -> void:
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(scroll)
 	var label := Label.new()
 	label.text = text
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.add_theme_font_size_override("font_size", 20)
-	scroll.add_child(label)
+	column.add_child(label)
 
 func open_modal() -> void:
 	modal = true
@@ -322,16 +462,64 @@ func open_modal() -> void:
 	game.set_player_control(false)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
+func resume() -> void:
+	if resume_override.is_valid(): resume_override.call()
+	else: toggle_pause()
+
+func resume_button() -> Button:
+	return button("Voltar ao menu" if resume_override.is_valid() else "Continuar", resume)
+
+func paper_label(text: String, size: int, color: Color, bold: bool = false) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.add_theme_font_override("font", mono_bold if bold else mono)
+	label.add_theme_font_size_override("font_size", size)
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_constant_override("line_spacing", 4)
+	column.add_child(label)
+	return label
+
+# Documento: folha de papel datilografada, centralizada e legível.
 func document(heading: String, content: String, final: bool = false) -> void:
 	clear_panel()
-	title(heading)
-	text_body(content)
+	panel.add_theme_stylebox_override("panel", Style.paper())
+	panel.anchor_left = 0.25
+	panel.anchor_right = 0.75
+	panel.anchor_top = 0.05
+	panel.anchor_bottom = 0.95
+	var top := HBoxContainer.new()
+	column.add_child(top)
+	var keys := keycap_row(top, [["E", "Guardar"], ["ESC", "Fechar"]])
+	# No papel: texto de tinta, sem a sombra usada sobre o jogo.
+	for child in keys.get_children():
+		if child is Label:
+			child.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
+			child.add_theme_color_override("font_color", Style.PAPER_INK)
+			child.modulate = Color.WHITE
+	var stamp := paper_label("VESPER · DOCUMENTO RECOLHIDO", 13, Style.DANGER, true)
+	column.remove_child(stamp)
+	top.add_child(stamp)
+	stamp.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	paper_label(heading.to_upper(), 25, Style.PAPER_INK, true)
+	var rule := ColorRect.new()
+	rule.color = Style.PAPER_EDGE
+	rule.custom_minimum_size = Vector2(0, 2)
+	column.add_child(rule)
+	var body := paper_label(content, 19, Style.PAPER_INK)
+	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	final_document = final
-	button("Guardar relatório / continuar [E ou Esc]" if final else "Guardar / continuar [E ou Esc]", close_modal)
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 10)
+	column.add_child(actions)
+	var keep := button("Guardar no diário   [E]" if not final else "Guardar relatório   [E]", close_modal, actions)
+	keep.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if final:
-		button("Ignorar a ligação e permanecer na segurança", func():
+		var stay := button("Ignorar a ligação e permanecer na segurança", func():
 			game.chapter.flags.phone_ignored = true
-			close_modal())
+			close_modal(), actions)
+		stay.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	open_modal()
 
 func show_journal() -> void:
@@ -339,13 +527,13 @@ func show_journal() -> void:
 	clear_panel()
 	title("Daniel Reis — Diário do turno")
 	var entries := document_entries()
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(scroll)
+	var list_scroll := ScrollContainer.new()
+	list_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.add_child(list_scroll)
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list.add_theme_constant_override("separation", 8)
-	scroll.add_child(list)
+	list_scroll.add_child(list)
 	button("Rever mensagens e diálogos", func(): document("Registro do turno", "\n\n".join(game.chapter.transcript)), list)
 	button("Histórico de ocorrências", func(): document("Ocorrências", "\n".join(game.chapter.history)), list)
 	for id in game.chapter.documents:
@@ -370,6 +558,7 @@ func show_floor_plan(texture: Texture2D, heading: String = "VESPER — Planta do
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	image.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	image.custom_minimum_size = Vector2(0, 420)
 	column.add_child(image)
 	button("Voltar [E / Esc]", close_modal)
 	open_modal()
@@ -451,25 +640,58 @@ func toggle_pause() -> void:
 		game.set_player_control(true)
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		return
-	clear_panel()
-	title("PAUSADO — " + preload("res://scripts/late_data.gd").CHAPTER_NAMES[game.chapter.chapter_number() - 1])
+	show_pause_menu()
 	for child in panel.get_parent().get_children():
 		if child != panel and child is CanvasItem: child.hide()
 	modal_shade.show()
-	button("Continuar", toggle_pause)
-	button("Salvar checkpoint", func():
-		if game.chapter.save_game(): say("Checkpoint salvo."))
-	button("Carregar checkpoint", func():
-		toggle_pause()
-		game.chapter.load_game())
-	button("Nova partida", func():
-		get_tree().paused = false
-		get_tree().reload_current_scene())
-	button("Configurações", show_settings)
-	button("Sair do jogo", func(): get_tree().quit())
 	panel.show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	game.set_player_control(false)
+
+# Menu de pausa lateral: título do jogo, capítulo atual e itens grandes.
+func show_pause_menu(notice: String = "") -> void:
+	clear_panel()
+	panel.anchor_left = 0.0
+	panel.anchor_right = 0.0
+	panel.anchor_top = 0.0
+	panel.anchor_bottom = 1.0
+	panel.offset_right = 470
+	var side := StyleBoxFlat.new()
+	side.bg_color = Color(0.015, 0.02, 0.024, 0.95)
+	side.border_color = Style.ACCENT
+	side.border_width_right = 2
+	side.content_margin_left = 44
+	side.content_margin_right = 30
+	side.content_margin_top = 40
+	side.content_margin_bottom = 30
+	panel.add_theme_stylebox_override("panel", side)
+	var logo := label_at(column, Vector2.ZERO, "NIGHTSHIFT", 40)
+	logo.add_theme_font_override("font", Style.display_font(8, 0.8))
+	var chapter_name := label_at(column, Vector2.ZERO, "PAUSADO — " + preload("res://scripts/late_data.gd").CHAPTER_NAMES[game.chapter.chapter_number() - 1], 16)
+	chapter_name.add_theme_font_override("font", Style.display_font(2, 0.3))
+	chapter_name.modulate = Style.ACCENT
+	var where := label_at(column, Vector2.ZERO, "%s  ·  %s" % [time_label.text, zone_label.text], 15)
+	where.modulate = Style.MUTED
+	var gap := Control.new()
+	gap.custom_minimum_size.y = 8
+	column.add_child(gap)
+	menu_button("Continuar", toggle_pause)
+	menu_button("Salvar checkpoint", func():
+		show_pause_menu("Checkpoint salvo." if game.chapter.save_game() else "Não foi possível salvar."))
+	menu_button("Carregar checkpoint", func():
+		toggle_pause()
+		game.chapter.load_game())
+	menu_button("Diário do turno", show_journal)
+	menu_button("Configurações", show_settings)
+	menu_button("Menu principal", func():
+		get_tree().paused = false
+		get_tree().reload_current_scene())
+	menu_button("Sair do jogo", func(): get_tree().quit())
+	if not notice.is_empty():
+		var info := label_at(column, Vector2.ZERO, notice, 16)
+		info.modulate = Style.ACCENT
+	var hint_row := keycap_row(column, [["ESC", "Voltar ao turno"]])
+	hint_row.size_flags_vertical = Control.SIZE_SHRINK_END
 
 func toggle_row(text: String, pressed: bool, callback: Callable) -> CheckButton:
 	var control := CheckButton.new()
@@ -515,7 +737,7 @@ func show_discomfort_settings() -> void:
 	slider_row("Atraso do pico", effect.stutter_ms, 0.0, 25.0, 1.0, " ms", func(value: float): effect.stutter_ms = value)
 	button("Testar agora", func(): effect.test_pulse())
 	button("Voltar", show_settings)
-	button("Continuar", toggle_pause)
+	resume_button()
 
 func show_light_settings() -> void:
 	clear_panel()
@@ -563,7 +785,7 @@ func show_light_settings() -> void:
 			game.update_setting(chave, Settings.DEFAULTS[chave])
 		show_light_settings())
 	button("Voltar", show_settings)
-	button("Continuar", toggle_pause)
+	resume_button()
 
 func show_settings() -> void:
 	clear_panel()
@@ -572,7 +794,7 @@ func show_settings() -> void:
 	button("Controles e vídeo", show_control_settings)
 	button("Dificuldade — desconforto", show_discomfort_settings)
 	button("Qualidade de luz", show_light_settings)
-	button("Continuar", toggle_pause)
+	resume_button()
 
 func show_control_settings() -> void:
 	clear_panel()
@@ -583,7 +805,7 @@ func show_control_settings() -> void:
 	toggle_row("Tela cheia", bool(values.get("fullscreen", false)), func(on: bool): game.update_setting("fullscreen", on))
 	toggle_row("Pausar ao trocar de janela (Alt+Tab)", bool(values.get("pause_on_focus_loss", true)), func(on: bool): game.update_setting("pause_on_focus_loss", on))
 	button("Voltar", show_settings)
-	button("Continuar", toggle_pause)
+	resume_button()
 
 # Tres controles so: o de efeitos cobre tambem o leito de ambiente, que o
 # jogador ouve como efeito e nao como trilha.
@@ -598,7 +820,7 @@ func show_audio_settings() -> void:
 		var first: String = buses.split(",")[0]
 		slider_row(text, db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index(first))), 0.0, 1.0, 0.01, "", func(value: float): game.sound.set_volume(buses, value))
 	button("Voltar", show_settings)
-	button("Continuar", toggle_pause)
+	resume_button()
 
 func reset_ending() -> void:
 	ending = false
@@ -671,14 +893,14 @@ func show_inventory(selected: String = "") -> void:
 	row.add_theme_constant_override("separation", 28)
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(row)
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size.x = 250
-	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(scroll)
+	var list_scroll := ScrollContainer.new()
+	list_scroll.custom_minimum_size.x = 250
+	list_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(list_scroll)
 	var items := VBoxContainer.new()
 	items.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	items.add_theme_constant_override("separation",8)
-	scroll.add_child(items)
+	list_scroll.add_child(items)
 	var detail := VBoxContainer.new()
 	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(detail)

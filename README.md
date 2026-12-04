@@ -6,7 +6,7 @@ Capítulo jogável de terror psicológico 3D em primeira pessoa para Windows, fe
 
 - Clique em `Abrir Editor.cmd` para abrir o projeto diretamente no Godot.
 - No editor, pressione F6 para executar a cena aberta ou F5 para o projeto.
-- Clique em `Jogar.cmd` para atualizar a branch atual, preparar o cache e iniciar o jogo. Se houver divergência entre commits locais e remotos ou falha de conexão, o inicializador avisa e usa a versão local; a integração deve ser resolvida antes da publicação.
+- Clique em `Jogar.cmd` para atualizar a branch atual, preparar o cache e abrir o menu principal do jogo. Se houver divergência entre commits locais e remotos ou falha de conexão, o inicializador avisa e usa a versão local; a integração deve ser resolvida antes da publicação.
 - WASD move, mouse olha, E interage com portas e computador. F liga/desliga a lanterna. Esc pausa e libera o mouse.
 - Esc > Configurações > **Controles e vídeo** ajusta sensibilidade do mouse, eixo vertical invertido, tela cheia e pausa automática ao trocar de janela (Alt+Tab). As preferências ficam em `user://settings.cfg`; o volume continua em `user://audio.cfg`.
 - F1 (demo da HUD), F3/F5 (vulto na frente da câmera) e F4 (portas destrancadas e voo livre) são ferramentas de desenvolvimento: funcionam pelo editor e pelo launcher (build de debug) e ficam desativadas em exports de release.
@@ -102,7 +102,11 @@ Fontes, autores, adaptações e limites: [game/assets/audio/vesper/SOURCES.md](g
 
 ### HUD
 
-Os objetivos ficam nas dicas do tablet (Tab/M); cômodo, horário narrativo e estado real da lanterna permanecem no canto direito. O tablet inclui planta dos dois pisos e exterior, posição/direção de Daniel, portas, câmeras, zoom e histórico das notas já lidas, preservadas no checkpoint. Os equipamentos coletados aparecem embaixo. A mira reage quando há algo interativo e exibe o comando E. Mensagens possuem fundo de contraste e desaparecem após alguns segundos; a dica permanece disponível no tablet. Documentos e pausa ocultam a HUD para facilitar a leitura. Não há indicadores fictícios de vida ou bateria.
+O jogo abre num **menu principal** sobre o estacionamento do Vesper na chuva: Novo turno, Continuar (último checkpoint), Capítulos (1 a 5), Configurações e Sair. O `Jogar.cmd` abre direto nesse menu; para pular para um capítulo pela linha de comando, use `tools\godot.ps1 -Mode run -Capitulo N`.
+
+A HUD usa a fonte condensada do Windows (Bahnschrift) e um acento âmbar. No canto direito ficam cômodo, horário e estado real da lanterna. Ao mudar de cena ou de objetivo, um aviso aparece no canto esquerdo e some; a dica completa continua no tablet (Tab/M). Sob a mira aparece a tecla E desenhada com a ação. As legendas ficam embaixo, em faixa de cinema, com o nome de quem fala em âmbar. Documentos abrem como folhas de papel datilografadas (E guarda, Esc fecha). A pausa é um menu lateral com diário, configurações e volta ao menu principal. Não há indicadores fictícios de vida ou bateria.
+
+Para revisar a interface sem jogar: `Godot_v4.0-stable_win64_console.exe --disable-render-loop --path game -- --smoke-test --ui-capture` grava `.local/ui-*.png` (menu, HUD, documento, diário, bolsa, pausa, configurações, tablet).
 
 Veja `docs/CHAPTER_1.md` para o percurso completo de validação, arquitetura, checkpoints e limitações.
 

@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('editor', 'run', 'check', 'test', 'prepare', 'shadows', 'export', 'zoo', 'zoo-report')]
+    [ValidateSet('editor', 'run', 'check', 'test', 'prepare', 'shadows', 'export', 'mapa', 'zoo', 'zoo-report')]
     [string]$Mode = 'editor',
     [switch]$Offline,
     # Jogar.cmd: comeca direto no capitulo (2 a 5); 1 ou 0 e o inicio normal.
@@ -122,7 +122,14 @@ function Prepare-Imports {
         if ($null -ne $lock) { $lock.Dispose() }
     }
 }
-if ($Mode -in @('run', 'prepare', 'check', 'test', 'shadows', 'export', 'zoo', 'zoo-report')) { Prepare-Imports }
+if ($Mode -in @('run', 'prepare', 'check', 'test', 'shadows', 'export', 'mapa', 'zoo', 'zoo-report')) { Prepare-Imports }
+# Testes e ferramentas renderizam numa area de trabalho invisivel e sem som,
+# para nao tomar foco, mouse nem tela de quem esta usando o computador.
+function Invoke-GodotOculto([string]$Flag) {
+    . (Join-Path $PSScriptRoot 'segundo-plano.ps1')
+    $log = Join-Path $localData ('godot' + $Flag + '.log')
+    exit (Invoke-SegundoPlano $godotExecutable @('--audio-driver', 'Dummy', '--disable-render-loop', '--path', $projectDirectory, '--', $Flag) $log)
+}
 switch ($Mode) {
     'editor' { & $godotExecutable --path $projectDirectory --editor }
     'run' {
@@ -151,11 +158,13 @@ switch ($Mode) {
         }
     }
     # Captures explicitly draw frames; background/minimized windows must not stall physics tests.
-    'test' { & $godotExecutable --disable-render-loop --path $projectDirectory -- --smoke-test }
+    'test' { Invoke-GodotOculto '--smoke-test' }
     # Classifica o cenario em sombra fixa x dinamica; escreve docs/shadow-map.md.
-    'shadows' { & $godotExecutable --disable-render-loop --path $projectDirectory -- --map-shadows }
+    'shadows' { Invoke-GodotOculto '--map-shadows' }
     # Grava o predio estatico como cena, para assar o lightmap no editor.
-    'export' { & $godotExecutable --disable-render-loop --path $projectDirectory -- --export-scene }
+    'export' { Invoke-GodotOculto '--export-scene' }
+    # Mapa montado em caixas (.local/map-export.json), para docs/mapa.
+    'mapa' { Invoke-GodotOculto '--map-export' }
     # Asset zoo: todos os modelos em grade, com o peso que cada um gera.
     'zoo' { & $godotExecutable --path $projectDirectory 'res://scenes/zoo.tscn' }
     # Mesma medicao, sem janela: imprime a tabela em docs/asset-weights.md.

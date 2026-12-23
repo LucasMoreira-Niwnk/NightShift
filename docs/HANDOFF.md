@@ -4,6 +4,60 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-23 — Claude — mapa em WebGL 3D com duas abas
+
+**Estado:** não commitado. Só no 4.0. **Nenhuma geometria do jogo mudou.** Substitui o visual do sketch da entrada abaixo; o Lucas gostou do estilo de desenho, que foi mantido.
+
+**O que é:** `docs/mapa/mapa.html` (dois cliques, sem internet) agora tem perspectiva, abas "Mapa atual" e "Minha ideia" (`#ideia` no endereço abre direto a segunda), modo "Andar por dentro" e o caminho de cada capítulo desenhado na planta. Gerar: `tools/godot.ps1 -Mode mapa`, depois `python tools/mapa_sketch.py`. As rotas ficam em `tools/mapa_rotas.py`.
+
+**Mudança em relação à proposta anterior:** a saída de emergência não ganha mais um corredor. O cap. 4, cena 2, exige que a porta dê direto para a rua (o visor deveria mostrar chuva e mostra luz fluorescente). A sala fechada do térreo vira sanitários e um recuo externo coberto; a porta não sai do lugar nem do quadro da CAM-02. Também entraram: saída para o pátio na torre de serviço, trancada com corrente, e portas do lado oeste abrindo para dentro das salas (hoje abrem no corredor).
+
+**Andares empilhados (pedido do Lucas):** na ideia, o 3º andar fica exatamente em cima do 2º (piso em 8,4 m, recuado 2 m da frente, sem janelas para fora) e o subsolo fica inteiro embaixo do prédio (piso em -6,3 m). Tudo se liga pela torre de serviço, sem salto:
+- **3º andar:** o lance extra sobe por trás de uma porta nova no patamar do 2º andar (-8,8; 4,2; -7,8), que é a "porta que não existia" do cap. 3, e chega ao corredor por uma passagem entre o RH e o Arquivo Histórico. O RH perde 1,8 m; Observação e Equipamentos crescem até a fachada.
+- **Subsolo:** a porta vai para (-9,3; 0; -9) e três lances descem dentro da torre. São as mesmas salas, encurtadas (o conjunto tinha 40 m e o prédio tem 26 m), mais um Controle de acesso novo entre a escada e o corredor: Laboratório sob a escada principal, Perfis, Servidores, Controle, Manutenção e o Núcleo sob a recepção.
+- **Continuam em bolsão de propósito:** corredor repetido, recepção que não existe, CAM-00, as três transmissões e a sala branca. O roteiro pede que sejam impossíveis.
+
+**Se a ideia for aplicada:** `RESEARCH` pode virar (0; 8,4; 0), porque o setor já tem a largura do prédio, mas `ARRIVAL`, `VESTIBULE` e o lance antigo saem. O subsolo precisa de planta nova em `basement.gd`. Mudam junto os portais de `late_chapters.gd`, o início do `chapter_five.gd`, `route()` e `markers()` do `chapter_four.gd` e a posição da `research_portal`. Conferir também a oclusão e as luzes, que hoje contam com os setores a 160 m, e a fachada, que ganha um terceiro volume.
+
+**Validação:** o gerador recusa a ideia se alguma rota dos cinco capítulos fechar, se depender de salto entre andares, se o 3º andar ou o subsolo saírem do contorno do prédio, ou se sobrar sala sem acesso além do depósito trancado; passou. As rotas foram percorridas também com o passo do próprio visualizador, nas duas abas. Nenhuma folha de porta da ideia bate em móvel. Abas, giro, zoom, teclado e "Ir para" exercitados por eventos simulados em Edge headless, sem janela. O cálculo das rotas ignora móveis no caminho; os móveis do subsolo na ideia são só cinco mesas de referência. Não testado: celular real, uso à mão.
+
+**Dá para furar a história? (pergunta do Lucas):** `tools/mapa_trancas.py` copia as trancas de `can_open`, `portal` e `gate_override` e compara as 47 etapas (-1 a 45) com o jogo atual. O gerador recusa a ideia se algum lugar abrir antes ou depois da hora. O teste é pessimista: a rua conta como livre em volta do prédio e o jogador pode cair de qualquer beirada. Ele achou um furo real na versão anterior do mapa: `propose()` apagava a parede ao lado da porta da escada principal, o que abria a escada e o subsolo desde o começo. Corrigido. Resultado: 47 de 47 iguais, e os trechos forçados (15, 25, 33 e 34) passam.
+
+**Sem estas regras, aplicar a ideia fura o roteiro:**
+- **Portas que hoje são teletransporte:** `research_portal`, `research_gate` e `basement_portal` viram folhas reais e podem ficar abertas. Precisam fechar sozinhas depois da passagem. Simulado: com elas abertas, o jogador foge do corredor repetido (25) e da validação (33). Em 34, a do 3º andar só abre por dentro; em 25, as duas do setor levam ao corredor repetido.
+- **`in_basement`:** a caixa vai de -2 a +10 m. Só trocar `BASE` faz o térreo inteiro contar como subsolo. Limitar a altura.
+- **`in_security`:** testa só `y < 1`; a sala de servidores fica embaixo da segurança e contaria como ela. Exigir `y > -1`.
+- **`is_main` e `is_service`:** não olham a altura. O laboratório contaria como escada principal (com os passos fantasma do cap. 2); os lances novos, como escada de serviço.
+- **`gate_override`:** o lado de dentro é testado com `local.z < 8`; a porta nova fica em x = -1,5.
+- **`descent_tick`, `profiles` e o núcleo no `chapter_five.gd`:** usam coordenadas locais da planta antiga.
+- **Perseguição do cap. 4:** `route()`, `markers()` e o corte de 60 m partem do setor distante.
+- **Portas sem saída:** a emergência continua objeto, nunca porta; a do pátio fica sempre trancada, porque a rua é livre desde o começo.
+- **Texto:** o objetivo do cap. 3 fala em "galeria a meia altura"; a porta passa para o patamar do 2º andar.
+
+**Mobiliar (o Lucas pediu para anotar, não fazer agora):** as salas criadas pela ideia não podem ficar vazias. O mapa lista cada uma em laranja (itens 15 a 18), com o que o projeto já tem e o que falta baixar.
+- **Controle de acesso do subsolo:** não é sala do roteiro. Serve de posto de identificação e recebe a placa do Projeto MÍMESIS. Só decoração, sem item interativo.
+- **Falta baixar:** cafeteira, garrafa térmica, copos, bebedouro, vaso, pia, espelho, divisória, papeleira, balde e carrinho de limpeza. Conferir licença e peso antes. A época é 2006–2008, num prédio abandonado.
+
+**Pendente:** o Lucas decidir se a ideia vai para o jogo; depois, os móveis acima e a revisão de objetos.
+
+---
+
+## 2026-12-23 — Claude — sketch do mapa em falso 3D e testes em segundo plano
+
+**Estado:** não commitado. Só no 4.0; o worktree do 4.7 não foi tocado. **Nenhuma geometria do jogo mudou.**
+
+**Mapa:** `docs/mapa/mapa.html` abre em qualquer navegador, sem internet. Mostra o prédio medido do jogo montado (código + `cenario_editavel.tscn`), com 12 incoerências numeradas e um botão "Proposta" com as trocas em azul. Para refazer: `tools/godot.ps1 -Mode mapa` e depois `python tools/mapa_sketch.py`. A proposta fica em `propose()` e os textos em `ISSUES`, no mesmo arquivo; o visual fica em `tools/mapa_modelo.html`. O `mapa.html` é gerado: não editar à mão.
+
+**Principais achados:** três salas sem porta (24 m² no térreo, 32 e 19 m² no 2º andar, a última com duas janelas); saída de emergência que dá numa delas; porta do subsolo encostada no almoxarifado; janelas centrais da frente do 2º andar cortadas pela divisória em x = ±1,6; setas da escada principal invertidas; telhado 2 m além da parede do fundo; 1968 e 1978 na mesma fachada.
+
+**Pendente:** o Lucas aprovar ou mudar a proposta antes de alguém mexer no cenário. Depois disso, a revisão de objetos (altura, posição, molduras sem janela). A escadaria do subsolo tem teto alto que não caberia sob o lance novo sem baixar.
+
+**Testes em segundo plano:** a pedido do Lucas, `test`, `shadows`, `export` e `mapa` rodam numa área de trabalho invisível do Windows (`tools/segundo-plano.ps1`), sem som e com prioridade baixa. A regra está em `AGENTS.md`. Os logs ficam em `.local/godot--*.log`. No modo `mapa`, 159 amostras com o Godot aberto: nenhuma janela visível e nenhum roubo de foco.
+
+**Validação:** suíte `test` invisível com código 0 e os 11 marcadores `_OK` em 227 s; 1.020 amostras sem janela e sem foco. Segue o `Parse JSON failed` já registrado em 2026-12-04, não investigado. Sintaxe dos 88 scripts com `--check-only` direto no Godot 4.0, sem falha. O sketch foi conferido por capturas em navegador headless; arrastar, zoom e celular real não foram testados à mão. Os modos `shadows` e `export` não foram executados depois da troca.
+
+---
+
 ## 2026-12-04 — Claude — quais configurações pedem reinício (nenhuma) e sombra do cenário ao religar
 
 **Estado:** commitado no 4.0 e no 4.7.

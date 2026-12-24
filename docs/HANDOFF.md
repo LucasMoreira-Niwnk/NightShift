@@ -4,6 +4,28 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-24 — Claude — dois extintores do corredor e a skill do mapa
+
+**Estado:** commitado neste PC, sem envio ao GitHub: `feat/mapa-objetos` (4.0) e `feat/godot-4.7-mapa` (4.7).
+
+**Pedido do usuário:** colocar no jogo as posições que ele editou no mapa e transformar o processo numa skill.
+
+**No jogo (4.0 e 4.7), corredor do térreo:**
+- O extintor que estava no chão, do lado do arquivo, foi para a parede: base a 1,25 m do piso.
+- O do lado do quadro de avisos desceu 26 cm e andou 1,15 m; não fica mais em cima do quadro.
+- As alturas são as que o usuário escolheu (pontas de cima a 1,84 m e 1,70 m), acima do 1,60 m que a revisão usa como normal. Não "corrigir".
+
+**Ferramentas:**
+- (ficam na pasta do 4.0) Skill `.claude/skills/mapa-vesper/`: abrir o mapa, aplicar o que foi editado, conferir nas duas versões.
+- `tools/mapa_editar.py --conferir` mede se a peça ficou onde a pessoa pôs e passa a edição de `mapa_edicoes.json` para `mapa_aplicadas.json`. Não confere giro. A revisão não reclama mais da altura de peça que está nesse arquivo.
+- O `-Mode test` da pasta 4.7 ainda abre janela; o comando oculto está na skill.
+
+**Continuam no chão ou altos, sem mexer:** no chão, copa, almoxarifado, pessoal e corredor do 2º andar; altos, recepção e sala técnica.
+
+**Validação:** suíte `test` com código 0 nas duas versões; as duas medidas e comparadas (nenhuma porta diferente; só duas peças sem largura, a 5 cm uma da outra, na Segurança, que não são desta mudança); `--conferir` achou os dois extintores no lugar; fotos do corredor nas duas versões, olhadas por mim. **Não validado:** luz assada; edição com giro e edição no subsolo aplicadas de verdade.
+
+---
+
 ## 2026-12-24 — Claude — 30 correções de posição e a revisão `de1b3dd` do 4.0
 
 **Estado:** commitado na branch local `feat/godot-4.7-mapa`, sem envio ao GitHub. As mesmas correções estão no 4.0, na branch local `feat/mapa-objetos`.

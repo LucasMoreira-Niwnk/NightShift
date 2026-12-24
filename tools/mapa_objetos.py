@@ -45,6 +45,8 @@ ASSETS = {  # pedaco do nome do modelo: (tipo, nome)
     "cardboard_box": ("Caixa de papelão", "Caixa de papelão"), "fire_extinguisher": ("Extintor", "Extintor"), "plastic_broom": ("Vassoura", "Vassoura"),
     "trashcan": ("Lixeira", "Lixeira"), "potted_plant": ("Vaso de planta", "Vaso de planta"), "led_flashlight": ("Chave, fusível e lanterna", "Lanterna"),
     "shrub": ("Arbusto", "Arbusto"), "pine_sapling": ("Árvore", "Pinheiro"), "sedan": ("Carro", "Carro"),
+    "interior_door": ("Porta", "Porta de emergência, lado de fora"), "desktop_pc": ("Computador e monitor", "Gabinete de computador"),
+    "computerKeyboard": ("Computador e monitor", "Teclado"), "computerMouse": ("Computador e monitor", "Mouse"),
 }
 ITEMS = {  # tipo: ids do jogo; o que falta aqui cai no tipo do modelo que o item usa
     "Papel e envelope": r"envelope|envelope_\d+|report|repair_note|admin_notice|network_log|meeting_minutes|access_log|henrique_photo|test_sheet|"
@@ -127,13 +129,13 @@ def zone(x, z):
     return APART, np.eye(3), np.array([dx - gx, APART_Y, dz - gz])
 
 
-def rooms():
+def rooms(data):
     """Salas de cada andar no mapa atual, uma a uma tambem no subsolo e no 3o andar."""
     def rect(level, name, x0, z0, x1, z1, wx):
         _, turn, move = zone(wx, 0)
         a, b = (turn @ np.array([wx + x, 0, z]) + move for x, z in ((x0, z0), (x1, z1)))
         return dict(l=level, n=name, bad=0, r=[round(float(v), 2) for v in (min(a[0], b[0]), min(a[2], b[2]), max(a[0], b[0]), max(a[2], b[2]))])
-    out = [dict(r, bad=0) for r in sketch.NOW if r["l"] in (G, U)]
+    out = [dict(r, bad=0) for r in sketch.rooms_now(data) if r["l"] in (G, U)]
     out += [rect(REC, *r, 160) for r in (
         ("Lance extra", -2, 8, 2, 17), ("Corredor de pesquisa", -1.5, -14, 1.5, 8), ("RH", -8, -5, -1.5, 8), ("Arquivo Histórico", -8, -14, -1.5, -5),
         ("Observação", 1.5, -3, 8, 5), ("Equipamentos", 1.5, -10, 8, -3))]
@@ -274,7 +276,7 @@ def collect(data):
         shape, low, size = light_shape(points, faces, 260 if leafy else MAX_TRIS)
         slot[key] = (len(shapes), low, size)
         shapes.append(dict(shape, e=[]) if leafy else shape)
-    known, out = rooms(), []
+    known, out = rooms(data), []
 
     def room_at(level, x, z):
         return next((r["n"] for r in known if r["l"] == level and r["r"][0] <= x <= r["r"][2] and r["r"][1] <= z <= r["r"][3]), "")
@@ -294,13 +296,13 @@ def collect(data):
     def of_mesh(mesh):
         size = np.maximum(mesh["size"], 0.004)
         columns = np.array(mesh["basis"], float).T * size
-        return [SOLID.get(mesh["shape"], 0), columns, np.array(mesh["center"]) - columns.sum(1) / 2, sketch.bounds(mesh)]
+        return [SOLID.get(mesh["shape"], 0), columns, np.array(mesh["center"]) - columns.sum(1) / 2, sketch.bounds(mesh), mesh]
 
     def of_model(model):
         index, low, size = slot[model["shape"]]
         basis = np.array(model["basis"], float).T
         low_corner = np.array(model["min"])
-        return [index, basis * size, np.array(model["origin"]) + basis @ low, [*low_corner, *(low_corner + model["size"])]]
+        return [index, basis * size, np.array(model["origin"]) + basis @ low, [*low_corner, *(low_corner + model["size"])], model]
 
     def add(kind, name, parts, note="", story=0, later=0):
         world = np.array([p[3] for p in parts])
@@ -318,7 +320,8 @@ def collect(data):
         room = room or level == U and room_at(G, mid2[0], mid2[2]) or near_room(level, mid2[0], mid2[2])
         out.append(dict(t=ORDER.index(kind), l=level, n=name, d=note, r=room, s=story, w=later,
                         b=[round(float(v), 2) for v in (*lo2, *hi2)], y=round(float(lo2[1] - base), 2),
-                        g=[[p[0], *matrix(p[1], p[2], (mid[0], mid[2]))] for p in parts]))
+                        g=[[p[0], *matrix(p[1], p[2], (mid[0], mid[2]))] for p in parts],
+                        raw=[p[4] for p in parts if len(p) > 4]))
 
     def reach(o, at):
         """Distancia de um ponto do jogo ate a caixa do objeto no desenho."""
@@ -458,14 +461,21 @@ def collect(data):
     assert whole == len(data["models"]), f"{len(data['models']) - whole} modelos do jogo ficaram fora da lista"
     out = list({(o["t"], *o["b"]): o for o in out}.values())  # a cadeira da CAM-05 existe duas vezes no mesmo lugar
     out.sort(key=lambda o: (o["l"], o["t"], o["s"]))
-    # A lista de faltas so sai se a medicao concordar com ela.
+    # Uma falta so entra na lista se a medicao concordar com ela; sala que ja ganhou o objeto sai.
+    missing = []
     for q in LACK:
+        q["at"] = next((r["r"] for r in known if (r["l"], r["n"]) == (q["l"], q["n"])), None)
+        if not q["at"]:
+            print(f"falta resolvida, fora da lista: {q['n']} (andar {q['l']}), a sala abriu")
+            continue
         have = collections.Counter(ORDER[o["t"]] for o in out if (o["l"], o["r"]) == (q["l"], q["n"]))
         wrong = [t for t in q["zero"] + (FIXED if q["w"] == 2 else []) if have[t]] + [t for t in q["has"] if not have[t]]
-        assert not wrong and all(t in TYPES for t in q["zero"] + q["has"]), f"{q['n']}: a medicao nao confere em {wrong}"
-        assert q["w"] or not sum(have[t] for t in FIXED), f"{q['n']} tem movel"
-        q["at"] = next(r["r"] for r in known if (r["l"], r["n"]) == (q["l"], q["n"]))
+        assert all(t in TYPES for t in q["zero"] + q["has"]), q["n"]
+        if wrong or not q["w"] and sum(have[t] for t in FIXED):
+            print(f"falta resolvida, fora da lista: {q['n']} (andar {q['l']}), mudou {', '.join(wrong) or 'ganhou movel'}")
+            continue
+        missing.append(q)
     assert not any(ORDER[o["t"]] == "Lixeira" and o["l"] != OUT for o in out), "ja existe lixeira dentro do predio: rever o texto da pagina"
-    lack = [{k: q[k] for k in ("l", "n", "w", "now", "add", "at")} for q in LACK]
+    lack = [{k: q[k] for k in ("l", "n", "w", "now", "add", "at")} for q in missing]
     return dict(shapes=shapes, objects=out, lack=lack, rooms=known, types=[[n, *TYPES[n]] for n in ORDER],
                 frame=[sketch.box(kind, level, *b) for kind, level, b in frame])

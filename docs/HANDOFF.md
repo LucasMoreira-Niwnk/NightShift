@@ -4,6 +4,33 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-24 — Claude — aba Revisão no mapa e 30 correções de posição
+
+**Estado:** commitado na branch local `feat/mapa-objetos`, sem envio ao GitHub. As mesmas correções estão no 4.7, na branch local `feat/godot-4.7-mapa`.
+
+**Pedido do usuário:** corrigir sem pedir licença o que estivesse claramente errado (altura, janela tapada, porta que bate, peça atravessada), marcar no HTML o que foi corrigido e deixar o resto para ele decidir. Sem mudar a história.
+
+**Corrigido (30 itens; antes e depois de cada um na aba Revisão do mapa, na pasta do 4.0):**
+- **Altura e apoio:** luminárias encostadas no teto (recepção, marquise, segurança, arquivo, técnica, topo da escada) e a do patamar presa na parede; luzes de emergência do 3º andar no teto; aviso da técnica e placa do rack 2B na parede; projetor em cima da mesa de reunião; placa do corredor do 2º andar com chapa e hastes; livros apoiados nas tábuas do RH e do arquivo histórico.
+- **Janelas:** duas placas da escada e a grade de ventilação saíram da frente do vidro; a janela leste da reunião andou 30 cm para sair de trás do pilar.
+- **Portas:** laboratório, perfis, servidores, RH e arquivo histórico abrem para dentro da sala. Trancas e gatilhos iguais.
+- **Atravessadas ou apertadas:** estante da segurança, caixa de força do 3º andar (estava de lado), passagem da gerência com 84 cm.
+- **Placas que não dava para ler:** as três da escada estavam 2 mm dentro da chapa escura, e o letreiro da portaria, meio dentro da viga.
+
+**Esperando o usuário (não mexi):** os três extintores altos, a pedido dele; a etiqueta "CAM-04 / RACK 2B — PORTA 07", escondida atrás da planta de emergência, porque é pista; `it_terminal` 5 cm acima da mesa e `test_switch` no ar atrás do terminal, porque a história usa.
+
+**Aba Revisão (`docs/mapa/mapa.html#revisao`):** duas listas, "Corrigido pelo Claude" e "Esperando você". Clicar num item leva até ele e mostra em vermelho o lugar errado e em azul o certo. As respostas ficam só no navegador; "Copiar minhas respostas" gera o texto para colar no chat, com o código de cada item.
+- `tools/mapa_revisao.py` procura os erros na medição (`map-export.json`), sem print. `WAITING` diz o que espera o usuário; `FEITO` tem o texto do que foi corrigido.
+- `tools/mapa_corrigidos.json` guarda como era antes. Para acrescentar: medir **antes** de corrigir, escrever o texto em `FEITO` e rodar `python tools/mapa_revisao.py --guardar antes.json`. **O comando reescreve o arquivo inteiro** com o que achar nessa medição.
+- O gerador para se aparecer achado novo que não esteja em `WAITING`, ou se um objeto corrigido sumir ou for parar longe.
+- Na aba História, os 12 problemas já resolvidos aparecem em verde. A ideia agora parte do prédio corrigido.
+
+**Validação:** check dos 88 scripts sem erro; suíte `test` completa com código 0; checagens novas em `architecture_tests.gd` (as cinco portas e o projetor na mesa); nova medição sem nenhum erro claro sobrando; capturas das salas e closes das peças, olhados por mim; página testada no Edge invisível (três abas, respostas, cópia do texto, os 36 itens dentro da tela, largura de celular). A planta do térreo no tablet, que faltava ver na entrada anterior, já foi vista na tela.
+
+**Não validado:** planta do 2º andar no tablet, na tela; luz assada com as luminárias e paredes novas; o botão de copiar com a área de transferência real (só o texto gerado foi testado).
+
+---
+
 ## 2026-12-24 — Claude — correções do mapa no térreo e no 2º andar
 
 **Estado:** commitado na branch local `feat/mapa-objetos`, sem envio ao GitHub. As mesmas mudanças estão no 4.7, na branch local `feat/godot-4.7-mapa`.

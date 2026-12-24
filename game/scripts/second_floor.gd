@@ -25,7 +25,7 @@ func _ready() -> void:
 	wall(Vector3(-6, 1.5, -37), Vector3(8, 3, 0.2))
 	wall(Vector3(-6, 1.5, -47), Vector3(8, 3, 0.2))
 	wall(Vector3(-10, 1.5, -42), Vector3(0.2, 3, 10))
-	world.architecture.window_wall(self, Layout.upper_point(Vector3(10, 1.5, -38)), Vector3(0.2, 3, 14), [-4.8, -1.6, 1.6, 4.8], 2.1)
+	world.architecture.window_wall(self, Layout.upper_point(Vector3(10, 1.5, -38)), Vector3(0.2, 3, 14), [-4.8, -1.6, 1.6, 4.5], 2.1) # a última desvia do pilar da fachada
 	wall(Vector3(6, 1.5, -31), Vector3(8, 3, 0.2))
 	wall(Vector3(6, 1.5, -45), Vector3(8, 3, 0.2))
 	partition(-2, -50, -47, -48.5)
@@ -100,6 +100,9 @@ func _ready() -> void:
 	window_shadow.hide()
 	for entry in [["ADMINISTRAÇÃO PREDIAL\nEXPEDIENTE ENCERRADO ÀS 18H", Vector3(-4.5, 2.5, -34.8)], ["TECNOLOGIA E MANUTENÇÃO\nRACK 2B / ESTOQUE DE FUSÍVEIS", Vector3(-6.5, 2.5, -46.8)], ["SALA DO CONSELHO\nREUNIÕES / LIVRO DE ATAS", Vector3(6, 2.5, -44.8)], ["PAVIMENTO ADMINISTRATIVO\nADMINISTRAÇÃO →   ·   ← SALA DO CONSELHO\nTI / RACK 2B: FUNDO À DIREITA", Vector3(0, 2.5, -27.0)]]:
 		add_label(entry[0], entry[1], 0, 0.0015)
+	# Chapa e hastes da placa do corredor: o texto ficava solto no ar.
+	Art.box(self, Vector3(-0.3, 2.5, -12.145), Vector3(1.9, 0.46, 0.03), Color(0.62, 0.6, 0.5))
+	for x in [-1.1, 0.5]: Art.box(self, Vector3(x, 2.865, -12.145), Vector3(0.02, 0.27, 0.02), Color(0.16, 0.18, 0.17))
 	# Continuous slabs and facade close unused service voids between rooms.
 	block(Vector3(0, -0.15, -38), Vector3(20, 0.3, 24), "upper_floor")
 	block(Vector3(0, 3.1, -38), Vector3(20, 0.2, 24), "ceiling")

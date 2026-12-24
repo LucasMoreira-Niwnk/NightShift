@@ -116,7 +116,7 @@ func build_research() -> void:
 	blank.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	kit.light(Vector3(0, 2.75, 11.5), Color(0.9, 0.9, 0.86), 0.75, 9.0, true)
 	kit.light(Vector3(0, 2.75, 15.8), Color(0.86, 0.86, 0.8), 0.6, 7.0)
-	kit.emergency(Vector3(0, 2.7, 9.5))
+	kit.emergency(Vector3(0, 2.84, 9.5))
 	kit.emergency(Vector3(1.9, -0.6, 16.0))
 	# Vestíbulo e porta de crachá.
 	kit.wall_x(8, -8, 8, [0], "wall_green")
@@ -140,6 +140,7 @@ func build_research() -> void:
 	observation_glass()
 	kit.door("rh", Vector3(-1.5, 0, 0), "recursos humanos")
 	kit.door("hist_archive", Vector3(-1.5, 0, -10), "arquivo histórico")
+	for id in ["rh", "hist_archive"]: world.doors[id].rotation.y = -PI / 2 # abrem para dentro da sala
 	kit.door("observation", Vector3(1.5, 0, 1), "sala de observação")
 	kit.door("equipment", Vector3(6.6, 0, -3), "equipamentos", false)
 	# Fechadura eletrônica da observação: vermelha até as gravações de 2006.
@@ -151,7 +152,7 @@ func build_research() -> void:
 	kit.plaque("PAVIMENTO —\nPESQUISA COMPORTAMENTAL", Vector3(0, 2.83, -13.88), 0, 0.0011)
 	for z in [4.0, -3.0, -10.0]:
 		kit.light(Vector3(0, 2.75, z), Color(0.7, 0.84, 0.8), 0.55, 5.5, z == -3.0)
-		kit.emergency(Vector3(0, 2.75, z + 1.5))
+		kit.emergency(Vector3(0, 2.84, z + 1.5))
 	kit.light(Vector3(-4.8, 2.75, 3.5), Color(0.92, 0.82, 0.64), 0.75, 6.5, true)
 	kit.light(Vector3(-4.8, 2.75, -2.0), Color(0.92, 0.82, 0.64), 0.6, 5.5)
 	kit.light(Vector3(-4.8, 2.75, -9.5), Color(0.82, 0.8, 0.7), 0.65, 6.5, true)
@@ -210,7 +211,7 @@ func human_resources() -> void:
 	kit.table(Vector3(-5.2, 0, -1.6), Vector2(2.6, 1.2))
 	kit.table(Vector3(-5.2, 0, 4.6), Vector2(2.4, 1.2))
 	for z in [-3.9, 1.2, 6.9]:
-		world.dressing.shelf(root_research, Vector3(-7.45, 0, z), PI / 2, int(absf(z) * 13) + 7)
+		world.dressing.shelf(root_research, Vector3(-7.45, 0, z), PI / 2, int(absf(z) * 13) + 7, true)
 		kit.box(Vector3(-7.45, 1, z), Vector3(0.6, 2, 1.1), "metal").hide()
 	for index in range(3):
 		var cabinet := Art.external(root_research, "drawer_cabinet", Vector3(-2.3, 0, -4.2 + index * 1.25), Vector3(1.15, 1.25, 0.6), -PI / 2)
@@ -254,7 +255,7 @@ func human_resources() -> void:
 func historical_archive() -> void:
 	for x in [-7.45]:
 		for z in [-6.0, -7.3, -8.6, -12.9]:
-			world.dressing.shelf(root_research, Vector3(x, 0, z), PI / 2, int(absf(z) * 17) + 3)
+			world.dressing.shelf(root_research, Vector3(x, 0, z), PI / 2, int(absf(z) * 17) + 3, true)
 			kit.box(Vector3(x, 1, z), Vector3(0.6, 2, 1.1), "metal").hide()
 	kit.table(Vector3(-4.6, 0, -8.6), Vector2(2.6, 1.2))
 	var dvr := kit.item("dvr_terminal", "Usar terminal do DVR — gravações de 2006", Vector3(-4.6, 1.4, -8.85), Vector3(0.7, 0.6, 0.5), "")
@@ -348,7 +349,7 @@ func corridor_details() -> void:
 			frame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			Art.box(root_research, Vector3(side * 1.36, 1.65, z), Vector3(0.012, 0.32, 0.25), Color(0.45, 0.47, 0.42))
 	var breakers := kit.item("research_breakers", "Abrir quadro de manutenção do andar", Vector3(1.24, 1.45, -12.2), Vector3(0.25, 0.9, 0.7), "")
-	Art.external(breakers, "power_box_01", Vector3(0, -0.45, 0), Vector3(0.22, 0.9, 0.7), -PI / 2)
+	Art.external(breakers, "power_box_01", Vector3(0.05, -0.45, 0), Vector3(0.7, 0.9, 0.22), -PI / 2)
 	kit.plaque("QUADRO 3º — TERMINAIS / ILUMINAÇÃO", Vector3(1.38, 2.1, -12.2), PI / 2, 0.0009)
 	breaker_hint = OmniLight3D.new()
 	breaker_hint.position = Vector3(0.7, 1.6, -12.2)

@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Mapa do Vesper em 3D</title>
 <style>
-:root{--bg:#f3f1ea;--ink:#20262b;--soft:#646b6f;--line:#c9c6ba;--bad:#c8321f;--new:#1667b7;--card:#fbfaf6}
+:root{--bg:#f3f1ea;--ink:#20262b;--soft:#646b6f;--line:#c9c6ba;--bad:#c8321f;--new:#1667b7;--ok:#2f6b34;--wait:#9a5b00;--card:#fbfaf6}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{display:grid;grid-template-columns:minmax(0,1fr) 340px;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
@@ -11,7 +11,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 #tags{position:absolute;inset:0;pointer-events:none}
 #tags span,#tags button{position:absolute;left:0;top:0;white-space:nowrap}
 #tags span{font-size:13px;font-weight:600;padding:0 5px;background:#f3f1eacc;border-radius:3px}
-#tags .bad{color:var(--bad)}#tags .new{color:var(--new)}
+#tags button.ok{background:var(--ok)}#tags button.wait{background:var(--wait)}#tags .was,#tags .is{color:#fff;padding:2px 9px;border-radius:11px}#tags .was{background:var(--bad)}#tags .is{background:var(--new)}#tags .bad{color:var(--bad)}#tags .new{color:var(--new)}
 #tags button{pointer-events:auto;width:26px;height:26px;min-height:0;padding:0;border-radius:50%;border:2px solid #fff;background:var(--bad);color:#fff;font-weight:700;font-size:13px;line-height:1}
 #tags button.new{background:var(--new);color:#fff}#tags button.on{outline:3px solid var(--ink)}
 .bar{position:absolute;display:flex;flex-wrap:wrap;gap:6px;left:12px;right:12px}
@@ -24,7 +24,7 @@ input{width:110px;accent-color:var(--ink)}
 #head{display:flex;flex-wrap:wrap;gap:8px 16px;flex-basis:100%}
 #tabs,#menu{display:flex;gap:0}
 #tabs button,#menu button{min-height:48px;padding:0 20px;font-size:18px;font-weight:700;border-width:2px}
-#tabs button:first-child,#menu button:first-child{border-radius:6px 0 0 6px;border-right:0}#tabs button:last-child,#menu button:last-child{border-radius:0 6px 6px 0}
+#tabs button:first-child,#menu button:first-child{border-radius:6px 0 0 6px;border-right:0}#menu button:nth-child(2){border-radius:0;border-right:0}#tabs button:last-child,#menu button:last-child{border-radius:0 6px 6px 0}
 #menu [aria-current=page]{background:#7a4a12;border-color:#7a4a12;color:#fff}
 #tabs #next[aria-selected=true]{background:var(--new);border-color:var(--new);color:#fff}#tabs #now[aria-selected=true]{background:var(--ink);color:#fff}
 select{font:inherit;min-height:40px;padding:0 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--card);color:inherit;max-width:100%}
@@ -34,7 +34,7 @@ select{font:inherit;min-height:40px;padding:0 10px;border:1.5px solid var(--ink)
 #where{font-weight:700;background:var(--card);padding:8px 13px;border:1.5px solid var(--ink);border-radius:6px}
 #levels,#show{display:flex;flex-wrap:wrap;gap:6px}
 #show{align-items:center;font-size:14px}.objs #show{flex-basis:100%}#show>span{background:#f3f1eacc;padding:0 4px;border-radius:3px;color:var(--soft)}.objs #show button{min-height:34px;padding:0 11px}
-body:not(.objs) .o,.objs .h{display:none!important}
+body:not(.objs) .o,.objs .h,body:not(.rev) .r,.rev #objSide,.rev #s-lack{display:none!important}
 #tags .obj{font-size:12px;font-weight:400;padding:0 4px;background:#fbfaf6e6}#tags .picked{background:var(--bad);color:#fff;font-size:14px;padding:2px 9px;border-radius:11px}
 #card{position:absolute;left:12px;bottom:66px;width:min(340px,calc(100% - 24px));background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:12px 14px;display:none}
 #card.on{display:block}#card b{display:block;font-size:18px;line-height:1.25}#card p{margin:4px 0;font-size:14px;color:var(--soft)}#card div{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#card button{min-height:36px;padding:0 11px;font-size:14px}
@@ -63,12 +63,16 @@ li>button{display:flex;gap:10px;width:100%;border:0;background:none;padding:10px
 ol li>button b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--bad);color:#fff;font-size:13px;display:grid;place-items:center}
 #list li.w1>button b{background:var(--soft)}
 li div{display:none;padding:0 0 12px 34px;font-size:15px}li.on div{display:block}
-li p{margin:0 0 8px}li p+p{color:var(--new)}.next li>button b{background:var(--new)}li.only{display:none}.next li.only{display:block}.next li.only>button b,#tags button.only{background:#9a5b00}
+li p{margin:0 0 8px}li p+p{color:var(--new)}.next li>button b{background:var(--new)}li.only{display:none}.next li.only{display:block}.next li.only>button b,#tags button.only{background:var(--wait)}#list li.ok>button b{background:var(--ok)}#list li.ok p+p{color:var(--ok)}.next #list li.ok{display:none}
+#revSide h2{font-size:15px;margin:20px 0 6px;color:var(--soft)}#revSide .pair button{font-size:15px;line-height:1.2;padding:6px 8px}#finds li>button small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+#finds li>button b{background:var(--new)}#finds.wait li>button b{background:var(--wait)}#finds li[data-a] b{background:var(--ok)!important}#finds li[data-a=undo] b,#finds li[data-a=no] b,#finds li[data-a=later] b{background:var(--soft)!important}
+#finds div{padding-left:34px}#finds p{color:var(--ink)}#finds p b{display:block;font-size:13px}#finds .old b{color:var(--bad)}#finds .new b{color:var(--new)}#finds .why{color:var(--soft);font-size:14px}#finds .say{display:none;padding:0;flex-wrap:wrap;gap:6px}#finds li.on .say{display:flex}#finds .say button{min-height:40px}#finds li{scroll-margin:12px 0 150px}
+#foot{position:sticky;bottom:-18px;background:var(--card);border-top:1.5px solid var(--line);margin:14px -16px -18px;padding:10px 16px 14px}#foot .pair{margin:0}#foot p{margin:0 0 8px;font-size:14px;color:var(--soft)}
 @media(max-width:760px){#tabs button{flex:1;padding:0 8px;font-size:16px}html,body{height:auto}body{grid-template-columns:minmax(0,1fr)}#view{height:82vh}#card{bottom:12px;z-index:2}.objs #low label{display:none}aside{border:0}label input{width:80px}}
 </style></head><body>
 <div id="view"><canvas id="c"></canvas><div id="tags"></div>
 <div id="hud"></div><div id="card" class="o" aria-live="polite"><b></b><p id="c1"></p><p id="c2"></p><p id="c3"></p><div><button id="c-hide">Ocultar este tipo</button><button id="c-solo">Só este tipo</button><button id="c-x">Fechar</button></div></div>
-<div class="bar" id="top"><div id="head"><nav id="menu" aria-label="O que ver"><button id="story-view" aria-current="page">História</button><button id="obj-view">Objetos</button></nav><div id="tabs" class="h" role="tablist" aria-label="Versão do mapa"><button id="now" role="tab" aria-selected="true">Mapa atual</button><button id="next" role="tab" aria-selected="false">Minha ideia</button></div></div>
+<div class="bar" id="top"><div id="head"><nav id="menu" aria-label="O que ver"><button id="story-view" aria-current="page">História</button><button id="obj-view">Objetos</button><button id="rev-view">Revisão</button></nav><div id="tabs" class="h" role="tablist" aria-label="Versão do mapa"><button id="now" role="tab" aria-selected="true">Mapa atual</button><button id="next" role="tab" aria-selected="false">Minha ideia</button></div></div>
 <div id="levels"><button data-l="0" aria-pressed="true">Térreo</button><button data-l="1" aria-pressed="true">2º andar</button><button data-l="4" class="h" aria-pressed="false">Telhado</button><button data-l="2" aria-pressed="false">Subsolo</button><button data-l="3" aria-pressed="false">3º andar</button><button data-l="5" class="o" aria-pressed="false">Rua</button><button data-l="6" class="o" aria-pressed="false">Cenas à parte</button></div>
 <div id="show"><span class="o">Mostrar</span><button id="s-rooms" aria-pressed="true">Nomes das salas</button><button id="s-names" class="o" aria-pressed="false">Nomes dos objetos</button><button id="s-walls" class="o" aria-pressed="true">Paredes</button><button id="s-lack" class="o" aria-pressed="true">Onde falta</button></div>
 <select id="route" class="h" aria-label="Caminho da história"><option value="-1">Caminho da história…</option></select></div>
@@ -80,13 +84,17 @@ li p{margin:0 0 8px}li p+p{color:var(--new)}.next li>button b{background:var(--n
 <div class="o" id="objSide"><h1>Objetos do Vesper</h1><p id="objAbout"></p>
 <div class="pair"><button id="allOn">Mostrar tudo</button><button id="allOff">Ocultar tudo</button></div>
 <label><input type="checkbox" id="only">Só os que a história usa</label><div id="kinds"></div>
-<h2>Onde falta objeto</h2><p>Vermelho: sala sem nenhum móvel. Laranja: falta alguma coisa. Cinza: sala fechada. No prédio inteiro não existe lixeira, tomada nem interruptor de luz.</p><ol id="lack"></ol></div></aside>
+<h2>Onde falta objeto</h2><p>Vermelho: sala sem nenhum móvel. Laranja: falta alguma coisa. Cinza: sala fechada. No prédio inteiro não existe lixeira, tomada nem interruptor de luz.</p><ol id="lack"></ol></div>
+<div class="r" id="revSide"><h1>Revisão</h1><p id="revAbout"></p>
+<div class="pair" role="group" aria-label="Qual lista"><button id="r-feito"></button><button id="r-espera"></button></div>
+<div id="finds"></div>
+<div id="foot"><p id="revCount" aria-live="polite"></p><div class="pair"><button id="r-all">O resto ficou bom</button><button id="r-copy">Copiar minhas respostas</button></div></div></div></aside>
 <script>{
 const D=/*DADOS*/null
 const $=i=>document.getElementById(i),view=$('view'),cv=$('c'),gl=cv.getContext('webgl',{antialias:true,preserveDrawingBuffer:true})
-const O=D.obj,NT=O.types.length,S={view:'story',types:O.types.map(t=>t[0]=='Porta'||t[1]!='Construção'&&t[0]!='Fachada'),only:0,names:0,labels:1,walls:1,lack:1,obj:-1,place:-1,sx:0,sy:0,other:{0:1},mode:'now',on:{0:1,1:1},gap:17,cut:1.8,yaw:-.62,pitch:.72,zoom:19,cx:-1.5,cz:-3,sel:-1,fov:.6,route:-1,walk:null}
+const O=D.obj,NT=O.types.length,S={view:'story',types:O.types.map(t=>t[0]=='Porta'||t[1]!='Construção'&&t[0]!='Fachada'),only:0,names:0,labels:1,walls:1,lack:1,obj:-1,place:-1,sx:0,sy:0,ons:{obj:{0:1},rev:{0:1,1:1}},find:-1,list:'feito',mode:'now',on:{0:1,1:1},gap:17,cut:1.8,yaw:-.62,pitch:.72,zoom:19,cx:-1.5,cz:-3,sel:-1,fov:.6,route:-1,walk:null}
 // No jogo atual o subsolo e o 3º andar são setores soltos; na ideia tudo é um prédio só.
-const isObj=()=>S.view=='obj',grp=l=>S.mode=='now'&&(l==2||l==3||l==6)?l:0,levelOf=(q,g)=>g?g:q[1]<-.3?2:q[1]>6.4?3:q[1]>2.15?1:0,K=n=>isObj()&&n=='rooms'?O.rooms:D[n+(S.mode=='now'?'Now':'Next')],LV=()=>isObj()?[0,1,2,3,6]:[0,1,2,3],shown=l=>S.walk?grp(l)==S.walk.g:S.on[l]
+const isObj=()=>S.view!='story',grp=l=>S.mode=='now'&&(l==2||l==3||l==6)?l:0,levelOf=(q,g)=>g?g:q[1]<-.3?2:q[1]>6.4?3:q[1]>2.15?1:0,K=n=>isObj()&&n=='rooms'?O.rooms:D[n+(S.mode=='now'?'Now':'Next')],LV=()=>isObj()?[0,1,2,3,6]:[0,1,2,3],shown=l=>S.walk?grp(l)==S.walk.g:S.on[l]
 // Base de cada nível no mundo e quanto ele se afasta em "Separar andares".
 const BASE={now:{0:0,1:4.2,2:-6.3,3:4.9,4:7.3,5:0,6:-13},next:{0:0,1:4.2,2:-6.3,3:8.4,4:7.3}},lift={0:0,1:1,2:-1,3:2,4:2.6,5:0,6:-2}
 let base=BASE.now
@@ -108,10 +116,10 @@ function build(){
   for(const i of E)L.push(...P(i),...ink,1,...e)}
  for(const x of isObj()?FRAME:D[S.mode])if(shown(x.l)&&(x.k!='ceil'||S.walk)&&(S.walls||x.k=='floor'||S.walk)){const n=x.n
   put(x.b,n&&x.k!='glass'&&x.k!='ceil'?[.62,.79,.95]:paint[x.k],x.l,n?[.05,.3,.6]:x.k=='prop'||x.k=='step'?[.5,.47,.42]:[.16,.19,.22])}
- if(isObj()&&S.lack)O.lack.forEach((q,i)=>{if(!shown(q.l))return;const[a,b,c,d]=q.at,y=base[q.l],C=[[.86,.86,.84],[.99,.91,.73],[.97,.74,.68]][q.w];put([a+.12,y+.01,b+.12,c-.12,y+.04,d-.12],S.place==i?C.map(v=>v*.86):C,q.l,[.55,.4,.25])})
+ if(S.view=='obj'&&S.lack)O.lack.forEach((q,i)=>{if(!shown(q.l))return;const[a,b,c,d]=q.at,y=base[q.l],C=[[.86,.86,.84],[.99,.91,.73],[.97,.74,.68]][q.w];put([a+.12,y+.01,b+.12,c-.12,y+.04,d-.12],S.place==i?C.map(v=>v*.86):C,q.l,[.55,.4,.25])})
  if(!isObj())for(const r of K('rooms'))if(r.bad&&shown(r.l)){const[a,b,c,d]=r.r,y=base[r.l]
   put([a+.1,y+.01,b+.1,c-.1,y+.05,d-.1],r.bad==1?[.96,.62,.55]:[.72,.85,.97],r.l,r.bad==1?[.78,.2,.12]:[.05,.3,.6])}
- if(S.sel==2&&S.mode=='now'&&S.on[0]&&!S.walk)put([-8.2,.03,-6.5,1.6,.12,-1.5],[.93,.4,.33],0,[.78,.2,.12])
+ if(D.issues[S.sel]?.mark&&S.mode=='now'&&S.on[0]&&!S.walk)put([-8.2,.03,-6.5,1.6,.12,-1.5],[.93,.4,.33],0,[.78,.2,.12])
  // Folha aberta com a dobradiça e o giro que a porta tem no jogo, mais a soleira.
  if(!isObj())for(const[x,y,z,a,l]of K('doors'))if(shown(l)){const c=Math.cos(a),n=Math.sin(a),hx=x-.75*c,hz=z+.75*n,tx=hx+1.45*n,tz=hz+1.45*c,w=Math.abs(n)*.04,d=Math.abs(c)*.04
   put([Math.min(hx,tx)-d,y,Math.min(hz,tz)-w,Math.max(hx,tx)+d,y+2.4,Math.max(hz,tz)+w],paint.door,l,[.4,.25,.05])
@@ -147,7 +155,15 @@ function draw(){W=view.clientWidth;H=view.clientHeight;const r=devicePixelRatio|
  if(solo&&!S.walk){gl.disable(gl.DEPTH_TEST);objs(1)}
  // O escolhido aparece em vermelho mesmo atras de uma parede.
  const z=isObj()&&O.objects[S.obj];if(z&&on(z)){gl.enable(gl.DEPTH_TEST);gl.uniform1f(uo,lift[z.l]*S.gap);gl.uniform4f(uh,.85,.16,.08,.8);use(things.tri);gl.drawArrays(gl.TRIANGLES,z.ts,z.tc);gl.disable(gl.DEPTH_TEST);use(things.lin);gl.drawArrays(gl.LINES,z.ls,z.lc);gl.uniform1f(uo,0);gl.uniform4f(uh,0,0,0,0)}
+ // Revisao: vermelho e o lugar errado, azul e o certo.
+ const f=S.view=='rev'&&RV[S.find];if(f&&shown(f.l)){const red=[.85,.16,.08],blue=[.07,.36,.78],done=f.st=='feito'
+  for(const lines of[0,1]){use(lines?things.lin:things.tri);gl[lines?'disable':'enable'](gl.DEPTH_TEST);f.o.forEach((n,i)=>{const q=O.objects[n],off=lift[q.l]*S.gap;gl.uniform1f(uo,off)
+   for(const[m,c]of[[M,done?blue:red],[f.to[i]&&moved(q,f.to[i],off),done?red:blue]])if(m){gl.uniformMatrix4fv(um,false,m);gl.uniform4f(uh,...c,lines?1:.78);gl.drawArrays(lines?gl.LINES:gl.TRIANGLES,q[lines?'ls':'ts'],q[lines?'lc':'tc'])}})}
+  gl.uniform1f(uo,0);gl.uniform4f(uh,0,0,0,0)}
  place()}
+// Matriz da camera com o objeto andado, girado e escalado em volta do proprio meio.
+function moved(q,[dx,dy,dz,yaw,s],off){const c=Math.cos(yaw*Math.PI/180)*s,n=Math.sin(yaw*Math.PI/180)*s,[x,y,z]=[0,1,2].map(i=>(q.b[i]+q.b[i+3])/2+(i==1?off:0)),t=[c,0,-n,0, 0,s,0,0, n,0,c,0, x+dx-c*x-n*z,y+dy-s*y,z+dz+n*x-c*z,1],m=[]
+ for(let j=0;j<4;j++)for(let i=0;i<4;i++)m.push([0,1,2,3].reduce((a,k)=>a+M[k*4+i]*t[j*4+k],0));return m}
 const TINT={'Móveis':[.83,.67,.45],'Equipamentos':[.47,.66,.8],'Papéis':[.93,.62,.62],'Nas paredes':[.5,.75,.58],'Luzes':[1,.82,.3],'Apoio':[.72,.6,.84],'Rua':[.62,.73,.46],'Construção':[.76,.76,.73]}
 const on=q=>shown(q.l)&&S.types[q.t]&&(!S.only||q.s)
 const FRAME=[...D.now.filter(x=>x.k!='prop'),...O.frame]
@@ -169,20 +185,22 @@ const scr=p=>{const f=i=>M[i]*p[0]+M[4+i]*p[1]+M[8+i]*p[2]+M[12+i],w=f(3);return
 function tags(){const box=$('tags');box.textContent='';T=[]
  const add=(el,p,l,o=3)=>{box.append(el);T.push([el,p,l,o])},tag=(t,c)=>{const e=document.createElement('span');e.textContent=t;e.className=c;return e},top=q=>[(q.b[0]+q.b[3])/2,q.b[4]+.05,(q.b[2]+q.b[5])/2],short=t=>t.length>34?t.slice(0,32)+'…':t
  if(S.labels)for(const r of K('rooms'))if(S.on[r.l]){const e=document.createElement('span');e.textContent=r.n;e.className=['','bad','new'][r.bad];add(e,[(r.r[0]+r.r[2])/2,base[r.l]+.1,(r.r[1]+r.r[3])/2],r.l,r.bad?2:3)}
+ if(S.view=='rev'){RV.forEach((f,i)=>{if(f.st!=S.list||!shown(f.l))return;if(S.find<0){const e=el('button',f.no,f.st=='feito'?ANS[f.id]?'ok':'new':ANS[f.id]?'ok':'wait');e.title=f.n;e.setAttribute('aria-label',f.n);e.onclick=()=>look(i);add(e,f.at,f.l,0)}
+  else if(i==S.find){const d=f.st=='feito',q=O.objects[f.o[0]],a=q?top(q):f.at,o=f.to[0];if(f.o.length<2&&q){add(tag(d?'Agora':'Hoje',d?'is':'was'),a,q.l,0);if(o&&Math.hypot(o[0],o[1],o[2])>.02)add(tag(d?'Antes':'Proposta',d?'was':'is'),[a[0]+o[0],q.b[1]+o[1],a[2]+o[2]],q.l,5)}else add(tag(q?d?'Azul: agora':'Vermelho: hoje':'Aqui','is'),q?[f.at[0],q.b[4]+.05,f.at[2]]:f.at,f.l,0)}});T.sort((a,b)=>a[3]-b[3]);return}
  if(isObj()){const z=O.objects[S.obj];if(z&&on(z))add(tag(short(z.n),'picked'),top(z),z.l,0);if(S.names)BIG.forEach(i=>{const q=O.objects[i];if(i!=S.obj&&on(q))add(tag(short(q.n),'obj'),top(q),q.l,4)});T.sort((a,b)=>a[3]-b[3]);return}
  const R=D[S.mode=='now'?'routesNow':'routesNext'][S.route]
  if(R){const at={};R.stops.forEach((q,i)=>{if(!S.on[levelOf(q.at,q.g)])return;const k=q.at.join();if(at[k]){at[k].textContent=at[k].textContent.replace(/^([\d, ]+)/,(m)=>m.trim()+', '+(i+1)+' ');return}
   const e=at[k]=document.createElement('span');e.textContent=(i+1)+' '+q.n;e.className='stop';add(e,q.at,levelOf(q.at,q.g),1)});T.sort((a,b)=>a[3]-b[3]);return}
- D.issues.forEach((q,i)=>{if(!S.on[q.l]||q.only&&S.mode=='now')return;const e=document.createElement('button');e.textContent=i+1;e.title=q.t;e.setAttribute('aria-label',q.t);e.className=(q.only?'only':S.mode=='next'?'new':'')+(S.sel==i?' on':'');e.onclick=()=>pick(i);add(e,S.mode=='next'&&q.at2||q.at,q.l,0)});T.sort((a,b)=>a[3]-b[3])}
+ D.issues.forEach((q,i)=>{if(!S.on[q.l]||(q.only?S.mode=='now':q.ok&&S.mode=='next'))return;const e=document.createElement('button');e.textContent=q.ok?'✓':i+1;e.title=q.t;e.setAttribute('aria-label',q.t);e.className=(q.ok?'ok':q.only?'only':S.mode=='next'?'new':'')+(S.sel==i?' on':'');e.onclick=()=>pick(i);add(e,S.mode=='next'&&q.at2||q.at,q.l,0)});T.sort((a,b)=>a[3]-b[3])}
 function place(){const used=[];for(const t of T)t[0]._w??=t[0].offsetWidth // le tudo antes de mexer, senao o navegador remede a cada nome
- for(const[e,p,l,o]of T){const s=scr([p[0],p[1]+lift[l]*S.gap,p[2]]);e.style.transform=`translate(${s[0]|0}px,${s[1]|0}px) translate(-50%,${o==0||o==4?'-130%':'-50%'})`
- if(e.tagName=='SPAN'){const w=e._w/2+2,h=o==4?10:12,y=o==4||!o?s[1]-19:s[1],hit=o&&(o!=4&&(S.pitch<.3||!S.gap&&S.pitch<.6&&o!=1)||s[0]<0||s[0]>W||s[1]<0||s[1]>H)||o&&used.some(u=>Math.abs(u[0]-s[0])<u[2]+w&&Math.abs(u[1]-y)<u[3]+h);e.style.visibility=hit?'hidden':'';if(!hit)used.push([s[0],y,w,h])}else used.push([s[0],s[1]-21,13,13])}}
+ for(const[e,p,l,o]of T){const s=scr([p[0],p[1]+lift[l]*S.gap,p[2]]);e.style.transform=`translate(${s[0]|0}px,${s[1]|0}px) translate(-50%,${o==0||o==4?'-130%':o==5?'35%':'-50%'})`
+ if(e.tagName=='SPAN'){const w=e._w/2+2,h=o==4?10:12,y=o==4||!o?s[1]-19:s[1],hit=o%5&&(o!=4&&(S.pitch<.3||!S.gap&&S.pitch<.6&&o!=1)||s[0]<0||s[0]>W||s[1]<0||s[1]>H)||o%5&&used.some(u=>Math.abs(u[0]-s[0])<u[2]+w&&Math.abs(u[1]-y)<u[3]+h);e.style.visibility=hit?'hidden':'';if(!hit)used.push([s[0],y,w,h])}else used.push([s[0],s[1]-21,13,13])}}
 function pick(i){if(S.route>=0){S.route=-1;$('route').value=-1;story()}S.sel=S.sel==i?-1:i;const q=D.issues[i];if(S.sel>=0){S.on[q.l]=1;sync()}
  document.querySelectorAll('#list li').forEach((n,j)=>{n.classList.toggle('on',j==S.sel);n.firstChild.setAttribute('aria-expanded',j==S.sel);if(j==S.sel)n.scrollIntoView({block:'nearest'})});build()}
 function sync(){base=BASE[S.mode];for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',!!S.on[b.dataset.l]);for(const m of['now','next']){$(m).setAttribute('aria-selected',S.mode==m);$(m).tabIndex=S.mode==m?0:-1}
- document.body.classList.toggle('next',S.mode=='next');document.body.classList.toggle('objs',isObj());for(const[i,k]of[['s-rooms','labels'],['s-names','names'],['s-walls','walls'],['s-lack','lack']])$(i).setAttribute('aria-pressed',!!S[k]);for(const[i,v]of[['story-view','story'],['obj-view','obj']])S.view==v?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current');panel();$('about').textContent=S.walk?'Ande com W A S D ou as setas, arraste para olhar em volta e segure Shift para correr. As portas ficam abertas aqui. “Ir para” leva direto a uma sala, inclusive no subsolo e no 3º andar.':S.mode=='now'?'Medido do jogo montado. Vermelho é problema. Clique num número para ver o que acontece e como eu resolveria.':'As mesmas salas e o mesmo caminho da história, num prédio que encaixa do subsolo ao 3º andar. Azul é o que muda; laranja é sala nova que ainda precisa de móveis. Clique num número para ver o motivo.'}
-D.issues.forEach((q,i)=>{const n=document.createElement('li');n.className='w'+q.w+(q.only?' only':'');const b=document.createElement('button'),k=document.createElement('b'),t=document.createElement('span'),d=document.createElement('div'),p=document.createElement('p'),f=document.createElement('p')
- k.textContent=i+1;t.textContent=q.t;p.textContent=q.now;f.textContent=q.fix;b.append(k,t);d.append(p,f);n.append(b,d);b.setAttribute('aria-expanded',false);b.onclick=()=>pick(i);$('list').append(n)})
+ document.body.classList.toggle('next',S.mode=='next');document.body.classList.toggle('objs',isObj());document.body.classList.toggle('rev',S.view=='rev');for(const[i,k]of[['s-rooms','labels'],['s-names','names'],['s-walls','walls'],['s-lack','lack']])$(i).setAttribute('aria-pressed',!!S[k]);for(const[i,v]of[['story-view','story'],['obj-view','obj'],['rev-view','rev']])S.view==v?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current');panel();$('about').textContent=S.walk?'Ande com W A S D ou as setas, arraste para olhar em volta e segure Shift para correr. As portas ficam abertas aqui. “Ir para” leva direto a uma sala, inclusive no subsolo e no 3º andar.':S.mode=='now'?'Medido do jogo montado. Vermelho é problema; verde já foi corrigido no jogo. Clique num número para ver o que acontece e como eu resolveria.':'As mesmas salas e o mesmo caminho da história, num prédio que encaixa do subsolo ao 3º andar. Azul é o que muda; laranja é sala nova que ainda precisa de móveis. Clique num número para ver o motivo.'}
+D.issues.forEach((q,i)=>{const n=document.createElement('li');n.className='w'+q.w+(q.only?' only':q.ok?' ok':'');const b=document.createElement('button'),k=document.createElement('b'),t=document.createElement('span'),d=document.createElement('div'),p=document.createElement('p'),f=document.createElement('p')
+ k.textContent=q.ok?'✓':i+1;t.textContent=q.t;p.textContent=(q.ok?'Antes: ':'')+q.now;f.textContent=q.ok?'Corrigido no jogo: '+q.ok:q.fix;b.append(k,t);d.append(p,f);n.append(b,d);b.setAttribute('aria-expanded',false);b.onclick=()=>pick(i);$('list').append(n)})
 // ---------------------------------------------------------------- objetos
 const el=(n,t,c)=>{const e=document.createElement(n);if(t!=null)e.textContent=t;if(c)e.className=c;return e},LEVEL={0:'Térreo',1:'2º andar',2:'Subsolo',3:'3º andar',5:'Rua',6:'Cena à parte'},rows=[]
 const groups=[...new Set(O.types.map(t=>t[1]))].map(g=>({g,ids:O.types.flatMap((t,i)=>t[1]==g&&O.objects.some(o=>o.t==i)?[i]:[])})).filter(q=>q.ids.length)
@@ -219,8 +237,39 @@ function hit(px,py){const w=S.walk?0:1,n=[((px-S.sx*w)/W*2-1)*W/H/eye.f,(1-(py-S
  return who}
 O.lack.forEach((q,i)=>{const n=el('li',null,'w'+q.w),b=el('button'),d=el('div');b.append(el('b',q.w?'!':'–'),el('span',q.n+' · '+LEVEL[q.l]));d.append(el('p',q.now),el('p',q.add));n.append(b,d);b.setAttribute('aria-expanded',false)
  b.onclick=()=>{S.place=S.place==i?-1:i;document.querySelectorAll('#lack li').forEach((m,j)=>{m.classList.toggle('on',j==S.place);m.firstChild.setAttribute('aria-expanded',j==S.place)});if(S.place>=0&&!S.walk){for(const l of LV().concat(5))S.on[l]=+(l==q.l);S.lack=1;sync();build();S.yaw=-.62;S.pitch=.8;fit();S.cx=(q.at[0]+q.at[2])/2;S.cz=(q.at[1]+q.at[3])/2;S.sx=0;S.sy=($('top').offsetHeight-$('low').offsetHeight)/2;S.zoom=Math.min(60,Math.max(S.zoom,Math.min(W,H)*.62/Math.max(q.at[2]-q.at[0],q.at[3]-q.at[1])));draw()}else build()};$('lack').append(n)})
-function show(v){if(v!=S.view){[S.on,S.other]=[S.other,S.on];S.view=v}if(v=='obj'){S.mode='now';S.sel=-1;load()}else{S.obj=-1;card()}history.replaceState(null,'',v=='obj'?'#objetos':'#atual');sync();if(S.walk){if(S.walk.g==6)leave();else rooms()}build();if(!S.walk)fit()}
-$('story-view').onclick=()=>show('story');$('obj-view').onclick=()=>show('obj')
+function show(v){if(S.find>=0)look(S.find);if(v!=S.view){S.ons[S.view]=S.on;S.on=S.ons[v];S.view=v}if(isObj()){S.mode='now';S.sel=-1;load()}if(v!='obj'){S.obj=-1;card()}if(v=='rev')finds();history.replaceState(null,'',{obj:'#objetos',rev:'#revisao',story:'#atual'}[v]);sync();if(S.walk){if(S.walk.g==6)leave();else rooms()}build();if(!S.walk)fit()}
+$('story-view').onclick=()=>show('story');$('obj-view').onclick=()=>show('obj');$('rev-view').onclick=()=>show('rev')
+// ---------------------------------------------------------------- revisao
+const RV=D.review.found,KEY='vesper-revisao',SAY={feito:[['ok','Ficou bom'],['undo','Desfazer']],espera:[['yes','Quero'],['no','Não quero'],['later','Depois']]}
+let ANS={};try{ANS=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const mine=s=>RV.filter(f=>f.st==s),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ANS))}catch{}}
+{const n={};for(const f of RV){if(f.st!='feito')f.st='espera'}for(const s of['feito','espera'])for(const k in D.review.kinds)for(const f of RV)if(f.st==s&&f.k==k)f.no=n[s]=(n[s]||0)+1}
+function finds(){const box=$('finds'),all=mine(S.list),left=s=>mine(s).filter(f=>!ANS[f.id]).length;box.textContent='';box.className=S.list=='espera'?'wait':''
+ $('revAbout').textContent=S.list=='feito'?'Estes estavam claramente errados e eu já corrigi no jogo, nas duas versões. Clique num item: vermelho é como estava, azul é como ficou.':'Nestes eu não mexi, porque a escolha é sua. Clique num item: vermelho é como está, azul é o que eu proponho.'
+ for(const[s,n]of[['feito','Corrigido pelo Claude'],['espera','Esperando você']]){$('r-'+s).textContent=n+' ('+mine(s).length+')';$('r-'+s).setAttribute('aria-pressed',S.list==s)}
+ for(const k in D.review.kinds){const some=all.filter(f=>f.k==k);if(!some.length)continue;const ol=el('ol');box.append(el('h2',D.review.kinds[k]),ol)
+  for(const f of some){const i=RV.indexOf(f),a=ANS[f.id],li=el('li',null,i==S.find?'on':''),b=el('button'),d=el('div'),s=el('span',f.n),w=el('div',null,'say');if(a)li.dataset.a=a
+   s.append(el('small',(f.r=='Fora'?LEVEL[f.l]:f.r+' · '+LEVEL[f.l])+(a?' · '+SAY[f.st].find(q=>q[0]==a)[1]:'')));b.append(el('b',a=='ok'||a=='yes'?'✓':f.no),s);b.setAttribute('aria-expanded',i==S.find);b.onclick=()=>look(i)
+   const part=(c,h,x)=>{const p=el('p',null,c);p.append(el('b',h),x);d.append(p)}
+   if(f.st=='feito'){part('old','Antes',f.what);part('new','O que eu fiz',f.did+' '+f.now)}else{part('old','Hoje',f.what);part('new','Proposta',f.fix);d.append(el('p',f.why,'why'))}
+   for(const[v,n]of SAY[f.st]){const q=el('button',n);q.setAttribute('aria-pressed',a==v);q.onclick=()=>answer(f,v);w.append(q)}
+   d.append(w);li.append(b,d);ol.append(li)}}
+ const n=left('feito'),m=left('espera');$('revCount').textContent=n+m?`Falta sua resposta em ${n+m} de ${RV.length}: ${n} corrigidos e ${m} esperando.`:'Você respondeu tudo. Copie e me mande no chat.';$('r-all').hidden=S.list!='feito'||!n}
+// Responder leva ao proximo sem resposta, para revisar em sequencia.
+function answer(f,v){if(ANS[f.id]==v)delete ANS[f.id];else ANS[f.id]=v;save();const seq=mine(f.st).sort((a,b)=>a.no-b.no),at=seq.indexOf(f),next=ANS[f.id]&&[...seq.slice(at+1),...seq.slice(0,at)].find(q=>!ANS[q.id]);next?look(RV.indexOf(next)):(finds(),build())}
+function look(i){const f=RV[i];if(S.walk)leave();if(S.find==i){S.find=-1;if(S.was){[S.gap,S.cut,S.on]=S.was;S.was=null}$('gap').value=S.gap;$('cut').value=S.cut;finds();sync();build();fit();return}
+ S.was??=[S.gap,S.cut,S.on];S.find=i;S.gap=f.l==5?0:S.was[0];S.on=f.l==5?{0:1,1:1,5:1}:{[f.l]:1}
+ let a=[1e9,1e9,1e9],b=[-1e9,-1e9,-1e9];f.o.forEach((n,k)=>{const q=O.objects[n].b,t=f.to[k]||[0,0,0];for(let j=0;j<3;j++){a[j]=Math.min(a[j],q[j],q[j]+t[j]);b[j]=Math.max(b[j],q[j+3],q[j+3]+t[j])}});if(!f.o.length){a=f.at.map(v=>v-1.5);b=f.at.map(v=>v+1.5)}
+ const c=a.map((v,j)=>(v+b[j])/2),size=Math.max(1.3,b[0]-a[0],b[1]-a[1],b[2]-a[2]);S.cut=c[1]-base[f.l]>1.5?3:1.8;$('gap').value=S.gap;$('cut').value=S.cut
+ S.yaw=(f.v[0]||f.v[1]?Math.atan2(-f.v[0],f.v[1]):-.62)+.4;S.pitch=.5;S.fov=.6;W=view.clientWidth;H=view.clientHeight;S.zoom=Math.max(10,Math.min(160,Math.min(W,H)*.34/size));S.cx=c[0];S.cz=c[2];S.sx=S.sy=0;finds();sync();build()
+ const p=scr([c[0],c[1]+lift[f.l]*S.gap,c[2]]);S.sx=W/2-p[0];S.sy=($('top').offsetHeight+H-$('low').offsetHeight)/2-p[1];draw()
+ if(innerWidth<=760)view.scrollIntoView();else document.querySelector('#finds li.on')?.scrollIntoView({block:'nearest'})}
+for(const s of['feito','espera'])$('r-'+s).onclick=()=>{if(S.find>=0)look(S.find);S.list=s;finds();build()}
+$('r-all').onclick=()=>{for(const f of mine('feito'))ANS[f.id]??='ok';save();finds();build()}
+function report(){const out=['Revisão do mapa do Vesper'];for(const s of['feito','espera'])for(const[v,n]of SAY[s]){const q=mine(s).filter(f=>ANS[f.id]==v);if(q.length)out.push('',`${n} (${q.length}):`,...q.map(f=>`- ${f.n}, ${f.r=='Fora'?LEVEL[f.l]:f.r} [${f.id}]`))}
+ const q=RV.filter(f=>!ANS[f.id]);if(q.length)out.push('',`Sem resposta (${q.length}):`,...q.map(f=>`- ${f.n}, ${f.r=='Fora'?LEVEL[f.l]:f.r} [${f.id}]`));return out.join('\n')}
+$('r-copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(report())}catch{const x=document.createElement('textarea');x.value=report();document.body.append(x);x.select();ok=document.execCommand('copy');x.remove()}
+ $('r-copy').textContent=ok?'Copiado':'Não deu para copiar';setTimeout(()=>$('r-copy').textContent='Copiar minhas respostas',2500)}
 let fresh=1
 function tab(m){S.mode=m;if(m=='next'&&fresh&&!S.walk){fresh=0;S.on={0:1,1:1,2:1,3:1};queueMicrotask(fit)}history.replaceState(null,'',m=='next'?'#ideia':'#atual');sync();story();if(S.walk)rooms();build()}
 for(const m of['now','next']){$(m).onclick=()=>tab(m);$(m).onkeydown=e=>{if(e.key!='ArrowLeft'&&e.key!='ArrowRight')return;const o=m=='now'?'next':'now';tab(o);$(o).focus();e.stopPropagation()}}
@@ -271,9 +320,9 @@ view.onpointermove=e=>{if(!g)return;const x=e.clientX-g[0],y=e.clientY-g[1];g[3]
  if(S.walk){S.yaw-=x*.005;S.pitch=Math.max(-1.3,Math.min(1.3,S.pitch-y*.004));return}
  if(g[2]){const c=Math.cos(S.yaw),s=Math.sin(S.yaw),a=-x/S.zoom,b=-y/S.zoom/Math.max(.25,Math.sin(S.pitch));S.cx+=c*a-s*b;S.cz+=s*a+c*b}else{if(S.fov<.5)S.fov=.6;S.yaw+=x*.008;S.pitch=Math.max(.05,Math.min(1.5707,S.pitch+y*.006))}draw()}
 view.onpointercancel=()=>g=null
-view.onpointerup=e=>{if(g&&g[3]<5&&isObj()){const q=view.getBoundingClientRect();S.obj=hit(e.clientX-q.left,e.clientY-q.top);card();build()}g=null}
+view.onpointerup=e=>{if(g&&g[3]<5&&S.view=='obj'){const q=view.getBoundingClientRect();S.obj=hit(e.clientX-q.left,e.clientY-q.top);card();build()}g=null}
 view.oncontextmenu=e=>e.preventDefault()
-view.addEventListener('wheel',e=>{e.preventDefault();if(S.walk)return;S.zoom=Math.max(3,Math.min(90,S.zoom*Math.exp(-e.deltaY*.0012)));draw()},{passive:false})
+view.addEventListener('wheel',e=>{e.preventDefault();if(S.walk)return;S.zoom=Math.max(3,Math.min(160,S.zoom*Math.exp(-e.deltaY*.0012)));draw()},{passive:false})
 new ResizeObserver(()=>draw()).observe(view)
-W=view.clientWidth;H=view.clientHeight;if(location.hash=='#ideia')tab('next');sync();build();fit();if(location.hash=='#objetos')show('obj')
+W=view.clientWidth;H=view.clientHeight;if(location.hash=='#ideia')tab('next');sync();build();fit();if(location.hash=='#objetos')show('obj');if(location.hash=='#revisao')show('rev')
 }</script></body></html>

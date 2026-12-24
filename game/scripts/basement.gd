@@ -153,6 +153,7 @@ func build_rooms() -> void:
 	kit.door("lab", Vector3(-1.5, 0, 4), "laboratório")
 	kit.door("profiles", Vector3(-1.5, 0, -4.5), "perfis")
 	kit.door("servers", Vector3(-1.5, 0, -14.5), "servidores")
+	for id in ["lab", "profiles", "servers"]: world.doors[id].rotation.y = -PI / 2 # abrem para dentro da sala
 	kit.door("control", Vector3(1.5, 0, 3), "sala de controle")
 	kit.door("maintenance", Vector3(1.5, 0, -15), "manutenção")
 	kit.door("core", Vector3(0, 0, -20), "núcleo", false)

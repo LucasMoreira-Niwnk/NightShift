@@ -838,7 +838,7 @@ dimensions = Vector3(0.8, 0.22, 0.22)
 solid = false
 
 [node name="ArquivoAco" type="Node3D" parent="Ambientacao2Andar/Gerencia"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 4.2, 7.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 4.2, 7.46)
 script = ExtResource("1_prop")
 asset = "res://assets/models/polyhaven/drawer_cabinet/drawer_cabinet_1k.gltf"
 dimensions = Vector3(1.2, 1.25, 0.65)

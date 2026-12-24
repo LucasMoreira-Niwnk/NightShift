@@ -12,6 +12,7 @@ import math
 import pathlib
 
 import mapa_objetos
+import mapa_revisao
 import mapa_rotas
 import mapa_trancas
 
@@ -227,6 +228,7 @@ def roofs():
 
 
 def propose(current):
+    """Parte do jogo ja corrigido no terreo e no 2o andar: aqui so entram subsolo, torre e 3o andar."""
     def drop(b):
         x0, y0, z0, x1, y1, z1 = b["b"]
         cx, cz, level = (x0 + x1) / 2, (z0 + z1) / 2, b["l"]
@@ -238,48 +240,12 @@ def propose(current):
             return True
         if b["k"] not in ("wall", "glass"):
             return False
-        if level == G:
-            if 1.7 < cx < 2.15 and z1 < -9.9 and z0 > -15.95 and x1 - x0 < 0.6:
-                return True
-            if x0 > 2.9 and -14.3 < cz < -13.9 and y0 < 1:
-                return True
-            if cx < -8 and b["k"] == "wall" and 2.95 < cz < 3.15 and x1 - x0 > 5:
-                return True
-            if 7.6 < cx < 8.15 and (z0 > -14.1 and z1 < -9.9 or z0 > -2.1 and z1 < 4.05):
-                return True
-        if level == U:
-            if 9.8 < cz < 10.2 or cx < -1.6 and -13.2 < cz < -12.8 and x1 - x0 > 5:
-                return True
-            if -1.72 < cx < -1.5 and z0 > 2.7 and z1 < 10.1:
-                return True
-            if 1.5 < cx < 1.72 and z1 < -2.7 and z0 > -14.1:
-                return True
-        return False
+        return level == U and cx < -1.6 and -13.2 < cz < -12.8 and x1 - x0 > 5
 
     kept = [b for b in (stack_third(b) if b["l"] == REC else b for b in current) if b and not drop(b)]
     new = []
-    # Vazio nordeste do terreo: sanitarios + recuo externo coberto. A porta de
-    # emergencia fica no lugar e passa a dar direto para fora (cap. 4 exige).
-    new += walls(G, "z", 2, -15.9, -10, 0, doors=(-13.4, -11.1))
-    new += walls(G, "x", -12.2, 2.1, 7.9, 0)
-    new += walls(G, "z", 8, -12.2, -10, 0)
-    new.append(box("wall", G, 7.75, 0, -14.15, 8.1, 2.7, -13.8))
-    new.append(box("wall", G, 7.9, 2.7, -14.1, 8.1, 4, -12.2))
-    new.append(box("floor", G, 2.1, -0.2, -14, 8, 0, -10))
-    new.append(box("floor", G, 8, -0.2, -17, 13, 0, -10))
-    new.append(box("ceil", G, 2, 3, -14, 8, 3.2, -10))
-    # Torre de servico: saida para o patio, trancada com corrente.
-    new += walls(G, "x", 3.1, -14.4, -7.92, 0, doors=(-8.95,))
-    new.append(box("wall", G, -14.4, 3, 3, -7.92, 4, 3.2))
-    new.append(box("floor", G, -14.4, -0.2, 3.2, -8.1, 0, 7))
-    # Copa ganha janela para a rua.
-    new += walls(G, "z", 8, -2, 4, 0, windows=((1, 1.8),))
     # Porta do subsolo sob o lance superior da escada de servico.
     new += [b for b in walls(G, "z", -9.3, -10.05, -7.95, 0, doors=(-9,))]
-    # Frente do 2o andar: janelas alinhadas com as do terreo, fora das divisorias.
-    new += walls(U, "x", 10, -8, 8, 4.2, windows=((-5.5, 2), (-3.25, 2), (3.25, 2), (5.5, 2)))
-    new += walls(U, "z", -1.6, 2.75, 10, 4.2, doors=(8.5,))
-    new += walls(U, "z", 1.6, -14, -2.75, 4.2, doors=(-10.2,))
     new += service_stairs() + third_floor() + basement() + roofs()
     for b in new:
         if b["l"] == SUB and b["k"] in ("floor", "prop") and b["b"][1] < DEEP + 0.1:
@@ -314,57 +280,65 @@ NEXT = [r for r in COMMON if r["l"] != REC] + [
     room(SUB, "Perfis", -8, -8, -1.5, -2), room(SUB, "Servidores", -8, -2, -1.5, 4), room(SUB, "Sala de controle", 1.5, -14, 8, -4), room(SUB, "Manutenção", 1.5, -4, 8, 4), room(SUB, "Núcleo", -8, 4, 8, 12),
 ]
 
-# at = [x, y, z]; w = peso: 3 quebra a logica, 2 estranha, 1 detalhe
+
+def rooms_now(data):
+    """Salas do jogo medido. Sala que ganhou porta usa o nome novo, o mesmo da ideia."""
+    opened = {d["id"] for d in data["doors"]}
+    renamed = {"restrooms": ((G, "Vazio, sem porta"), ("Sanitários", "Recuo coberto (fora)")), "management": ((U, "Vazio com 2 janelas"), ("Gerência",)),
+               "restrooms_upper": ((U, "Vazio, sem porta"), ("Sanitários / DML",))}
+    done = {old: new for door, (old, new) in renamed.items() if door in opened}
+    out = [r for r in NOW if (r["l"], r["n"]) not in done]
+    return out + [dict(r, bad=0) for (level, _), names in done.items() for r in NEXT if r["l"] == level and r["n"] in names]
+
+
+# at = [x, y, z]; w = peso: 3 quebra a logica, 2 estranha, 1 detalhe; ok = ja corrigido no jogo
 ISSUES = [
     dict(l=G, w=3, at=[5, 1, -12], t="Sala fechada sem porta no térreo",
          now="24 m² entre o arquivo e o fundo do prédio. Tem parede dos quatro lados e nenhuma entrada.",
-         fix="Vira sanitários, que o prédio não tem, e um recuo externo coberto para a saída de emergência."),
+         ok="Virou sanitários, trancados até o projeto ter vaso e pia, e um recuo coberto atrás da saída de emergência."),
     dict(l=G, w=3, at=[1.9, 1.5, -13.4], t="A saída de emergência não sai",
          now="A porta está numa parede interna e dá nessa sala fechada, a 6 m da parede de fora.",
-         fix="A porta não sai do lugar nem do quadro da CAM-02, mas passa a dar direto para fora. O capítulo 4 depende disso: Daniel espera ver chuva no visor e vê luz fluorescente."),
-    dict(l=G, w=3, at=[-8.2, 1.5, -4], at2=[-9.3, 1.5, -9], t="O subsolo não encaixa embaixo do térreo",
+         ok="A porta continua no mesmo lugar e no quadro da CAM-02, e agora dá num recuo coberto, aberto para os fundos."),
+    dict(l=G, w=3, at=[-8.2, 1.5, -4], at2=[-9.3, 1.5, -9], mark=1, t="O subsolo não encaixa embaixo do térreo",
          now="A escadaria de 5 × 10 m ocuparia o almoxarifado e quase toda a largura do corredor principal. A mancha vermelha mostra onde.",
          fix="A porta vai para baixo da escada de serviço. Três lances descem dentro da própria torre, e o subsolo fica inteiro sob o prédio. São as mesmas salas, mais curtas, com o núcleo no fim."),
     dict(l=U, w=3, at=[-2.2, 6, 10], t="Janelas cortadas pela divisória do corredor",
          now="As duas janelas centrais da frente vão de 1,2 a 3,2 m do eixo, e a divisória está em 1,6 m. Um pedaço do vidro tem parede atrás.",
-         fix="As quatro janelas andam para fora da divisória e ficam alinhadas com as do térreo."),
+         ok="As quatro janelas saíram de cima da divisória."),
     dict(l=U, w=3, at=[-4.8, 5.5, 8.5], t="Sala com janelas, mas sem porta",
          now="19 m² na frente do 2º andar. Da rua se veem duas janelas de uma sala onde ninguém entra.",
-         fix="Vira a gerência, com porta para o corredor em frente à sala de pessoal."),
+         ok="Virou a gerência, com porta para o corredor, luz e móveis."),
     dict(l=U, w=2, at=[4.8, 5.5, -11.5], t="Outra sala fechada no 2º andar",
          now="32 m² ao lado da escada, sem porta nem janela.",
-         fix="Sanitários e depósito de limpeza, em cima dos sanitários do térreo."),
+         ok="Virou sanitários e depósito de limpeza, trancados até o projeto ter vaso e pia."),
     dict(l=G, w=2, at=[-2.8, 2.3, -17.3], t="Setas da escada apontam para o lado errado",
          now="“Térreo / Recepção →” aponta para o norte, e a recepção fica ao sul. “Patamar / 2º andar →” aponta para a parede do fundo.",
-         fix="Inverter as duas setas."),
+         ok="As setas foram invertidas, e as placas ficaram legíveis."),
     dict(l=ROOF, w=2, at=[6, 7.6, -15.4], t="Telhado passa 2 m da parede do fundo",
          now="O telhado termina em −16,3 m e a parede do fundo está em −14 m. A cornija e a platibanda ficam no ar.",
-         fix="Encurtar telhado, platibanda e cornijas até a parede."),
+         ok="Telhado, platibanda e cornijas terminam na parede."),
     dict(l=G, w=2, at=[8, 1.8, 1], t="Copa sem janela numa parede externa",
          now="A copa encosta na fachada leste e é cega; o arquivo morto, que não precisa, tem duas janelas.",
-         fix="Uma janela de 1,8 m na copa."),
+         ok="A copa ganhou uma janela de 1,8 m."),
     dict(l=REC, w=3, at=[-13, 6.5, -24], at2=[-4.8, 9.6, -4.1], t="O 3º andar fica fora do prédio",
          now="Seguindo a escada de verdade, ele cai atrás do prédio e só 0,7 m acima do 2º andar.",
          fix="Fica exatamente em cima do 2º andar. A escada de serviço ganha uma volta a mais, fechada atrás da porta que aparece no capítulo 3. Por fora ele é cego e recuado, então da rua parece casa de máquinas."),
     dict(l=U, w=1, at=[-3.4, 5.5, -4], t="Vão de 2 m atrás das portas falsas",
          now="A porta que responde às batidas e a porta com janela dão no mesmo vão de 13 m².",
-         fix="Assumir como depósito trancado na planta do tablet. A geometria não muda."),
+         ok="Aparece como depósito trancado na planta do tablet."),
     dict(l=G, w=1, at=[0, 3.5, 12.4], t="Duas datas na mesma fachada",
          now="A placa da porta diz 1968 e o painel do letreiro diz 1978.",
-         fix="Usar 1968 nas duas. É a data que se repete nas outras placas."),
+         ok="1968 nas duas placas."),
     dict(l=G, w=2, at=[-8.95, 1.5, 3.1], t="“Saída de serviço” sem saída",
          now="A segurança tem uma porta chamada saída de serviço, mas a torre da escada não tem porta para a rua.",
-         fix="Uma porta para o pátio, trancada com corrente. Explica o nome, e Daniel continua preso no turno."),
+         ok="Tem uma porta para o pátio, trancada com corrente."),
     dict(l=G, w=1, at=[-2, 1.2, -10], t="Portas que abrem para dentro do corredor",
          now="Segurança, almoxarifado, sala técnica, administração e TI abrem a folha no corredor. No 2º andar ela toma quase metade da passagem.",
-         fix="Todas abrem para dentro da sala. Só as saídas abrem para fora."),
+         ok="As cinco abrem para dentro da sala. Na revisão, mais cinco no subsolo e no 3º andar."),
     # only=1: so aparece na ideia. Salas criadas por ela que ainda precisam de moveis.
     dict(l=SUB, w=1, only=1, at=[-4.8, -5, -11], t="Mobiliar: controle de acesso do subsolo",
          now="Sala nova, sem cena da história. É onde os pesquisadores se identificavam antes de entrar no setor secreto. A placa do Projeto MÍMESIS, que o roteiro põe na entrada, fica aqui.",
          fix="Já temos: mesa, cadeira, PC antigo, impressora, telefone, banco, cabideiro, arquivo de aço, câmera e extintor. Falta baixar: cafeteira, garrafa térmica, copos e bebedouro para o cantinho do café."),
-    dict(l=U, w=1, only=1, at=[-6.6, 5.5, 8.5], t="Mobiliar: gerência",
-         now="Sala nova na frente do 2º andar, com duas janelas para a rua.",
-         fix="Já temos tudo: mesa, cadeira, PC antigo, telefone, estante, livros, arquivo de aço, planta e luminária de mesa."),
     dict(l=G, w=1, only=1, at=[6.6, 1, -11.1], t="Mobiliar: sanitários do térreo e do 2º andar",
          now="Salas novas nos dois andares. A do 2º andar divide espaço com o depósito de limpeza.",
          fix="Já temos: vassoura, lixeira e caixas. Falta baixar: vaso, pia, espelho, divisória, papeleira, balde e carrinho de limpeza."),
@@ -400,15 +374,13 @@ def map_doors(data):
 
 
 def idea_doors(doors):
-    flip = {(-2, 1), (-2, -4), (-2, -10), (-1.6, -9), (-1.6, 2)}
-    kept = [[*d[:3], -d[3], d[4]] if (d[0], d[2]) in flip else d for d in doors if d[4] in (G, U) and d[0] != -8.22]
+    kept = [d for d in doors if d[4] in (G, U) and d[0] != -8.22]
     third = [[round(d[0] + 13, 2), TOP, round(d[2] + 26.73, 2), d[3], REC] for d in doors if d[4] == REC]
-    third = [[*d[:3], -d[3], REC] if d[0] == -1.5 else d for d in third if d[2] < 7.9] + [[-1.5, TOP, -4.1, -EAST, REC], [-8, TOP, -4.1, EAST, REC]]
+    third = [d for d in third if d[2] < 7.9] + [[-1.5, TOP, -4.1, -EAST, REC], [-8, TOP, -4.1, EAST, REC]]
     under = [[-8, DEEP, -9, EAST], [0, DEEP, -14, math.pi], [-1.5, DEEP, -5, -EAST], [-1.5, DEEP, 1, -EAST], [1.5, DEEP, -9, EAST],
              [1.5, DEEP, 0, EAST], [0, DEEP, 4, 0]]
     return kept + third + [[*d, SUB] for d in under] + [
-        [2, 0, -13.4, EAST, G], [2, 0, -11.1, EAST, G], [-8.95, 0, 3.1, 0, G], [-9.3, 0, -9, EAST, G],
-        [-1.6, 4.2, 8.5, -EAST, U], [1.6, 4.2, -10.2, EAST, U], [-8.8, 4.2, -7.8, 0, U]]
+        [-9.3, 0, -9, EAST, G], [-8.8, 4.2, -7.8, 0, U]]
 
 
 def leaf(door):
@@ -438,7 +410,7 @@ def main():
     # Autoteste minimo: a medicao tem de conter o que a pagina afirma.
     count = lambda items, k, l: sum(b["k"] == k and b["l"] == l for b in items)
     assert count(now, "glass", U) >= 14 and count(now, "wall", G) > 40, "medicao incompleta"
-    assert count(nxt, "glass", G) == count(now, "glass", G) + 1, "a ideia deveria somar so a janela da copa no terreo"
+    assert count(nxt, "glass", G) == count(now, "glass", G), "a ideia nao mexe nas janelas do terreo"
     outside = [b for b in nxt if b["l"] in (SUB, REC) and not (b["b"][0] > -14.6 and b["b"][3] < 8.2 and b["b"][2] > -24.5 and b["b"][5] < 12.2)]
     assert not outside, f"3o andar ou subsolo fora do predio: {outside[:3]}"
     doors = map_doors(data)
@@ -447,9 +419,10 @@ def main():
     routes_next, blocked_next = mapa_rotas.chapters(nxt, mapa_rotas.places_next(TOP, DEEP), mapa_rotas.JOINED)
     assert not blocked_next, f"a ideia fecha a historia em: {blocked_next}"
     assert not any(leg["hop"] for c in routes_next for leg in c["legs"]), "a ideia ainda depende de salto entre andares"
-    closed_now = mapa_rotas.closed_rooms(now, NOW, mapa_rotas.APART, 4.9)
+    rooms = rooms_now(data)
+    closed_now = mapa_rotas.closed_rooms(now, rooms, mapa_rotas.APART, 4.9)
     closed_next = mapa_rotas.closed_rooms(nxt, NEXT, mapa_rotas.JOINED, TOP)
-    assert closed_next == ["Depósito trancado"], f"salas sem acesso na ideia: {closed_next}"
+    assert closed_next == ["Recuo coberto (fora)", "Depósito trancado"], f"salas sem acesso na ideia: {closed_next}"  # o recuo e da rua: a porta de emergencia so se inspeciona
     # Ninguem pode furar a ordem: em cada etapa, a ideia abre o mesmo que o jogo atual.
     places = mapa_rotas.places_now(basement_now)
     under = lambda x, z: (SUB, (basement_now(x, z)[0], DEEP, basement_now(x, z)[1]))
@@ -467,8 +440,13 @@ def main():
     objects = mapa_objetos.collect(data)
     mapa_rotas.closed_rooms(now, [r for r in objects["rooms"] if r["l"] in mapa_rotas.APART], mapa_rotas.APART, 4.9)
     print(f"objetos: {len(objects['objects'])} em {len({o['t'] for o in objects['objects']})} tipos")
-    payload = {"obj": objects, "now": now, "next": nxt, "roomsNow": NOW, "roomsNext": NEXT, "doorsNow": doors, "doorsNext": next_doors,
-               "issues": ISSUES, "routesNow": routes_now, "routesNext": routes_next}
+    found = mapa_revisao.review(data, objects)
+    fresh_found = [f["id"] for f in found if not f["st"]]
+    assert not fresh_found, f"achado novo na revisao: corrigir (FEITO) ou deixar esperando (WAITING): {fresh_found}"
+    fixed = mapa_revisao.done(objects)
+    print(f"revisao: {len(fixed)} corrigidos, {len(found)} esperando resposta")
+    payload = {"obj": objects, "review": {"kinds": mapa_revisao.KINDS, "found": fixed + found}, "now": now, "next": nxt, "roomsNow": rooms, "roomsNext": [dict(r, bad=0) if any((r["l"], r["n"]) == (q["l"], q["n"]) for q in rooms) else r for r in NEXT], "doorsNow": doors, "doorsNext": next_doors,
+               "issues": sorted(ISSUES, key=lambda q: "ok" in q), "routesNow": routes_now, "routesNext": routes_next}
     page = (ROOT / "tools/mapa_modelo.html").read_text(encoding="utf-8")
     assert "/*DADOS*/null" in page
     out = ROOT / "docs/mapa/mapa.html"

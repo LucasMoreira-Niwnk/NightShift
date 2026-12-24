@@ -9,6 +9,7 @@ const rooms = [
   ['SEGURANÇA', -8, -2, 6, 6, '#aebfb1'],
   ['ARQUIVO', 2, -10, 6, 8, '#c9c1aa'],
   ['SALA TÉCNICA', -8, -14, 6, 8, '#bdc6c5'],
+  ['SANITÁRIOS', 2, -12.2, 6, 2.2, '#cfd3c4'],
 ];
 for (const [name, point] of [['reception', [-4.8, 5.2]], ['security', [-5, -1.5]]]) {
   let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1300" viewBox="0 0 900 1300">
@@ -23,12 +24,13 @@ for (const [name, point] of [['reception', [-4.8, 5.2]], ['security', [-5, -1.5]
     const cx = px(x + w / 2), cy = py(z + d / 2);
     if (label === 'CORREDOR') svg += `<text x="${cx}" y="${cy}" font-size="22" transform="rotate(-90 ${cx} ${cy})">CORREDOR PRINCIPAL</text>`;
     else if (label === 'SALA TÉCNICA') svg += `<text x="${cx}" y="${cy - 8}" font-size="28">SALA</text><text x="${cx}" y="${cy + 18}" font-size="28">TÉCNICA</text>`;
+    else if (label === 'SANITÁRIOS') svg += `<text x="${cx + 16}" y="${cy + 7}" font-size="20">${label}</text>`;
     else svg += `<text x="${cx}" y="${cy - 10}" font-size="28">${label}</text>`;
   }
   // Real door positions, plus the open reception/corridor connection.
-  for (const [x, z] of [[-2, 1], [2, -5], [-2, -10]]) {
+  for (const [x, z] of [[-2, 1], [2, -5], [-2, -10], [2, -11.1]]) {
     svg += `<path d="M ${px(x)} ${py(z - .75)} V ${py(z + .75)}" stroke="#e8e1ca" stroke-width="9"/>
-    <path d="M ${px(x)} ${py(z - .75)} l -36 35" stroke="#536e5d" stroke-width="4"/>`;
+    <path d="M ${px(x)} ${py(z - .75)} l ${x < 0 ? -36 : 36} 35" stroke="#536e5d" stroke-width="4"/>`;
   }
   svg += `<path d="M ${px(-1.9)} ${py(4)} H ${px(1.9)}" stroke="#e9e5d6" stroke-width="10"/>
   <rect x="${px(1.7)}" y="${py(-14)}" width="10" height="40" fill="#536e5d"/>

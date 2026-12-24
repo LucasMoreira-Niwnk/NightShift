@@ -4,6 +4,36 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-24 — Claude — correções do mapa no térreo e no 2º andar
+
+**Estado:** commitado na branch local `feat/godot-4.7-mapa`, criada a partir de `feat/godot-4.7`, sem envio ao GitHub. Mesmo patch do 4.0 (`feat/mapa-objetos`), menos `ui_capture.gd`, que não existe aqui.
+
+**Pedido do usuário:** aplicar no jogo a ideia do mapa para o térreo e o 2º andar, nas duas versões, sem mudar a história. Subsolo e 3º andar empilhados ficaram fora desta etapa.
+
+**O que mudou:**
+- **Gerência (2º andar):** a sala da frente que não tinha porta ganhou porta para o corredor, luz e móveis. Sem item de história.
+- **Janelas da frente do 2º andar:** deslocadas para x = ±3,075 e ±5,675; a divisória do corredor não corta mais o vidro.
+- **Copa:** janela real na fachada leste. Saíram a parede interna duplicada de `novas_salas.tscn` e as três paredes de `cenario_editavel.tscn` que tapavam o vão.
+- **Saída de emergência:** dá num recuo coberto, **aberto para os fundos** (`building_exterior.gd > emergency_recess`). No desenho do mapa ele abria para o leste; para os fundos mexe bem menos na fachada. A porta continua sendo só objeto de inspeção, no mesmo lugar.
+- **Sanitários (térreo e 2º andar):** portas trancadas com aviso, porque o projeto não tem louça. Falta baixar: vaso, pia, espelho, divisória.
+- **Porta do pátio (torre de serviço):** trancada com corrente. O chão entre o corrimão e a parede tem uns 58 cm, então o jogador vê e aciona a porta, mas talvez não encoste nela.
+- **Portas que invadiam o corredor:** segurança, almoxarifado, técnica, administração e TI abrem para dentro.
+- **Outros:** setas da escada, telhado e platibanda até a parede do fundo, 1968 nas duas placas, armação no rack 2B, tela do projetor.
+- **Móveis:** 33 peças em `ambientacao.tscn`, só com modelos que o projeto já tinha.
+- **Plantas:** parede (térreo e 2º andar) e tablet mostram as salas novas. As plantas de parede do térreo continuam sem copa e almoxarifado, como antes.
+
+**Não mexi:** os extintores altos. O usuário vai decidir pela aba Revisão do mapa.
+
+**Tabela de encaixe refeita:** `scenes/cenario_ids_40.json` guarda a ordem das peças e ficou velha com as peças novas; a primeira suíte falhou, com portas para o lado errado e a janela da copa tapada. Refiz com `tools/ids_40.gd` (fica na pasta do 4.0), que roda no Godot 4.0 com o código do 4.7. **Refazer sempre que o código criar ou tirar peça.** Passou de 2.888 para 4.801 entradas.
+
+**Criatura:** `criatura.glb` não carregava, porque o cache importado citava texturas `.jpg` que não estavam mais na pasta. Reimportei; o Godot recria três `.jpg` ao lado do modelo. Ficaram fora do commit: são gerados na importação, e apagá-los quebra o modelo de novo até reimportar.
+
+**Validação:** check dos 87 scripts sem erro; suíte `test` completa com código 0 (cinco capítulos, três finais). A rodada guardada de 1/12 tinha uma falha ("Service doorway reached by walking from administration") que não apareceu desta vez; não investiguei o motivo. Comparei o prédio montado no 4.0 e no 4.7 peça por peça: portas, paredes e janelas iguais; diferem só os móveis e plantas da revisão de posições `de1b3dd`, que nunca foi trazida para cá.
+
+**Não validado:** não olhei capturas das salas no 4.7, nem a luz assada com as paredes novas. O `godot.ps1` daqui ainda abre janela no modo `test`; usei o `segundo-plano.ps1` da pasta do 4.0.
+
+---
+
 ## 2026-12-04 — Claude — quais configurações pedem reinício (nenhuma) e sombra do cenário ao religar
 
 **Estado:** commitado no 4.0 e no 4.7.

@@ -26,7 +26,7 @@ As edições salvas são aplicadas ao iniciar o jogo, sem manter uma segunda có
 
 ### Salas de apoio e bolsa de serviço
 
-O térreo agora tem almoxarifado (entre segurança e técnica) e copa (em frente à segurança). A sala de pessoal ocupa a área após reuniões no segundo andar. As novas salas usam os modelos já licenciados no projeto e aparecem na planta do tablet.
+O térreo agora tem almoxarifado (entre segurança e técnica) e copa (em frente à segurança). A sala de pessoal ocupa a área após reuniões no segundo andar. As novas salas usam os modelos já licenciados no projeto e aparecem na planta do tablet. O segundo andar tem ainda a gerência, ao lado da TI, só com móveis. Os sanitários dos dois andares ficam trancados com aviso, porque o projeto não tem modelos de louça; a porta do pátio, na torre de serviço, também não abre.
 
 Durante o reparo de F1, o cartucho correto está em um armário trancado da TI. O aviso indica a sala de pessoal; o livro de entrega na copa explica onde ficou sua chave. Busque-a na bancada do almoxarifado, abra pessoal e recolha a chave TI. Abra o armário, pegue o cartucho de 20 A e siga a ordem de manutenção. Os itens podem ser encontrados antes da falha, sem exigir uma ordem artificial de leitura dos documentos.
 

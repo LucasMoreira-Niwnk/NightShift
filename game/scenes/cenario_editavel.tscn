@@ -19496,96 +19496,35 @@ metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/4181a55e00094c0d_0"
 shape = SubResource("BoxShape3D_g4ftf")
 metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/4181a55e00094c0d_0/2c5fd5a4f1d0a01c_0"
 
-[node name="MeshInstance3D_0015" type="MeshInstance3D" parent="Predio/Exterior_0002"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, 3)
-material_override = SubResource("ShaderMaterial_bydsm")
-mesh = SubResource("BoxMesh_xeqrq")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/480cda98a1aa0f70_0"
-
-[node name="StaticBody3D_0016" type="StaticBody3D" parent="Predio/Exterior_0002/MeshInstance3D_0015"]
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/b6c8d946c90a938a_0"
-
-[node name="CollisionShape3D_0017" type="CollisionShape3D" parent="Predio/Exterior_0002/MeshInstance3D_0015/StaticBody3D_0016"]
-shape = SubResource("BoxShape3D_ew6rr")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/b6c8d946c90a938a_0/2c5fd5a4f1d0a01c_0"
-
-[node name="MeshInstance3D_0016" type="MeshInstance3D" parent="Predio/Exterior_0002"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, 0.994819)
-material_override = SubResource("ShaderMaterial_bydsm")
-mesh = SubResource("BoxMesh_xeqrq")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/480cda98a1aa0f70_0"
-
-[node name="StaticBody3D_0016" type="StaticBody3D" parent="Predio/Exterior_0002/MeshInstance3D_0016"]
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/b6c8d946c90a938a_0"
-
-[node name="CollisionShape3D_0017" type="CollisionShape3D" parent="Predio/Exterior_0002/MeshInstance3D_0016/StaticBody3D_0016"]
-shape = SubResource("BoxShape3D_ew6rr")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/b6c8d946c90a938a_0/2c5fd5a4f1d0a01c_0"
-
-[node name="MeshInstance3D_0017" type="MeshInstance3D" parent="Predio/Exterior_0002"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, -0.999995)
-material_override = SubResource("ShaderMaterial_bydsm")
-mesh = SubResource("BoxMesh_xeqrq")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/480cda98a1aa0f70_0"
-
-[node name="StaticBody3D_0016" type="StaticBody3D" parent="Predio/Exterior_0002/MeshInstance3D_0017"]
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/b6c8d946c90a938a_0"
-
-[node name="CollisionShape3D_0017" type="CollisionShape3D" parent="Predio/Exterior_0002/MeshInstance3D_0017/StaticBody3D_0016"]
-shape = SubResource("BoxShape3D_ew6rr")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/b6c8d946c90a938a_0/2c5fd5a4f1d0a01c_0"
-
-[node name="MeshInstance3D_0021" type="MeshInstance3D" parent="Predio/Exterior_0002"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.5, -14.0891)
-material_override = SubResource("ShaderMaterial_bydsm")
-mesh = SubResource("BoxMesh_t2ttj")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/b23dd1ffd7d738bc_0"
-
-[node name="StaticBody3D_0022" type="StaticBody3D" parent="Predio/Exterior_0002/MeshInstance3D_0021"]
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/0077816d225ebdb8_0"
-
-[node name="CollisionShape3D_0023" type="CollisionShape3D" parent="Predio/Exterior_0002/MeshInstance3D_0021/StaticBody3D_0022"]
-shape = SubResource("BoxShape3D_schlv")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/0077816d225ebdb8_0/2c5fd5a4f1d0a01c_0"
-
 [node name="MeshInstance3D_0025" type="MeshInstance3D" parent="Predio/Exterior_0002"]
 transform = Transform3D(-0.00121429, 0, 0.998, 0, 2.46676, 0, -0.368114, 0, -0.0032921, 2.95544, 3.65914, -15.0735)
 material_override = SubResource("ShaderMaterial_bydsm")
 mesh = SubResource("BoxMesh_t2ttj")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/b23dd1ffd7d738bc_0"
 
 [node name="StaticBody3D_0022" type="StaticBody3D" parent="Predio/Exterior_0002/MeshInstance3D_0025"]
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/0077816d225ebdb8_0"
 
 [node name="CollisionShape3D_0023" type="CollisionShape3D" parent="Predio/Exterior_0002/MeshInstance3D_0025/StaticBody3D_0022"]
 shape = SubResource("BoxShape3D_schlv")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/0077816d225ebdb8_0/2c5fd5a4f1d0a01c_0"
 
 [node name="MeshInstance3D_0023" type="MeshInstance3D" parent="Predio/Exterior_0002"]
 transform = Transform3D(1, 0, 0, 0, 0.40949, 0, 0, 0, 1, 5.5, 3.5846, -14.0891)
 material_override = SubResource("ShaderMaterial_bydsm")
 mesh = SubResource("BoxMesh_t2ttj")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/b23dd1ffd7d738bc_0"
 
 [node name="StaticBody3D_0022" type="StaticBody3D" parent="Predio/Exterior_0002/MeshInstance3D_0023"]
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/0077816d225ebdb8_0"
 
 [node name="CollisionShape3D_0023" type="CollisionShape3D" parent="Predio/Exterior_0002/MeshInstance3D_0023/StaticBody3D_0022"]
 shape = SubResource("BoxShape3D_schlv")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/0077816d225ebdb8_0/2c5fd5a4f1d0a01c_0"
 
 [node name="MeshInstance3D_0022" type="MeshInstance3D" parent="Predio/Exterior_0002"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 5.68264, -14.0891)
 material_override = SubResource("ShaderMaterial_bydsm")
 mesh = SubResource("BoxMesh_t2ttj")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/b23dd1ffd7d738bc_0"
 
 [node name="StaticBody3D_0022" type="StaticBody3D" parent="Predio/Exterior_0002/MeshInstance3D_0022"]
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/0077816d225ebdb8_0"
 
 [node name="CollisionShape3D_0023" type="CollisionShape3D" parent="Predio/Exterior_0002/MeshInstance3D_0022/StaticBody3D_0022"]
 shape = SubResource("BoxShape3D_schlv")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/0077816d225ebdb8_0/2c5fd5a4f1d0a01c_0"
 
 [node name="MeshInstance3D_0024" type="MeshInstance3D" parent="Predio/Exterior_0002"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.65, 3.55, -14.2481)
@@ -19730,57 +19669,35 @@ metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/e1d4bb9c1549790b_0"
 shape = SubResource("BoxShape3D_7rm5g")
 metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/e1d4bb9c1549790b_0/2c5fd5a4f1d0a01c_0"
 
-[node name="MeshInstance3D_0060" type="MeshInstance3D" parent="Predio/Exterior_0002"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.85, -16.15)
-material_override = SubResource("ShaderMaterial_bydsm")
-mesh = SubResource("BoxMesh_br4r5")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/ba2c672f0d6cd808_0"
-
-[node name="StaticBody3D_0061" type="StaticBody3D" parent="Predio/Exterior_0002/MeshInstance3D_0060"]
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/5b46fd1cf08af020_0"
-
-[node name="CollisionShape3D_0062" type="CollisionShape3D" parent="Predio/Exterior_0002/MeshInstance3D_0060/StaticBody3D_0061"]
-shape = SubResource("BoxShape3D_eddby")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/5b46fd1cf08af020_0/2c5fd5a4f1d0a01c_0"
-
 [node name="MeshInstance3D_0061" type="MeshInstance3D" parent="Predio/Exterior_0002"]
 transform = Transform3D(-0.00117068, 0, -1.41664, 0, 1.40574, 0, 0.496848, 0, -0.00333791, 2.99034, 7.69639, -20.1537)
 material_override = SubResource("ShaderMaterial_bydsm")
 mesh = SubResource("BoxMesh_br4r5")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/ba2c672f0d6cd808_0"
 
 [node name="StaticBody3D_0061" type="StaticBody3D" parent="Predio/Exterior_0002/MeshInstance3D_0061"]
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/5b46fd1cf08af020_0"
 
 [node name="CollisionShape3D_0062" type="CollisionShape3D" parent="Predio/Exterior_0002/MeshInstance3D_0061/StaticBody3D_0061"]
 shape = SubResource("BoxShape3D_eddby")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/5b46fd1cf08af020_0/2c5fd5a4f1d0a01c_0"
 
 [node name="MeshInstance3D_0062" type="MeshInstance3D" parent="Predio/Exterior_0002"]
 transform = Transform3D(0.375772, 0, -0.000741786, 0, 1.40574, 0, 0.000196742, 0, 1.41679, 0.0243106, 7.69639, -24.2341)
 material_override = SubResource("ShaderMaterial_bydsm")
 mesh = SubResource("BoxMesh_br4r5")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/ba2c672f0d6cd808_0"
 
 [node name="StaticBody3D_0061" type="StaticBody3D" parent="Predio/Exterior_0002/MeshInstance3D_0062"]
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/5b46fd1cf08af020_0"
 
 [node name="CollisionShape3D_0062" type="CollisionShape3D" parent="Predio/Exterior_0002/MeshInstance3D_0062/StaticBody3D_0061"]
 shape = SubResource("BoxShape3D_eddby")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/5b46fd1cf08af020_0/2c5fd5a4f1d0a01c_0"
 
 [node name="MeshInstance3D_0064" type="MeshInstance3D" parent="Predio/Exterior_0002"]
 transform = Transform3D(-0.00101375, 0, 1.41767, 0, 1.40574, 0, -0.500722, 0, -0.00287018, -2.9177, 7.69639, -20.193)
 material_override = SubResource("ShaderMaterial_bydsm")
 mesh = SubResource("BoxMesh_br4r5")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/ba2c672f0d6cd808_0"
 
 [node name="StaticBody3D_0061" type="StaticBody3D" parent="Predio/Exterior_0002/MeshInstance3D_0064"]
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/5b46fd1cf08af020_0"
 
 [node name="CollisionShape3D_0062" type="CollisionShape3D" parent="Predio/Exterior_0002/MeshInstance3D_0064/StaticBody3D_0061"]
 shape = SubResource("BoxShape3D_eddby")
-metadata/vesper_source_id = "world/da1cc4f8255dcdf2_0/5b46fd1cf08af020_0/2c5fd5a4f1d0a01c_0"
 
 [node name="MeshInstance3D_0063" type="MeshInstance3D" parent="Predio/Exterior_0002"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.85, 12.15)
@@ -34449,7 +34366,7 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.83,
 pixel_size = 0.0012
 shaded = true
 modulate = Color(0.22, 0.19, 0.13, 1)
-text = "TÉRREO / RECEPÇÃO →"
+text = "← TÉRREO / RECEPÇÃO"
 font = SubResource("SystemFont_383ip")
 font_size = 48
 outline_size = 0
@@ -38766,7 +38683,7 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.83,
 pixel_size = 0.0012
 shaded = true
 modulate = Color(0.22, 0.19, 0.13, 1)
-text = "PATAMAR / 2º ANDAR →"
+text = "← PATAMAR / 2º ANDAR"
 font = SubResource("SystemFont_y1f4t")
 font_size = 48
 outline_size = 0
@@ -39514,7 +39431,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.35, 12.5)
 pixel_size = 0.0012
 shaded = true
 modulate = Color(0.22, 0.19, 0.13, 1)
-text = "VSP / 1978"
+text = "VSP / 1968"
 font = SubResource("SystemFont_fueld")
 font_size = 48
 outline_size = 0

@@ -21,16 +21,38 @@ button[aria-pressed=true]{background:var(--ink);color:#fff}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--new);outline-offset:2px}
 label{display:flex;align-items:center;gap:8px;font-size:14px;background:var(--card);padding:0 12px;min-height:40px;border:1.5px solid var(--line);border-radius:6px}
 input{width:110px;accent-color:var(--ink)}
-#tabs{display:flex;gap:0;flex-basis:100%}
-#tabs button{min-height:48px;padding:0 22px;font-size:18px;font-weight:700;border-width:2px}
-#tabs button:first-child{border-radius:6px 0 0 6px;border-right:0}#tabs button:last-child{border-radius:0 6px 6px 0}
+#head{display:flex;flex-wrap:wrap;gap:8px 16px;flex-basis:100%}
+#tabs,#menu{display:flex;gap:0}
+#tabs button,#menu button{min-height:48px;padding:0 20px;font-size:18px;font-weight:700;border-width:2px}
+#tabs button:first-child,#menu button:first-child{border-radius:6px 0 0 6px;border-right:0}#tabs button:last-child,#menu button:last-child{border-radius:0 6px 6px 0}
+#menu [aria-current=page]{background:#7a4a12;border-color:#7a4a12;color:#fff}
 #tabs #next[aria-selected=true]{background:var(--new);border-color:var(--new);color:#fff}#tabs #now[aria-selected=true]{background:var(--ink);color:#fff}
 select{font:inherit;min-height:40px;padding:0 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--card);color:inherit;max-width:100%}
 #tags .stop{background:var(--ink);color:#fff;border-radius:11px;padding:1px 9px}
-#walkbar,#hud{display:none}.walk #walkbar{display:flex}.walk #low,.walk #tags,.walk #levels{display:none}
+#walkbar,#hud{display:none}.walk #walkbar{display:flex}.walk #low,.walk #tags,.walk #levels,.walk #show{display:none}.walk #tags:has(.picked){display:block}.walk #tags>:not(.picked){display:none}
 .walk #hud{display:block;position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--ink);opacity:.6;pointer-events:none}
 #where{font-weight:700;background:var(--card);padding:8px 13px;border:1.5px solid var(--ink);border-radius:6px}
-#levels{display:flex;flex-wrap:wrap;gap:6px}
+#levels,#show{display:flex;flex-wrap:wrap;gap:6px}
+#show{align-items:center;font-size:14px}.objs #show{flex-basis:100%}#show>span{background:#f3f1eacc;padding:0 4px;border-radius:3px;color:var(--soft)}.objs #show button{min-height:34px;padding:0 11px}
+body:not(.objs) .o,.objs .h{display:none!important}
+#tags .obj{font-size:12px;font-weight:400;padding:0 4px;background:#fbfaf6e6}#tags .picked{background:var(--bad);color:#fff;font-size:14px;padding:2px 9px;border-radius:11px}
+#card{position:absolute;left:12px;bottom:66px;width:min(340px,calc(100% - 24px));background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:12px 14px;display:none}
+#card.on{display:block}#card b{display:block;font-size:18px;line-height:1.25}#card p{margin:4px 0;font-size:14px;color:var(--soft)}#card div{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#card button{min-height:36px;padding:0 11px;font-size:14px}
+.pair{display:flex;gap:6px;margin:0 0 10px}.pair button{flex:1;padding:0 8px}
+#objSide label{margin:0 0 4px;cursor:pointer}#objSide label input{width:20px;height:20px}
+.kind{border-top:1px solid var(--line);padding:8px 0 6px}
+.kind ul{list-style:none;margin:0;padding:0}.kind li{display:flex;border:0;align-items:center}
+.kind button{border:0;background:none;text-align:left;border-radius:4px}
+.kind button:hover,li>button:hover{background:#ece8dc}
+.kind h2{margin:0;font-size:16px}.kind h2 button{display:flex;align-items:center;gap:10px;width:100%;padding:0;font-weight:700;min-height:36px}
+.kind i{flex:none;width:18px;height:18px;border:2px solid var(--ink);border-radius:4px;background:var(--c)}
+.kind li>button{display:flex;align-items:center;gap:10px;flex:1;width:auto;padding:0 0 0 28px;min-height:36px;font-weight:400;font-size:15px}
+.kind li>button i{width:14px;height:14px;border-width:1.5px}
+.kind button[aria-pressed]{background:none;color:inherit}.kind button[aria-pressed=false]{color:var(--soft);text-decoration:line-through}.kind button[aria-pressed=false] i{background:none;border-color:#a5a79f}.kind button[aria-pressed=mixed] i{background:linear-gradient(135deg,var(--c) 50%,transparent 50%)}
+.kind small{margin-left:auto;white-space:nowrap;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.kind li>button.solo{flex:none;padding:0 8px;font-size:13px;color:var(--soft)}.kind li>button.solo[aria-pressed]{text-decoration:none}.kind li>button.solo[aria-pressed=true]{background:var(--ink);color:#fff}
+#objSide>h2{font-size:20px;margin:22px 0 4px}#objSide>p{margin:0 0 12px;font-size:14px;color:var(--soft)}
+#lack li>button b{background:#c98412}#lack .w2>button b{background:var(--bad)}#lack .w0>button b{background:#a5a79f}
 #story{margin:0 0 16px;font-size:14px;color:var(--soft)}#story b{color:var(--ink)}
 aside{border-left:1.5px solid var(--line);background:var(--card);overflow-y:auto;padding:18px 16px}
 h1{font-size:24px;line-height:1.15;margin:0 0 6px}
@@ -38,37 +60,42 @@ aside>p{margin:0 0 14px;color:var(--soft);font-size:14px}
 ol{list-style:none;margin:0;padding:0}
 li{border-top:1px solid var(--line)}
 li>button{display:flex;gap:10px;width:100%;border:0;background:none;padding:10px 0;text-align:left;font-weight:600;line-height:1.3;border-radius:0}
-li>button b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--bad);color:#fff;font-size:13px;display:grid;place-items:center}
-li.w1>button b{background:var(--soft)}
+ol li>button b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--bad);color:#fff;font-size:13px;display:grid;place-items:center}
+#list li.w1>button b{background:var(--soft)}
 li div{display:none;padding:0 0 12px 34px;font-size:15px}li.on div{display:block}
 li p{margin:0 0 8px}li p+p{color:var(--new)}.next li>button b{background:var(--new)}li.only{display:none}.next li.only{display:block}.next li.only>button b,#tags button.only{background:#9a5b00}
-@media(max-width:760px){#tabs button{flex:1;padding:0 8px;font-size:16px}html,body{height:auto}body{grid-template-columns:minmax(0,1fr)}#view{height:72vh}aside{border:0}label input{width:80px}}
+@media(max-width:760px){#tabs button{flex:1;padding:0 8px;font-size:16px}html,body{height:auto}body{grid-template-columns:minmax(0,1fr)}#view{height:82vh}#card{bottom:12px;z-index:2}.objs #low label{display:none}aside{border:0}label input{width:80px}}
 </style></head><body>
 <div id="view"><canvas id="c"></canvas><div id="tags"></div>
-<div id="hud"></div>
-<div class="bar" id="top"><div id="tabs" role="tablist" aria-label="Versão do mapa"><button id="now" role="tab" aria-selected="true">Mapa atual</button><button id="next" role="tab" aria-selected="false">Minha ideia</button></div>
-<div id="levels"><button data-l="0" aria-pressed="true">Térreo</button><button data-l="1" aria-pressed="true">2º andar</button><button data-l="4" aria-pressed="false">Telhado</button><button data-l="2" aria-pressed="false">Subsolo</button><button data-l="3" aria-pressed="false">3º andar</button></div>
-<select id="route" aria-label="Caminho da história"><option value="-1">Caminho da história…</option></select></div>
+<div id="hud"></div><div id="card" class="o" aria-live="polite"><b></b><p id="c1"></p><p id="c2"></p><p id="c3"></p><div><button id="c-hide">Ocultar este tipo</button><button id="c-solo">Só este tipo</button><button id="c-x">Fechar</button></div></div>
+<div class="bar" id="top"><div id="head"><nav id="menu" aria-label="O que ver"><button id="story-view" aria-current="page">História</button><button id="obj-view">Objetos</button></nav><div id="tabs" class="h" role="tablist" aria-label="Versão do mapa"><button id="now" role="tab" aria-selected="true">Mapa atual</button><button id="next" role="tab" aria-selected="false">Minha ideia</button></div></div>
+<div id="levels"><button data-l="0" aria-pressed="true">Térreo</button><button data-l="1" aria-pressed="true">2º andar</button><button data-l="4" class="h" aria-pressed="false">Telhado</button><button data-l="2" aria-pressed="false">Subsolo</button><button data-l="3" aria-pressed="false">3º andar</button><button data-l="5" class="o" aria-pressed="false">Rua</button><button data-l="6" class="o" aria-pressed="false">Cenas à parte</button></div>
+<div id="show"><span class="o">Mostrar</span><button id="s-rooms" aria-pressed="true">Nomes das salas</button><button id="s-names" class="o" aria-pressed="false">Nomes dos objetos</button><button id="s-walls" class="o" aria-pressed="true">Paredes</button><button id="s-lack" class="o" aria-pressed="true">Onde falta</button></div>
+<select id="route" class="h" aria-label="Caminho da história"><option value="-1">Caminho da história…</option></select></div>
 <div class="bar" id="low"><button id="enter">Andar por dentro</button><button id="iso">Inclinado</button><button id="plan">De cima</button><button id="front">Pela rua</button><button id="whole">Montado</button>
 <label>Separar andares <input id="gap" type="range" min="0" max="24" step=".5" value="17"></label>
 <label>Altura das paredes <input id="cut" type="range" min=".2" max="4" step=".1" value="1.8"></label></div>
 <div class="bar" id="walkbar" style="bottom:12px;align-items:center"><button id="leave">Sair (Esc)</button><select id="goto" aria-label="Ir para a sala"></select><span id="where" aria-live="polite"></span><button id="fwd" aria-label="Andar para a frente">▲ Andar</button></div></div>
-<aside><h1>Edifício Vesper</h1><p id="about"></p><p id="story"></p><ol id="list"></ol></aside>
+<aside><div class="h"><h1>Edifício Vesper</h1><p id="about"></p><p id="story"></p><ol id="list"></ol></div>
+<div class="o" id="objSide"><h1>Objetos do Vesper</h1><p id="objAbout"></p>
+<div class="pair"><button id="allOn">Mostrar tudo</button><button id="allOff">Ocultar tudo</button></div>
+<label><input type="checkbox" id="only">Só os que a história usa</label><div id="kinds"></div>
+<h2>Onde falta objeto</h2><p>Vermelho: sala sem nenhum móvel. Laranja: falta alguma coisa. Cinza: sala fechada. No prédio inteiro não existe lixeira, tomada nem interruptor de luz.</p><ol id="lack"></ol></div></aside>
 <script>{
 const D=/*DADOS*/null
 const $=i=>document.getElementById(i),view=$('view'),cv=$('c'),gl=cv.getContext('webgl',{antialias:true,preserveDrawingBuffer:true})
-const S={mode:'now',on:{0:1,1:1},gap:17,cut:1.8,yaw:-.62,pitch:.72,zoom:19,cx:-1.5,cz:-3,sel:-1,fov:.6,route:-1,walk:null}
+const O=D.obj,NT=O.types.length,S={view:'story',types:O.types.map(t=>t[0]=='Porta'||t[1]!='Construção'&&t[0]!='Fachada'),only:0,names:0,labels:1,walls:1,lack:1,obj:-1,place:-1,sx:0,sy:0,other:{0:1},mode:'now',on:{0:1,1:1},gap:17,cut:1.8,yaw:-.62,pitch:.72,zoom:19,cx:-1.5,cz:-3,sel:-1,fov:.6,route:-1,walk:null}
 // No jogo atual o subsolo e o 3º andar são setores soltos; na ideia tudo é um prédio só.
-const grp=l=>S.mode=='now'&&(l==2||l==3)?l:0,levelOf=(q,g)=>g?g:q[1]<-.3?2:q[1]>6.4?3:q[1]>2.15?1:0,K=n=>D[n+(S.mode=='now'?'Now':'Next')],shown=l=>S.walk?grp(l)==S.walk.g:S.on[l]
+const isObj=()=>S.view=='obj',grp=l=>S.mode=='now'&&(l==2||l==3||l==6)?l:0,levelOf=(q,g)=>g?g:q[1]<-.3?2:q[1]>6.4?3:q[1]>2.15?1:0,K=n=>isObj()&&n=='rooms'?O.rooms:D[n+(S.mode=='now'?'Now':'Next')],LV=()=>isObj()?[0,1,2,3,6]:[0,1,2,3],shown=l=>S.walk?grp(l)==S.walk.g:S.on[l]
 // Base de cada nível no mundo e quanto ele se afasta em "Separar andares".
-const BASE={now:{0:0,1:4.2,2:-6.3,3:4.9,4:7.3},next:{0:0,1:4.2,2:-6.3,3:8.4,4:7.3}},lift={0:0,1:1,2:-1,3:2,4:2.6}
+const BASE={now:{0:0,1:4.2,2:-6.3,3:4.9,4:7.3,5:0,6:-13},next:{0:0,1:4.2,2:-6.3,3:8.4,4:7.3}},lift={0:0,1:1,2:-1,3:2,4:2.6,5:0,6:-2}
 let base=BASE.now
 const paint={wall:[.985,.975,.945],floor:[.9,.885,.835],glass:[.6,.8,.9],step:[.84,.82,.76],prop:[.79,.74,.64],door:[.85,.62,.3],ceil:[.93,.92,.88]}
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
 const pr=gl.createProgram()
-gl.attachShader(pr,sh(gl.VERTEX_SHADER,`attribute vec3 p;attribute vec4 c;attribute vec3 e;uniform mat4 m;uniform float cut;varying vec4 v;
-void main(){vec3 q=p;q.y=min(q.y,e.x+cut);q.y+=e.z;v=c;gl_Position=m*vec4(q,1.);if(e.y>=e.x+cut)gl_Position=vec4(2.,2.,2.,1.);}`))
-gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec4 v;void main(){gl_FragColor=v;}'))
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,`attribute vec3 p;attribute vec4 c;attribute vec3 e;uniform mat4 m;uniform float cut,off;varying vec4 v;
+void main(){vec3 q=p;q.y=min(q.y,e.x+cut);q.y+=e.z+off;v=c;gl_Position=m*vec4(q,1.);if(e.y>=e.x+cut)gl_Position=vec4(2.,2.,2.,1.);}`))
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec4 v;uniform vec4 hi;void main(){gl_FragColor=vec4(mix(v.rgb,hi.rgb,hi.a),1.);}'))
 gl.linkProgram(pr);gl.useProgram(pr)
 const F=[[0,1,3,2,.86],[4,6,7,5,.93],[0,4,5,1,.8],[2,3,7,6,1],[0,2,6,4,.8],[1,5,7,3,.9]],E=[0,1,2,3,4,5,6,7,0,2,1,3,4,6,5,7,0,4,1,5,2,6,3,7]
 let tri,lin,nt=0,nl=0
@@ -79,57 +106,121 @@ function build(){
  const put=(b,col,l,ink)=>{const o=lift[l]*S.gap,P=i=>[b[i&1?3:0],b[i&2?4:1],b[i&4?5:2]],e=[l==4?b[1]:base[l],b[1],o]
   for(const f of F)for(const i of[f[0],f[1],f[2],f[0],f[2],f[3]])T.push(...P(i),col[0]*f[4],col[1]*f[4],col[2]*f[4],1,...e)
   for(const i of E)L.push(...P(i),...ink,1,...e)}
- for(const x of D[S.mode])if(shown(x.l)&&(x.k!='ceil'||S.walk)){const n=x.n
+ for(const x of isObj()?FRAME:D[S.mode])if(shown(x.l)&&(x.k!='ceil'||S.walk)&&(S.walls||x.k=='floor'||S.walk)){const n=x.n
   put(x.b,n&&x.k!='glass'&&x.k!='ceil'?[.62,.79,.95]:paint[x.k],x.l,n?[.05,.3,.6]:x.k=='prop'||x.k=='step'?[.5,.47,.42]:[.16,.19,.22])}
- for(const r of K('rooms'))if(r.bad&&shown(r.l)){const[a,b,c,d]=r.r,y=base[r.l]
+ if(isObj()&&S.lack)O.lack.forEach((q,i)=>{if(!shown(q.l))return;const[a,b,c,d]=q.at,y=base[q.l],C=[[.86,.86,.84],[.99,.91,.73],[.97,.74,.68]][q.w];put([a+.12,y+.01,b+.12,c-.12,y+.04,d-.12],S.place==i?C.map(v=>v*.86):C,q.l,[.55,.4,.25])})
+ if(!isObj())for(const r of K('rooms'))if(r.bad&&shown(r.l)){const[a,b,c,d]=r.r,y=base[r.l]
   put([a+.1,y+.01,b+.1,c-.1,y+.05,d-.1],r.bad==1?[.96,.62,.55]:[.72,.85,.97],r.l,r.bad==1?[.78,.2,.12]:[.05,.3,.6])}
  if(S.sel==2&&S.mode=='now'&&S.on[0]&&!S.walk)put([-8.2,.03,-6.5,1.6,.12,-1.5],[.93,.4,.33],0,[.78,.2,.12])
  // Folha aberta com a dobradiça e o giro que a porta tem no jogo, mais a soleira.
- for(const[x,y,z,a,l]of K('doors'))if(shown(l)){const c=Math.cos(a),n=Math.sin(a),hx=x-.75*c,hz=z+.75*n,tx=hx+1.45*n,tz=hz+1.45*c,w=Math.abs(n)*.04,d=Math.abs(c)*.04
+ if(!isObj())for(const[x,y,z,a,l]of K('doors'))if(shown(l)){const c=Math.cos(a),n=Math.sin(a),hx=x-.75*c,hz=z+.75*n,tx=hx+1.45*n,tz=hz+1.45*c,w=Math.abs(n)*.04,d=Math.abs(c)*.04
   put([Math.min(hx,tx)-d,y,Math.min(hz,tz)-w,Math.max(hx,tx)+d,y+2.4,Math.max(hz,tz)+w],paint.door,l,[.4,.25,.05])
   const q=Math.abs(c)*.75+.05,e=Math.abs(n)*.75+.05;put([x-q,y,z-e,x+q,y+.03,z+e],paint.door,l,[.4,.25,.05])}
- const P=[],R=D[S.mode=='now'?'routesNow':'routesNext'][S.route]
+ const P=[],R=isObj()?null:D[S.mode=='now'?'routesNow':'routesNext'][S.route]
  if(R)for(const g of R.legs){if(S.walk&&!g.g.every(k=>k==S.walk.g))continue
   g.p.forEach((q,i)=>{const p=g.p[i-1];if(!p||!S.walk&&!(S.on[legLevel(p)]&&S.on[legLevel(q)]))return;const dx=q[0]-p[0],dz=q[2]-p[2],n=Math.hypot(dx,dz)||1,w=g.hop?.05:.13,ox=-dz/n*w,oz=dx/n*w,c=g.hop?[.55,.45,.6,1]:[.78,.12,.45,1]
    const v=(t,k)=>P.push(t[0]+ox*k,t[1]+.09,t[2]+oz*k,...c,99,0,liftAt(t)*S.gap);v(p,1);v(p,-1);v(q,1);v(q,1);v(p,-1);v(q,-1)})}
  const buf=(o,a)=>{o=o||gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,o);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return o}
  tri=buf(tri,T);lin=buf(lin,L);rib=buf(rib,P);np=P.length/10;nt=T.length/10;nl=L.length/10;tags();draw()}
-const U=n=>gl.getUniformLocation(pr,n),um=U('m'),uc=U('cut'),A=['p','c','e'].map(n=>gl.getAttribLocation(pr,n))
-let M,W,H
-const span=()=>{const y=[0,1,2,3].filter(l=>S.on[l]).map(l=>base[l]+lift[l]*S.gap);return y.length?Math.max(...y)-Math.min(...y)+Math.min(3,S.cut):3}
-const midY=()=>{const y=[0,1,2,3].filter(l=>S.on[l]).map(l=>base[l]+lift[l]*S.gap);return y.length?(Math.min(...y)+Math.max(...y)+Math.min(3,S.cut))/2:1}
+const U=n=>gl.getUniformLocation(pr,n),um=U('m'),uc=U('cut'),uo=U('off'),uh=U('hi'),A=['p','c','e'].map(n=>gl.getAttribLocation(pr,n))
+let M,W,H,eye
+const span=()=>{const y=LV().filter(l=>S.on[l]).map(l=>base[l]+lift[l]*S.gap);return y.length?Math.max(...y)-Math.min(...y)+Math.min(3,S.cut):3}
+const midY=()=>{const y=LV().filter(l=>S.on[l]).map(l=>base[l]+lift[l]*S.gap);return y.length?(Math.min(...y)+Math.max(...y)+Math.min(3,S.cut))/2:1}
 // Perspectiva. Fora: a câmera gira em volta de (cx, cz). Dentro: a câmera é a pessoa.
 function mat(){const w=S.walk,c=Math.cos(S.yaw),s=Math.sin(S.yaw),cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),f=1/Math.tan((w?1.15:S.fov)/2)
  const o=w?[w.x,w.eye,w.z]:[S.cx,midY(),S.cz],dist=w?0:H/2*f/S.zoom,near=w?.06:Math.max(.5,dist-90),far=dist+160
- const R=[[c,0,s],[s*sp,cp,-c*sp],[-s*cp,sp,c*cp]],V=[...R.map(r=>[...r,-(r[0]*o[0]+r[1]*o[1]+r[2]*o[2])])];V[2][3]-=dist
- const A=(near+far)/(near-far),B=2*near*far/(near-far),rows=[V[0].map(v=>v*f*H/W),V[1].map(v=>v*f),V[2].map(v=>v*A),V[2].map(v=>-v)];rows[2][3]+=B
+ const R=[[c,0,s],[s*sp,cp,-c*sp],[-s*cp,sp,c*cp]],V=[...R.map(r=>[...r,-(r[0]*o[0]+r[1]*o[1]+r[2]*o[2])])];V[2][3]-=dist;eye={o:o.map((v,i)=>v+R[2][i]*dist),R,f}
+ const A=(near+far)/(near-far),B=2*near*far/(near-far),rows=[V[0].map(v=>v*f*H/W),V[1].map(v=>v*f),V[2].map(v=>v*A),V[2].map(v=>-v)];rows[2][3]+=B;if(!w)for(let j=0;j<4;j++){rows[0][j]+=S.sx*2/W*rows[3][j];rows[1][j]-=S.sy*2/H*rows[3][j]}
  const m=[];for(let j=0;j<4;j++)for(let i=0;i<4;i++)m.push(rows[i][j]);return m}
 function draw(){W=view.clientWidth;H=view.clientHeight;const r=devicePixelRatio||1;if(cv.width!=(W*r|0)||cv.height!=(H*r|0)){cv.width=W*r;cv.height=H*r}
  gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.953,.945,.918,1);gl.clear(16640);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.uniform1f(uc,S.walk?4:S.cut)
- const go=(b,t,n)=>{if(!n)return;gl.bindBuffer(gl.ARRAY_BUFFER,b);[[3,0],[4,12],[3,28]].forEach(([k,o],i)=>{gl.enableVertexAttribArray(A[i]);gl.vertexAttribPointer(A[i],k,gl.FLOAT,false,40,o)});gl.drawArrays(t,0,n)}
- M=mat();gl.uniformMatrix4fv(um,false,M);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,4);go(tri,gl.TRIANGLES,nt);gl.disable(gl.POLYGON_OFFSET_FILL)
+ const use=b=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);[[3,0],[4,12],[3,28]].forEach(([k,o],i)=>{gl.enableVertexAttribArray(A[i]);gl.vertexAttribPointer(A[i],k,gl.FLOAT,false,40,o)})},go=(b,t,n)=>{if(!n)return;use(b);gl.drawArrays(t,0,n)}
+ // Objetos ficam num buffer fixo; ocultar um tipo so pula o trecho dele.
+ const objs=lines=>{if(!isObj())return;if(solo)gl.uniform4f(uh,.85,.16,.08,.62);use(lines?things.lin:things.tri);for(const q of things.runs)if(on(q)&&q[lines?'lc':'tc']){gl.uniform1f(uo,lift[q.l]*S.gap);gl.drawArrays(lines?gl.LINES:gl.TRIANGLES,q[lines?'ls':'ts'],q[lines?'lc':'tc'])}gl.uniform1f(uo,0);gl.uniform4f(uh,0,0,0,0)}
+ gl.uniform1f(uo,0);gl.uniform4f(uh,0,0,0,0)
+ M=mat();gl.uniformMatrix4fv(um,false,M);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,4);go(tri,gl.TRIANGLES,nt);objs(0);gl.disable(gl.POLYGON_OFFSET_FILL)
  // Traço duplo levemente deslocado: o ar de desenho à mão.
- for(const d of[0,.9]){const q=[...M];for(let j=0;j<4;j++){q[j*4]+=d/W*q[j*4+3];q[j*4+1]-=d*1.4/H*q[j*4+3]}gl.uniformMatrix4fv(um,false,q);go(lin,gl.LINES,nl)}
+ for(const d of[0,.9]){const q=[...M];for(let j=0;j<4;j++){q[j*4]+=d/W*q[j*4+3];q[j*4+1]-=d*1.4/H*q[j*4+3]}gl.uniformMatrix4fv(um,false,q);go(lin,gl.LINES,nl);if(!d)objs(1)}
  // Por fora a rota atravessa as paredes para ser lida inteira; por dentro ela fica no chão.
  gl.uniformMatrix4fv(um,false,M);if(!S.walk)gl.disable(gl.DEPTH_TEST);go(rib,gl.TRIANGLES,np)
- if(!S.walk)place()}
+ // Com um tipo so, o contorno atravessa as paredes para achar os pequenos.
+ if(solo&&!S.walk){gl.disable(gl.DEPTH_TEST);objs(1)}
+ // O escolhido aparece em vermelho mesmo atras de uma parede.
+ const z=isObj()&&O.objects[S.obj];if(z&&on(z)){gl.enable(gl.DEPTH_TEST);gl.uniform1f(uo,lift[z.l]*S.gap);gl.uniform4f(uh,.85,.16,.08,.8);use(things.tri);gl.drawArrays(gl.TRIANGLES,z.ts,z.tc);gl.disable(gl.DEPTH_TEST);use(things.lin);gl.drawArrays(gl.LINES,z.ls,z.lc);gl.uniform1f(uo,0);gl.uniform4f(uh,0,0,0,0)}
+ place()}
+const TINT={'Móveis':[.83,.67,.45],'Equipamentos':[.47,.66,.8],'Papéis':[.93,.62,.62],'Nas paredes':[.5,.75,.58],'Luzes':[1,.82,.3],'Apoio':[.72,.6,.84],'Rua':[.62,.73,.46],'Construção':[.76,.76,.73]}
+const on=q=>shown(q.l)&&S.types[q.t]&&(!S.only||q.s)
+const FRAME=[...D.now.filter(x=>x.k!='prop'),...O.frame]
+let things,solo=null
+// Nomes: os maiores primeiro; os pequenos aparecem ao chegar perto.
+const BIG=O.objects.map((q,i)=>[i,(q.b[3]-q.b[0])*(q.b[5]-q.b[2])+(q.b[4]-q.b[1])*.2]).sort((a,b)=>b[1]-a[1]).map(q=>q[0])
+function load(){if(things)return;const T=[],L=[],runs=[]
+ for(const q of O.objects){const c=TINT[O.types[q.t][1]];q.ts=T.length/10;q.ls=L.length/10
+  for(const[k,...m]of q.g){const h=O.shapes[k],P=[];for(let i=0;i<h.p.length;i+=3){const a=h.p[i]/1e3,b=h.p[i+1]/1e3,d=h.p[i+2]/1e3;P.push([0,1,2].map(j=>m[j]*a+m[3+j]*b+m[6+j]*d+m[9+j]))}
+   for(let i=0;i<h.f.length;i+=3){const[a,b,d]=[P[h.f[i]],P[h.f[i+1]],P[h.f[i+2]]],u=b.map((v,j)=>v-a[j]),w=d.map((v,j)=>v-a[j]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],z=Math.hypot(...n)||1,g=.78+.24*Math.abs(n[1]/z)+.1*Math.abs(n[2]/z)
+    for(const v of[a,b,d])T.push(...v,c[0]*g,c[1]*g,c[2]*g,1,99,0,0)}
+   for(const i of h.e)L.push(...P[i],c[0]*.42,c[1]*.42,c[2]*.42,1,99,0,0)}
+  q.tc=T.length/10-q.ts;q.lc=L.length/10-q.ls
+  const z=runs.at(-1);if(z&&z.l==q.l&&z.t==q.t&&z.s==q.s){z.tc+=q.tc;z.lc+=q.lc}else runs.push({l:q.l,t:q.t,s:q.s,ts:q.ts,tc:q.tc,ls:q.ls,lc:q.lc})}
+ const buf=a=>{const o=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,o);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);return o},t=new Float32Array(T)
+ things={runs,data:t,tri:buf(t),lin:buf(new Float32Array(L))}}
 let T=[]
 const scr=p=>{const f=i=>M[i]*p[0]+M[4+i]*p[1]+M[8+i]*p[2]+M[12+i],w=f(3);return w>0?[(f(0)/w+1)*W/2,(1-f(1)/w)*H/2]:[-999,-999]}
 function tags(){const box=$('tags');box.textContent='';T=[]
- const add=(el,p,l)=>{box.append(el);T.push([el,p,l])}
- for(const r of K('rooms'))if(S.on[r.l]){const e=document.createElement('span');e.textContent=r.n;e.className=['','bad','new'][r.bad];add(e,[(r.r[0]+r.r[2])/2,base[r.l]+.1,(r.r[1]+r.r[3])/2],r.l)}
+ const add=(el,p,l,o=3)=>{box.append(el);T.push([el,p,l,o])},tag=(t,c)=>{const e=document.createElement('span');e.textContent=t;e.className=c;return e},top=q=>[(q.b[0]+q.b[3])/2,q.b[4]+.05,(q.b[2]+q.b[5])/2],short=t=>t.length>34?t.slice(0,32)+'…':t
+ if(S.labels)for(const r of K('rooms'))if(S.on[r.l]){const e=document.createElement('span');e.textContent=r.n;e.className=['','bad','new'][r.bad];add(e,[(r.r[0]+r.r[2])/2,base[r.l]+.1,(r.r[1]+r.r[3])/2],r.l,r.bad?2:3)}
+ if(isObj()){const z=O.objects[S.obj];if(z&&on(z))add(tag(short(z.n),'picked'),top(z),z.l,0);if(S.names)BIG.forEach(i=>{const q=O.objects[i];if(i!=S.obj&&on(q))add(tag(short(q.n),'obj'),top(q),q.l,4)});T.sort((a,b)=>a[3]-b[3]);return}
  const R=D[S.mode=='now'?'routesNow':'routesNext'][S.route]
  if(R){const at={};R.stops.forEach((q,i)=>{if(!S.on[levelOf(q.at,q.g)])return;const k=q.at.join();if(at[k]){at[k].textContent=at[k].textContent.replace(/^([\d, ]+)/,(m)=>m.trim()+', '+(i+1)+' ');return}
-  const e=at[k]=document.createElement('span');e.textContent=(i+1)+' '+q.n;e.className='stop';add(e,q.at,levelOf(q.at,q.g))});return}
- D.issues.forEach((q,i)=>{if(!S.on[q.l]||q.only&&S.mode=='now')return;const e=document.createElement('button');e.textContent=i+1;e.title=q.t;e.setAttribute('aria-label',q.t);e.className=(q.only?'only':S.mode=='next'?'new':'')+(S.sel==i?' on':'');e.onclick=()=>pick(i);add(e,S.mode=='next'&&q.at2||q.at,q.l)})}
-function place(){const used=[];for(const[e,p,l]of[...T].sort((a,b)=>(b[0].tagName=='BUTTON')-(a[0].tagName=='BUTTON')||(b[0].className=='stop')-(a[0].className=='stop')||!!b[0].className-!!a[0].className)){const s=scr([p[0],p[1]+lift[l]*S.gap,p[2]]);e.style.transform=`translate(${s[0]|0}px,${s[1]|0}px) translate(-50%,${e.tagName=='BUTTON'?'-130%':'-50%'})`
- if(e.tagName=='SPAN'){const w=e.offsetWidth/2+2,h=12,hit=S.pitch<.3||!S.gap&&S.pitch<.6&&e.className!='stop'||used.some(u=>Math.abs(u[0]-s[0])<u[2]+w&&Math.abs(u[1]-s[1])<u[3]+h);e.style.visibility=hit?'hidden':'';if(!hit)used.push([s[0],s[1],w,h])}else used.push([s[0],s[1]-21,13,13])}}
+  const e=at[k]=document.createElement('span');e.textContent=(i+1)+' '+q.n;e.className='stop';add(e,q.at,levelOf(q.at,q.g),1)});T.sort((a,b)=>a[3]-b[3]);return}
+ D.issues.forEach((q,i)=>{if(!S.on[q.l]||q.only&&S.mode=='now')return;const e=document.createElement('button');e.textContent=i+1;e.title=q.t;e.setAttribute('aria-label',q.t);e.className=(q.only?'only':S.mode=='next'?'new':'')+(S.sel==i?' on':'');e.onclick=()=>pick(i);add(e,S.mode=='next'&&q.at2||q.at,q.l,0)});T.sort((a,b)=>a[3]-b[3])}
+function place(){const used=[];for(const t of T)t[0]._w??=t[0].offsetWidth // le tudo antes de mexer, senao o navegador remede a cada nome
+ for(const[e,p,l,o]of T){const s=scr([p[0],p[1]+lift[l]*S.gap,p[2]]);e.style.transform=`translate(${s[0]|0}px,${s[1]|0}px) translate(-50%,${o==0||o==4?'-130%':'-50%'})`
+ if(e.tagName=='SPAN'){const w=e._w/2+2,h=o==4?10:12,y=o==4||!o?s[1]-19:s[1],hit=o&&(o!=4&&(S.pitch<.3||!S.gap&&S.pitch<.6&&o!=1)||s[0]<0||s[0]>W||s[1]<0||s[1]>H)||o&&used.some(u=>Math.abs(u[0]-s[0])<u[2]+w&&Math.abs(u[1]-y)<u[3]+h);e.style.visibility=hit?'hidden':'';if(!hit)used.push([s[0],y,w,h])}else used.push([s[0],s[1]-21,13,13])}}
 function pick(i){if(S.route>=0){S.route=-1;$('route').value=-1;story()}S.sel=S.sel==i?-1:i;const q=D.issues[i];if(S.sel>=0){S.on[q.l]=1;sync()}
  document.querySelectorAll('#list li').forEach((n,j)=>{n.classList.toggle('on',j==S.sel);n.firstChild.setAttribute('aria-expanded',j==S.sel);if(j==S.sel)n.scrollIntoView({block:'nearest'})});build()}
 function sync(){base=BASE[S.mode];for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',!!S.on[b.dataset.l]);for(const m of['now','next']){$(m).setAttribute('aria-selected',S.mode==m);$(m).tabIndex=S.mode==m?0:-1}
- document.body.classList.toggle('next',S.mode=='next');$('about').textContent=S.walk?'Ande com W A S D ou as setas, arraste para olhar em volta e segure Shift para correr. As portas ficam abertas aqui. “Ir para” leva direto a uma sala, inclusive no subsolo e no 3º andar.':S.mode=='now'?'Medido do jogo montado. Vermelho é problema. Clique num número para ver o que acontece e como eu resolveria.':'As mesmas salas e o mesmo caminho da história, num prédio que encaixa do subsolo ao 3º andar. Azul é o que muda; laranja é sala nova que ainda precisa de móveis. Clique num número para ver o motivo.'}
+ document.body.classList.toggle('next',S.mode=='next');document.body.classList.toggle('objs',isObj());for(const[i,k]of[['s-rooms','labels'],['s-names','names'],['s-walls','walls'],['s-lack','lack']])$(i).setAttribute('aria-pressed',!!S[k]);for(const[i,v]of[['story-view','story'],['obj-view','obj']])S.view==v?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current');panel();$('about').textContent=S.walk?'Ande com W A S D ou as setas, arraste para olhar em volta e segure Shift para correr. As portas ficam abertas aqui. “Ir para” leva direto a uma sala, inclusive no subsolo e no 3º andar.':S.mode=='now'?'Medido do jogo montado. Vermelho é problema. Clique num número para ver o que acontece e como eu resolveria.':'As mesmas salas e o mesmo caminho da história, num prédio que encaixa do subsolo ao 3º andar. Azul é o que muda; laranja é sala nova que ainda precisa de móveis. Clique num número para ver o motivo.'}
 D.issues.forEach((q,i)=>{const n=document.createElement('li');n.className='w'+q.w+(q.only?' only':'');const b=document.createElement('button'),k=document.createElement('b'),t=document.createElement('span'),d=document.createElement('div'),p=document.createElement('p'),f=document.createElement('p')
  k.textContent=i+1;t.textContent=q.t;p.textContent=q.now;f.textContent=q.fix;b.append(k,t);d.append(p,f);n.append(b,d);b.setAttribute('aria-expanded',false);b.onclick=()=>pick(i);$('list').append(n)})
+// ---------------------------------------------------------------- objetos
+const el=(n,t,c)=>{const e=document.createElement(n);if(t!=null)e.textContent=t;if(c)e.className=c;return e},LEVEL={0:'Térreo',1:'2º andar',2:'Subsolo',3:'3º andar',5:'Rua',6:'Cena à parte'},rows=[]
+const groups=[...new Set(O.types.map(t=>t[1]))].map(g=>({g,ids:O.types.flatMap((t,i)=>t[1]==g&&O.objects.some(o=>o.t==i)?[i]:[])})).filter(q=>q.ids.length)
+const flip=(ids,v)=>{for(const i of ids)S.types[i]=v;solo=null;change()}
+const alone=t=>{if(solo&&solo.t==t){S.types=solo.was;solo=null}else{const was=solo?solo.was:S.types;S.types=O.types.map((_,i)=>i==t);solo={t,was};if(!O.objects.some(o=>o.t==t&&S.on[o.l]))for(const o of O.objects)if(o.t==t)S.on[o.l]=1}change()}
+function change(){if(S.obj>=0&&!on(O.objects[S.obj]))S.obj=-1;sync();card();build()}
+for(const q of groups){const box=el('section',null,'kind'),h=el('h2'),b=el('button'),u=el('ul');box.style.setProperty('--c',`rgb(${TINT[q.g].map(v=>v*255|0)})`);b.append(el('i'),el('span',q.g),q.c=el('small'));q.b=b;b.onclick=()=>flip(q.ids,!q.ids.every(i=>S.types[i]));h.append(b);box.append(h,u)
+ for(const i of q.ids){const li=el('li'),t=el('button'),z=el('button','só este','solo'),c=el('small');t.append(el('i'),el('span',O.types[i][0]),c);t.onclick=()=>flip([i],!S.types[i]);z.setAttribute('aria-label','Mostrar só '+O.types[i][0]);z.onclick=()=>alone(i);li.append(t,z);u.append(li);rows[i]={t,z,c}}
+ $('kinds').append(box)}
+function panel(){const n=O.types.map(()=>[0,0]);for(const o of O.objects)if(!S.only||o.s){n[o.t][1]++;if(S.on[o.l])n[o.t][0]++}
+ const say=([a,b])=>a==b?b:a+' de '+b;rows.forEach((q,i)=>{q.c.textContent=say(n[i]);q.t.setAttribute('aria-pressed',S.types[i]);q.z.setAttribute('aria-pressed',!!solo&&solo.t==i)})
+ for(const q of groups){const k=q.ids.filter(i=>S.types[i]).length;q.b.setAttribute('aria-pressed',k==q.ids.length?true:k?'mixed':false);q.c.textContent=say(q.ids.reduce((a,i)=>[a[0]+n[i][0],a[1]+n[i][1]],[0,0]))}
+ $('objAbout').textContent=S.walk?'Ande com W A S D ou as setas e arraste para olhar. Clique num objeto para saber o que é.':'Clique num tipo para ocultar ou revelar todos os objetos dele. Clique num objeto do mapa para saber o que é. Os andares ligam e desligam em cima.'}
+$('allOn').onclick=()=>flip(O.types.map((_,i)=>i),true);$('allOff').onclick=()=>flip(O.types.map((_,i)=>i),false);$('only').onchange=e=>{S.only=+e.target.checked;change()}
+for(const[i,k]of[['s-rooms','labels'],['s-names','names'],['s-walls','walls'],['s-lack','lack']])$(i).onclick=()=>{S[k]=+!S[k];sync();build()}
+const num=v=>v.toFixed(2).replace('.',',')
+function card(){const q=O.objects[S.obj];$('card').classList.toggle('on',!!q);if(!q)return;const b=q.b,t=O.types[q.t][0];$('card').firstChild.textContent=q.n;$('c1').textContent=[t,q.r!='Fora'&&q.r,LEVEL[q.l]].filter((v,i,a)=>v&&v!=q.n&&a.indexOf(v)==i).join(' · ')
+ $('c2').textContent=`${num(b[3]-b[0])} × ${num(b[5]-b[2])} m, altura ${num(b[4]-b[1])} m. `+(Math.abs(q.y)<.06?'Apoiado no piso.':`Começa a ${num(q.y)} m do piso do andar.`)
+ $('c3').textContent=[q.w&&'Só aparece durante a história.',q.s&&'A história usa este objeto.',q.d&&'“'+q.d+'”'].filter(Boolean).join(' ')}
+$('c-x').onclick=()=>{S.obj=-1;card();build()};$('c-hide').onclick=()=>flip([O.objects[S.obj].t],false);$('c-solo').onclick=()=>alone(O.objects[S.obj].t)
+// Raio do clique contra os triangulos do que esta visivel; parede na frente barra.
+function hit(px,py){const w=S.walk?0:1,n=[((px-S.sx*w)/W*2-1)*W/H/eye.f,(1-(py-S.sy*w)/H*2)/eye.f,-1],d=[0,1,2].map(j=>eye.R[0][j]*n[0]+eye.R[1][j]*n[1]+eye.R[2][j]*n[2]),o=eye.o
+ const slab=(b,y,m)=>{let a=0,z=1e9;for(let j=0;j<3;j++){const s=j==1?y:0,u=(b[j]+s-m-o[j])/d[j],v=(b[j+3]+s+m-o[j])/d[j];a=Math.max(a,Math.min(u,v));z=Math.min(z,Math.max(u,v))}return a<=z?a:1e9}
+ let best=1e9,who=-1;const X=things.data
+ O.objects.forEach((q,i)=>{if(!on(q))return;const y=lift[q.l]*S.gap,near=slab(q.b,y,.03);if(near>=best)return
+  if(Math.max(q.b[3]-q.b[0],q.b[4]-q.b[1],q.b[5]-q.b[2])<.45){best=near;who=i;return}
+  for(let k=q.ts*10,e=k+q.tc*10;k<e;k+=30){const a=[X[k],X[k+1]+y,X[k+2]],u=[X[k+10]-a[0],X[k+11]+y-a[1],X[k+12]-a[2]],v=[X[k+20]-a[0],X[k+21]+y-a[1],X[k+22]-a[2]]
+   const p=[d[1]*v[2]-d[2]*v[1],d[2]*v[0]-d[0]*v[2],d[0]*v[1]-d[1]*v[0]],z=u[0]*p[0]+u[1]*p[1]+u[2]*p[2];if(Math.abs(z)<1e-12)continue
+   const s=[o[0]-a[0],o[1]-a[1],o[2]-a[2]],g=(s[0]*p[0]+s[1]*p[1]+s[2]*p[2])/z;if(g<0||g>1)continue
+   const r=[s[1]*u[2]-s[2]*u[1],s[2]*u[0]-s[0]*u[2],s[0]*u[1]-s[1]*u[0]],h=(d[0]*r[0]+d[1]*r[1]+d[2]*r[2])/z;if(h<0||g+h>1)continue
+   const t=(v[0]*r[0]+v[1]*r[1]+v[2]*r[2])/z;if(t>0&&t<best){best=t;who=i}}})
+ const len=Math.hypot(...d),cut=S.walk?4:S.cut
+ for(const x of FRAME)if(shown(x.l)&&x.k!='ceil'&&x.k!='glass'&&(S.walls||x.k=='floor'||S.walk)){const b=[...x.b];b[4]=Math.min(b[4],base[x.l]+cut);if(b[4]>b[1]&&slab(b,lift[x.l]*S.gap,0)<best-.12/len)return-1}
+ return who}
+O.lack.forEach((q,i)=>{const n=el('li',null,'w'+q.w),b=el('button'),d=el('div');b.append(el('b',q.w?'!':'–'),el('span',q.n+' · '+LEVEL[q.l]));d.append(el('p',q.now),el('p',q.add));n.append(b,d);b.setAttribute('aria-expanded',false)
+ b.onclick=()=>{S.place=S.place==i?-1:i;document.querySelectorAll('#lack li').forEach((m,j)=>{m.classList.toggle('on',j==S.place);m.firstChild.setAttribute('aria-expanded',j==S.place)});if(S.place>=0&&!S.walk){for(const l of LV().concat(5))S.on[l]=+(l==q.l);S.lack=1;sync();build();S.yaw=-.62;S.pitch=.8;fit();S.cx=(q.at[0]+q.at[2])/2;S.cz=(q.at[1]+q.at[3])/2;S.sx=0;S.sy=($('top').offsetHeight-$('low').offsetHeight)/2;S.zoom=Math.min(60,Math.max(S.zoom,Math.min(W,H)*.62/Math.max(q.at[2]-q.at[0],q.at[3]-q.at[1])));draw()}else build()};$('lack').append(n)})
+function show(v){if(v!=S.view){[S.on,S.other]=[S.other,S.on];S.view=v}if(v=='obj'){S.mode='now';S.sel=-1;load()}else{S.obj=-1;card()}history.replaceState(null,'',v=='obj'?'#objetos':'#atual');sync();if(S.walk){if(S.walk.g==6)leave();else rooms()}build();if(!S.walk)fit()}
+$('story-view').onclick=()=>show('story');$('obj-view').onclick=()=>show('obj')
 let fresh=1
 function tab(m){S.mode=m;if(m=='next'&&fresh&&!S.walk){fresh=0;S.on={0:1,1:1,2:1,3:1};queueMicrotask(fit)}history.replaceState(null,'',m=='next'?'#ideia':'#atual');sync();story();if(S.walk)rooms();build()}
 for(const m of['now','next']){$(m).onclick=()=>tab(m);$(m).onkeydown=e=>{if(e.key!='ArrowLeft'&&e.key!='ArrowRight')return;const o=m=='now'?'next':'now';tab(o);$(o).focus();e.stopPropagation()}}
@@ -143,10 +234,16 @@ const set=(g,c)=>{S.gap=g;S.cut=c;$('gap').value=g;$('cut').value=c;build()}
 const cam=(y,p,f=.6)=>()=>{S.yaw=y;S.pitch=p;S.fov=f;fit()}
 // Enquadra só os andares visíveis, inclusive o subsolo, que passa do prédio.
 function fit(){let a=[1e9,1e9],b=[-1e9,-1e9];for(const r of K('rooms'))if(S.on[r.l]){a=[Math.min(a[0],r.r[0]),Math.min(a[1],r.r[1])];b=[Math.max(b[0],r.r[2]),Math.max(b[1],r.r[3])]}
+ if(isObj()&&S.on[5]){a=[Math.min(a[0],-30),Math.min(a[1],-30)];b=[Math.max(b[0],24),Math.max(b[1],30)]}
  if(S.on[1]||S.on[0])a[1]=Math.min(a[1],-24.4),a[0]=Math.min(a[0],-14.4)
- if(a[0]>b[0]){a=[-14,-24];b=[8,12]}S.cx=(a[0]+b[0])/2;S.cz=(a[1]+b[1])/2;const w=b[0]-a[0],d=b[1]-a[1],c=Math.abs(Math.cos(S.yaw)),s=Math.abs(Math.sin(S.yaw))
- S.zoom=Math.max(3,Math.min((view.clientWidth-40)/(w*c+d*s+5),(view.clientHeight-$('top').offsetHeight-$('low').offsetHeight-(view.clientWidth<760?70:40))/((d*c+w*s)*Math.sin(S.pitch)+span()*Math.cos(S.pitch)+2))*(S.pitch>1.4?1:S.gap?1.2:S.pitch<.3?.86:1.12));if(S.pitch>1.4)S.cz-=25/S.zoom;draw()}
-$('iso').onclick=()=>{set(17,1.8);cam(-.62,.72)()};$('plan').onclick=()=>{if(S.on[0]&&S.on[1]){S.on[1]=0;sync();build()}cam(0,1.5707,.12)()};$('front').onclick=()=>{S.on[2]=0;sync();set(0,4);cam(0,.12,.6)()};$('whole').onclick=()=>{for(const l of[0,1,2,3])S.on[l]=1;sync();set(0,2.9);cam(-.62,.35)()}
+ if(a[0]>b[0]){a=[-14,-24];b=[8,12]}S.cx=(a[0]+b[0])/2;S.cz=(a[1]+b[1])/2;S.sx=S.sy=0;S.zoom=8;W=view.clientWidth;H=view.clientHeight
+ const box=[];for(const l of[...LV(),5])if(S.on[l]){const y=base[l]+lift[l]*S.gap,z=y+(l==5?6:Math.min(3,S.cut)),R=l==5?[-30,-30,24,30]:K('rooms').filter(q=>q.l==l).reduce((m,q)=>[Math.min(m[0],q.r[0]),Math.min(m[1],q.r[1]),Math.max(m[2],q.r[2]),Math.max(m[3],q.r[3])],[1e9,1e9,-1e9,-1e9]);if(R[0]<R[2])for(const x of[R[0],R[2]])for(const v of[R[1],R[3]])box.push([x,y,v],[x,z,v])}
+ if(!box.length)for(const x of[a[0],b[0]])for(const z of[a[1],b[1]])box.push([x,base[4]||0,z])
+ const up=$('top').offsetHeight*(view.clientWidth<760?1:.5)+30,lo=$('low').offsetHeight+30,side=view.clientWidth<760?14:36
+ for(let k=0;k<4;k++){M=mat();const P=box.map(scr),x=P.map(q=>q[0]),y=P.map(q=>q[1]),X=[Math.min(...x),Math.max(...x)],Y=[Math.min(...y),Math.max(...y)]
+  if(k<3)S.zoom=Math.max(2,Math.min(90,S.zoom*Math.min((W-side*2)/(X[1]-X[0]||1),(H-up-lo)/(Y[1]-Y[0]||1))));else{S.sx=W/2-(X[0]+X[1])/2;S.sy=(up+H-lo)/2-(Y[0]+Y[1])/2}}
+ draw()}
+$('iso').onclick=()=>{set(17,1.8);cam(-.62,.72)()};$('plan').onclick=()=>{if(S.on[0]&&S.on[1]){S.on[1]=0;sync();build()}cam(0,1.5707,.12)()};$('front').onclick=()=>{S.on[2]=0;sync();set(0,4);cam(0,.12,.6)()};$('whole').onclick=()=>{S.on[6]=0;for(const l of[0,1,2,3])S.on[l]=1;sync();set(0,2.9);cam(-.62,.35)()}
 // ---------------------------------------------------------------- andar por dentro
 const keys={},EYE=1.62,RAD=.22
 const solid=(x,z,y)=>D[S.mode].some(q=>q.k!='prop'&&q.k!='ceil'&&grp(q.l)==S.walk.g&&(R=>x>q.b[0]-R&&x<q.b[3]+R&&z>q.b[2]-R&&z<q.b[5]+R)(q.k=='floor'||q.k=='step'?0:RAD)&&q.b[1]<y+1.7&&q.b[4]>y+.5)
@@ -161,7 +258,7 @@ function tick(t){const w=S.walk;if(!w)return;const dt=Math.min(.05,(t-last)/1000
  if(f||h){const v=(keys.shift?5.5:2.8)*dt/Math.hypot(f,h),c=Math.cos(S.yaw),s=Math.sin(S.yaw);step((s*f+c*h)*v,(-c*f+s*h)*v)}
  w.eye+=(w.y+EYE-w.eye)*Math.min(1,dt*12);const r=here(),n=r?r.n:'Passagem';if($('where').textContent!=n)$('where').textContent=n;draw();requestAnimationFrame(tick)}
 let back
-function enter(p=[0,0,10.5],l=0){back={yaw:S.yaw,pitch:S.pitch,gap:S.gap};S.walk={g:0};S.gap=0;S.yaw=0;S.pitch=.03;view.classList.add('walk');rooms();sync();put(p,l);last=performance.now();requestAnimationFrame(tick);$('leave').focus({preventScroll:true})}
+function enter(p=[0,0,10.5],l=0){back={yaw:S.yaw,pitch:S.pitch,gap:S.gap};S.walk={g:0};S.obj=-1;card();S.gap=0;S.yaw=0;S.pitch=.03;view.classList.add('walk');rooms();sync();put(p,l);last=performance.now();requestAnimationFrame(tick);$('leave').focus({preventScroll:true})}
 function leave(){if(!S.walk)return;S.walk=null;Object.assign(S,back);for(const k in keys)keys[k]=0;view.classList.remove('walk');sync();build();fit()}
 $('enter').onclick=()=>enter();$('leave').onclick=leave
 $('goto').onchange=e=>{const r=K('rooms')[e.target.value];if(r)put(r.p,r.l);e.target.value=-1;e.target.blur()}
@@ -169,13 +266,14 @@ $('fwd').onpointerdown=()=>keys.go=1;addEventListener('pointerup',()=>keys.go=0)
 addEventListener('keydown',e=>{if(!S.walk||e.ctrlKey||e.altKey||e.metaKey)return;const k=e.key.toLowerCase();if(k=='escape')return leave();if(e.target.tagName=='SELECT')return;if('wasd'.includes(k)||k=='shift'||k.startsWith('arrow')){keys[k]=1;if(k!='shift')e.preventDefault()}})
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);addEventListener('blur',()=>{for(const k in keys)keys[k]=0})
 let g=null
-view.onpointerdown=e=>{if(e.target.closest('button,label,select'))return;g=[e.clientX,e.clientY,!S.walk&&(e.button||e.shiftKey)];view.setPointerCapture(e.pointerId)}
-view.onpointermove=e=>{if(!g)return;const x=e.clientX-g[0],y=e.clientY-g[1];g[0]=e.clientX;g[1]=e.clientY
+view.onpointerdown=e=>{if(e.target.closest('button,label,select,#card'))return;g=[e.clientX,e.clientY,!S.walk&&(e.button||e.shiftKey),0];view.setPointerCapture(e.pointerId)}
+view.onpointermove=e=>{if(!g)return;const x=e.clientX-g[0],y=e.clientY-g[1];g[3]+=Math.abs(x)+Math.abs(y);g[0]=e.clientX;g[1]=e.clientY
  if(S.walk){S.yaw-=x*.005;S.pitch=Math.max(-1.3,Math.min(1.3,S.pitch-y*.004));return}
  if(g[2]){const c=Math.cos(S.yaw),s=Math.sin(S.yaw),a=-x/S.zoom,b=-y/S.zoom/Math.max(.25,Math.sin(S.pitch));S.cx+=c*a-s*b;S.cz+=s*a+c*b}else{if(S.fov<.5)S.fov=.6;S.yaw+=x*.008;S.pitch=Math.max(.05,Math.min(1.5707,S.pitch+y*.006))}draw()}
-view.onpointerup=view.onpointercancel=()=>g=null
+view.onpointercancel=()=>g=null
+view.onpointerup=e=>{if(g&&g[3]<5&&isObj()){const q=view.getBoundingClientRect();S.obj=hit(e.clientX-q.left,e.clientY-q.top);card();build()}g=null}
 view.oncontextmenu=e=>e.preventDefault()
 view.addEventListener('wheel',e=>{e.preventDefault();if(S.walk)return;S.zoom=Math.max(3,Math.min(90,S.zoom*Math.exp(-e.deltaY*.0012)));draw()},{passive:false})
 new ResizeObserver(()=>draw()).observe(view)
-W=view.clientWidth;H=view.clientHeight;if(location.hash=='#ideia')tab('next');sync();build();fit()
+W=view.clientWidth;H=view.clientHeight;if(location.hash=='#ideia')tab('next');sync();build();fit();if(location.hash=='#objetos')show('obj')
 }</script></body></html>

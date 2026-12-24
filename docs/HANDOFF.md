@@ -4,9 +4,28 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-23 — Claude — mapa de todos os objetos
+
+**Estado:** commitado na branch local `feat/mapa-objetos`, sem envio ao GitHub. Só no 4.0. **Nenhuma geometria do jogo mudou.** A versão anterior do mapa foi salva em `f11d1c3`, com cópia congelada em `docs/mapa/versoes/2026-12-23-ideia-andares-empilhados.html`. A ideia dos andares empilhados continua sem decisão.
+
+**O que é:** `docs/mapa/mapa.html` ganhou um menu "História | Objetos" (`#objetos` abre direto). Objetos mostra o que existe no jogo hoje: 1.176 objetos em 44 tipos, incluindo rua, subsolo, 3º andar e as cenas que o jogo guarda longe do prédio.
+- **Filtro por tipo, não por sala (pedido do usuário):** clicar num tipo oculta ou revela todos dele; "só este" isola e pinta de vermelho através das paredes. Andares, paredes, nomes das salas e nomes dos objetos ligam e desligam à parte. Nomes dos objetos começam desligados para não poluir.
+- **Clique num objeto:** nome, tipo, sala, tamanho, altura do piso e se a história usa.
+- **Onde falta objeto:** 22 salas, com o que há e o que eu colocaria. Os textos ficam em `LACK`, em `tools/mapa_objetos.py`; o gerador para se a medição deixar de concordar com eles.
+
+**Como refazer:** os mesmos dois comandos do mapa. `map_export.gd` agora exporta também a forma dos modelos, o texto das interações, o nome das portas e o terminal da vigilância, que fica fora do nó do mundo e antes passava batido. `mapa_objetos.py` dá tipo a cada peça e precisa de `numpy`. Um objeto novo sem tipo derruba o gerador com o caminho dele.
+
+**Validação (Edge invisível):** os 324 modelos do jogo estão na lista (o gerador confere); clique simulado, ocultar, revelar, "só este", mostrar e ocultar tudo e filtro da história; as rotas da aba História andadas de novo nas duas abas; `-Mode check` com código 0. Não rodei a suíte `test`, porque o jogo não mudou, nem testei num celular de verdade.
+
+**Achado, não corrigido:** três extintores do térreo estão altos demais, com o topo a 1,96 m (Recepção, Corredor e Sala técnica). O subsolo e o 3º andar não têm nenhum.
+
+**Limites:** corrimão, rodapé, moldura e fachada são juntados por encosto e cor, então a contagem desses tipos é aproximada; começam ocultos. A lista de faltas é minha leitura das salas, não do roteiro.
+
+---
+
 ## 2026-12-23 — Claude — mapa em WebGL 3D com duas abas
 
-**Estado:** não commitado. Só no 4.0. **Nenhuma geometria do jogo mudou.** Substitui o visual do sketch da entrada abaixo; o Lucas gostou do estilo de desenho, que foi mantido.
+**Estado:** commitado em `f11d1c3`. Só no 4.0. **Nenhuma geometria do jogo mudou.** Substitui o visual do sketch da entrada abaixo; o Lucas gostou do estilo de desenho, que foi mantido.
 
 **O que é:** `docs/mapa/mapa.html` (dois cliques, sem internet) agora tem perspectiva, abas "Mapa atual" e "Minha ideia" (`#ideia` no endereço abre direto a segunda), modo "Andar por dentro" e o caminho de cada capítulo desenhado na planta. Gerar: `tools/godot.ps1 -Mode mapa`, depois `python tools/mapa_sketch.py`. As rotas ficam em `tools/mapa_rotas.py`.
 

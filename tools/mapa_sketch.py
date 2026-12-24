@@ -11,6 +11,7 @@ import json
 import math
 import pathlib
 
+import mapa_objetos
 import mapa_rotas
 import mapa_trancas
 
@@ -463,7 +464,10 @@ def main():
     print("salas fechadas no atual:", closed_now)
     for name, items, leaves in (("atual", now, doors), ("ideia", nxt, next_doors)):
         print(f"portas que batem em movel ({name}):", leaf_clashes(items, leaves) or "nenhuma")
-    payload = {"now": now, "next": nxt, "roomsNow": NOW, "roomsNext": NEXT, "doorsNow": doors, "doorsNext": next_doors,
+    objects = mapa_objetos.collect(data)
+    mapa_rotas.closed_rooms(now, [r for r in objects["rooms"] if r["l"] in mapa_rotas.APART], mapa_rotas.APART, 4.9)
+    print(f"objetos: {len(objects['objects'])} em {len({o['t'] for o in objects['objects']})} tipos")
+    payload = {"obj": objects, "now": now, "next": nxt, "roomsNow": NOW, "roomsNext": NEXT, "doorsNow": doors, "doorsNext": next_doors,
                "issues": ISSUES, "routesNow": routes_now, "routesNext": routes_next}
     page = (ROOT / "tools/mapa_modelo.html").read_text(encoding="utf-8")
     assert "/*DADOS*/null" in page

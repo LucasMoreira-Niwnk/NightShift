@@ -32049,7 +32049,7 @@ metadata/vesper_source_id = "world/55475a72870b424b_0/38fa52bcefba6028_0"
 metadata/vesper_asset = true
 
 [node name="korean_fire_extinguisher_01_1k_1801" type="Node3D" parent="Predio/Terreo_Recepcao/korean_fire_extinguisher_01_1kModel_1799" instance=ExtResource("43_6dgdh")]
-transform = Transform3D(-0.000420848, 0, 0.653162, 0, 0.985968, 0, -0.892992, 0, -0.000307821, -3.42345, 1.16085, -12.1049)
+transform = Transform3D(-0.000420848, 0, 0.653162, 0, 0.985968, 0, -0.892992, 0, -0.000307821, -3.42345, 0.90085, -10.9549)
 metadata/vesper_source_id = "world/55475a72870b424b_0/38fa52bcefba6028_0"
 metadata/vesper_asset = true
 

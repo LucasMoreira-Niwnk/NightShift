@@ -226,7 +226,7 @@ dimensions = Vector3(1.165, 0.889, 0.497)
 [node name="Corredor" type="Node3D" parent="AmbientacaoTerreo"]
 
 [node name="Extintor" type="Node3D" parent="AmbientacaoTerreo/Corredor"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.72, 0, -7.3)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.77, 1.25, -7.2)
 script = ExtResource("1_prop")
 asset = "res://assets/models/polyhaven/korean_fire_extinguisher_01/korean_fire_extinguisher_01_1k.gltf"
 dimensions = Vector3(0.25, 0.59, 0.33)

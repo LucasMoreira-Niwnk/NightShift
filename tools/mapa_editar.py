@@ -2,6 +2,7 @@
 
 python tools/mapa_editar.py --abrir     abre no navegador (so neste computador)
 python tools/mapa_editar.py --lista     mostra as edicoes com a posicao no jogo
+python tools/mapa_editar.py --conferir  depois de aplicar, medir e gerar a pagina: confere e arquiva as que ja estao no jogo
 """
 import http.server
 import json
@@ -14,6 +15,8 @@ import webbrowser
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = ROOT / "docs/mapa/mapa.html"
 SAVED = pathlib.Path(os.environ.get("MAPA_EDICOES", ROOT / "tools/mapa_edicoes.json"))
+APPLIED = pathlib.Path(os.environ.get("MAPA_APLICADAS", ROOT / "tools/mapa_aplicadas.json"))  # edicoes que ja estao no jogo
+NEAR = 0.03  # metros
 PORT = int(os.environ.get("PORT", 8765))
 LIMIT = 2_000_000
 
@@ -61,33 +64,87 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.reply(400)
         if not valid(data):
             return self.reply(400)
-        part = SAVED.with_suffix(".tmp")
-        part.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-        part.replace(SAVED)
+        done = read(APPLIED, {})  # uma pagina aberta desde antes ainda manda as edicoes ja aplicadas
+        write(SAVED, data | {"edits": {k: e for k, e in data["edits"].items() if k not in done}})
         self.reply(200, b"{}")
 
     def log_message(self, *_):
         pass
 
 
+def read(path, empty):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else empty
+
+
+def write(path, data):
+    part = path.with_suffix(".tmp")
+    part.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    part.replace(path)
+
+
+def page_objects():
+    text = PAGE.read_text(encoding="utf-8")
+    return json.JSONDecoder().raw_decode(text[text.index("const D=") + 8:])[0]["obj"]["objects"]
+
+
+def step(e, level):
+    """Passo da edicao nos eixos do jogo. Subsolo desenhado de lado: inverso de mapa_objetos.TURN."""
+    x, y, z = e["d"]
+    return [z, y, -x] if level == 2 else [x, y, z]
+
+
 def listing():
     """Cada edicao com a peca do jogo e o centro antes e depois, em coordenadas do jogo."""
-    text = PAGE.read_text(encoding="utf-8")
-    data = json.JSONDecoder().raw_decode(text[text.index("const D=") + 8:])[0]
-    objects = {o["id"]: o for o in data["obj"]["objects"]}
-    saved = json.loads(SAVED.read_text(encoding="utf-8")) if SAVED.exists() else {"ans": {}, "edits": {}}
+    objects = {o["id"]: o for o in page_objects()}
+    saved = read(SAVED, {"ans": {}, "edits": {}})
     for key, value in saved["ans"].items():
         print(f"resposta {value}: {key}")
     for key, e in saved["edits"].items():
         o = objects.get(key)
         if not o:
-            print(f"NAO ACHEI (ja aplicada ou peca mudou): {key}")
+            print(f"NAO ACHEI (ja aplicada? rode --conferir): {key}")
             continue
-        x, y, z = e["d"]
-        step = [z, y, -x] if o["l"] == 2 else [x, y, z]  # subsolo desenhado de lado: inverso de mapa_objetos.TURN
-        new = [round(a + b, 3) for a, b in zip(o["c"], step)]
-        print(f"{o['n']} | {o['r']} | feita no mapa {e.get('mapa')}\n  peca: {o['p']}\n  centro {o['c']} -> {new} "
-              f"(andou {step}, girou {e['yaw']} graus)")
+        d = step(e, o["l"])
+        new = [round(a + b, 3) for a, b in zip(o["c"], d)]
+        print(f"{o['n']} | {o['r']} | feita no mapa {e.get('mapa')}\n  peca: {o['p']}\n  centro {o['c']} -> {new} (andou {d}, girou {e['yaw']} graus)")
+
+
+def settle(objects, edits, applied):
+    """Separa as edicoes que a medicao nova confirma. Devolve (pendentes, aplicadas, problemas)."""
+    today = {o["id"] for o in objects}
+    left, done, bad = {}, {k: v for k, v in applied.items() if k not in today}, []  # voltou ao lugar antigo: pode editar de novo
+    for key, e in edits.items():
+        kind, name, _, box = key.split("|")
+        box = [float(v) for v in box.split(",")]
+        goal = [(box[i] + box[i + 3]) / 2 + e["d"][i] for i in range(3)]
+        middle = lambda o: [(o["b"][i] + o["b"][i + 3]) / 2 for i in range(3)]
+        there = [o for o in objects if o["id"].split("|")[:2] == [kind, name] and math.dist(middle(o), goal) <= NEAR]
+        if key in today or not there:
+            left[key] = e
+            bad.append(f"{'ainda no lugar antigo' if key in today else 'saiu do lugar, mas nao esta onde a pessoa pos'}: {key}")
+        else:
+            done[key] = e | {"agora": there[0]["id"]}
+    return left, done, bad
+
+
+def check():
+    saved = read(SAVED, {"ans": {}, "edits": {}})
+    left, done, bad = settle(page_objects(), saved["edits"], read(APPLIED, {}))
+    write(APPLIED, done)
+    write(SAVED, saved | {"edits": left})
+    print(f"{len(saved['edits']) - len(left)} no lugar certo, arquivadas em {APPLIED.name}")
+    print(*bad, sep="\n")
+    return bool(bad)
+
+
+def selfcheck():
+    thing = lambda x: {"id": f"T|n|s|{x:.2f},0.00,0.00,{x + 1:.2f},1.00,1.00", "b": [x, 0, 0, x + 1, 1, 1]}
+    edit, old = {"d": [2, 0, 0], "yaw": 0}, thing(0)["id"]
+    left, done, bad = settle([thing(2)], {old: edit}, {})
+    assert not left and not bad and done[old]["agora"] == thing(2)["id"], "aplicada nao foi reconhecida"
+    assert settle([thing(0)], {old: edit}, {})[2], "peca parada passou"
+    assert settle([thing(1)], {old: edit}, {})[2], "peca no lugar errado passou"
+    assert not settle([thing(0)], {}, done)[1], "peca que voltou ficou travada"
 
 
 if __name__ == "__main__":
@@ -95,6 +152,10 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(encoding="utf-8")
         listing()
         sys.exit()
+    if "--conferir" in sys.argv:
+        sys.stdout.reconfigure(encoding="utf-8")
+        selfcheck()
+        sys.exit(check())
     server = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     print(f"Mapa em http://localhost:{PORT}/#revisao  (Ctrl+C fecha)", flush=True)
     if "--abrir" in sys.argv:

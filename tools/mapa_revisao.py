@@ -55,6 +55,7 @@ WAITING = {
     "placa-cam-04": ("É pista da história: diz a porta certa do rack. Hoje ela só aparece quando o jogador clica na câmera; na parede, entrega a resposta mais cedo.",
                      "Passar a etiqueta para o lado da planta de emergência.", [0, 0, 0.7, 0, 1]),
 }
+CHOSEN = pathlib.Path(__file__).with_name("mapa_aplicadas.json")  # altura que a pessoa escolheu no mapa: nao reclamar dela
 DONE = pathlib.Path(__file__).with_name("mapa_corrigidos.json")
 # Comeco do codigo do achado: (o que eu fiz, como esta agora, tipo do objeto que andou se nao for o do achado).
 FEITO = {
@@ -722,7 +723,8 @@ def starts(table, key):
 
 def review(data, collected):
     """Lista de achados. Tira de `collected` as referencias que so serviam para medir."""
-    found = Review(data, collected).found
+    chosen = {e["agora"] for e in json.loads(CHOSEN.read_text(encoding="utf-8")).values()} if CHOSEN.exists() else set()
+    found = [f for f in Review(data, collected).found if f["k"] != "altura" or not all(collected["objects"][n]["id"] in chosen for n in f["o"])]
     for f in found:
         if reason := starts(WAITING, f["id"]):
             f["st"], f["why"] = "espera", reason[0]

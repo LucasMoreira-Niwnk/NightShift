@@ -22,3 +22,6 @@ graphify-out/
 # tools/godot.ps1 -Mode export. O resultado do bake ao lado dela
 # (.lmbake e .exr, menos de 600 KB juntos) e versionado.
 game/scenes/bake/*.scn
+
+# Edicoes do mapa ainda nao aplicadas (as aplicadas ficam em mapa_aplicadas.json)
+tools/mapa_edicoes.json

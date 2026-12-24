@@ -321,6 +321,7 @@ def collect(data):
         out.append(dict(t=ORDER.index(kind), l=level, n=name, d=note, r=room, s=story, w=later,
                         b=[round(float(v), 2) for v in (*lo2, *hi2)], y=round(float(lo2[1] - base), 2),
                         g=[[p[0], *matrix(p[1], p[2], (mid[0], mid[2]))] for p in parts],
+                        c=[round(float(v), 3) for v in mid], p=next((p[4]["path"] for p in parts if len(p) > 4 and "path" in p[4]), ""),
                         raw=[p[4] for p in parts if len(p) > 4]))
 
     def reach(o, at):
@@ -461,6 +462,9 @@ def collect(data):
     assert whole == len(data["models"]), f"{len(data['models']) - whole} modelos do jogo ficaram fora da lista"
     out = list({(o["t"], *o["b"]): o for o in out}.values())  # a cadeira da CAM-05 existe duas vezes no mesmo lugar
     out.sort(key=lambda o: (o["l"], o["t"], o["s"]))
+    for o in out:  # codigo da edicao: muda quando a peca muda de lugar no jogo
+        o["id"] = "|".join([ORDER[o["t"]], o["n"], o["r"], ",".join(f"{v:.2f}" for v in o["b"])])
+    assert len({o["id"] for o in out}) == len(out), "codigo de objeto repetido"
     # Uma falta so entra na lista se a medicao concordar com ela; sala que ja ganhou o objeto sai.
     missing = []
     for q in LACK:

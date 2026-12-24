@@ -4,6 +4,25 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-24 — Claude — Revisão no mapa novo e edição de posição
+
+**Estado:** commitado na branch local `feat/mapa-objetos`, sem envio ao GitHub. **O jogo não mudou.**
+
+**Pedido do usuário:** ver a Revisão no mapa novo e poder mover um objeto ali, com a posição salva para o agente aplicar no jogo.
+
+**O que mudou:**
+- Objetos e Revisão têm "Mapa atual | Mapa novo" (antes "Minha ideia"). A Revisão abre no mapa novo. `tools/mapa_novo.py` leva cada objeto para lá: térreo e 2º andar iguais, 3º andar em bloco, subsolo sala por sala, **com posição aproximada**, porque as salas mudam de tamanho.
+- Qualquer objeto tem "Editar posição": arrastar, setas, altura e giro. Vermelho é o jogo, azul é a posição da pessoa.
+- `python tools/mapa_editar.py --abrir` serve a página só neste computador e grava em `tools/mapa_edicoes.json`. Aberta como arquivo, a página salva só no navegador.
+
+**Para aplicar no jogo:** `python tools/mapa_editar.py --lista` mostra a peça, o centro antes e depois em coordenadas do jogo, e o giro. O código da edição inclui a caixa de hoje; depois de aplicar e medir de novo, a edição aparece como "NAO ACHEI", que é o esperado.
+
+**Achado:** cinco extintores ficam no chão (copa, almoxarifado, corredor, pessoal e corredor do 2º andar). A revisão só listava os três altos. Não mexi: o usuário vai posicionar.
+
+**Validação:** página testada no Edge invisível com o servidor real: arraste, altura, giro, proposta, desfazer, troca de mapa, gravação e recusa de dados inválidos ou de outro site. **Não validado:** aplicar uma edição no jogo; toque em celular real.
+
+---
+
 ## 2026-12-24 — Claude — aba Revisão no mapa e 30 correções de posição
 
 **Estado:** commitado na branch local `feat/mapa-objetos`, sem envio ao GitHub. As mesmas correções estão no 4.7, na branch local `feat/godot-4.7-mapa`.

@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "mapa", "runtimeExecutable": "python", "runtimeArgs": ["tools/mapa_editar.py"], "port": 8765 }
+  ]
+}

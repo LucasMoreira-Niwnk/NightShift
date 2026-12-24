@@ -404,6 +404,7 @@ def leaf_clashes(items, doors):
 
 
 def main():
+    import mapa_novo  # usa as constantes daqui: so depois de tudo carregado
     data = json.loads((ROOT / ".local/map-export.json").read_text(encoding="utf-8"))
     now = measured(data)
     nxt = propose(now)
@@ -445,7 +446,10 @@ def main():
     assert not fresh_found, f"achado novo na revisao: corrigir (FEITO) ou deixar esperando (WAITING): {fresh_found}"
     fixed = mapa_revisao.done(objects)
     print(f"revisao: {len(fixed)} corrigidos, {len(found)} esperando resposta")
-    payload = {"obj": objects, "review": {"kinds": mapa_revisao.KINDS, "found": fixed + found}, "now": now, "next": nxt, "roomsNow": rooms, "roomsNext": [dict(r, bad=0) if any((r["l"], r["n"]) == (q["l"], q["n"]) for q in rooms) else r for r in NEXT], "doorsNow": doors, "doorsNext": next_doors,
+    print(f"mapa novo: {mapa_novo.place(objects, NEXT)} pecas sem lugar (cenas a parte, escadas e rodapes trocados)")
+    free = [d for d in next_doors if any(math.dist(d[:3], f) < 0.3 for f in mapa_novo.FREE_DOORS)]
+    assert len(free) == len(mapa_novo.FREE_DOORS), "porta nova sumiu da ideia"
+    payload = {"doorsFree": free, "obj": objects, "review": {"kinds": mapa_revisao.KINDS, "found": fixed + found}, "now": now, "next": nxt, "roomsNow": rooms, "roomsNext": [dict(r, bad=0) if any((r["l"], r["n"]) == (q["l"], q["n"]) for q in rooms) else r for r in NEXT], "doorsNow": doors, "doorsNext": next_doors,
                "issues": sorted(ISSUES, key=lambda q: "ok" in q), "routesNow": routes_now, "routesNext": routes_next}
     page = (ROOT / "tools/mapa_modelo.html").read_text(encoding="utf-8")
     assert "/*DADOS*/null" in page

@@ -47,8 +47,10 @@ func build() -> void:
 			block(Vector3(x,3.65,z),Vector3(0.48,7.3,0.42),"concrete",true)
 			block(Vector3(x,0.3,z),Vector3(0.57,0.6,0.58),"plinth")
 		for y in [3.57,7.42]:
-			block(Vector3(x,y,-1.86),Vector3(0.45,0.34,28.42))
-			block(Vector3(x,y+0.19,-1.86),Vector3(0.51,0.045,28.42),"metal")
+			# A cornija de cima acompanha o telhado, que termina na parede do fundo.
+			var span: Array = [-1.86,28.42] if y < 5 else [-0.975,26.65]
+			block(Vector3(x,y,span[0]),Vector3(0.45,0.34,span[1]))
+			block(Vector3(x,y+0.19,span[0]),Vector3(0.51,0.045,span[1]),"metal")
 	# A masonry skirt terminates the render above splash water and debris.
 	for x in [-4.55,4.55]: block(Vector3(x,0.31,12.16),Vector3(6.8,0.62,0.16),"plinth")
 	block(Vector3(8.16,0.31,-2),Vector3(0.16,0.62,28),"plinth")
@@ -60,7 +62,9 @@ func build() -> void:
 	for z in [-10.4,3.0]: block(Vector3(-14.48,3.65,z),Vector3(0.4,7.3,0.42),"concrete",true)
 	# Return the same base, belt and coping around both blind tower end walls.
 	for z in [-10.72,3.22]:
-		block(Vector3(-11.25,0.38,z),Vector3(6.5,0.76,0.16),"stone")
+		# Ao sul o embasamento para na porta do pátio.
+		if z < 0: block(Vector3(-11.25,0.38,z),Vector3(6.5,0.76,0.16),"stone")
+		else: block(Vector3(-12.275,0.38,z),Vector3(4.45,0.76,0.16),"stone")
 		for y in [3.57,7.42]:
 			block(Vector3(-11.25,y,z),Vector3(6.9,0.34,0.38))
 			block(Vector3(-11.25,y+0.19,z),Vector3(7.0,0.045,0.44),"metal")
@@ -86,7 +90,7 @@ func build() -> void:
 		for y in [5.2,7.08]:
 			var bolt := Art.rounded_box(self,Vector3(x,y,12.49),Vector3(0.035,0.035,0.018),Color(0.25,0.24,0.18),0.008)
 			bolt.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var date: Label3D = world.add_sign("VSP / 1978",Vector3(0,5.35,12.5))
+	var date: Label3D = world.add_sign("VSP / 1968",Vector3(0,5.35,12.5))
 	date.pixel_size = 0.0012
 	# Small expansion joints and ventilation grilles break up broad blind walls.
 	for z in [-12.0,-8.0,-4.0,0.0,4.0,8.0]:

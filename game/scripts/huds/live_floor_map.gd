@@ -57,9 +57,13 @@ func _draw() -> void:
 			["REUNIÕES",Rect2(1.6,-9,6.4,14)]]
 	if upper:
 		rooms.append(["PESSOAL",Rect2(1.6,5,6.4,5)])
+		rooms.append(["GER.",Rect2(-8,7,6.4,3)])
+		rooms.append(["DEP.",Rect2(-8,-5,6.4,2)])
+		rooms.append(["WC",Rect2(1.6,-14,6.4,5)])
 	else:
 		rooms.append(["ALMOX.",Rect2(-8,-6,6,4)])
 		rooms.append(["COPA",Rect2(2,-2,6,6)])
+		rooms.append(["WC",Rect2(2,-12.2,6,2.2)])
 	if sector < 2:
 		rooms.append(["ESCADA PRINCIPAL",Rect2(-2,-25,4,9)])
 		rooms.append(["ESCADA SERVIÇO",Rect2(-12,-14,4,18)])

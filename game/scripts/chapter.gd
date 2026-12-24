@@ -200,6 +200,12 @@ func can_open(id: String) -> bool:
 	if id == "technical" and stage < 4:
 		say("Sala técnica trancada. A manutenção controla o acesso.")
 		return false
+	if id == "restrooms" or id == "restrooms_upper":
+		say("Sanitários interditados. A água deste lado do prédio está cortada.")
+		return false
+	if id == "patio":
+		say("Corrente e cadeado nos puxadores. Por aqui ninguém sai para o pátio.")
+		return false
 	return true
 
 func _process(delta: float) -> void:

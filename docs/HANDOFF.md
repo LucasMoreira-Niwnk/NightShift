@@ -4,6 +4,34 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-24 — Claude — correções do mapa no térreo e no 2º andar
+
+**Estado:** commitado na branch local `feat/mapa-objetos`, sem envio ao GitHub. As mesmas mudanças estão no 4.7, na branch local `feat/godot-4.7-mapa`.
+
+**Pedido do usuário:** aplicar no jogo a ideia do mapa para o térreo e o 2º andar, nas duas versões, sem mudar a história. Subsolo e 3º andar empilhados ficaram fora desta etapa.
+
+**O que mudou:**
+- **Gerência (2º andar):** a sala da frente que não tinha porta ganhou porta para o corredor, luz e móveis. Sem item de história.
+- **Janelas da frente do 2º andar:** deslocadas para x = ±3,075 e ±5,675; a divisória do corredor não corta mais o vidro.
+- **Copa:** janela real na fachada leste. Saíram a parede interna duplicada de `novas_salas.tscn` e as três paredes de `cenario_editavel.tscn` que tapavam o vão.
+- **Saída de emergência:** dá num recuo coberto, **aberto para os fundos** (`building_exterior.gd > emergency_recess`). No desenho do mapa ele abria para o leste; para os fundos mexe bem menos na fachada. A porta continua sendo só objeto de inspeção, no mesmo lugar.
+- **Sanitários (térreo e 2º andar):** portas trancadas com aviso, porque o projeto não tem louça. Falta baixar: vaso, pia, espelho, divisória.
+- **Porta do pátio (torre de serviço):** trancada com corrente. O chão entre o corrimão e a parede tem uns 58 cm, então o jogador vê e aciona a porta, mas talvez não encoste nela.
+- **Portas que invadiam o corredor:** segurança, almoxarifado, técnica, administração e TI abrem para dentro.
+- **Outros:** setas da escada, telhado e platibanda até a parede do fundo, 1968 nas duas placas, armação no rack 2B, tela do projetor.
+- **Móveis:** 33 peças em `ambientacao.tscn`, só com modelos que o projeto já tinha.
+- **Plantas:** parede (térreo e 2º andar) e tablet mostram as salas novas. As plantas de parede do térreo continuam sem copa e almoxarifado, como antes.
+
+**Não mexi:** os extintores altos. O usuário vai decidir pela aba Revisão do mapa.
+
+**Tabela de encaixe do 4.7:** o 4.7 aplica `cenario_editavel.tscn` por `scenes/cenario_ids_40.json`, que guarda a ordem das peças. Quem criar ou tirar peça no código precisa refazer a tabela com `tools/ids_40.gd`, rodado no **Godot 4.0** (o comando está no topo do arquivo). Sem isso, portas e paredes do 4.7 caem no lugar errado; aconteceu aqui e a suíte acusou.
+
+**Validação:** check dos 88 scripts sem erro; suíte `test` completa com código 0 (cinco capítulos, três finais), já com a planta do tablet; checagens novas em `architecture_tests.gd` (portas trancadas, sentido de abertura, janela da copa, recuo, entrada na gerência); medição do prédio antes e depois; capturas das salas que mudaram, olhadas por mim. `ui_capture.gd` ganhou quatro pontos: fundos, pátio, gerência e tela da reunião.
+
+**Não validado:** a planta do tablet na tela (só o teste automático) e a luz assada com as paredes novas. A cena do editor não mostra as peças novas do código até alguém refazer o bake.
+
+---
+
 ## 2026-12-23 — Claude — mapa de todos os objetos
 
 **Estado:** commitado na branch local `feat/mapa-objetos`, sem envio ao GitHub. Só no 4.0. **Nenhuma geometria do jogo mudou.** A versão anterior do mapa foi salva em `f11d1c3`, com cópia congelada em `docs/mapa/versoes/2026-12-23-ideia-andares-empilhados.html`. A ideia dos andares empilhados continua sem decisão.

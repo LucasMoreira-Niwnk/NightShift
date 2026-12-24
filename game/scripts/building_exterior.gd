@@ -81,8 +81,8 @@ func build() -> void:
 		box(Vector3(x, 1.5, -15), Vector3(0.2, 3, 2), Color(0.22, 0.25, 0.23))
 		if x > 0:
 			box(Vector3(x, 1.5, -12), Vector3(0.2, 3, 4), Color(0.22, 0.25, 0.23))
-			box(Vector3(x, 1.5, 3), Vector3(0.2, 3, 2), Color(0.22, 0.25, 0.23))
-	for x in [-5.5, 5.5]: box(Vector3(x, 1.5, -16), Vector3(5, 3, 0.2), Color(0.22, 0.25, 0.23))
+	box(Vector3(-5.5, 1.5, -16), Vector3(5, 3, 0.2), Color(0.22, 0.25, 0.23))
+	emergency_recess()
 	# Rear trim remains here; front/side structural members have one owner in
 	# facade_details.gd, avoiding nested beams and obsolete narrow piers.
 	for x in [-5.65,5.65]: box(Vector3(x,3.55,-16.15),Vector3(5.3,0.25,0.3),Color(0.12,0.16,0.16))
@@ -95,10 +95,12 @@ func build() -> void:
 	# The recessed upper rooms stop at z=10. Carry their slab to the portico
 	# piers at z=12, with a continuous underside and no open ceiling slot.
 	world.box(self,Vector3(0,4.05,11.1),Vector3(16.2,0.3,2.2),"ceiling")
-	box(Vector3(0, 7.45, -2), Vector3(16.6, 0.25, 28.6), Color(0.12, 0.16, 0.16))
+	box(Vector3(0, 7.45, -0.95), Vector3(16.6, 0.25, 26.5), Color(0.12, 0.16, 0.16))
 	# Roof parapets and flashings.
-	for x in [-8.15, 8.15]: box(Vector3(x, 7.85, -2), Vector3(0.2, 0.7, 28.5), Color(0.24, 0.26, 0.23))
-	for z in [-16.15, 12.15]: box(Vector3(0, 7.85, z), Vector3(16.5, 0.7, 0.2), Color(0.24, 0.26, 0.23))
+	for x in [-8.15, 8.15]: box(Vector3(x, 7.85, -0.95), Vector3(0.2, 0.7, 26.4), Color(0.24, 0.26, 0.23))
+	for z in [-14.05, 12.15]: box(Vector3(0, 7.85, z), Vector3(16.5, 0.7, 0.2), Color(0.24, 0.26, 0.23))
+	# A platibanda da escadaria encosta na do prédio, que agora termina na parede.
+	for x in [-2.95, 2.95]: box(Vector3(x, 7.7, -15.1), Vector3(0.2, 0.98, 1.9), Color(0.24, 0.26, 0.23))
 	# Downpipes are rear-mounted, clear of the cornice rather than buried in
 	# the front corner piers. Short stand-offs connect them back to the wall.
 	for side in [-1.0,1.0]:
@@ -123,6 +125,18 @@ func build() -> void:
 	grounds()
 	street()
 	weather()
+
+# A porta de emergência do corredor (x = 2) dá num recuo coberto, aberto para os
+# fundos. Ela continua sendo só um objeto de inspeção: a parede é inteira.
+# Entre o recuo e o arquivo ficam os sanitários.
+func emergency_recess() -> void:
+	box(Vector3(5, 1.5, -12.2), Vector3(6, 3, 0.2), Color.WHITE)
+	box(Vector3(2.5, 1.5, -14.15), Vector3(0.9, 3, 0.1), Color.WHITE)
+	world.box(self, Vector3(5, -0.05, -13.15), Vector3(6, 0.1, 1.9), "pavers")
+	world.box(self, Vector3(5, -0.05, -11.1), Vector3(6, 0.1, 2.2), "tile")
+	world.box(self, Vector3(5, 3.1, -12), Vector3(6, 0.2, 4), "ceiling")
+	Art.imported(self, "interior_door", Vector3(2.2, 0, -13.4), Vector3(1.3, 2.2, 0.24), PI / 2)
+	world.add_sign("SAÍDA DE EMERGÊNCIA\nMANTER LIVRE", Vector3(2.16, 2.55, -13.4), PI / 2).pixel_size = 0.0012
 
 func grounds() -> void:
 	world.box(self, Vector3(0, -0.18, 0), Vector3(62, 0.3, 80), "asphalt")

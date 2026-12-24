@@ -140,7 +140,7 @@ func decay(parent: Node3D) -> void:
 	root.name = "AbandonedFacadeDetails"
 	parent.add_child(root)
 	# A few boarded panes retain long views through the other windows.
-	for x in [-5.5,5.5]:
+	for x in [-5.675,5.675]:
 		for index in range(2):
 			var plank := block(root,Vector3(x,5.15+index*0.5,10.15),Vector3(2.15,0.18,0.055),Color(0.27,0.23,0.14),false,true)
 			plank.rotation.z = 0.13 if index==0 else -0.15

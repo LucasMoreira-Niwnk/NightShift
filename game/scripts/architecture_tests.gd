@@ -77,6 +77,7 @@ func run(game: Node, test: Node) -> void:
 	for tick in range(42): await game.get_tree().physics_frame
 	Input.action_release("move_right")
 	test.check(game.player.position.x < 7.75 and game.player.position.y > -0.1, "Player cannot walk through facade glass")
+	await corrected_plan(game, test, space)
 	var legacy: Dictionary = original.duplicate(true)
 	legacy.erase("map_revision")
 	legacy.position = [-6.6, 4.25, -31.5]
@@ -91,6 +92,32 @@ func run(game: Node, test: Node) -> void:
 	test.check(game.chapter.load_game(), "Current architecture checkpoint restores unchanged")
 	test.check(game.player.position.distance_to(Vector3(original.position[0], original.position[1], original.position[2])) < 0.01, "Current checkpoint is not transformed a second time")
 	if test.failures == 0: print("ARCHITECTURE_TEST_OK: stacked floors, facade glass, exterior access, checkpoint migration")
+
+# Correções do mapa de 12/2026: salas que não tinham porta, sentido de abertura,
+# janela da copa e recuo da saída de emergência.
+func corrected_plan(game: Node, test: Node, space: PhysicsDirectSpaceState3D) -> void:
+	var world: Node = game.world
+	for id in ["restrooms", "restrooms_upper", "patio"]:
+		world.doors[id].interact()
+		test.check(not world.doors[id].is_open, "Closed-off door stays locked: " + id)
+	for id in ["security", "stores", "technical", "administration", "it", "management"]:
+		var door: Node3D = world.doors[id]
+		var open_leaf: Vector3 = door.to_global(Vector3(-0.75, 1.2, 0.75))
+		test.check(open_leaf.x < door.global_position.x - 0.5, "Door opens into its room, not the corridor: " + id)
+	test.check(world.is_outdoors(Vector3(5, 1, -13.2)) and not world.is_outdoors(Vector3(5, 1, -11)) and not world.is_outdoors(Vector3(0, 1, -13.2)), "Emergency recess is outside; restrooms and corridor are not")
+	test.check(space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(5, 1.5, -17), Vector3(5, 1.5, -12.6))).is_empty(), "Emergency recess opens to the rear yard")
+	test.check(not space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(4, 1.2, -13.4), Vector3(0, 1.2, -13.4))).is_empty(), "Emergency exit remains a solid wall")
+	var pantry := space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(7, 1.7, 1.4), Vector3(9, 1.7, 1.4)))
+	test.check(not pantry.is_empty() and absf(pantry.position.x - 8) < 0.03, "Pantry window has glass in the outer wall")
+	world.doors.management.restore_open(true)
+	game.player.position = Vector3(-0.4, 4.25, 8.5)
+	game.player.rotation.y = PI / 2
+	game.player.velocity = Vector3.ZERO
+	Input.action_press("move_forward")
+	for tick in range(70): await game.get_tree().physics_frame
+	Input.action_release("move_forward")
+	test.check(game.player.position.x < -2.3 and game.player.position.y > 4.1, "Management office can be entered from the corridor")
+	world.doors.management.restore_open(false)
 
 func top_surfaces(world: Node3D, point: Vector3) -> int:
 	var count := 0

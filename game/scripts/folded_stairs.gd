@@ -181,8 +181,8 @@ func main_stair() -> void:
 		box(Vector3(x, 3.6, -19.15), Vector3(0.2, 1.2, 10.3), "wall")
 	box(Vector3(0, 3.65, -24.3), Vector3(6.1, 7.3, 0.2), "wall")
 	box(Vector3(0, 7.35, -19.15), Vector3(6.1, 0.2, 10.5), "ceiling")
-	light(Vector3(-1.3, 2.8, -17.3), "TÉRREO / RECEPÇÃO →")
-	light(Vector3(0, 4.7, -23.4), "PATAMAR / 2º ANDAR →")
+	light(Vector3(-1.3, 2.8, -17.3), "← TÉRREO / RECEPÇÃO")
+	light(Vector3(0, 4.7, -23.4), "← PATAMAR / 2º ANDAR")
 	light(Vector3(1.4, 6.8, -16.3), "02 / ADMINISTRAÇÃO")
 
 func service_stair() -> void:
@@ -200,14 +200,15 @@ func service_stair() -> void:
 		landing_guard(Vector3(-14.1,2.1,z),Vector3(-11.9,2.1,z))
 	for z in [-10.05,-7.95]:
 		landing_guard(Vector3(-9,4.2,z),Vector3(-8.06,4.2,z))
-	for z in [-0.05,2.05]:
-		landing_guard(Vector3(-9,0,z),Vector3(-8.06,0,z))
+	landing_guard(Vector3(-9,0,-0.05),Vector3(-8.06,0,-0.05))
+	# Passagem até a porta do pátio; a grade impede dar a volta por baixo do lance.
+	landing_guard(Vector3(-10.2,0,2.05),Vector3(-10.2,0,3.0))
 	for segment in [[-10.05,-9.8],[-8.2,-7.95]]:
 		landing_guard(Vector3(-8.06,4.2,segment[0]),Vector3(-8.06,4.2,segment[1]))
 	for level in [0.0, 4.2]: world.architecture.window_wall(self, Vector3(-14.35, level + 1.5, -3.75), Vector3(0.2, 3, 13.5), [-3.7, 1.5, 4.3], 1.4)
 	box(Vector3(-14.35, 3.6, -3.75), Vector3(0.2, 1.2, 13.5), "wall")
 	box(Vector3(-11.15, 3.65, -10.6), Vector3(6.5, 7.3, 0.2), "wall")
-	box(Vector3(-11.15, 3.65, 3.1), Vector3(6.5, 7.3, 0.2), "wall")
+	patio_door()
 	box(Vector3(-11.15, 7.35, -3.75), Vector3(6.5, 0.2, 13.7), "ceiling")
 	box(Vector3(-8, 1.5, -4), Vector3(0.2, 3, 4), "wall")
 	box(Vector3(-8, 5.7, -4), Vector3(0.2, 3, 2), "wall")
@@ -227,6 +228,19 @@ func service_stair() -> void:
 			if child.material_override == world.materials.wall_cream or child.material_override == world.materials.wall_concrete:
 				child.material_override = world.materials.service_wall
 	building_service = false
+
+# "Saída de serviço" tem para onde sair, mas a corrente mantém Daniel no turno.
+func patio_door() -> void:
+	box(Vector3(-12.175, 3.65, 3.1), Vector3(4.45, 7.3, 0.2), "wall")
+	box(Vector3(-8.175, 3.65, 3.1), Vector3(0.55, 7.3, 0.2), "wall")
+	box(Vector3(-9.2, 4.9, 3.1), Vector3(1.5, 4.8, 0.2), "wall")
+	world.make_door("patio", Vector3(-9.2, 0, 3.1), "pátio")
+	world.doors.patio.rotation.y = 0
+	for face in [[2.99, 2.9], [3.3, 3.32]]:
+		var sag := Vector3(-8.47, 1.02, face[1])
+		pipe(Vector3(-8.66, 1.14, face[1]), sag, 0.012, Color(0.3, 0.3, 0.27))
+		pipe(sag, Vector3(-8.32, 1.16, face[0]), 0.012, Color(0.3, 0.3, 0.27))
+		Art.box(self, sag - Vector3.UP * 0.06, Vector3(0.07, 0.09, 0.035), Color(0.42, 0.36, 0.17))
 
 func is_main(point: Vector3) -> bool:
 	return point.x > -2.9 and point.x < 2.9 and point.z < -15.7 and point.z > -24.3

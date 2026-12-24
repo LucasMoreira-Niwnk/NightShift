@@ -146,10 +146,11 @@ func _ready() -> void:
 	wall(Vector3(-5, 1.5, -6), Vector3(6, 3, 0.2))
 	wall(Vector3(-5, 1.5, -14), Vector3(6, 3, 0.2))
 	architecture.window_wall(self, Vector3(8, 1.5, -6), Vector3(0.2, 3, 8), [-1.8, 1.0], 0.9)
+	architecture.window_wall(self, Vector3(8, 1.5, 1), Vector3(0.2, 3, 6), [0.0], 1.8)
 	wall(Vector3(5, 1.5, -2), Vector3(6, 3, 0.2))
 	wall(Vector3(5, 1.5, -10), Vector3(6, 3, 0.2))
 	wall(Vector3(2, 1.5, 1), Vector3(0.2, 3, 6))
-	wall(Vector3(2, 1.5, -13), Vector3(0.2, 3, 6))
+	partition(2, -15.86, -10, -11.1)
 	wall(Vector3(-2, 1.5, -4), Vector3(0.2, 3, 4))
 	wall(Vector3(-2, 1.5, -15), Vector3(0.2, 3, 2))
 	make_door("stairs", Vector3(0, 0, -15.8), "acesso ao segundo andar")
@@ -159,8 +160,11 @@ func _ready() -> void:
 	partition(2, -10, -2, -5)
 	partition(-2, -14, -6, -10)
 	make_door("security", Vector3(-2, 0, 1), "segurança")
+	doors.security.rotation.y = -PI / 2
 	make_door("archive", Vector3(2, 0, -5), "arquivo")
 	make_door("technical", Vector3(-2, 0, -10), "sala técnica")
+	doors.technical.rotation.y = -PI / 2
+	make_door("restrooms", Vector3(2, 0, -11.1), "sanitários")
 	# Furniture and interactable evidence.
 	table(Vector3(-3.3, 0, 7.5), Vector2(3, 1.1))
 	table(Vector3(-6.5, 0, -1.2), Vector2(2.2, 1.3))
@@ -839,7 +843,9 @@ func update_floor_culling() -> void:
 func is_outdoors(point: Vector3) -> bool:
 	# Bolsões dos setores sem registro: sempre ambiente interno.
 	if absf(point.x) > 100: return false
-	if absf(point.x) < 8.15 and point.z > -16.15 and point.z < 12: return false
+	# Recuo da saída de emergência: coberto, mas do lado de fora.
+	if point.x > 2.1 and point.x < 7.9 and point.z > -14.2 and point.z < -12.3 and point.y > -0.5 and point.y < 3: return true
+	if absf(point.x) < 8.15 and point.z > -14.2 and point.z < 12: return false
 	if absf(point.x) < 3.05 and point.z > -24.4 and point.z < -14: return false
 	if point.x > -14.5 and point.x < -8 and point.z > -10.7 and point.z < 3.2: return false
 	return true

@@ -4,6 +4,31 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-24 — Claude — 30 correções de posição e a revisão `de1b3dd` do 4.0
+
+**Estado:** commitado na branch local `feat/godot-4.7-mapa`, sem envio ao GitHub. As mesmas correções estão no 4.0, na branch local `feat/mapa-objetos`.
+
+**Trazido do 4.0:** `de1b3dd` (revisão de posição dos assets, do Lucas), que nunca tinha vindo para cá e deixava estantes dentro da parede. Entrou num commit próprio, com a autoria dele, junto com `prop_audit.gd` e `ui_capture.gd`. As correções abaixo dependem dele.
+
+**Pedido do usuário:** corrigir sem pedir licença o que estivesse claramente errado (altura, janela tapada, porta que bate, peça atravessada), marcar no HTML o que foi corrigido e deixar o resto para ele decidir. Sem mudar a história.
+
+**Corrigido (30 itens; antes e depois de cada um na aba Revisão do mapa, na pasta do 4.0):**
+- **Altura e apoio:** luminárias encostadas no teto (recepção, marquise, segurança, arquivo, técnica, topo da escada) e a do patamar presa na parede; luzes de emergência do 3º andar no teto; aviso da técnica e placa do rack 2B na parede; projetor em cima da mesa de reunião; placa do corredor do 2º andar com chapa e hastes; livros apoiados nas tábuas do RH e do arquivo histórico.
+- **Janelas:** duas placas da escada e a grade de ventilação saíram da frente do vidro; a janela leste da reunião andou 30 cm para sair de trás do pilar.
+- **Portas:** laboratório, perfis, servidores, RH e arquivo histórico abrem para dentro da sala. Trancas e gatilhos iguais.
+- **Atravessadas ou apertadas:** estante da segurança, caixa de força do 3º andar (estava de lado), passagem da gerência com 84 cm.
+- **Placas que não dava para ler:** as três da escada estavam 2 mm dentro da chapa escura, e o letreiro da portaria, meio dentro da viga.
+
+**Esperando o usuário (não mexi):** os três extintores altos, a pedido dele; a etiqueta "CAM-04 / RACK 2B — PORTA 07", escondida atrás da planta de emergência, porque é pista; `it_terminal` 5 cm acima da mesa e `test_switch` no ar atrás do terminal, porque a história usa.
+
+**Tabela de encaixe refeita:** `scenes/cenario_ids_40.json`, com `tools/ids_40.gd` da pasta do 4.0. Continua valendo: criou ou tirou peça no código, refaz.
+
+**Validação:** check dos 89 scripts sem erro; suíte `test` completa com código 0; prédio montado no 4.0 e no 4.7 comparado peça por peça, sem diferença (8.688 peças em cada, portas iguais); capturas de escada, reunião, portaria, corredor do 2º andar e estantes, olhadas por mim.
+
+**Não validado:** luz assada com as luminárias e paredes novas.
+
+---
+
 ## 2026-12-24 — Claude — correções do mapa no térreo e no 2º andar
 
 **Estado:** commitado na branch local `feat/godot-4.7-mapa`, criada a partir de `feat/godot-4.7`, sem envio ao GitHub. Mesmo patch do 4.0 (`feat/mapa-objetos`), menos `ui_capture.gd`, que não existe aqui.

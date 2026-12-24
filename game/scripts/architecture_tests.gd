@@ -107,6 +107,10 @@ func corrected_plan(game: Node, test: Node, space: PhysicsDirectSpaceState3D) ->
 	test.check(world.is_outdoors(Vector3(5, 1, -13.2)) and not world.is_outdoors(Vector3(5, 1, -11)) and not world.is_outdoors(Vector3(0, 1, -13.2)), "Emergency recess is outside; restrooms and corridor are not")
 	test.check(space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(5, 1.5, -17), Vector3(5, 1.5, -12.6))).is_empty(), "Emergency recess opens to the rear yard")
 	test.check(not space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(4, 1.2, -13.4), Vector3(0, 1.2, -13.4))).is_empty(), "Emergency exit remains a solid wall")
+	for id in ["lab", "profiles", "servers", "rh", "hist_archive"]:
+		var door: Node3D = world.doors[id]
+		test.check(door.to_global(Vector3(-0.75, 1.2, 0.75)).x < door.global_position.x - 0.5, "Sector door opens into its room: " + id)
+	test.check(space.intersect_ray(PhysicsRayQueryParameters3D.create(world.objects.meeting_terminal.global_position, world.objects.meeting_terminal.global_position + Vector3.DOWN * 0.3, 4294967295, [world.objects.meeting_terminal.get_rid()])).size() > 0, "Meeting projector rests on the table")
 	var pantry := space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(7, 1.7, 1.4), Vector3(9, 1.7, 1.4)))
 	test.check(not pantry.is_empty() and absf(pantry.position.x - 8) < 0.03, "Pantry window has glass in the outer wall")
 	world.doors.management.restore_open(true)

@@ -26665,14 +26665,14 @@ omni_range = 6.5
 metadata/vesper_source_id = "world/2aeae70da9194bca_0/a3cfd925796a273f_0"
 
 [node name="WallWayfinding_2405" type="MeshInstance3D" parent="Predio/Escadas_2075"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.86, 2.25, -17.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.86, 2.25, -19.6)
 material_override = SubResource("StandardMaterial3D_ywxlu")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_qsub7")
 metadata/vesper_source_id = "world/2aeae70da9194bca_0/195ecb4582ccdf52_0"
 
 [node name="Luminaria_2407" type="Node3D" parent="Predio/Escadas_2075"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.8, -23.4)
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 4.8, -24.05)
 metadata/vesper_source_id = "world/2aeae70da9194bca_0/3b148b935bcc38bb_0"
 
 [node name="mounted_fluorescent_lights_1kModel_2408" type="Node3D" parent="Predio/Escadas_2075/Luminaria_2407"]
@@ -26699,7 +26699,7 @@ mesh = SubResource("BoxMesh_7bqmg")
 metadata/vesper_source_id = "world/2aeae70da9194bca_0/17bd343cf7d0d59c_0"
 
 [node name="Luminaria_2412" type="Node3D" parent="Predio/Escadas_2075"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 6.9, -16.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 7.05, -16.3)
 metadata/vesper_source_id = "world/2aeae70da9194bca_0/38818768c7bb5b33_0"
 
 [node name="mounted_fluorescent_lights_1kModel_2413" type="Node3D" parent="Predio/Escadas_2075/Luminaria_2412"]
@@ -26719,7 +26719,7 @@ omni_range = 6.5
 metadata/vesper_source_id = "world/2aeae70da9194bca_0/e1fe79add3866e56_0"
 
 [node name="WallWayfinding3_2415" type="MeshInstance3D" parent="Predio/Escadas_2075"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.86, 6.25, -16.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.86, 6.25, -15.65)
 material_override = SubResource("StandardMaterial3D_kw2y8")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_ljr6g")
@@ -31083,7 +31083,7 @@ shape = SubResource("BoxShape3D_cy3jk")
 metadata/vesper_source_id = "world/559d0e5761c53a5d_0/2c5fd5a4f1d0a01c_0"
 
 [node name="Luminaria_0995" type="Node3D" parent="Predio/Terreo_Recepcao"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.72, 8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, 8)
 metadata/vesper_source_id = "world/e6cd2dc33e464510_0"
 
 [node name="mounted_fluorescent_lights_1kModel_0996" type="Node3D" parent="Predio/Terreo_Recepcao/Luminaria_0995"]
@@ -31873,7 +31873,7 @@ shape = SubResource("BoxShape3D_1u2ed")
 metadata/vesper_source_id = "world/6dbb63b467ca5a9f_0/2c5fd5a4f1d0a01c_0"
 
 [node name="Luminaria_1194" type="Node3D" parent="Predio/Terreo_Recepcao"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.72, 14)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, 14)
 metadata/vesper_source_id = "world/be63e2718a48acff_0"
 
 [node name="mounted_fluorescent_lights_1kModel_1195" type="Node3D" parent="Predio/Terreo_Recepcao/Luminaria_1194"]
@@ -31894,7 +31894,7 @@ omni_range = 5.6
 metadata/vesper_source_id = "world/12df0d24f748bc4a_0"
 
 [node name="aged_sign_1221" type="Label3D" parent="Predio/Terreo_Recepcao"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 12.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.76, 12.42)
 pixel_size = 0.0011
 shaded = true
 modulate = Color(0.22, 0.19, 0.13, 1)
@@ -32743,7 +32743,7 @@ shape = SubResource("BoxShape3D_33h04")
 metadata/vesper_source_id = "world/3fb10d5945e03e54_0/2c5fd5a4f1d0a01c_0"
 
 [node name="Luminaria_1017" type="Node3D" parent="Predio/Terreo_Seguranca"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.72, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.85, 1)
 metadata/vesper_source_id = "world/db279807f8bcb609_0"
 
 [node name="mounted_fluorescent_lights_1kModel_1018" type="Node3D" parent="Predio/Terreo_Seguranca/Luminaria_1017"]
@@ -33248,7 +33248,7 @@ shape = SubResource("BoxShape3D_u5rdy")
 metadata/vesper_source_id = "world/92c6e5ef14beaed5_0/2c5fd5a4f1d0a01c_0"
 
 [node name="Luminaria_1027" type="Node3D" parent="Predio/Terreo_Arquivo"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.72, -6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.85, -6)
 metadata/vesper_source_id = "world/63c8e93c8b0b33c3_0"
 
 [node name="mounted_fluorescent_lights_1kModel_1028" type="Node3D" parent="Predio/Terreo_Arquivo/Luminaria_1027"]
@@ -33669,7 +33669,7 @@ metadata/vesper_source_id = "world/37d1a56ddbe27133_0/4e3497a4c3298e94_0/6883325
 metadata/vesper_asset = true
 
 [node name="wooden_bookshelf_worn_1k_1724" type="Node3D" parent="Predio/Terreo_Arquivo/AgedArchiveShelf_1720/wooden_bookshelf_worn_1kModel_1721" instance=ExtResource("51_axynq")]
-transform = Transform3D(-0.000893653, 0, -0.946151, 0, 1.00802, 0, 0.764219, 0, -0.0011064, 7.10304, 6.00829e-08, 14.4274)
+transform = Transform3D(-0.000893653, 0, -0.946151, 0, 1.00802, 0, 0.764219, 0, -0.0011064, 7.10304, 6.00829e-08, 14.5144)
 metadata/vesper_source_id = "world/37d1a56ddbe27133_0/4e3497a4c3298e94_0/6883325f63847e1e_0"
 metadata/vesper_asset = true
 
@@ -33778,7 +33778,7 @@ metadata/vesper_shelf_top = 1.665
 transform = Transform3D(1.9046, 0, 0, 0, 0.9266, 0, 0, 0, 1.4105, -0.48821, 1.36623e-08, -0.0274502)
 
 [node name="VolumesAlinhados_20" type="Node3D" parent="Predio/Terreo_Arquivo/AgedArchiveShelf_1720/wooden_bookshelf_worn_1kModel_1721"]
-transform = Transform3D(-0.000893653, 0, -0.946151, 0, 1.00802, 0, 0.764219, 0, -0.0011064, 7.10304, 6.00829e-08, 14.4274)
+transform = Transform3D(-0.000893653, 0, -0.946151, 0, 1.00802, 0, 0.764219, 0, -0.0011064, 7.10304, 6.00829e-08, 14.5144)
 metadata/vesper_prop = "shelf_volumes"
 
 [node name="book_encyclopedia_set_01_Real_21" type="Node3D" parent="Predio/Terreo_Arquivo/AgedArchiveShelf_1720/wooden_bookshelf_worn_1kModel_1721/VolumesAlinhados_20"]
@@ -34124,7 +34124,7 @@ shape = SubResource("BoxShape3D_kgxe6")
 metadata/vesper_source_id = "world/d77f760a325b999d_0/2c5fd5a4f1d0a01c_0"
 
 [node name="Luminaria_1037" type="Node3D" parent="Predio/Terreo_Tecnica"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.72, -10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.85, -10)
 metadata/vesper_source_id = "world/9fb6d05441c3fd5f_0"
 
 [node name="mounted_fluorescent_lights_1kModel_1038" type="Node3D" parent="Predio/Terreo_Tecnica/Luminaria_1037"]
@@ -34362,7 +34362,7 @@ mesh = SubResource("SphereMesh_e2thb")
 metadata/vesper_source_id = "world/8868d06dd5655c50_0/e3984464b985eee7_0"
 
 [node name="aged_sign_2852" type="Label3D" parent="Predio/Terreo_Tecnica"]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.83, 2.25, -17.3)
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.82, 2.25, -19.6)
 pixel_size = 0.0012
 shaded = true
 modulate = Color(0.22, 0.19, 0.13, 1)
@@ -35675,7 +35675,7 @@ material_override = SubResource("StandardMaterial3D_fsavd")
 mesh = SubResource("BoxMesh_3p7re")
 
 [node name="ReferenciaInteracao_1681" type="StaticBody3D" parent="Predio/ReferenciasDoRoteiro_NaoEditar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.75, 1.6, -9.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.88, 1.6, -9.6)
 metadata/vesper_source_id = "world/d5542e29fea05e45_0"
 metadata/vesper_gameplay_reference = true
 
@@ -38398,7 +38398,7 @@ transform = Transform3D(1.28529, 0, 0, 0, 1, 0, 0, 0, 0.566617, 0, 0, 0)
 shape = SubResource("BoxShape3D_i0thu")
 
 [node name="ReferenciaInteracao_3542" type="StaticBody3D" parent="Predio/ReferenciasDoRoteiro_NaoEditar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.96, 5.3, -2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.055, 5.43, -1.93)
 metadata/vesper_source_id = "world/f85538c302d99115_0"
 metadata/vesper_gameplay_reference = true
 
@@ -38679,7 +38679,7 @@ mesh = SubResource("BoxMesh_ncmvx")
 [node name="SegundoAndar_Objetos" type="Node3D" parent="Predio"]
 
 [node name="aged_sign_2858" type="Label3D" parent="Predio/SegundoAndar_Objetos"]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.83, 4.15, -23.4)
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.82, 4.15, -23.4)
 pixel_size = 0.0012
 shaded = true
 modulate = Color(0.22, 0.19, 0.13, 1)
@@ -38721,7 +38721,7 @@ mesh = SubResource("SphereMesh_ex6dk")
 metadata/vesper_source_id = "world/29ae09767049ac4f_0/81a241af7af66ac9_0"
 
 [node name="aged_sign_2864" type="Label3D" parent="Predio/SegundoAndar_Objetos"]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2.83, 6.25, -16.3)
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2.82, 6.25, -15.65)
 pixel_size = 0.0012
 shaded = true
 modulate = Color(0.22, 0.19, 0.13, 1)
@@ -39043,7 +39043,7 @@ mesh = SubResource("SphereMesh_cf7vk")
 metadata/vesper_source_id = "world/a1ced51f54d79cbe_0/6a4c333ec66e62af_0"
 
 [node name="aged_sign_3532" type="Label3D" parent="Predio/SegundoAndar_Objetos"]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7.56, 6.65, 2)
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7.89, 6.65, 2)
 pixel_size = 0.0012
 shaded = true
 modulate = Color(0.22, 0.19, 0.13, 1)
@@ -39256,7 +39256,7 @@ mesh = SubResource("SphereMesh_p420y")
 metadata/vesper_source_id = "world/9cd5b07c390d8f53_0/967ac1e648d9ea33_0"
 
 [node name="aged_sign_3581" type="Label3D" parent="Predio/SegundoAndar_Objetos"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 6.7, -12.1726)
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -0.3, 6.7, -12.18)
 pixel_size = 0.0015
 shaded = true
 modulate = Color(0.22, 0.19, 0.13, 1)

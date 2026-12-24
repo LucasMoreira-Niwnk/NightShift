@@ -95,6 +95,6 @@ func build() -> void:
 	# Small expansion joints and ventilation grilles break up broad blind walls.
 	for z in [-12.0,-8.0,-4.0,0.0,4.0,8.0]:
 		block(Vector3(8.3,3.55,z),Vector3(0.014,0.33,0.025),"metal")
-	for y in [1.2,5.4]:
+	for y in [1.2,4.5]: # a de cima fica abaixo da janela da sala de reuniões
 		block(Vector3(8.13,y,3),Vector3(0.13,0.65,1.0),"metal")
 		for i in range(7): block(Vector3(8.21,y-0.23+i*0.075,3),Vector3(0.05,0.025,0.85),"plinth")

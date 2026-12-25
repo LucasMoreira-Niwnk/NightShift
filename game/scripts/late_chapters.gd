@@ -259,7 +259,7 @@ func portal(id: String) -> bool:
 		"research_portal":
 			# Porta de verdade: devolver false deixa a folha abrir.
 			var inside := in_research(player_point())
-			if s < 20: say("Uma porta onde antes havia só parede. Trancada.")
+			if not portal_exists(): say("Uma porta onde antes havia só parede. Trancada.")
 			elif s == 34 and not inside: say("A porta não abre por este lado durante a contenção.")
 			elif s == 25 and inside and not flag("c3_loop_exited"): three.enter_loop()
 			else: return false
@@ -396,7 +396,13 @@ func tick(delta: float) -> void:
 	elif s >= C5: five.tick(delta)
 	panels.tick(delta)
 	sync_sector_clocks()
+	if not research.portal_panel.visible and portal_exists(): research.set_portal(true)
 	seal_research()
+
+# A porta do lance extra aparece no estágio 20. O F4 (build de teste) atravessa
+# parede e chega lá antes: quem está dentro sempre tem por onde sair.
+func portal_exists() -> bool:
+	return stage() >= 20 or Engine.get_main_loop().has_meta("debug_free_roam") or in_research(player_point())
 
 # O 3º andar tem portas reais: uma folha esquecida aberta deixaria sair a pé do
 # corredor repetido (25) e da validação (33). Fecham sozinhas, fora do vão.
@@ -415,7 +421,7 @@ func sync_sector_clocks() -> void:
 func apply_world() -> void:
 	if not prepared: return
 	var s := stage()
-	research.set_portal(s >= 20)
+	research.set_portal(portal_exists())
 	game.world.objects.desk_lamp.collision_layer = 1 if s >= C4 else 0
 	var red := s == 34
 	for light in game.world.emergency_lights: light.visible = red

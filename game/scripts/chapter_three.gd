@@ -374,9 +374,6 @@ func gate_override() -> bool:
 	if late.stage() == 33:
 		late.say("A porta da escada tranca sozinha. VESPER// AVALIAÇÃO DO OPERADOR EM ANDAMENTO.")
 		return true
-	if late.stage() < 20:
-		late.say("Leitor de crachá: ACESSO NEGADO.")
-		return true
 	return false
 
 func enter_loop() -> void:

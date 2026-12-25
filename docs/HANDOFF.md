@@ -20,6 +20,10 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 - **Desempenho e luz:** o 3º andar só é desenhado para quem está na torre alta, no próprio andar ou vendo por câmera (`chapter_world.update_research_visibility`).
 - Só o texto do objetivo do estágio 20 mudou: "patamar do 2º andar" no lugar de "galeria a meia altura".
 
+**Primeiro teste do usuário:** com o F4 (voo livre) ele entrou no lance extra no estágio 19, desligou o modo e ficou preso, porque a porta do 2º andar ainda era parede. Agora a porta existe no estágio 20 em diante, com o F4 ligado ou sempre que o jogador estiver lá dentro (`late_chapters.portal_exists`). Jogando normal nada muda: antes da hora é só parede. O teste `leave_shaft_early` faz esse caminho a pé até o 2º andar.
+
+**Lâmpada que apagava perto da porta:** `light_culling` media o alcance das lâmpadas com `cenario_editavel.tscn` ainda carregado, e o teto antigo da torre, que só existe lá, cortava o volume. Agora mede de novo no quadro 30, com a cena já descarregada. Só as lâmpadas da torre mudaram de verdade. Suíte completa de novo com código 0 e 11 `_TEST_OK`. O mesmo código existe no 4.0; lá não foi mexido.
+
 **Cuidado:** o topo de um lance tem de cair na beirada exata da laje. Com 1 cm de sobra o contato passa de 45° e o jogador trava.
 
 **Tabela de encaixe refeita:** `scenes/cenario_ids_40.json`. O `tools/ids_40.gd` desta pasta é o do 4.0 com mais arquivos na lista `SCENERY`; use este enquanto o 3º andar só existir aqui.

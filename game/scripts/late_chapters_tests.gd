@@ -117,6 +117,7 @@ func chapter_three(chapter: Node, late: RefCounted) -> void:
 	late.three.begin()
 	check(chapter.stage == 19 and not game.ui.ending, "Chapter two ending continues into chapter three")
 	check(not late.available_cameras().has(5), "CAM-06 unavailable before the audit")
+	await leave_shaft_early(late)
 	late.portal("basement_portal")
 	check(not late.in_basement(game.player.global_position), "Basement stays locked in chapter three")
 	game.computer.interact()
@@ -255,6 +256,36 @@ func chapter_three(chapter: Node, late: RefCounted) -> void:
 	var value: int = late.correspondence()
 	check(value >= 64 and value <= 79, "Correspondence stays within 64–79")
 	await test.capture("chapter3-ending")
+
+# Entrou no lance extra antes da hora (F4): sai a pé para o 2º andar.
+func leave_shaft_early(late: RefCounted) -> void:
+	var o := Vector3.ZERO
+	var before: Vector3 = game.player.global_position
+	check(late.research.portal_wall.visible, "At stage 19 the landing still shows only wall")
+	game.player.global_position = Vector3(-8.7, 4.25, -5.0)
+	await frames(3)
+	check(late.research.portal_panel.visible and not late.research.portal_wall.visible, "Whoever is inside the extra flight always gets a door out")
+	var culling: Node = game.world.light_culling
+	for index in culling.lamps.size():
+		if culling.lamps[index].global_position.distance_to(Vector3(-8.75, 8.04, -4.6)) < 0.1:
+			check(culling.volumes[index].position.y < 4.3, "The lamp over the strip is measured down to the floor, so it stays lit by the door")
+	await reach_door("research_portal", Vector3(-8.7, 4.25, -6.3))
+	game.world.doors.research_portal.interact()
+	await wait(0.45)
+	await walk_to("move_forward", -9.0, o, "out of the extra flight before the audit")
+	var upper: Node3D = game.world.doors.service_upper
+	var was_open: bool = upper.is_open
+	if not was_open:
+		await reach_door("service_upper", game.player.global_position)
+		upper.interact()
+		await wait(0.45)
+	await walk_to("move_right", -6.5, o, "from the service landing into the second floor")
+	check(absf(game.player.global_position.y - 4.2) < 0.15, "The landing leads straight into the second floor")
+	upper.restore_open(was_open)
+	game.world.doors.research_portal.restore_open(false)
+	game.player.global_position = before
+	late.apply_world()
+	check(late.research.portal_wall.visible and game.world.doors.research_portal.collision_layer == 0, "Back in the story the landing is plain wall again")
 
 # Do patamar do 2º andar ao corredor de pesquisa, a pé, sem teletransporte.
 func climb(late: RefCounted, r: Vector3) -> void:

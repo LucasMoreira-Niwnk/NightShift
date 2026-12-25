@@ -17,6 +17,11 @@ public static class HiddenDesktop {
     [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
     static extern IntPtr CreateDesktopW(string name, IntPtr device, IntPtr mode, int flags, uint access, IntPtr security);
     [DllImport("user32.dll")] static extern bool CloseDesktop(IntPtr desktop);
+    [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+    static extern IntPtr CreateWindowStationW(string name, int flags, uint access, IntPtr security);
+    [DllImport("user32.dll")] static extern IntPtr GetProcessWindowStation();
+    [DllImport("user32.dll", SetLastError = true)] static extern bool SetProcessWindowStation(IntPtr station);
+    [DllImport("user32.dll")] static extern bool CloseWindowStation(IntPtr station);
     [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
     static extern bool CreateProcessW(string app, StringBuilder command, IntPtr pa, IntPtr ta, bool inherit, uint flags, IntPtr env, string dir, ref STARTUPINFO si, out PROCESS_INFORMATION pi);
     [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr handle);
@@ -24,14 +29,23 @@ public static class HiddenDesktop {
     // Quem chama fecha desktop depois que o processo terminar: antes disso o
     // filho morre com 0xC0000142 (a area some antes de ele entrar nela).
     public static System.Diagnostics.Process Start(string command, string log, out IntPtr desktop) {
-        desktop = CreateDesktopW("nightshift-" + Guid.NewGuid().ToString("N"), IntPtr.Zero, IntPtr.Zero, 0, 0x10000000, IntPtr.Zero);
+        // Estacao de janelas propria, nao so uma area de trabalho: o jogo captura
+        // o mouse, e a trava (ClipCursor) vale para a estacao inteira. Dentro da
+        // winsta0 ela prendia o mouse do usuario num quadrado do tamanho do jogo.
+        IntPtr mine = GetProcessWindowStation();
+        IntPtr station = CreateWindowStationW(null, 0, 0x10000000, IntPtr.Zero);
+        if (station == IntPtr.Zero) throw new Win32Exception();
+        string name = NameOf(station) + "\\";
+        if (!SetProcessWindowStation(station)) throw new Win32Exception();
+        try { desktop = CreateDesktopW("nightshift-" + Guid.NewGuid().ToString("N"), IntPtr.Zero, IntPtr.Zero, 0, 0x10000000, IntPtr.Zero); }
+        finally { SetProcessWindowStation(mine); }
         if (desktop == IntPtr.Zero) throw new Win32Exception();
-        string name = NameOf(desktop);
+        name += NameOf(desktop);
         try {
             using (var output = new FileStream(log, FileMode.Create, FileAccess.Write, FileShare.ReadWrite | FileShare.Inheritable)) {
                 var si = new STARTUPINFO();
                 si.cb = Marshal.SizeOf(typeof(STARTUPINFO));
-                si.desktop = "winsta0\\" + name;
+                si.desktop = name;
                 si.flags = 0x100;
                 si.hout = si.herr = output.SafeFileHandle.DangerousGetHandle();
                 PROCESS_INFORMATION pi;
@@ -43,6 +57,7 @@ public static class HiddenDesktop {
                 return process;
             }
         } catch { CloseDesktop(desktop); throw; }
+        finally { CloseWindowStation(station); }
     }
     [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
     static extern bool GetUserObjectInformationW(IntPtr handle, int index, StringBuilder info, int bytes, out int needed);

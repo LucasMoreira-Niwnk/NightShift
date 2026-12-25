@@ -4,6 +4,19 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-25 — Claude — teste em segundo plano não prende mais o mouse
+
+**Estado:** commitado na branch local `feat/mapa-objetos`, sem envio ao GitHub.
+
+**Problema (relatado pelo usuário):** durante os testes escondidos o mouse dele ficava preso num quadrado do tamanho da janela do jogo. A área de trabalho invisível dividia a estação de janelas com a dele, e a captura do mouse (`ClipCursor`) vale para a estação inteira.
+
+**Correção:** `tools/segundo-plano.ps1` cria uma estação de janelas própria. Vale para tudo que usa `Invoke-SegundoPlano`.
+
+**Validação:** trava do mouse medida durante as suítes do 4.0 e do 4.7 rodando juntas: 7.971 medidas, nenhuma presa; as duas com código 0 e 11 `_TEST_OK`. **Não validados de novo:** os modos `shadows`, `export` e `mapa`.
+
+**No 4.7:** o 3º andar empilhado está na branch local `feat/godot-4.7-andar3`, esperando o usuário testar. Aqui no 4.0 nada do jogo mudou.
+---
+
 ## 2026-12-24 — Claude — dois extintores do corredor e a skill do mapa
 
 **Estado:** commitado neste PC, sem envio ao GitHub: `feat/mapa-objetos` (4.0) e `feat/godot-4.7-mapa` (4.7).

@@ -4,6 +4,32 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-25 — Claude — 3º andar empilhado em cima do 2º (só no 4.7)
+
+**Estado:** commitado na branch local `feat/godot-4.7-andar3`, criada de `feat/godot-4.7-mapa`, sem envio ao GitHub. O 4.0 continua com o 3º andar no bolsão até o usuário testar e aprovar.
+
+**Pedido do usuário:** testar no jogo o prédio empilhado do mapa 3D, com o 3º andar visível por fora. O subsolo fica como está, no bolsão e com porta de transição. Sem mudar a história.
+
+**O que mudou:**
+- `RESEARCH` passou de (160, 0, 0) para (0, 8,4, 0). Corredor repetido e recepção reproduzida seguem nos bolsões.
+- **Acesso a pé, sem teletransporte:** no patamar do 2º andar da escada de serviço há parede lisa até o estágio 20; depois, a porta `research_portal`. Atrás dela, o lance extra (`folded_stairs.extra_flight`) dá uma volta por cima da galeria e chega à porta de crachá `research_gate`, agora a oeste. `research_return` deixou de existir.
+- **Planta:** passagem nova entre RH e arquivo (z -5 a -3,2), com os móveis do RH deslocados; observação e equipamentos foram até as pontas do prédio. A nota de exportação foi para a parede do fundo dos equipamentos.
+- **Por fora** (`building_exterior.blind_storey`): bloco cego recuado da frente, torre mais alta, ar-condicionado no telhado novo e quatro arandelas; sem elas o bloco some na neblina.
+- **Regras:** nos estágios 25 (antes de sair do corredor repetido) e 33 as portas do setor se fecham sozinhas, para ninguém sair a pé do roteiro (`late_chapters.seal_research`). Na contenção a porta só abre por dentro.
+- **Jogo salvo** no bolsão antigo volta no andar novo (`building_layout.research_point`).
+- **Desempenho e luz:** o 3º andar só é desenhado para quem está na torre alta, no próprio andar ou vendo por câmera (`chapter_world.update_research_visibility`).
+- Só o texto do objetivo do estágio 20 mudou: "patamar do 2º andar" no lugar de "galeria a meia altura".
+
+**Cuidado:** o topo de um lance tem de cair na beirada exata da laje. Com 1 cm de sobra o contato passa de 45° e o jogador trava.
+
+**Tabela de encaixe refeita:** `scenes/cenario_ids_40.json`. O `tools/ids_40.gd` desta pasta é o do 4.0 com mais arquivos na lista `SCENERY`; use este enquanto o 3º andar só existir aqui.
+
+**Testes prendiam o mouse do usuário:** a área de trabalho invisível dividia a estação de janelas com a dele, e a captura do mouse pelo jogo valia para a tela toda. `tools/segundo-plano.ps1` (pasta do 4.0) agora cria uma estação própria.
+
+**Validação:** suíte completa com código 0 e 11 `_TEST_OK` no 4.7 e no 4.0; subida e descida inteiras feitas pelo controlador do jogador nos testes; trava do mouse medida durante as duas suítes (7.971 medidas, nenhuma presa); fotos de fora, da torre, da passagem e das salas, olhadas por mim. **Não validado:** partida jogada por uma pessoa, FPS e luz assada.
+
+---
+
 ## 2026-12-24 — Claude — dois extintores do corredor e a skill do mapa
 
 **Estado:** commitado neste PC, sem envio ao GitHub: `feat/mapa-objetos` (4.0) e `feat/godot-4.7-mapa` (4.7).

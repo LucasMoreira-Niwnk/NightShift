@@ -81,6 +81,8 @@ const RETAG_AT := [30, 120, 300, 600]
 # mundo, nao dentro do no `upper`: so pelo pai, 95 portas e 70 objetos ficavam
 # de fora do culling. Acima da laje (o terreo termina em 4,20) e segundo andar.
 const UPPER_SLAB := 4.35
+# Daqui para cima é o 3º andar sem registro, com visibilidade própria.
+const THIRD_FLOOR := 8.0
 # Oclusao por occluder: DESLIGADA por padrao ate ser medida de novo.
 # A versao antiga criava uma caixa por parede, cobrindo o vao da porta e da
 # janela junto — era isso que fazia o movel da sala sumir visto do vao aberto.
@@ -812,11 +814,10 @@ func tag_upper_layer(node: Node, within: bool = false) -> void:
 		# A escadaria e o exterior nunca somem: a escada e comodo permanente e a
 		# fachada e o que se ve da rua e pela janela.
 		if child == staircases or child == architecture: continue
-		# Setores sem registro (caps. 3–5) ficam em bolsões próprios, com
-		# escadarias de até 9 m: não pertencem ao 2º andar do prédio.
+		# Setores sem registro (caps. 3–5): não pertencem ao 2º andar do prédio.
 		if child == research or child == basement or child == emergency_root: continue
 		var dentro: bool = within or child == upper
-		if child is VisualInstance3D and (dentro or child.global_position.y > UPPER_SLAB):
+		if child is VisualInstance3D and (dentro or (child.global_position.y > UPPER_SLAB and child.global_position.y < THIRD_FLOOR)):
 			if child.layers == 1 or child.layers == (1 | UPPER_LAYER):
 				child.layers = UPPER_LAYER | CCTV_LAYER
 			# Suportes de camera ficam na camada so-do-jogador (2) de proposito:
@@ -825,8 +826,18 @@ func tag_upper_layer(node: Node, within: bool = false) -> void:
 				child.layers = UPPER_LAYER
 		tag_upper_layer(child, dentro)
 
+# O 3º andar é cego: só se desenha (e só ilumina) para quem está nele, no lance
+# extra, ou o vê por uma câmera. Sem isso as luzes dele, que não têm sombra,
+# vazariam pela laje para o 2º andar.
+func update_research_visibility() -> void:
+	if research == null or game.computer == null: return
+	var point: Vector3 = game.player.global_position
+	var near: bool = point.y > 3.2 and (point.y > THIRD_FLOOR or staircases.is_service(point) or staircases.is_extra(point))
+	research.root_research.visible = near or game.computer.active or game.computer.selected in [5, 6]
+
 func update_floor_culling() -> void:
 	if game.player == null: return
+	update_research_visibility()
 	# O overlay do terminal e opaco e cobre a tela: desenhar o 3D atras dele e
 	# trabalho jogado fora (79 -> 110 fps na sala de seguranca).
 	if game.computer != null and game.computer.active:
@@ -840,7 +851,7 @@ func update_floor_culling() -> void:
 		saved_cull_mask = 0
 	var point: Vector3 = game.player.global_position
 	# Visivel da rua tambem, senao as janelas do 2o andar ficariam vazias.
-	var sees_upper: bool = point.y > UPPER_FLOOR_Y or staircases.is_main(point) or staircases.is_service(point) or is_outdoors(point)
+	var sees_upper: bool = (point.y > UPPER_FLOOR_Y and point.y < THIRD_FLOOR) or staircases.is_main(point) or staircases.is_service(point) or is_outdoors(point)
 	var mask: int = game.player.camera.cull_mask
 	game.player.camera.cull_mask = (mask | UPPER_LAYER) if sees_upper else (mask & ~UPPER_LAYER)
 

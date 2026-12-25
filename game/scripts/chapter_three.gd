@@ -28,7 +28,7 @@ func objective() -> String:
 			if not late.flag("C3_S1_MATCH_TICK"): return "Olhe o terminal da segurança: o perfil comportamental continua aberto."
 			return "No terminal, abra o perfil de Henrique Almeida."
 		20:
-			if not late.in_research(late.player_point()): return "Suba a escada de serviço até a galeria a meia altura. Há uma porta nova: o setor de pesquisa."
+			if not late.in_research(late.player_point()): return "Suba a escada de serviço até o patamar do 2º andar. Há uma porta nova: o setor de pesquisa."
 			if late.count("c3_folder_errors") >= 3: return "Recursos Humanos: três pastas 'Almeida, H.'. A foto mostra o uniforme da segurança — e as matrículas da segurança começam com 0."
 			return "Recursos Humanos: encontre o prontuário de Henrique entre as pastas 'Almeida, H.'. Compare com a fotografia do diário."
 		21:
@@ -368,8 +368,7 @@ func whisper(answered: bool) -> void:
 # ---------------------------------------------------------------- cena 7
 func gate_override() -> bool:
 	if late.stage() == 25 and not late.flag("c3_loop_exited"):
-		var local: Vector3 = late.player_point() - Research.RESEARCH
-		if local.z < 8.0:
+		if not late.in_shaft(late.player_point()):
 			enter_loop()
 			return true
 	if late.stage() == 33:
@@ -494,7 +493,7 @@ func tick(delta: float) -> void:
 		if look_time > 3.0: match_tick()
 	if s == 22:
 		var local := point - Research.RESEARCH
-		var inside: bool = late.in_research(point) and local.x > 1.6 and local.z > -2.9 and local.z < 5
+		var inside: bool = late.in_research(point) and local.x > 1.6 and local.z > -2.9 and local.z < 8
 		if inside: observation_entered()
 		if observer_armed and not game.ui.modal:
 			var glass: Vector3 = late.research.glass.global_position
@@ -542,6 +541,6 @@ func on_load() -> void:
 	# Dentro do loop: volta ao corredor de pesquisa (C3_CP2), contador zerado.
 	if late.stage() == 25 and late.in_loop(late.player_point()) and not late.flag("c3_loop_exited"):
 		game.chapter.flags.loop_pass = 0
-		late.teleport(Research.RESEARCH + Vector3(0, 0.05, 6.4), PI)
+		late.teleport(Research.RESEARCH + Vector3(-0.3, 0.05, -4.1), PI / 2)
 		apply_loop()
 		game.world.figure.hide()

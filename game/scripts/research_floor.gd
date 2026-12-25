@@ -1,22 +1,24 @@
 extends Node3D
 # Capítulos 3 e 4 — o andar que não consta na planta, o corredor que se repete
-# e a recepção reproduzida. Tudo fica em bolsões fechados longe do terreno;
-# as portas de transição (late_chapters.gd) levam o jogador até eles.
+# e a recepção reproduzida. O andar fica em cima do 2º, cego por fora, e se
+# chega a ele a pé pelo lance extra da torre de serviço (folded_stairs.gd). O
+# corredor e a recepção são impossíveis de propósito: bolsões longe do terreno,
+# com portas de transição (late_chapters.gd).
 const Kit = preload("res://scripts/sector_kit.gd")
 const Art = preload("res://scripts/art.gd")
-const RESEARCH := Vector3(160, 0, 0)
+const RESEARCH := Vector3(0, 8.4, 0)
 const LOOP := Vector3(160, 0, -100)
 const FAKE := Vector3(160, 0, 100)
 const LOOP_LENGTH := 14.0
 # Pontos de chegada (coordenadas do mundo).
-const ARRIVAL := RESEARCH + Vector3(0, -2.75, 15.6)
-const VESTIBULE := RESEARCH + Vector3(0, 0.05, 9.0)
+const ARRIVAL := RESEARCH + Vector3(-8.8, -4.15, -6.6)
+const VESTIBULE := RESEARCH + Vector3(-8.7, 0.05, -4.1)
 const LOOP_START := LOOP + Vector3(0, 0.05, -0.9)
 const FAKE_ARRIVAL := FAKE + Vector3(0, 0.05, 5.0)
 const FAKE_RETURN := RESEARCH + Vector3(0, 0.05, -12.4)
 # Câmeras dos setores: CAM-06 corredor de pesquisa, CAM-07 sala de observação.
 const CAM06 := [RESEARCH + Vector3(1.1, 2.7, 7.4), RESEARCH + Vector3(-0.2, 1.0, -12)]
-const CAM07 := [RESEARCH + Vector3(7.4, 2.7, 4.4), RESEARCH + Vector3(3.6, 0.9, -1.6)]
+const CAM07 := [RESEARCH + Vector3(7.4, 2.7, 7.4), RESEARCH + Vector3(3.6, 0.9, -1.6)]
 
 var world: Node3D
 var kit: Kit
@@ -57,37 +59,52 @@ func _ready() -> void:
 	build_fake_reception()
 	build_portal()
 
-# Fechamento de concreto novo na ponta norte da galeria a meia altura da
-# escada de serviço: o "lance a mais" que só existe a partir do capítulo 3.
+# No patamar do 2º andar da escada de serviço: parede lisa até o capítulo 3,
+# depois a porta "que não existia" para o lance extra.
+const PORTAL := Vector3(-8.8, 4.2, -7.8)
+var portal_wall: Node3D
 var portal_body: StaticBody3D
 
 func build_portal() -> void:
 	portal_panel = Node3D.new()
-	portal_panel.name = "FechamentoPesquisa"
+	portal_panel.name = "PortaPesquisa"
 	add_child(portal_panel)
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.6, 0.6, 0.58)
-	material.roughness = 0.88
-	Art.box(portal_panel, Vector3(-13.0, 4.65, -10.06), Vector3(2.2, 5.3, 0.14), Color.WHITE, material)
 	# Placa de pavimento sem nada escrito.
-	Art.box(portal_panel, Vector3(-13.0, 5.05, -9.98), Vector3(0.62, 0.3, 0.02), Color(0.72, 0.72, 0.68))
+	Art.box(portal_panel, PORTAL + Vector3(0, 2.8, -0.115), Vector3(0.62, 0.24, 0.02), Color(0.72, 0.72, 0.68))
+	# Arandela ao lado da porta: sem ela o patamar é um breu e a porta não é vista.
+	var glow := OmniLight3D.new()
+	glow.position = PORTAL + Vector3(-1.02, 2.1, -0.5)
+	glow.light_color = Color(0.8, 0.88, 0.84)
+	glow.light_energy = 0.9
+	glow.omni_range = 4.5
+	glow.shadow_enabled = true
+	portal_panel.add_child(glow)
+	world.install_fixture(portal_panel, PORTAL + Vector3(-1.02, 2.1, -0.12), glow, true).rotation.y = PI
+	portal_wall = Node3D.new()
+	portal_wall.name = "ParedeLisa"
+	add_child(portal_wall)
+	var size := Vector3(1.5, 2.5, 0.24)
+	var middle := PORTAL + Vector3(0, 1.25, -0.03)
+	world.box(portal_wall, middle, size, "service_wall", false)
 	portal_body = StaticBody3D.new()
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
-	box.size = Vector3(2.2, 5.3, 0.14)
+	box.size = size
 	shape.shape = box
 	portal_body.add_child(shape)
-	portal_body.position = Vector3(-13.0, 4.65, -10.06)
-	portal_panel.add_child(portal_body)
-	world.make_door("research_portal", Vector3(-13.0, 2.1, -9.86), "pesquisa — sem registro")
+	portal_body.position = middle
+	portal_wall.add_child(portal_body)
+	world.make_door("research_portal", PORTAL, "pesquisa — sem registro")
 	world.doors.research_portal.rotation.y = 0
 
 func set_portal(shown: bool) -> void:
 	portal_panel.visible = shown
-	portal_body.collision_layer = 1 if shown else 0
+	portal_wall.visible = not shown
+	portal_body.collision_layer = 0 if shown else 1
 	var door: Node3D = world.doors.research_portal
 	door.visible = shown
-	door.collision_layer = 3 if shown else 0
+	# A folha aberta não barra (camada 1), mas continua sendo alvo (camada 2).
+	door.collision_layer = 0 if not shown else (2 if door.is_open else 3)
 
 func container(label: String, offset: Vector3) -> Node3D:
 	var node := Node3D.new()
@@ -99,44 +116,33 @@ func container(label: String, offset: Vector3) -> Node3D:
 # ------------------------------------------------------------------ 3º andar
 func build_research() -> void:
 	kit = Kit.new(world, root_research, RESEARCH)
-	# Lance extra da escada de serviço: concreto novo, placa em branco.
-	kit.landing(Vector3(0, -2.8, 16), Vector2(4, 2), "floor_concrete")
-	kit.box(Vector3(0, -2.95, 12.5), Vector3(4, 0.3, 5), "floor_concrete")
-	kit.flight(0, 15.0, 10.0, -2.8, 0.0, 2.1, "floor_concrete")
-	# Blocos laterais fecham o vão entre o lance e as paredes da caixa.
-	for x in [-1.48, 1.48]:
-		kit.box(Vector3(x, -1.4, 12.5), Vector3(0.82, 2.6, 5), "wall_concrete", true)
-	kit.box(Vector3(0, -0.15, 9), Vector3(4, 0.3, 2), "floor_concrete")
-	kit.box(Vector3(0, 3.2, 12.5), Vector3(4, 0.4, 9), "ceiling")
-	for x in [-2.1, 2.1]: kit.box(Vector3(x, 0.1, 12.5), Vector3(0.2, 6.2, 9.2), "wall_concrete")
-	kit.box(Vector3(0, 0.1, 17.1), Vector3(4.4, 6.2, 0.2), "wall_concrete")
-	kit.door("research_return", Vector3(0, -2.8, 16.87), "escada de serviço", false)
-	world.doors.research_return.rotation.y = PI
-	var blank := Art.box(root_research, Vector3(-2.0 + 0.04, -1.2, 15.2), Vector3(0.03, 0.42, 0.62), Color(0.7, 0.7, 0.66))
-	blank.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	kit.light(Vector3(0, 2.75, 11.5), Color(0.9, 0.9, 0.86), 0.75, 9.0, true)
-	kit.light(Vector3(0, 2.75, 15.8), Color(0.86, 0.86, 0.8), 0.6, 7.0)
-	kit.emergency(Vector3(0, 2.84, 9.5))
-	kit.emergency(Vector3(1.9, -0.6, 16.0))
-	# Vestíbulo e porta de crachá.
-	kit.wall_x(8, -8, 8, [0], "wall_green")
-	kit.door("research_gate", Vector3(0, 0, 8), "pesquisa comportamental", false)
-	kit.plaque("PESQUISA COMPORTAMENTAL\nACESSO RESTRITO — AUDITORIA", Vector3(0, 2.8, 8.13), 0, 0.0012)
-	kit.plaque("PESQUISA COMPORTAMENTAL\nSAÍDA / ESCADA DE SERVIÇO", Vector3(0, 2.8, 7.87), PI, 0.0012)
+	# Topo do lance extra: porta de crachá, passagem e corredor.
+	kit.door("research_gate", Vector3(-8, 0, -4.1), "pesquisa comportamental")
+	kit.plaque("PESQUISA COMPORTAMENTAL\nACESSO RESTRITO — AUDITORIA", Vector3(-8.13, 2.8, -4.1), -PI / 2, 0.0012)
+	kit.plaque("PESQUISA COMPORTAMENTAL\nSAÍDA / ESCADA DE SERVIÇO", Vector3(-1.38, 2.75, -4.1), PI / 2, 0.0012)
+	kit.light(Vector3(-11.2, 2.75, -1.0), Color(0.9, 0.9, 0.86), 1.3, 9.0, true)
+	kit.light(Vector3(-9.0, 2.75, 1.7), Color(0.86, 0.86, 0.8), 0.9, 9.0)
+	# Embaixo do patamar de chegada, sobre o corredor.
+	kit.light(Vector3(-8.75, -0.36, -4.6), Color(0.86, 0.86, 0.8), 1.6, 8.0)
+	kit.emergency(Vector3(-8.75, -0.36, -3.5))
+	kit.light(Vector3(-4.8, 2.75, -4.05), Color(0.7, 0.84, 0.8), 0.45, 4.0)
+	kit.emergency(Vector3(-11.2, 2.84, -4.1), 8.0)
+	kit.emergency(Vector3(-9.0, 2.84, 0.6), 9.0)
+	kit.emergency(Vector3(-4.8, 2.84, -4.05))
 	# Pisos e tetos de cada ambiente; paredes nas divisas, nunca sobrepostas.
 	kit.floor_slab(-1.5, -14, 1.5, 8, "floor_security")
 	kit.floor_slab(-8, -5, -1.5, 8, "floor_archive")
 	kit.floor_slab(-8, -14, -1.5, -5, "floor_concrete")
-	kit.floor_slab(1.5, -3, 8, 5, "floor_security")
-	kit.floor_slab(1.5, -10, 8, -3, "floor_concrete")
-	kit.wall_z(-8, -14, 8, [], "wall_green")
+	kit.floor_slab(1.5, -3, 8, 8, "floor_security")
+	kit.floor_slab(1.5, -14, 8, -3, "floor_concrete")
+	kit.wall_z(-8, -14, 8, [-4.1], "wall_green")
 	kit.wall_z(8, -14, 8, [], "wall_green")
 	kit.wall_x(-14, -8, 8, [], "wall_green")
-	kit.wall_z(-1.5, -14, 8, [0, -10], "wall_green")
+	kit.wall_x(8, -8, 8, [], "wall_green")
+	kit.wall_z(-1.5, -14, 8, [0, -4.1, -10], "wall_green")
 	kit.wall_z(1.5, -14, 8, [1], "wall_green")
 	kit.wall_x(-5, -8, -1.5, [], "wall_green")
-	kit.wall_x(5, 1.5, 8, [], "wall_green")
-	kit.wall_x(-10, 1.5, 8, [], "wall_green")
+	kit.wall_x(-3.2, -8, -1.5, [], "wall_green")
 	observation_glass()
 	kit.door("rh", Vector3(-1.5, 0, 0), "recursos humanos")
 	kit.door("hist_archive", Vector3(-1.5, 0, -10), "arquivo histórico")
@@ -158,6 +164,8 @@ func build_research() -> void:
 	kit.light(Vector3(-4.8, 2.75, -9.5), Color(0.82, 0.8, 0.7), 0.65, 6.5, true)
 	kit.light(Vector3(4.8, 2.75, 1.0), Color(0.85, 0.88, 0.82), 0.7, 6.5, true)
 	kit.light(Vector3(4.8, 2.75, -6.5), Color(0.7, 0.75, 0.72), 0.35, 5.0)
+	kit.light(Vector3(4.8, 2.75, 6.2), Color(0.85, 0.88, 0.82), 0.5, 5.0)
+	kit.light(Vector3(4.8, 2.75, -11.8), Color(0.7, 0.75, 0.72), 0.3, 5.0)
 	for marker in [Vector3(-5, 0, 2), Vector3(-5, 0, -9), Vector3(5, 0, -0.5)]:
 		corridor_markers.append(RESEARCH + marker)
 	research_clock = preload("res://scripts/wall_clock.gd").new()
@@ -210,13 +218,15 @@ func observation_glass() -> void:
 func human_resources() -> void:
 	kit.table(Vector3(-5.2, 0, -1.6), Vector2(2.6, 1.2))
 	kit.table(Vector3(-5.2, 0, 4.6), Vector2(2.4, 1.2))
-	for z in [-3.9, 1.2, 6.9]:
+	for z in [-2.52, 1.2, 6.9]:
 		world.dressing.shelf(root_research, Vector3(-7.45, 0, z), PI / 2, int(absf(z) * 13) + 7, true)
 		kit.box(Vector3(-7.45, 1, z), Vector3(0.6, 2, 1.1), "metal").hide()
+	# Longe da porta (z 0) e da passagem ao norte (z -3,2).
+	var cabinets := [-2.5, 1.5, 2.75]
 	for index in range(3):
-		var cabinet := Art.external(root_research, "drawer_cabinet", Vector3(-2.3, 0, -4.2 + index * 1.25), Vector3(1.15, 1.25, 0.6), -PI / 2)
+		var cabinet := Art.external(root_research, "drawer_cabinet", Vector3(-2.3, 0, cabinets[index]), Vector3(1.15, 1.25, 0.6), -PI / 2)
 		cabinet.name = "ArquivoDeAco%d" % index
-		kit.box(Vector3(-2.3, 0.625, -4.2 + index * 1.25), Vector3(0.6, 1.25, 1.15), "metal").hide()
+		kit.box(Vector3(-2.3, 0.625, cabinets[index]), Vector3(0.6, 1.25, 1.15), "metal").hide()
 	var ids := ["folder_117", "folder_017", "folder_170"]
 	for index in range(3):
 		var id: String = ids[index]
@@ -250,7 +260,7 @@ func human_resources() -> void:
 	var terminal := kit.item("validation_terminal", "Usar terminal do RH", Vector3(-5.2, 1.4, 4.35), Vector3(0.7, 0.6, 0.5), "")
 	Art.imported(terminal, "crt_monitor", Vector3(0, -0.32, 0), Vector3(0.62, 0.5, 0.48))
 	kit.screen(terminal, Vector3(0, -0.02, 0.26), Vector2(0.42, 0.3), Color(0.05, 0.25, 0.14), 0)
-	kit.plaque("RECURSOS HUMANOS — MATRÍCULAS\nSEGURANÇA PATRIMONIAL: 0__", Vector3(-2.5, 2.5, -4.88), 0, 0.0011)
+	kit.plaque("RECURSOS HUMANOS — MATRÍCULAS\nSEGURANÇA PATRIMONIAL: 0__", Vector3(-2.5, 2.5, -3.08), 0, 0.0011)
 
 func historical_archive() -> void:
 	for x in [-7.45]:
@@ -339,12 +349,21 @@ func observation_room() -> void:
 	kit.item("equipment_floor", "Examinar a poeira no chão", Vector3(4.6, 0.02, -7.2), Vector3(2.4, 0.04, 2.0), "")
 	var dust := Art.box(world.objects.equipment_floor, Vector3.ZERO, Vector3(2.4, 0.004, 2.0), Color(0.36, 0.35, 0.31))
 	dust.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	kit.item("export_note_1", "Examinar papel preso à parede", Vector3(7.3, 1.3, -9.88), Vector3(0.22, 0.3, 0.03), "")
+	kit.item("export_note_1", "Examinar papel preso à parede", Vector3(7.3, 1.3, -13.88), Vector3(0.22, 0.3, 0.03), "")
 	Art.box(world.objects.export_note_1, Vector3.ZERO, Vector3(0.2, 0.28, 0.006), Color(0.74, 0.7, 0.55))
 
+	# As duas pontas do lado leste, com o que o andar já usa.
+	for entry in [[7.45, 6.6, 31], [7.45, -11.0, 47], [7.45, -12.4, 53]]:
+		world.dressing.shelf(root_research, Vector3(entry[0], 0, entry[1]), -PI / 2, entry[2], true)
+		kit.box(Vector3(entry[0], 1, entry[1]), Vector3(0.6, 2, 1.1), "metal").hide()
+	for point in [Vector3(2.1, 0, 7.4), Vector3(2.2, 0, -13.4), Vector3(3.0, 0, -13.5)]:
+		Art.external(root_research, "cardboard_box_01", point, Vector3(0.6, 0.5, 0.45))
+		kit.box(point + Vector3(0, 0.25, 0), Vector3(0.6, 0.5, 0.45), "metal").hide()
+
 func corridor_details() -> void:
-	for z in [5.0, -3.5, -7.6]:
-		for side in [-1.0, 1.0]:
+	for side in [-1.0, 1.0]:
+		# A oeste, z -3,5 é o vão da passagem.
+		for z in [5.0, -2.2 if side < 0 else -3.5, -7.6]:
 			var frame := Art.box(root_research, Vector3(side * 1.38, 1.65, z), Vector3(0.03, 0.42, 0.34), Color(0.16, 0.13, 0.09))
 			frame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			Art.box(root_research, Vector3(side * 1.36, 1.65, z), Vector3(0.012, 0.32, 0.25), Color(0.45, 0.47, 0.42))

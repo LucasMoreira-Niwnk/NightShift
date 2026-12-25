@@ -38,7 +38,7 @@ func pipe(a: Vector3, b: Vector3, radius: float, color: Color) -> void:
 	mesh.material_override = material
 	add_child(mesh)
 
-func flight(x: float, start_z: float, end_z: float, start_y: float, end_y: float, structural: bool = false) -> void:
+func flight(x: float, start_z: float, end_z: float, start_y: float, end_y: float, structural: bool = false, open_side: float = 0.0) -> void:
 	var run := absf(end_z - start_z)
 	var rise := end_y - start_y
 	# Use a continuous collision ramp underneath twelve visible stair treads.
@@ -66,29 +66,32 @@ func flight(x: float, start_z: float, end_z: float, start_y: float, end_y: float
 		Art.box(self, Vector3(x, height + 0.007, z), Vector3(2.04, 0.012, 0.045), Color(0.58, 0.49, 0.24))
 	for side in [-1.0, 1.0]:
 		var edge: float = x + side * 1.03
+		# O corrimão do lado aberto para antes do patamar: ali há uma porta.
+		var stop := 0.78 if side == open_side else 1.0
+		var last := Vector3(edge, lerpf(start_y, end_y, stop), lerpf(start_z, end_z, stop))
 		var a := Vector3(edge, start_y + 1.0, start_z)
-		var b := Vector3(edge, end_y + 1.0, end_z)
+		var b := last + Vector3.UP
 		pipe(a, b, 0.032, Color(0.32, 0.36, 0.33))
 		pipe(a - Vector3.UP * 0.45, b - Vector3.UP * 0.45, 0.018, Color(0.19, 0.24, 0.21))
 		for index in range(6):
-			var t := index / 5.0
+			var t := index / 5.0 * stop
 			var foot := Vector3(edge, lerpf(start_y, end_y, t), lerpf(start_z, end_z, t))
 			pipe(foot, foot + Vector3.UP, 0.023, Color(0.2, 0.25, 0.22))
 		var rail_body := StaticBody3D.new()
 		var rail_shape := CollisionShape3D.new()
 		var rail_box := BoxShape3D.new()
-		rail_box.size = Vector3(0.09, 1.1, sqrt(run * run + rise * rise))
+		rail_box.size = Vector3(0.09, 1.1, sqrt(run * run + rise * rise) * stop)
 		rail_shape.shape = rail_box
 		rail_body.add_child(rail_shape)
-		rail_body.position = Vector3(edge, (start_y + end_y) / 2 + 0.53, (start_z + end_z) / 2)
+		rail_body.position = Vector3(edge, (start_y + last.y) / 2 + 0.53, (start_z + last.z) / 2)
 		rail_body.rotation.x = slope
 		add_child(rail_body)
 
-func directed_flight(start: Vector3, finish: Vector3) -> void:
+func directed_flight(start: Vector3, finish: Vector3, open_side: float = 0.0) -> void:
 	var count := get_child_count()
 	var delta := finish - start
 	var length := Vector2(delta.x,delta.z).length()
-	flight(0,0,length,start.y,finish.y,true)
+	flight(0,0,length,start.y,finish.y,true,open_side)
 	var parts: Array = get_children().slice(count)
 	var root := Node3D.new()
 	root.name = "DoorAlignedFlight"
@@ -193,23 +196,26 @@ func service_stair() -> void:
 	landing(Vector3(-13.0,2.1,-4.0),Vector2(2.2,12.1))
 	landing(Vector3(-8.5,4.2,-9),Vector2(1.0,2.1))
 	directed_flight(Vector3(-9,0,1),Vector3(-11.9,2.1,1))
-	directed_flight(Vector3(-11.9,2.1,-9),Vector3(-9,4.2,-9))
+	directed_flight(Vector3(-11.9,2.1,-9),Vector3(-9,4.2,-9),-1.0)
 	landing_guard(Vector3(-14.1,2.1,-10.05),Vector3(-14.1,2.1,2.05))
 	landing_guard(Vector3(-11.9,2.1,-7.95),Vector3(-11.9,2.1,-0.05))
 	for z in [-10.05,2.05]:
 		landing_guard(Vector3(-14.1,2.1,z),Vector3(-11.9,2.1,z))
-	for z in [-10.05,-7.95]:
-		landing_guard(Vector3(-9,4.2,z),Vector3(-8.06,4.2,z))
+	# Ao sul do patamar fica a parede do lance extra (extra_flight).
+	landing_guard(Vector3(-9,4.2,-10.05),Vector3(-8.06,4.2,-10.05))
 	landing_guard(Vector3(-9,0,-0.05),Vector3(-8.06,0,-0.05))
 	# Passagem até a porta do pátio; a grade impede dar a volta por baixo do lance.
 	landing_guard(Vector3(-10.2,0,2.05),Vector3(-10.2,0,3.0))
 	for segment in [[-10.05,-9.8],[-8.2,-7.95]]:
 		landing_guard(Vector3(-8.06,4.2,segment[0]),Vector3(-8.06,4.2,segment[1]))
-	for level in [0.0, 4.2]: world.architecture.window_wall(self, Vector3(-14.35, level + 1.5, -3.75), Vector3(0.2, 3, 13.5), [-3.7, 1.5, 4.3], 1.4)
+	# Em cima só a janela do patamar: o resto da parede esconde o lance extra.
+	for entry in [[0.0, [-3.7, 1.5, 4.3]], [4.2, [-5.45]]]:
+		world.architecture.window_wall(self, Vector3(-14.35, entry[0] + 1.5, -3.75), Vector3(0.2, 3, 13.5), entry[1], 1.4)
 	box(Vector3(-14.35, 3.6, -3.75), Vector3(0.2, 1.2, 13.5), "wall")
 	box(Vector3(-11.15, 3.65, -10.6), Vector3(6.5, 7.3, 0.2), "wall")
 	patio_door()
-	box(Vector3(-11.15, 7.35, -3.75), Vector3(6.5, 0.2, 13.7), "ceiling")
+	box(Vector3(-11.15, 7.35, -9.2), Vector3(6.5, 0.2, 2.8), "ceiling")
+	extra_flight()
 	box(Vector3(-8, 1.5, -4), Vector3(0.2, 3, 4), "wall")
 	box(Vector3(-8, 5.7, -4), Vector3(0.2, 3, 2), "wall")
 	box(Vector3(-8, 3.57, -3.75), Vector3(0.2, 1.14, 13.5), "wall")
@@ -229,6 +235,38 @@ func service_stair() -> void:
 				child.material_override = world.materials.service_wall
 	building_service = false
 
+func slab(x0: float, z0: float, x1: float, z1: float, top: float) -> void:
+	var center := Vector3((x0 + x1) / 2, top, (z0 + z1) / 2)
+	var size := Vector3(x1 - x0, 0, z1 - z0)
+	box(center - Vector3.UP * 0.09, size + Vector3.UP * 0.14, "ceiling")
+	box(center - Vector3.UP * 0.01, size + Vector3.UP * 0.02, "service_floor")
+
+# O lance que não consta na planta: sai do patamar do 2º andar, dá uma volta
+# fechada em cima da galeria e chega ao 3º andar. A porta dele é de
+# research_floor.gd; até o capítulo 3 ali só existe parede.
+func extra_flight() -> void:
+	# Parede da porta (vão x -9,55 a -8,05).
+	box(Vector3(-9.82, 7.72, -7.8), Vector3(0.54, 7.35, 0.2), "wall")
+	box(Vector3(-8.8, 9.05, -7.8), Vector3(1.5, 4.7, 0.2), "wall")
+	box(Vector3(-12.17, 8.77, -7.8), Vector3(4.16, 5.26, 0.2), "wall")
+	# Piso do corredor e plataforma a meia altura, com peitoril nas beiradas.
+	slab(-10.08, -7.9, -8.1, 3.0, 4.2)
+	slab(-14.25, -7.7, -12.4, 3.0, 6.3)
+	slab(-12.4, -7.7, -10.08, 0.42, 6.3)
+	box(Vector3(-10.0, 5.67, -3.6), Vector3(0.16, 3.26, 8.2), "wall")
+	box(Vector3(-11.09, 5.67, 0.5), Vector3(2.02, 3.26, 0.16), "wall")
+	# O pé do corrimão avança 0,3 m: daí o lance não começar rente ao corredor.
+	# O topo tem de cair na beirada exata da laje: 1 cm de quina já barra a subida.
+	directed_flight(Vector3(-9.5, 4.2, 1.66), Vector3(-12.4, 6.3, 1.66))
+	directed_flight(Vector3(-12.1, 6.3, -4.1), Vector3(-9.2, 8.4, -4.1))
+	landing(Vector3(-8.6, 8.4, -4.1), Vector2(1.2, 2.1))
+	for z in [-5.15, -3.05]: landing_guard(Vector3(-9.2, 8.4, z), Vector3(-8.1, 8.4, z))
+	# A torre sobe até o teto do 3º andar.
+	box(Vector3(-14.35, 9.3, -2.35), Vector3(0.2, 4.2, 10.7), "wall")
+	box(Vector3(-11.15, 9.35, 3.1), Vector3(6.5, 4.1, 0.2), "wall")
+	box(Vector3(-8, 7.75, -2.35), Vector3(0.2, 1.1, 10.7), "wall")
+	box(Vector3(-11.15, 11.5, -2.35), Vector3(6.5, 0.2, 11.1), "ceiling")
+
 # "Saída de serviço" tem para onde sair, mas a corrente mantém Daniel no turno.
 func patio_door() -> void:
 	box(Vector3(-12.175, 3.65, 3.1), Vector3(4.45, 7.3, 0.2), "wall")
@@ -247,3 +285,6 @@ func is_main(point: Vector3) -> bool:
 
 func is_service(point: Vector3) -> bool:
 	return point.x < -8.2 and point.x > -14.3 and point.z > -10.5 and point.z < 3
+
+func is_extra(point: Vector3) -> bool:
+	return point.x < -7.9 and point.x > -14.3 and point.z > -7.8 and point.z < 3.1 and point.y > 4.0

@@ -23,7 +23,6 @@ Explique: clicar no objeto, **Editar posição**, arrastar, **Pronto**. Salva so
    - `Ambientacao/...` → `game/scenes/ambientacao.tscn`.
    - Outras do térreo, 2º andar e rua → `game/scenes/cenario_editavel.tscn`. Nomes se repetem: confirme pela posição atual. Preserve todo `metadata/vesper_*` e `exploration_*`.
    - Subsolo (`basement.gd`, x ≈ -160) e 3º andar (`research_floor.gd`, em cima do 2º, y ≈ 8,4) → só no código.
-   - **A página ainda desenha o 3º andar no lugar antigo (x ≈ 160).** Edição de peça do 3º andar: não aplique pelo número, confira com a pessoa. Térreo, 2º andar, rua e subsolo não mudaram.
    - Troque texto exato e pare se ele não aparecer uma única vez. Nunca rode `tools/bake_scenery.gd` nem `tools/add_exploration_rooms.gd`.
 4. **Repetir na 4.7.** Se o código passou a criar ou tirar peças, refaça `cenario_ids_40.json` com `tools/ids_40.gd` no Godot 4.0 (comando no topo do arquivo).
 
@@ -44,7 +43,6 @@ Invoke-SegundoPlano $g @('--audio-driver','Dummy','--disable-render-loop','--pat
 
 - Código 0 e 12 linhas `_TEST_OK` em cada versão. Falhou: leia o log, não repita às cegas.
 - **As duas versões iguais:** rode `soma.gd` (nesta pasta) em cada Godot com `--headless --path <pasta>/game --script <caminho>/soma.gd -- "--saida=<pasta 4.0>/.local/soma40.json"` (e `soma47.json`), com `APPDATA`/`LOCALAPPDATA` da pasta. Depois, na pasta 4.0, `python .claude/skills/mapa-vesper/compara.py`: nenhuma porta diferente e nenhuma peça grande listada dentro do prédio.
-- **Hoje `mapa_sketch.py` para em "Corredor de pesquisa nao tem piso livre"**, porque o 3º andar foi empilhado no jogo e o gerador ainda não sabe. A página publicada continua a de 24/12; não rode `-Mode mapa` por cima de `.local/map-export.json` sem guardar cópia.
 - **Página e posição:** depois do `-Mode mapa`, `python -B tools/mapa_sketch.py` e `python -B tools/mapa_editar.py --conferir`. Ele mede se cada peça ficou onde a pessoa pôs (3 cm) e arquiva em `tools/mapa_aplicadas.json`. Não confere giro: esse, olhe numa captura. Gere a página de novo no fim, porque a revisão deixa de reclamar da altura que a pessoa escolheu.
 - Se `mapa_sketch.py` parar com "achado novo", a posição criou um conflito: conte à pessoa em vez de esconder o achado.
 

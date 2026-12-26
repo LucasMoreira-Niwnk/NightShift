@@ -4,6 +4,24 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-26 — Claude — página do mapa 3D com o prédio empilhado
+
+**Estado:** commitado na branch local `feat/mapa-objetos`, sem envio ao GitHub. Nada do jogo mudou.
+
+**Pedido do usuário:** atualizar o mapa 3D para o prédio novo.
+
+**Na página (`docs/mapa/mapa.html`):**
+- "Mapa atual" mostra o 3º andar em cima do 2º, a torre da escada de serviço com o lance extra e o telhado novo, medidos do jogo 4.0. O caminho da história até o 3º andar é todo a pé.
+- "Mapa novo" ficou só com o que ainda é ideia: subsolo embaixo do prédio, com a descida até ele. O subsolo do jogo continua no bolsão, como o usuário pediu.
+- "O 3º andar ficava fora do prédio" e "Pontas vazias no 3º andar" passaram para corrigidos.
+- Botão "Pela rua": enquadra o prédio inteiro (antes cortava a direita).
+
+**Ferramentas:** saíram de `mapa_sketch.py` e `mapa_novo.py` as contas que empurravam o 3º andar para cima do 2º; agora ele é medido no lugar. As regras de tranca passaram a valer também para o "Mapa atual". Em `mapa_corrigidos.json`, cinco correções do 3º andar foram para a posição nova; a da luz de emergência do lance extra saiu, porque aquela escada não existe mais (30 viraram 29).
+
+**Validação:** gerador com todas as travas (47 etapas da história na mesma ordem, nenhum trecho sem passagem, nenhum achado novo na revisão); autoteste da revisão com código 0; capturas da página num navegador sem janela, olhadas por mim; edição de uma caixa da Observação gravada em arquivo de teste, com o centro igual ao medido no jogo. **Não validado:** edição do 3º andar aplicada de verdade no jogo; página em celular.
+
+---
+
 ## 2026-12-26 — Claude — prédio empilhado e Ultra Graphics também no 4.0
 
 **Estado:** commitado na branch local `feat/mapa-objetos`, sem envio ao GitHub.
@@ -19,7 +37,7 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 **Nas duas versões:** gota de chuva a menos de 4 m da câmera some aos poucos; colada na câmera ela virava uma barra branca na tela.
 
-**Pendente, página do mapa 3D:** `tools/mapa_sketch.py` ainda procura o 3º andar em x = 160 e para em "Corredor de pesquisa nao tem piso livre". `docs/mapa/mapa.html` continua a versão de 24/12, com o prédio antigo em "Mapa atual". A medida nova está em `.local/map-export-empilhado.json`.
+**Página do mapa 3D:** atualizada depois, na entrada de cima.
 
 **Validação:** suíte completa com código 0 e 12 `_TEST_OK` no 4.0 e no 4.7; capítulos 3 a 5 do 4.0 com o Ultra ligado; botão acionado por código no menu, com a preferência gravada; fotos do 4.0 ao lado das do 4.7 em 12 lugares, olhadas por mim. Peso na RTX 4060 em 1080p, 4.0, ligado menos desligado: recepção +2,5 ms, rua +1,5 ms, RH +1,2 ms por quadro. **Não validado:** partida jogada por uma pessoa e luz assada com o prédio novo.
 

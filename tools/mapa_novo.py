@@ -1,6 +1,6 @@
 """Leva cada objeto medido para o lugar dele no mapa novo (a ideia de mapa_sketch.propose).
 
-Terreo e 2o andar sao iguais. O 3o andar anda em bloco. No subsolo cada sala gira
+Do terreo ao 3o andar e tudo igual ao jogo. No subsolo cada sala gira
 ate a porta nova e as distancias encolhem para caber: ali a posicao e aproximada.
 Grava em o["x"]: ausente = mesmo lugar; 0 = nao existe no mapa novo; ou
 [giro em graus, dx, dy, dz, andar, sala], com p' = giro(p) + d.
@@ -8,8 +8,7 @@ Grava em o["x"]: ausente = mesmo lugar; 0 = nao existe no mapa novo; ou
 import mapa_objetos as mo
 import mapa_sketch as sk
 
-G, U, SUB, REC = sk.G, sk.U, sk.SUB, sk.REC
-DY = sk.TOP - 4.9
+G, SUB = sk.G, sk.SUB
 TURN = {"Laboratório": 0, "Perfis": 90, "Servidores": 90, "Sala de controle": 90, "Manutenção": 90, "Contenção": -90, "Núcleo": -90}
 # (pedaco do nome do objeto do corredor, sala da porta, porta hoje, porta no mapa novo)
 SUB_DOORS = [("laboratório", "Laboratório", (5.56, -5.5), (0, -14)), ("perfis", "Perfis", (14.06, -5.5), (-1.5, -5)),
@@ -17,7 +16,7 @@ SUB_DOORS = [("laboratório", "Laboratório", (5.56, -5.5), (0, -14)), ("perfis"
              ("manutenção", "Manutenção", (24.56, -2.5), (1.5, 0)), ("teclado da porta", "Manutenção", (24.56, -2.5), (1.5, 0)),
              ("núcleo", "Núcleo", (29.56, -4), (0, 4))]
 # Portas do mapa novo que ainda nao existem como objeto no jogo.
-FREE_DOORS = [(-1.5, sk.TOP, -4.1), (-8, sk.TOP, -4.1), (-8, sk.DEEP, -9)]
+FREE_DOORS = [(-8, sk.DEEP, -9)]
 
 
 def spin(yaw, x, z):
@@ -56,28 +55,12 @@ def under(objects, o):
                  and m["b"][0] <= x <= m["b"][3] and m["b"][2] <= z <= m["b"][5] and not m["n"].startswith("Porta")), None)
 
 
-def back_of_rh(o):
-    """O fundo do RH vira passagem: mesmo passo de stack_third para os moveis."""
-    x, z = (o["b"][0] + o["b"][3]) / 2 + 13, o["b"][2] + 26.73
-    if o["r"] != "RH" or not -5 < z < -2:
-        return 0
-    if o["y"] > 0.1:
-        return 1.8 if z < -3.1 else 0
-    return 1.7 if x < -5 and z < -3 else 1.75 if z < -4 else 1.6 if z < -3 else 0 if x < -5 else 3.6
-
-
 def spot(objects, o, rooms_now, rooms_next):
     kind, name = mo.ORDER[o["t"]], o["n"].lower()
-    if o["l"] == mo.APART or o["r"] == "Escadaria do subsolo" and o["l"] == SUB or o["r"] == "Lance extra":
+    if o["l"] == mo.APART or o["r"] == "Escadaria do subsolo" and o["l"] == SUB:
         return 0
     if name.startswith("subsolo — acesso") or name == "porta: subsolo":
         return [0, -1.08, 0, -5, G, "Escada de serviço"]
-    if name == "porta: pesquisa — sem registro":
-        return [0, 4.2, 2.1, 2.06, U, "Lance extra"]
-    if o["l"] == REC:
-        if mo.TYPES[kind][0] == "Construção" and kind != "Porta":
-            return 0  # rodape das paredes antigas
-        return [0, 13, DY, round(26.73 + back_of_rh(under(objects, o) or o), 3), REC, o["r"]]
     if o["l"] != SUB:
         return None
     if mo.TYPES[kind][0] == "Construção" and kind != "Porta":
@@ -100,8 +83,8 @@ def place(collected, rooms_next):
         x = spot(objects, o, now, new)
         if x is not None:
             o["x"] = x
-    for o in objects:  # nada do 3o andar ou do subsolo pode cair fora do predio
-        if o.get("x") and o["l"] in (SUB, REC):
+    for o in objects:  # nada do subsolo pode cair fora do predio
+        if o.get("x") and o["l"] == SUB:
             yaw, dx, _, dz = o["x"][:4]
             a, b = spin(yaw, o["b"][0], o["b"][2]), spin(yaw, o["b"][3], o["b"][5])
             assert all(-8.3 < v + dx < 8.3 for v in (a[0], b[0])) and all(-24.5 < v + dz < 12.3 for v in (a[1], b[1])), f"{o['n']} ({o['r']}) caiu fora do mapa novo"

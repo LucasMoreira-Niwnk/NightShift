@@ -20,7 +20,7 @@ LOCKS = {
     "emergency": [ALWAYS], "patio": [ALWAYS],
 }
 # Portas de transicao do jogo atual: (porta, lado do predio, grupo, chegada).
-PORTALS = (("research_portal", "landing", "gate"), ("basement_portal", "door", "hall"))
+PORTALS = (("basement_portal", "door", "hall"),)
 
 
 def columns(boxes, group, groups):
@@ -120,7 +120,7 @@ OUTSIDE = [(1.5, 0, 23), (-11, 0, 6), (10, 0, -13), (-17, 0, -4), (-11, 0, -14),
 SHARED = {"Copa": (5, 0, 1), "Almoxarifado": (-5, 0, -4), "Pessoal": (5, 4.2, 7.5), "Torre no terreo": (-11, 0, -4)}
 
 
-def door_table(data, third, under):
+def door_table(data, under):
     """{nome: (grupo, (x, y, z, folha ao longo de z?))} do jogo atual."""
     out = {"emergency": (0, (2, 0, -13.4, True))}
     for d in data["doors"]:
@@ -129,28 +129,23 @@ def door_table(data, third, under):
             continue
         if abs(x) < 20:
             out[d["id"]] = 0, (x, y, z, across)
-        elif x > 0:
-            g, p = third(x - 160, z)
-            out[d["id"]] = g, (*p, across)
         else:
             g, p = under(x + 160, z)
             out[d["id"]] = g, (*p, not across)  # o subsolo atual esta girado 90 graus
     return out
 
 
-def check(now, idea, data, routes_now, routes_next, grid, groups_now, groups_next, top, deep, third, under, new_rooms):
+def check(now, idea, data, routes_now, routes_next, grid, groups_now, groups_next, deep, gate, under, new_rooms):
     street = [{"k": "floor", "l": 0, "b": [a, -0.2, b, c, 0, d]} for a, b, c, d in STREET]
     now, idea = now + street, idea + street
     stops = lambda routes: {f"{c['t'][:6]} {s['n']}": (s["g"], tuple(s["at"])) for c in routes for s in c["stops"]}
     shared = {n: (0, p) for n, p in SHARED.items()}
-    doors = door_table(data, third, under)
+    doors = door_table(data, under)
     grids = {g: grid(now, g, groups_now) for g in set(groups_now.values())}
-    links = {"landing": (0, (-13, 2.1, -9)), "gate": third(0, 10), "door": (0, (-9.3, 0, -4)), "hall": under(0, 6)}
-    a = Plan(grids, doors, {**stops(routes_now), **shared, **links}, OUTSIDE, PORTALS)
+    links = {"gate": gate, "door": (0, (-9.3, 0, -4)), "hall": under(0, 6)}
+    a = Plan(grids, doors, {**stops(routes_now), **shared, **links}, OUTSIDE, PORTALS, {0: columns(now, 0, groups_now)})
     moved = {
-        "research_portal": (-8.8, 4.2, -7.8, False), "research_gate": (-1.5, top, -4.1, True), "basement_portal": (-9.3, 0, -9, True),
-        "rh": (-1.5, top, 0, True), "hist_archive": (-1.5, top, -10, True), "observation": (1.5, top, 1, True), "equipment": (6.6, top, -3, False),
-        "servers": (-1.5, deep, 1, True), "maintenance": (1.5, deep, 0, True), "core": (0, deep, 4, False), "patio": (-8.95, 0, 3.1, False)}
+        "basement_portal": (-9.3, 0, -9, True), "servers": (-1.5, deep, 1, True), "maintenance": (1.5, deep, 0, True), "core": (0, deep, 4, False), "patio": (-8.95, 0, 3.1, False)}
     grids = {0: grid(idea, 0, groups_next)}
     b = Plan(grids, {n: (0, moved.get(n, d)) for n, (_, d) in doors.items()} | {"patio": (0, moved["patio"])},
              {**stops(routes_next), **shared, **new_rooms}, OUTSIDE, solids={0: columns(idea, 0, groups_next)})

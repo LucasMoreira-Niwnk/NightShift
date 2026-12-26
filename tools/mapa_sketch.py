@@ -18,9 +18,9 @@ import mapa_trancas
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FURNITURE = ("desk", "shelf_worn", "chair", "cabinet", "bench", "plant", "printer", "cardboard", "crt")
-# Niveis: 0 terreo, 1 segundo andar, 2 subsolo, 3 pavimento sem registro, 4 telhado
+# Niveis: 0 terreo, 1 segundo andar, 2 subsolo, 3 terceiro andar (sem registro), 4 telhado
 G, U, SUB, REC, ROOF = range(5)
-TOP, DEEP = 8.4, -6.3  # pisos do 3o andar e do subsolo na ideia
+TOP, DEEP = 8.4, -6.3  # pisos do 3o andar (o do jogo) e do subsolo na ideia
 
 
 def bounds(mesh):
@@ -64,7 +64,7 @@ def measured(data):
         b, path = bounds(mesh), mesh["path"]
         cx, cz = mesh["center"][0], mesh["center"][2]
         kind = classify(b)
-        if kind is None:
+        if kind is None or "ParedeLisa" in path:  # tampa o vao da porta do 3o andar ate o capitulo 3
             continue
         if "Subsolo/" in path and cz < 40:
             # A porta fica na parede do almoxarifado, virada para leste:
@@ -74,42 +74,46 @@ def measured(data):
                 continue
             add(kind, SUB, (9.56 - z1, b[1] - 6.3, x0 - 4, 9.56 - z0, b[4] - 6.3, x1 - 4))
         elif "PesquisaComportamental/" in path:
-            # Entra pela galeria da escada de servico rumo ao norte.
-            if kind == "floor" and b[1] > 2.5:
-                continue
-            add(kind, REC, (b[0] - 173, b[1] + 4.9, b[2] - 26.73, b[3] - 173, b[4] + 4.9, b[5] - 26.73))
+            if mesh["maker"] != "interactable":
+                add("ceil" if kind == "floor" and b[1] > TOP + 2 else kind, REC, b)
         elif abs(cx) < 15 and -25 < cz < 12.3:
             if any(t in path for t in ("Facade", "Neglect", "RefInteracao", "FechamentoPesquisa")):
                 continue
             if kind == "floor":
                 top = b[4]
-                if abs(b[1] - 3) < 0.02 or 7.15 < b[1] < 7.3:
-                    add("ceil", G if b[1] < 4 else U, b)  # forro: so aparece andando por dentro
+                if abs(b[1] - 3) < 0.02 or 7.15 < b[1] < 7.3 or abs(b[1] - TOP - 3) < 0.02:
+                    add("ceil", G if b[1] < 4 else U if b[1] < TOP else REC, b)  # forro: so aparece andando por dentro
+                    if 7.2 < b[1] < 7.3:
+                        add("floor", ROOF, b)  # torres das escadas: a laje tambem e telhado
+                    continue
+                if path.startswith("Stairwells") and abs(top - TOP) < 0.05:
+                    add("floor", REC, b)  # chegada do lance extra
                     continue
                 if top > 7.2:
-                    if b[3] - b[0] > 15:
+                    if top > TOP + 3:
                         add("floor", ROOF, b)
+                    elif b[3] - b[0] > 15:  # telhado antigo: so a frente ficou de fora do 3o andar
+                        add("floor", ROOF, (b[0], b[1], 8.1, b[3], b[4], b[5]))
                     continue
                 if 0.5 < top < 2 or 2.2 < top < 4.15 or top < -0.05 or b[3] - b[0] > 30:
                     continue
                 add("floor", U if top > 4 else G, b)
             elif kind == "step":
-                add("step", G if b[4] <= 2.12 else U, b)
-            elif b[4] <= 8 and b[1] < 7.2:
-                low, high = b[1] < 3.0, b[4] > 4.9
-                if low:
+                add("step", G if b[4] <= 2.12 else U if b[4] <= 6.32 else REC, b)
+            elif b[1] < 7.2 or b[4] > TOP + 3 or path.startswith("Stairwells"):  # o resto e platibanda
+                if b[1] < 3.0:
                     add(kind, G, (b[0], b[1], b[2], b[3], min(b[4], 4.0), b[5]))
-                if high:
-                    add(kind, U, (b[0], max(b[1], 4.2), b[2], b[3], min(b[4], 7.2), b[5]))
+                if b[4] > 4.9:
+                    add(kind, U, (b[0], max(b[1], 4.2), b[2], b[3], min(b[4], 7.2 if b[4] < 8 else TOP), b[5]))
+                if b[4] > TOP + 0.5:
+                    add(kind, REC, (b[0], max(b[1], TOP), b[2], b[3], b[4], b[5]))
     # Faixa fechada entre o forro do terreo e a laje (docs/BUILDING_LAYOUT.md).
     for b in ((-8.1, 3, -14, -7.9, 3.9, 12), (7.9, 3, -14, 8.1, 3.9, 12), (-8, 3, 11.9, 8, 3.9, 12.1)):
         add("wall", G, b)
     for model in data["models"]:
         m, s = model["min"], model["size"]
-        if 150 < m[0] < 170 and -14 < m[2] < 8 and any(t in model["asset"].lower() for t in FURNITURE):
-            add("prop", REC, (m[0] - 173, m[1] + 4.9, m[2] - 26.73, m[0] + s[0] - 173, m[1] + s[1] + 4.9, m[2] + s[2] - 26.73))
         if abs(m[0]) < 15 and -25 < m[2] < 12 and any(t in model["asset"].lower() for t in FURNITURE):
-            add("prop", U if m[1] > 4 else G, (*m, *(m[i] + s[i] for i in range(3))))
+            add("prop", REC if m[1] > 8 else U if m[1] > 4 else G, (*m, *(m[i] + s[i] for i in range(3))))
     return out
 
 
@@ -144,35 +148,9 @@ def flight(level, x, way, z0, z1, y, count=12):
     return out
 
 
-def stack_third(b):
-    """Pesquisa medida, posta em cima do 2o andar. None = peca que a escada nova substitui."""
-    x0, y0, z0, x1, y1, z1 = b["b"]
-    x0, x1, y0, y1, z0, z1 = x0 + 13, x1 + 13, y0 + TOP - 4.9, y1 + TOP - 4.9, z0 + 26.73, z1 + 26.73
-    cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
-    if z1 > 8.05 or b["k"] == "step":
-        return None
-    if b["k"] == "wall" and (cx < -7.8 or -1.7 < cx < -1.3 and -9.5 < cz < 0 or cz > 7.8):
-        return None
-    if b["k"] == "wall" and cx > 1.7 and x1 - x0 > 5 and (4.8 < cz < 5.2 or -10.2 < cz < -9.8):
-        return None  # vaos sem uso: Observacao e Equipamentos crescem ate a fachada
-    if b["k"] == "prop" and cx < -1.5 and -5 < z0 < -2:
-        # O fundo do RH vira passagem: estante e gaveteiros andam para a frente.
-        shift = 1.7 if cx < -5 and z0 < -3 else 1.75 if z0 < -4 else 1.6 if z0 < -3 else 0 if cx < -5 else 3.6
-        z0, z1 = z0 + shift, z1 + shift
-    return box(b["k"], REC, x0, y0, z0, x1, y1, z1)
-
-
 def service_stairs():
-    """Torre: o lance extra fica fechado atras da porta que surge no cap. 3."""
-    new = [box("floor", U, -14.3, 4.05, -7.9, -8, 4.2, 3)]
-    new += walls(U, "x", -7.8, -14.3, -8, 4.2, doors=(-8.8,))
-    new += walls(U, "z", -14.35, -10.5, 3, 4.2, windows=((-9.2, 1.4),))
-    new += flight(U, -9.2, -1, 0.6, 2.6, 4.2)
-    new.append(box("floor", U, -14.2, 6.14, -5.15, -12.11, 6.3, 2.6))
-    new += flight(REC, -12.11, 1, -5.15, -3.05, 6.3)
-    new.append(box("floor", REC, -9.2, TOP - 0.16, -5.15, -7.9, TOP, -3.05))
-    new += walls(REC, "x", -7.8, -14.3, -8, TOP) + walls(REC, "x", 3.1, -14.4, -7.92, TOP) + walls(REC, "z", -14.35, -7.8, 3.1, TOP)
-    new.append(box("ceil", U, -14.4, 7.24, -10.6, -7.9, 7.44, -7.8))
+    """Torre: a escada de servico desce mais tres lances, ate o subsolo."""
+    new = []
     # Terreo: vao na laje, porta sob o lance superior e fechamento em volta.
     new.append(box("floor", G, -14.3, -0.16, -7.95, -8, 0, 3))
     new.append(box("floor", G, -9.4, -0.16, -10.5, -8, 0, -7.95))
@@ -187,22 +165,6 @@ def service_stairs():
     for b in ((-14.45, -10.7, -14.25, 3.2), (-14.4, -10.7, -8, -10.5), (-14.4, 3, -8, 3.2)):
         new += [box("wall", SUB, b[0], DEEP, b[1], b[2], DEEP + 3, b[3]), box("wall", SUB, b[0], DEEP + 3, b[1], b[2], -0.16, b[3])]
     new.append(box("wall", SUB, -8.1, DEEP + 3, -10.5, -7.9, -0.16, 3))
-    return new
-
-
-def third_floor():
-    """Passagem entre RH e Arquivo Historico, vinda da torre; sem vaos perdidos a leste."""
-    new = walls(REC, "z", -8, -14, 8, TOP, doors=(-4.1,))
-    new += walls(REC, "z", -1.5, -9.2, 0.8, TOP, doors=(-4.1, 0))
-    new += walls(REC, "x", -3.2, -7.9, -1.6, TOP) + walls(REC, "x", 8, -8, 8, TOP)
-    # Fechamento entre a laje do 2o andar e o piso do 3o, no recuo da fachada.
-    for b in ((-8.1, -14, -7.9, 10), (7.9, -14, 8.1, 10), (-8, 9.9, 8, 10.1), (-8, -14.1, 8, -13.9), (-8, 7.9, 8, 8.1)):
-        new.append(box("wall", U, b[0], 7.2, b[1], b[2], TOP if b[3] < 9 else 7.9, b[3]))
-    new += [box("floor", REC, 1.5, TOP - 0.3, 5, 8, TOP, 8), box("floor", REC, 1.5, TOP - 0.3, -14, 8, TOP, -10)]
-    new += [box("ceil", REC, -8, TOP + 3, -14, 8, TOP + 3.1, 8), box("ceil", REC, -14.4, TOP + 3, -7.9, -8, TOP + 3.1, 3.1)]
-    # A torre sobe inteira: fecha a faixa entre a parede do 2o andar e a do 3o.
-    for b in ((-14.45, -7.9, -14.25, 3.2), (-14.4, 3, -8, 3.2), (-14.4, -7.9, -8, -7.7)):
-        new.append(box("wall", U, b[0], 7.2, b[1], b[2], TOP, b[3]))
     return new
 
 
@@ -221,32 +183,24 @@ def basement():
     return new
 
 
-def roofs():
-    return [box("floor", ROOF, -8.3, TOP + 3.1, -14.35, 8.3, TOP + 3.35, 8.35), box("floor", ROOF, -14.6, TOP + 3.1, -8, -8.3, TOP + 3.35, 3.35),
-            box("floor", ROOF, -8.3, 7.75, 8.1, 8.3, 7.95, 12.3), box("floor", ROOF, -14.6, 7.33, -10.85, -8.1, 7.58, -7.9),
-            box("floor", ROOF, -3.2, 7.33, -24.6, 3.2, 7.58, -14.1)]
-
-
 def propose(current):
-    """Parte do jogo ja corrigido no terreo e no 2o andar: aqui so entram subsolo, torre e 3o andar."""
+    """Do terreo ao 3o andar o jogo ja esta corrigido: aqui so entram o subsolo e a descida ate ele."""
     def drop(b):
         x0, y0, z0, x1, y1, z1 = b["b"]
         cx, cz, level = (x0 + x1) / 2, (z0 + z1) / 2, b["l"]
-        if level == SUB or level == ROOF:
+        if level == SUB:
             return True
         if level == G and b["k"] == "floor" and x1 < -7.9 and y1 < 0.1:
             return True  # laje da torre: ganha o vao da escada do subsolo
-        if level == U and x1 < -7.8 and (b["k"] == "ceil" or b["k"] in ("wall", "glass") and x1 < -14):
-            return True
         if b["k"] not in ("wall", "glass"):
             return False
         return level == U and cx < -1.6 and -13.2 < cz < -12.8 and x1 - x0 > 5
 
-    kept = [b for b in (stack_third(b) if b["l"] == REC else b for b in current) if b and not drop(b)]
+    kept = [b for b in current if not drop(b)]
     new = []
     # Porta do subsolo sob o lance superior da escada de servico.
     new += [b for b in walls(G, "z", -9.3, -10.05, -7.95, 0, doors=(-9,))]
-    new += service_stairs() + third_floor() + basement() + roofs()
+    new += service_stairs() + basement()
     for b in new:
         if b["l"] == SUB and b["k"] in ("floor", "prop") and b["b"][1] < DEEP + 0.1:
             continue  # piso e moveis das salas do subsolo: mesma sala, so mudou de lugar
@@ -263,19 +217,18 @@ COMMON = [
     room(G, "Almoxarifado", -8, -6, -2, -2), room(G, "Sala técnica", -8, -14, -2, -6), room(G, "Copa", 2, -2, 8, 4),
     room(G, "Arquivo", 2, -10, 8, -2), room(G, "Escada principal", -3, -24.3, 3, -15.8), room(G, "Escada de serviço", -14.3, -10.5, -8, 3),
     room(U, "Corredor 2º", -1.6, -14, 1.6, 10), room(U, "TI", -8, -3, -1.6, 7), room(U, "Reuniões", 1.6, -9, 8, 5), room(U, "Pessoal", 1.6, 5, 8, 10),
-    room(REC, "Corredor de pesquisa", -14.5, -40.7, -11.5, -18.7), room(REC, "Lance extra", -15, -18.7, -11, -9.8),
+    room(U, "Lance extra", -14.3, -7.8, -8, 3),
+    room(REC, "Corredor de pesquisa", -1.5, -14, 1.5, 8), room(REC, "Passagem", -8, -5, -1.5, -3.2), room(REC, "RH", -8, -3.2, -1.5, 8), room(REC, "Arquivo Histórico", -8, -14, -1.5, -5),
+    room(REC, "Observação", 1.5, -3, 8, 8), room(REC, "Equipamentos", 1.5, -14, 8, -3),
 ]
 NOW = COMMON + [
     room(SUB, "Contenção", 1.56, -5.5, 29.56, -2.5), room(SUB, "Núcleo", 29.56, -9, 41.56, 1), room(SUB, "Escadaria do subsolo", -8.4, -6.6, 1.6, -1.4),
     room(G, "Vazio, sem porta", 2, -14, 8, -10, 1), room(U, "Vazio, sem porta", 1.6, -14, 8, -9, 1),
     room(U, "Vazio com 2 janelas", -8, 7, -1.6, 10, 1), room(U, "Vão das portas falsas", -8, -5, -1.6, -3, 1), room(U, "Administração", -8, -13, -1.6, -5),
 ]
-NEXT = [r for r in COMMON if r["l"] != REC] + [
-    room(G, "Sanitários", 2, -12.2, 8, -10, 2), room(G, "Recuo coberto (fora)", 2, -14, 8, -12.2, 2), room(G, "Estacionamento (fora)", 8, -17, 13, -10, 2), room(G, "Pátio (fora)", -14.4, 3.2, -8.1, 7, 2), room(U, "Sanitários / DML", 1.6, -14, 8, -9, 2),
+NEXT = COMMON + [
+    room(G, "Sanitários", 2, -12.2, 8, -10, 2), room(G, "Recuo coberto (fora)", 2, -14, 8, -12.2, 2), room(G, "Estacionamento (fora)", 8, -17, 13, -10), room(G, "Pátio (fora)", -14.4, 3.2, -8.1, 7), room(U, "Sanitários / DML", 1.6, -14, 8, -9, 2),
     room(U, "Gerência", -8, 7, -1.6, 10, 2), room(U, "Depósito trancado", -8, -5, -1.6, -3, 2), room(U, "Administração", -8, -14, -1.6, -5),
-    room(U, "Lance extra", -14.3, -7.8, -8, 3, 2),
-    room(REC, "Corredor de pesquisa", -1.5, -14, 1.5, 8), room(REC, "Passagem", -8, -5, -1.5, -3.2, 2), room(REC, "RH", -8, -3.2, -1.5, 8), room(REC, "Arquivo Histórico", -8, -14, -1.5, -5),
-    room(REC, "Observação", 1.5, -3, 8, 8), room(REC, "Equipamentos", 1.5, -14, 8, -3),
     room(SUB, "Escadaria do subsolo", -14.3, -10.5, -8, 3), room(SUB, "Controle de acesso", -8, -14, -1.5, -8, 2), room(SUB, "Contenção", -1.5, -14, 1.5, 4), room(SUB, "Laboratório", -3, -24.3, 3, -14),
     room(SUB, "Perfis", -8, -8, -1.5, -2), room(SUB, "Servidores", -8, -2, -1.5, 4), room(SUB, "Sala de controle", 1.5, -14, 8, -4), room(SUB, "Manutenção", 1.5, -4, 8, 4), room(SUB, "Núcleo", -8, 4, 8, 12),
 ]
@@ -320,9 +273,9 @@ ISSUES = [
     dict(l=G, w=2, at=[8, 1.8, 1], t="Copa sem janela numa parede externa",
          now="A copa encosta na fachada leste e é cega; o arquivo morto, que não precisa, tem duas janelas.",
          ok="A copa ganhou uma janela de 1,8 m."),
-    dict(l=REC, w=3, at=[-13, 6.5, -24], at2=[-4.8, 9.6, -4.1], t="O 3º andar fica fora do prédio",
-         now="Seguindo a escada de verdade, ele cai atrás do prédio e só 0,7 m acima do 2º andar.",
-         fix="Fica exatamente em cima do 2º andar. A escada de serviço ganha uma volta a mais, fechada atrás da porta que aparece no capítulo 3. Por fora ele é cego e recuado, então da rua parece casa de máquinas."),
+    dict(l=REC, w=3, at=[-4.8, 9.6, -4.1], t="O 3º andar ficava fora do prédio",
+         now="Seguindo a escada de verdade, ele caía atrás do prédio e só 0,7 m acima do 2º andar.",
+         ok="Fica exatamente em cima do 2º andar. A escada de serviço ganhou uma volta a mais, fechada atrás da porta que aparece no capítulo 3. Por fora ele é cego e recuado, então da rua parece casa de máquinas."),
     dict(l=U, w=1, at=[-3.4, 5.5, -4], t="Vão de 2 m atrás das portas falsas",
          now="A porta que responde às batidas e a porta com janela dão no mesmo vão de 13 m².",
          ok="Aparece como depósito trancado na planta do tablet."),
@@ -342,9 +295,9 @@ ISSUES = [
     dict(l=G, w=1, only=1, at=[6.6, 1, -11.1], t="Mobiliar: sanitários do térreo e do 2º andar",
          now="Salas novas nos dois andares. A do 2º andar divide espaço com o depósito de limpeza.",
          fix="Já temos: vassoura, lixeira e caixas. Falta baixar: vaso, pia, espelho, divisória, papeleira, balde e carrinho de limpeza."),
-    dict(l=REC, w=1, only=1, at=[6.4, 9.4, 6.6], t="Mobiliar: partes que cresceram no 3º andar",
-         now="A Observação ganhou 3 m para o sul e os Equipamentos ganharam 4 m para o norte. Esses trechos estão vazios.",
-         fix="Já temos: arquivo de aço, estante, mesa, caixas e câmeras de segurança. Os Equipamentos continuam sem outra saída e com a poeira do chão intacta, porque a cena depende disso."),
+    dict(l=REC, w=1, at=[6.4, 9.4, 6.6], t="Pontas vazias no 3º andar",
+         now="A Observação e os Equipamentos cresceram até as paredes do prédio, e as pontas ficaram sem nada.",
+         ok="Ganharam estantes, caixas e luz. A poeira do chão dos Equipamentos continua intacta, porque a cena depende dela."),
 ]
 
 
@@ -361,12 +314,10 @@ def map_doors(data):
     out = [[-8.22, 0, -4, EAST, G]]
     for d in data["doors"]:
         (x, y, z), yaw = d["at"], d["yaw"]
-        if d["id"] in ("research_portal", "basement_portal", "research_return", "basement_return"):
+        if d["id"] in ("basement_portal", "basement_return"):
             continue
         if abs(x) < 20:
-            out.append([x, y, z, yaw, G if y < 4 else U])
-        elif x > 0 and -20 < z < 10:
-            out.append([x - 173, y + 4.9, z - 26.73, yaw, REC])
+            out.append([x, y, z, yaw, G if y < 4 else U if y < 8 else REC])
         elif x < 0 and -25 < z < 10:
             px, pz = basement_now(x + 160, z)
             out.append([px, -6.3, pz, yaw - EAST, SUB])
@@ -374,13 +325,10 @@ def map_doors(data):
 
 
 def idea_doors(doors):
-    kept = [d for d in doors if d[4] in (G, U) and d[0] != -8.22]
-    third = [[round(d[0] + 13, 2), TOP, round(d[2] + 26.73, 2), d[3], REC] for d in doors if d[4] == REC]
-    third = [d for d in third if d[2] < 7.9] + [[-1.5, TOP, -4.1, -EAST, REC], [-8, TOP, -4.1, EAST, REC]]
+    kept = [d for d in doors if d[4] != SUB and d[0] != -8.22]
     under = [[-8, DEEP, -9, EAST], [0, DEEP, -14, math.pi], [-1.5, DEEP, -5, -EAST], [-1.5, DEEP, 1, -EAST], [1.5, DEEP, -9, EAST],
              [1.5, DEEP, 0, EAST], [0, DEEP, 4, 0]]
-    return kept + third + [[*d, SUB] for d in under] + [
-        [-9.3, 0, -9, EAST, G], [-8.8, 4.2, -7.8, 0, U]]
+    return kept + [[*d, SUB] for d in under] + [[-9.3, 0, -9, EAST, G]]
 
 
 def leaf(door):
@@ -412,34 +360,35 @@ def main():
     count = lambda items, k, l: sum(b["k"] == k and b["l"] == l for b in items)
     assert count(now, "glass", U) >= 14 and count(now, "wall", G) > 40, "medicao incompleta"
     assert count(nxt, "glass", G) == count(now, "glass", G), "a ideia nao mexe nas janelas do terreo"
-    outside = [b for b in nxt if b["l"] in (SUB, REC) and not (b["b"][0] > -14.6 and b["b"][3] < 8.2 and b["b"][2] > -24.5 and b["b"][5] < 12.2)]
+    outside = [b for b in nxt if b["l"] in (SUB, REC) and not (b["b"][0] > -14.6 and b["b"][3] < 8.35 and b["b"][2] > -24.5 and b["b"][5] < 12.2)]
     assert not outside, f"3o andar ou subsolo fora do predio: {outside[:3]}"
     doors = map_doors(data)
     next_doors = idea_doors(doors)
-    routes_now, blocked = mapa_rotas.chapters(now, mapa_rotas.places_now(basement_now), mapa_rotas.APART)
+    routes_now, blocked = mapa_rotas.chapters(now, mapa_rotas.places_now(basement_now, TOP), mapa_rotas.APART)
     routes_next, blocked_next = mapa_rotas.chapters(nxt, mapa_rotas.places_next(TOP, DEEP), mapa_rotas.JOINED)
     assert not blocked_next, f"a ideia fecha a historia em: {blocked_next}"
     assert not any(leg["hop"] for c in routes_next for leg in c["legs"]), "a ideia ainda depende de salto entre andares"
     rooms = rooms_now(data)
-    closed_now = mapa_rotas.closed_rooms(now, rooms, mapa_rotas.APART, 4.9)
+    closed_now = mapa_rotas.closed_rooms(now, rooms, mapa_rotas.APART, TOP)
     closed_next = mapa_rotas.closed_rooms(nxt, NEXT, mapa_rotas.JOINED, TOP)
     assert closed_next == ["Recuo coberto (fora)", "Depósito trancado"], f"salas sem acesso na ideia: {closed_next}"  # o recuo e da rua: a porta de emergencia so se inspeciona
     # Ninguem pode furar a ordem: em cada etapa, a ideia abre o mesmo que o jogo atual.
-    places = mapa_rotas.places_now(basement_now)
+    places = mapa_rotas.places_now(basement_now, TOP)
     under = lambda x, z: (SUB, (basement_now(x, z)[0], DEEP, basement_now(x, z)[1]))
     fresh = {f"{r['n']} ({r['l']})": (0, tuple(r["p"])) for r in NEXT if r["bad"] == 2 and "p" in r and "(fora)" not in r["n"]}
-    _, plan, early, late, opens = mapa_trancas.check(now, nxt, data, routes_now, routes_next, mapa_rotas.grid, mapa_rotas.APART,
-                                                     mapa_rotas.JOINED, TOP, DEEP, places["third"], under, fresh)
+    today, plan, early, late, opens = mapa_trancas.check(now, nxt, data, routes_now, routes_next, mapa_rotas.grid, mapa_rotas.APART,
+                                                     mapa_rotas.JOINED, DEEP, places["gate"], under, fresh)
     assert not early, f"a ideia abre antes da hora (etapa, lugar): {early[:5]}"
     assert not late, f"a ideia tranca o que hoje abre (etapa, lugar): {late[:5]}"
-    assert not mapa_trancas.forced(plan), mapa_trancas.forced(plan)
+    for which in (today, plan):  # o 3o andar ja e a pe no jogo: as mesmas regras valem hoje
+        assert not mapa_trancas.forced(which), mapa_trancas.forced(which)
     print("ordem da historia: 47 etapas iguais ao jogo atual; salas novas abrem na etapa", opens)
     print("historia no atual, trechos sem passagem:", blocked or "nenhum")
     print("salas fechadas no atual:", closed_now)
     for name, items, leaves in (("atual", now, doors), ("ideia", nxt, next_doors)):
         print(f"portas que batem em movel ({name}):", leaf_clashes(items, leaves) or "nenhuma")
     objects = mapa_objetos.collect(data)
-    mapa_rotas.closed_rooms(now, [r for r in objects["rooms"] if r["l"] in mapa_rotas.APART], mapa_rotas.APART, 4.9)
+    mapa_rotas.closed_rooms(now, [r for r in objects["rooms"] if r["l"] in mapa_rotas.APART], mapa_rotas.APART, TOP)
     print(f"objetos: {len(objects['objects'])} em {len({o['t'] for o in objects['objects']})} tipos")
     found = mapa_revisao.review(data, objects)
     fresh_found = [f["id"] for f in found if not f["st"]]

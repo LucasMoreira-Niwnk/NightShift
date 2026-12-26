@@ -117,12 +117,15 @@ SCENES = [
 APART_Y = -13.0
 
 
+def storey(y):
+    """Andar pela altura, dentro do predio."""
+    return REC if y >= 8 else U if y >= 3.9 else G
+
+
 def zone(x, z):
-    """Andar (None = depende da altura), giro e deslocamento do jogo para o desenho."""
+    """Andar (None = depende da altura, ver storey), giro e deslocamento do jogo para o desenho."""
     if abs(x) < 100:
         return None, np.eye(3), np.zeros(3)
-    if x > 100 and -20 < z < 20:
-        return REC, np.eye(3), np.array([-173, 4.9, -26.73])
     if x < -100 and -40 < z < 20:
         return SUB, TURN, np.array([9.56, -6.3, 156])
     _, (gx, gz), (dx, dz), _ = min(SCENES, key=lambda s: abs(s[1][0] - x) + abs(s[1][1] - z))
@@ -130,15 +133,12 @@ def zone(x, z):
 
 
 def rooms(data):
-    """Salas de cada andar no mapa atual, uma a uma tambem no subsolo e no 3o andar."""
+    """Salas de cada andar no mapa atual, uma a uma tambem no subsolo."""
     def rect(level, name, x0, z0, x1, z1, wx):
         _, turn, move = zone(wx, 0)
         a, b = (turn @ np.array([wx + x, 0, z]) + move for x, z in ((x0, z0), (x1, z1)))
         return dict(l=level, n=name, bad=0, r=[round(float(v), 2) for v in (min(a[0], b[0]), min(a[2], b[2]), max(a[0], b[0]), max(a[2], b[2]))])
-    out = [dict(r, bad=0) for r in sketch.rooms_now(data) if r["l"] in (G, U)]
-    out += [rect(REC, *r, 160) for r in (
-        ("Lance extra", -2, 8, 2, 17), ("Corredor de pesquisa", -1.5, -14, 1.5, 8), ("RH", -8, -5, -1.5, 8), ("Arquivo Histórico", -8, -14, -1.5, -5),
-        ("Observação", 1.5, -3, 8, 5), ("Equipamentos", 1.5, -10, 8, -3))]
+    out = [dict(r, bad=0) for r in sketch.rooms_now(data) if r["l"] in (G, U, REC)]
     out += [rect(SUB, *r, -160) for r in (
         ("Escadaria do subsolo", -2.5, 8, 2.5, 18), ("Contenção", -1.5, -20, 1.5, 8), ("Laboratório", -9, 0, -1.5, 8), ("Perfis", -9, -9, -1.5, 0),
         ("Servidores", -9, -20, -1.5, -9), ("Sala de controle", 1.5, -2, 9, 8), ("Manutenção", 1.5, -20, 9, -10), ("Núcleo", -5, -32, 5, -20))]
@@ -314,10 +314,10 @@ def collect(data):
         mid2 = (lo2 + hi2) / 2
         if level is None:
             inside = -14.6 < mid[0] < 8.4 and -24.6 < mid[2] < 12.3 and kind not in ("Fachada", "Rua e calçada", "Arbusto")
-            level = OUT if not inside else U if lo[1] >= 3.9 else G
-        base = {G: 0, U: 4.2, SUB: -6.3, REC: 4.9, OUT: 0, APART: APART_Y}[level]
+            level = OUT if not inside else storey(lo[1])
+        base = {G: 0, U: 4.2, SUB: -6.3, REC: sketch.TOP, OUT: 0, APART: APART_Y}[level]
         room = scene_at(*mid[[0, 2]]) if level == APART else "Fora" if level == OUT else room_at(level, mid2[0], mid2[2])
-        room = room or level == U and room_at(G, mid2[0], mid2[2]) or near_room(level, mid2[0], mid2[2])
+        room = room or level in (U, REC) and room_at({U: G, REC: U}[level], mid2[0], mid2[2]) or near_room(level, mid2[0], mid2[2])
         out.append(dict(t=ORDER.index(kind), l=level, n=name, d=note, r=room, s=story, w=later,
                         b=[round(float(v), 2) for v in (*lo2, *hi2)], y=round(float(lo2[1] - base), 2),
                         g=[[p[0], *matrix(p[1], p[2], (mid[0], mid[2]))] for p in parts],
@@ -406,13 +406,15 @@ def collect(data):
             mid = [(b[i] + b[i + 3]) / 2 for i in (0, 2)]
             level, turn, move = zone(*mid)
             here = turn @ np.array([mid[0], b[1], mid[1]]) + move
-            room = room_at(level if level is not None else U if b[1] >= 3.9 else G, here[0], here[2])
+            room = room_at(level if level is not None else storey(b[1]), here[0], here[2])
             shape = sketch.classify(b)
             big = max(b[3] - b[0], b[5] - b[2]) > 2.9 and (b[4] - b[1] > 0.9 or min(b[3] - b[0], b[5] - b[2]) > 0.9)
             if mesh["maker"] in ("building_exterior", "facade_details"):
                 if level is None and shape == "floor" and b[4] < 0.4 and (b[3] - b[0]) * (b[5] - b[2]) > 30:
                     frame.append(("floor", OUT, b))
                     continue
+                if shape and b[4] > sketch.TOP + 3 and abs(mid[0]) < 15 and mid[1] < 12.3:
+                    continue  # bloco do 3o andar: ja entrou como parede e telhado
             elif shape or big or mesh["size"] == [0.2, 0.5, 1.5] or min(mesh["size"]) >= 0.2 and room == "Escadaria do subsolo":
                 if level == APART:
                     ceiling = shape == "floor" and b[1] > 2.4

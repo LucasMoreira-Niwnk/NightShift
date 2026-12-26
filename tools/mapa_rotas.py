@@ -7,8 +7,8 @@ ponytail: moveis e portas trancadas nao bloqueiam; isto prova a planta, nao a ce
 from collections import deque
 
 CELL, RADIUS, STEP = 0.25, 0.28, 0.45
-# No jogo atual, subsolo (2) e pesquisa (3) ficam longe do predio: a troca e por porta de transicao.
-APART = {0: 0, 1: 0, 4: 0, 2: 2, 3: 3}
+# No jogo atual so o subsolo (2) fica longe do predio: a troca e por porta de transicao.
+APART = {0: 0, 1: 0, 4: 0, 2: 2, 3: 0}
 JOINED = dict.fromkeys(range(5), 0)
 
 
@@ -94,13 +94,12 @@ def walk(cells, a, b):
     return [[round(i * CELL, 2), round(y, 2), round(j * CELL, 2)] for i, j, y in out]
 
 
-def places_now(basement):
+def places_now(basement, top):
     def under(x, z):
         px, pz = basement(x, z)
         return 2, (px, -6.3, pz)
 
-    third = lambda x, z: (3, (x - 13, 4.9, z - 26.73))
-    return {"landing": (0, (-13, 2.1, -9)), "third": third, "gate": third(0, 6), "door": (0, (-9.3, 0, -4)), "hall": under(0, 6), "lab": under(-4, 4),
+    return {"landing": (0, (-8.6, 4.2, -8.8)), "third": lambda x, z: (0, (x, top, z)), "gate": (0, (0, top, -4)), "door": (0, (-9.3, 0, -4)), "hall": under(0, 6), "lab": under(-4, 4),
             "profiles": under(-4, -4.5), "control": under(4, 3), "servers": under(-4, -14.5), "maintenance": under(4, -15), "core": under(0, -24)}
 
 
@@ -161,7 +160,7 @@ def chapters(boxes, at, groups):
 def closed_rooms(boxes, rooms, groups, third):
     """Marca o ponto de entrada ('p') de cada sala e devolve as inacessiveis."""
     base = {0: 0, 1: 4.2, 2: -6.3, 3: third}
-    seeds = {0: (0, 0, 11), 2: None, 3: None}
+    seeds = {0: (0, 0, 11), 2: None}
     closed = []
     for group in sorted(set(groups.values())):
         cells = grid(boxes, group, groups)

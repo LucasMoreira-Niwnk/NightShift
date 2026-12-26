@@ -639,7 +639,7 @@ class Review:
 
     def passages(self, cell=0.1):
         """Onde o jogador chegaria com folga sem os moveis e nao chega com eles."""
-        for y, x0, z0, x1, z1 in ((0, -8, -14, 8, 12), (4.2, -8, -14, 8, 10), (0, -169, -20, -151, 8), (0, 152, -14, 168, 8)):
+        for y, x0, z0, x1, z1 in ((0, -8, -14, 8, 12), (4.2, -8, -14, 8, 10), (sketch.TOP, -8, -14, 8, 8), (0, -169, -20, -151, 8)):
             xs, zs, fixed, blockers = self.ground(x0, z0, x1, z1, y, cell)
             free = np.min([fixed, *(a for _, a in blockers)], 0) > TIGHT
             label, bare = self.areas(free), self.areas(fixed > TIGHT)

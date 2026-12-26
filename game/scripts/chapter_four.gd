@@ -22,12 +22,12 @@ var occupant_running := false
 
 func route() -> Array:
 	var r: Vector3 = Research.RESEARCH
-	return [r + Vector3(0, 0, -12), r + Vector3(0, 0, 0), r + Vector3(0, 0, 8), r + Vector3(0, -2.8, 15.5), Vector3(-13, 2.1, -9), Vector3(-13, 2.1, 1), Vector3(-9, 0, 1), Vector3(-6, 0, 1)]
+	return [r + Vector3(0, 0, -12), r + Vector3(0, 0, -4.1), r + Vector3(-8.6, 0, -4.1), Vector3(-13, 6.3, -4.1), Vector3(-13, 6.3, 1.66), Vector3(-9.0, 4.2, 1.66), Vector3(-8.8, 4.2, -9), Vector3(-13, 2.1, -9), Vector3(-13, 2.1, 1), Vector3(-9, 0, 1), Vector3(-6, 0, 1)]
 
 # Marcadores fora da rota direta (≥ 3 m), nunca em portas ou escadas.
 func markers() -> Array:
 	var r: Vector3 = Research.RESEARCH
-	return [[r + Vector3(-5, 0, -9), 0.4], [r + Vector3(5, 0, -0.5), 1.0], [r + Vector3(-5, 0, 2.5), 1.25], [r + Vector3(5.2, 0, 3.6), 1.4], [Vector3(-10.0, 0, -6.5), 4.6], [Vector3(-10.2, 0, -8.2), 4.3], [Vector3(0, 0, -4), 6.8]]
+	return [[r + Vector3(-5, 0, -9), 0.4], [r + Vector3(5, 0, -0.5), 1.0], [r + Vector3(-5, 0, 2.5), 1.25], [r + Vector3(5.2, 0, 3.6), 1.4], [Vector3(-10.0, 0, -6.5), 7.6], [Vector3(-10.2, 0, -8.2), 7.3], [Vector3(0, 0, -4), 9.8]]
 
 func begin() -> void:
 	game.ui.reset_ending()

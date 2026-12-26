@@ -535,6 +535,7 @@ func load_game() -> bool:
 	# Old service stairs used a different footprint: relocate saves to supported landings.
 	if int(data.get("map_revision", 1)) < 3 and point.x < -8.2 and point.x > -14.3 and point.z > -10.5 and point.z < 3:
 		point = Vector3(-8.5,4.25,-9) if point.y > 3.2 else (Vector3(-13,2.15,-4) if point.y > 1 else Vector3(-8.5,0.05,1))
+	point = preload("res://scripts/building_layout.gd").research_point(point)
 	game.player.position = point
 	game.player.velocity = Vector3.ZERO
 	game.player.rotation.y = float(data.get("yaw", 0))

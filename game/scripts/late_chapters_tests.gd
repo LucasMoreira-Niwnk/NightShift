@@ -92,13 +92,20 @@ func structure(late: RefCounted) -> void:
 		"lab": b + Vector3(-5, 0.05, 4.5), "profiles": b + Vector3(-5, 0.05, -4.5), "servers": b + Vector3(-5, 0.05, -15),
 		"control": Basement.CONTROL_POINT, "maintenance": b + Vector3(5, 0.05, -15), "core": b + Vector3(0, 0.05, -24),
 		"simulation": Basement.SIM_ARRIVAL, "white room": Basement.WHITE_ARRIVAL,
-		"service gallery return": Vector3(-13.0, 2.15, -8.9), "basement door": Vector3(-9.4, 0.05, -4.0),
+		"service gallery": Vector3(-13.0, 2.15, -8.9), "extra half landing": Vector3(-13.0, 6.35, -1.0), "basement door": Vector3(-9.4, 0.05, -4.0),
 	}
 	for label in floors:
 		check(has_floor(floors[label]), "Sector point has supporting floor: " + label)
 	check(not game.world.is_outdoors(r) and not game.world.is_outdoors(b), "Sectors count as interior for rain and steps")
 	check(game.world.camera_mounts.size() == 5 and late.research.mounts.size() == 2 and late.basement.mounts.size() == 2, "Sector lenses mounted apart from the five building cameras")
 	check(not late.research.portal_panel.visible and not game.world.doors.research_portal.visible, "Unregistered floor portal hidden before chapter three")
+	check(late.research.portal_wall.visible and late.research.portal_body.collision_layer == 1, "Before chapter three there is only wall at the unregistered door")
+	# Empilhado: as salas do 3º cabem na planta do 2º, com laje entre os dois.
+	for corner in [Vector3(-7.5, 0, -13.5), Vector3(7.5, 0, 7.5), Vector3(7.5, 0, -13.5), Vector3(-7.5, 0, 7.5)]:
+		check(has_floor(r + corner + Vector3(0, 0.05, 0)) and has_floor(Vector3(corner.x, 4.25, corner.z)), "Third floor sits right over the second: " + str(corner))
+	var layout := preload("res://scripts/building_layout.gd")
+	check(late.in_research(layout.research_point(Vector3(160, 0.05, -6))) and late.in_shaft(layout.research_point(Vector3(160, -2.75, 15.6))), "Checkpoints from the old sector land on the stacked floor")
+	check(layout.research_point(Vector3(160, 0.05, -101)) == Vector3(160, 0.05, -101) and layout.research_point(Vector3(-6.5, 0.05, 0.6)) == Vector3(-6.5, 0.05, 0.6), "Other checkpoints are left alone")
 	check(game.world.doors.basement_portal.visible, "Basement door is present (locked) since chapter one")
 	# Luzes de emergência e salas simuladas não entram no apagão do prédio.
 	for entry in game.world.building_lights:
@@ -110,6 +117,7 @@ func chapter_three(chapter: Node, late: RefCounted) -> void:
 	late.three.begin()
 	check(chapter.stage == 19 and not game.ui.ending, "Chapter two ending continues into chapter three")
 	check(not late.available_cameras().has(5), "CAM-06 unavailable before the audit")
+	await leave_shaft_early(late)
 	late.portal("basement_portal")
 	check(not late.in_basement(game.player.global_position), "Basement stays locked in chapter three")
 	game.computer.interact()
@@ -127,17 +135,11 @@ func chapter_three(chapter: Node, late: RefCounted) -> void:
 	game.computer.select_camera(8)
 	check(game.computer.selected == 5, "CAM-00 does not exist yet")
 	game.computer.close()
-	check(late.research.portal_panel.visible, "New concrete closure appears on the service gallery")
-	await reach_door("research_portal", Vector3(-13.0, 2.15, -8.3))
+	check(late.research.portal_panel.visible and not late.research.portal_wall.visible, "The unregistered door replaces the wall on the upper service landing")
+	await reach_door("research_portal", Vector3(-8.7, 4.25, -9.1))
 	game.player.interaction_target().interact()
-	await frames(4)
-	check(late.in_research(game.player.global_position), "Service gallery door leads to the unregistered floor")
-	game.player.global_position = Research.ARRIVAL
-	await walk_to("move_forward", 9.3, r, "research extra flight")
-	check(absf(game.player.global_position.y - r.y) < 0.15, "Extra flight climbs continuously to the research landing")
-	game.world.doors.research_gate.interact()
 	await wait(0.45)
-	await walk_to("move_forward", 6.5, r, "through research gate")
+	await climb(late, r)
 	check(late.zone(game.player.global_position) == "3º / CORREDOR DE PESQUISA", "Zone label names the research corridor")
 	# Puzzle 1
 	await reach("folder_017", r + Vector3(-5.28, 0.05, -0.3))
@@ -214,7 +216,11 @@ func chapter_three(chapter: Node, late: RefCounted) -> void:
 	await wait(1.3)
 	check(chapter.stage == 25 and chapter.has_flag("answered_000"), "Answering ramal 000 records rule breaking and whispers")
 	# Cena 7: corredor repetido
-	game.player.global_position = r + Vector3(0, 0.05, 7.0)
+	game.world.doors.research_gate.restore_open(true)
+	game.player.global_position = r + Vector3(0, 0.05, -8.0)
+	await wait(0.6)
+	check(not game.world.doors.research_gate.is_open, "The badge door never stays open as a way around the loop")
+	game.player.global_position = r + Vector3(-6.6, 0.05, -4.1)
 	game.world.doors.research_gate.interact()
 	await frames(4)
 	check(late.in_loop(game.player.global_position), "Leaving research at 02h44 enters the repeated corridor")
@@ -250,6 +256,65 @@ func chapter_three(chapter: Node, late: RefCounted) -> void:
 	var value: int = late.correspondence()
 	check(value >= 64 and value <= 79, "Correspondence stays within 64–79")
 	await test.capture("chapter3-ending")
+
+# Entrou no lance extra antes da hora (F4): sai a pé para o 2º andar.
+func leave_shaft_early(late: RefCounted) -> void:
+	var o := Vector3.ZERO
+	var before: Vector3 = game.player.global_position
+	check(late.research.portal_wall.visible, "At stage 19 the landing still shows only wall")
+	game.player.global_position = Vector3(-8.7, 4.25, -5.0)
+	await frames(3)
+	check(late.research.portal_panel.visible and not late.research.portal_wall.visible, "Whoever is inside the extra flight always gets a door out")
+	var culling: Node = game.world.light_culling
+	for index in culling.lamps.size():
+		if culling.lamps[index].global_position.distance_to(Vector3(-8.75, 8.04, -4.6)) < 0.1:
+			check(culling.volumes[index].position.y < 4.3, "The lamp over the strip is measured down to the floor, so it stays lit by the door")
+	await reach_door("research_portal", Vector3(-8.7, 4.25, -6.3))
+	game.world.doors.research_portal.interact()
+	await wait(0.45)
+	await walk_to("move_forward", -9.0, o, "out of the extra flight before the audit")
+	var upper: Node3D = game.world.doors.service_upper
+	var was_open: bool = upper.is_open
+	if not was_open:
+		await reach_door("service_upper", game.player.global_position)
+		upper.interact()
+		await wait(0.45)
+	await walk_to("move_right", -6.5, o, "from the service landing into the second floor")
+	check(absf(game.player.global_position.y - 4.2) < 0.15, "The landing leads straight into the second floor")
+	upper.restore_open(was_open)
+	game.world.doors.research_portal.restore_open(false)
+	game.player.global_position = before
+	late.apply_world()
+	check(late.research.portal_wall.visible and game.world.doors.research_portal.collision_layer == 0, "Back in the story the landing is plain wall again")
+
+# Do patamar do 2º andar ao corredor de pesquisa, a pé, sem teletransporte.
+func climb(late: RefCounted, r: Vector3) -> void:
+	var o := Vector3.ZERO
+	await walk_to("move_back", -6.0, o, "through the unregistered door")
+	check(late.in_shaft(game.player.global_position), "The door opens straight into the extra flight")
+	await walk_to("move_back", 1.6, o, "strip to the extra flight")
+	await walk_to("move_left", -13.0, o, "extra flight, first half")
+	check(absf(game.player.global_position.y - 6.3) < 0.15, "First half reaches the closed half landing")
+	await walk_to("move_forward", -4.1, o, "half landing")
+	await walk_to("move_right", -8.8, o, "extra flight, second half")
+	check(absf(game.player.global_position.y - r.y) < 0.15, "Extra flight climbs continuously to the research landing")
+	await reach_door("research_gate", Vector3(-9.3, game.player.global_position.y, -4.1))
+	game.player.interaction_target().interact()
+	await wait(0.45)
+	await walk_to("move_right", 0.0, o, "through research gate and passage")
+
+# De volta: do corredor à segurança pela mesma escada, com as portas abertas.
+func descend() -> void:
+	var o := Vector3.ZERO
+	game.player.global_position = Research.RESEARCH + Vector3(0, 0.05, -4.1)
+	for id in ["research_gate", "research_portal"]: game.world.doors[id].restore_open(true)
+	await walk_to("move_left", -13.0, o, "containment: down to the half landing")
+	await walk_to("move_back", 1.66, o, "containment: across the half landing")
+	await walk_to("move_right", -8.8, o, "containment: down to the second floor")
+	await walk_to("move_forward", -9.0, o, "containment: out of the unregistered door")
+	await walk_to("move_left", -13.0, o, "containment: down to the gallery")
+	await walk_to("move_back", 1.0, o, "containment: along the gallery")
+	await walk_to("move_right", -8.7, o, "containment: down to the ground")
 
 func wraps(count: int, late: RefCounted) -> void:
 	for index in range(count):
@@ -386,6 +451,11 @@ func chapter_four(chapter: Node, late: RefCounted) -> void:
 		check(distance >= 3.0, "Entity marker keeps 3 m from the route: " + str(marker[0]))
 	await test.capture("chapter4-containment")
 	var containment: Dictionary = chapter.serialize_state()
+	game.player.global_position = Vector3(-8.7, 4.25, -9.1)
+	check(late.portal("research_portal"), "During containment the door does not open from the landing")
+	await descend()
+	check(game.player.global_position.y < 0.2 and chapter.stage == 34, "Containment route is walked down to the ground without any jump")
+	restore(containment)
 	game.player.global_position = Vector3(-5.0, 0.05, 1.0)
 	await wait(4.3)
 	check(chapter.has_flag("scare_c4_occupant_done") and chapter.stage == 35 and game.world.interior_powered, "Occupant appears once and the lights return")

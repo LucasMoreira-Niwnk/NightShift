@@ -28902,7 +28902,7 @@ omni_range = 3.8
 metadata/vesper_source_id = "world/2aeae70da9194bca_0/f79d92a0af0991c4_0/03f6db8b9aa8ba9e_0"
 
 [node name="ServiceWallFixture1_2824" type="Node3D" parent="Predio/Escadas_2075"]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -14.18, 3.9, -4.3)
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -14.18, 3.35, -4.3)
 metadata/vesper_source_id = "world/2aeae70da9194bca_0/78147889bc856ebe_0"
 
 [node name="Luminaria_2826" type="Node3D" parent="Predio/Escadas_2075/ServiceWallFixture1_2824"]
@@ -28937,7 +28937,7 @@ omni_range = 3.8
 metadata/vesper_source_id = "world/2aeae70da9194bca_0/78147889bc856ebe_0/03f6db8b9aa8ba9e_0"
 
 [node name="ServiceWallFixture2_2830" type="Node3D" parent="Predio/Escadas_2075"]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -14.18, 2.55, 1.9)
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -14.18, 2, 1.9)
 metadata/vesper_source_id = "world/2aeae70da9194bca_0/93882b40cab68650_0"
 
 [node name="Luminaria_2832" type="Node3D" parent="Predio/Escadas_2075/ServiceWallFixture2_2830"]

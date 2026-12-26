@@ -58,7 +58,7 @@ Percurso, critérios, compatibilidade de saves e limites: [docs/CHAPTER_2.md](do
 
 A tela de conclusão do capítulo 2 agora oferece **Continuar — O Funcionário Ausente**. Os checkpoints parados no fim do capítulo 2 abrem nessa tela. A noite segue até as 05h00, em três capítulos e três finais.
 
-- **Capítulo 3 (02h00–03h00):** o perfil de Henrique leva a um pavimento que não consta na planta. A partir desse capítulo, uma porta nova na galeria a meia altura da escada de serviço dá acesso ao setor. O capítulo inclui prontuários no RH, gravações de 2006 para pôr em ordem, a sala de observação com vidro, o teste 14, o ramal 000 e um corredor que se repete.
+- **Capítulo 3 (02h00–03h00):** o perfil de Henrique leva a um pavimento que não consta na planta. A partir desse capítulo, uma porta nova no patamar do 2º andar da escada de serviço dá acesso ao setor, que fica em cima do 2º andar. O capítulo inclui prontuários no RH, gravações de 2006 para pôr em ordem, a sala de observação com vidro, o teste 14, o ramal 000 e um corredor que se repete.
 - **Capítulo 4 (03h00–04h00):** o terminal fala como `VESPER//` (âmbar) e pode mentir; o tablet continua com as anotações de Daniel. Há três decisões possíveis na porta de emergência, a CAM-00, que imita o jogador, uma recepção reproduzida, a gravação real de Augusto, uma validação sem fim e o modo de contenção.
 - **Capítulo 5 (04h00–05h00):** o subsolo do Projeto MÍMESIS, aberto pela porta trancada desde o capítulo 1. Inclui laboratório, perfis preservados, três transmissões, o arquivo do Daniel original, a sala de manutenção (opcional) e o núcleo. Os finais **A** e **B** estão sempre disponíveis; o **C** exige as evidências e a exportação preparada. A decisão grava um checkpoint antes da confirmação.
 

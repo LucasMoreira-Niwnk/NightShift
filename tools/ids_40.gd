@@ -6,7 +6,7 @@ extends SceneTree
 # --bake-scenery so impede a cena do editor de ser aplicada; nada e assado.
 # --codigo monta o predio com o codigo do 4.7 (na memoria): a ordem das pecas
 # tem de ser a de la, e as duas versoes nao criam exatamente as mesmas.
-const SCENERY := ["chapter_world", "building_exterior", "set_dressing", "research_floor", "basement"]
+const SCENERY := ["chapter_world", "building_exterior", "set_dressing", "research_floor", "basement", "folded_stairs", "facade_details", "building_layout", "late_chapters", "chapter_three", "chapter_four"]
 # Trechos que so existem no 4.7 e nao criam peca do cenario.
 const ONLY_47 := {"Art.para_gpu(rain)": "rain", "\tobject_quality = preload(\"res://scripts/object_quality.gd\").new()\n\tobject_quality.game = game\n\tadd_child(object_quality)\n": ""}
 var swapped := []

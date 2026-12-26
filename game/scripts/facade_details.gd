@@ -48,9 +48,11 @@ func build() -> void:
 			block(Vector3(x,0.3,z),Vector3(0.57,0.6,0.58),"plinth")
 		for y in [3.57,7.42]:
 			# A cornija de cima acompanha o telhado, que termina na parede do fundo.
-			var span: Array = [-1.86,28.42] if y < 5 else [-0.975,26.65]
-			block(Vector3(x,y,span[0]),Vector3(0.45,0.34,span[1]))
-			block(Vector3(x,y+0.19,span[0]),Vector3(0.51,0.045,span[1]),"metal")
+			# A oeste ela para na torre, que sobe até o 3º andar.
+			var spans: Array = [[-1.86,28.42]] if y < 5 else ([[-0.975,26.65]] if side > 0 else [[-11.1,6.4],[7.8,9.1]])
+			for span in spans:
+				block(Vector3(x,y,span[0]),Vector3(0.45,0.34,span[1]))
+				block(Vector3(x,y+0.19,span[0]),Vector3(0.51,0.045,span[1]),"metal")
 	# A masonry skirt terminates the render above splash water and debris.
 	for x in [-4.55,4.55]: block(Vector3(x,0.31,12.16),Vector3(6.8,0.62,0.16),"plinth")
 	block(Vector3(8.16,0.31,-2),Vector3(0.16,0.62,28),"plinth")

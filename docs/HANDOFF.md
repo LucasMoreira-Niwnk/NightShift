@@ -4,9 +4,11 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
-## 2026-12-25 — Claude — opção Ultra Graphics (só no 4.7)
+## 2026-12-25 — Claude — opção Ultra Graphics
 
-**Estado:** commitado na branch local `feat/godot-4.7-andar3`, sem envio ao GitHub. O 4.0 não tem (o tom AgX não existe lá).
+**Estado:** commitado na branch local `feat/godot-4.7-andar3`, sem envio ao GitHub. Desde 26/12 o 4.0 também tem, com outro tom no lugar do AgX (ver o `docs/HANDOFF.md` de lá).
+
+**Em 26/12:** gota de chuva a menos de 4 m da câmera some aos poucos; colada na câmera virava uma barra branca. Suíte completa de novo com código 0 e 12 `_TEST_OK`.
 
 **Pedido do usuário:** pôr no jogo, como opção, os efeitos testados na pesquisa de clima.
 
@@ -27,9 +29,9 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
-## 2026-12-25 — Claude — 3º andar empilhado em cima do 2º (só no 4.7)
+## 2026-12-25 — Claude — 3º andar empilhado em cima do 2º
 
-**Estado:** commitado na branch local `feat/godot-4.7-andar3`, criada de `feat/godot-4.7-mapa`, sem envio ao GitHub. O 4.0 continua com o 3º andar no bolsão até o usuário testar e aprovar.
+**Estado:** commitado na branch local `feat/godot-4.7-andar3`, criada de `feat/godot-4.7-mapa`, sem envio ao GitHub. Desde 26/12 o 4.0 tem o mesmo prédio, a pedido do usuário.
 
 **Pedido do usuário:** testar no jogo o prédio empilhado do mapa 3D, com o 3º andar visível por fora. O subsolo fica como está, no bolsão e com porta de transição. Sem mudar a história.
 
@@ -45,11 +47,11 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 **Primeiro teste do usuário:** com o F4 (voo livre) ele entrou no lance extra no estágio 19, desligou o modo e ficou preso, porque a porta do 2º andar ainda era parede. Agora a porta existe no estágio 20 em diante, com o F4 ligado ou sempre que o jogador estiver lá dentro (`late_chapters.portal_exists`). Jogando normal nada muda: antes da hora é só parede. O teste `leave_shaft_early` faz esse caminho a pé até o 2º andar.
 
-**Lâmpada que apagava perto da porta:** `light_culling` media o alcance das lâmpadas com `cenario_editavel.tscn` ainda carregado, e o teto antigo da torre, que só existe lá, cortava o volume. Agora mede de novo no quadro 30, com a cena já descarregada. Só as lâmpadas da torre mudaram de verdade. Suíte completa de novo com código 0 e 11 `_TEST_OK`. O mesmo código existe no 4.0; lá não foi mexido.
+**Lâmpada que apagava perto da porta:** `light_culling` media o alcance das lâmpadas com `cenario_editavel.tscn` ainda carregado, e o teto antigo da torre, que só existe lá, cortava o volume. Agora mede de novo no quadro 30, com a cena já descarregada. Só as lâmpadas da torre mudaram de verdade. Suíte completa de novo com código 0 e 11 `_TEST_OK`. No 4.0 entrou em 26/12.
 
 **Cuidado:** o topo de um lance tem de cair na beirada exata da laje. Com 1 cm de sobra o contato passa de 45° e o jogador trava.
 
-**Tabela de encaixe refeita:** `scenes/cenario_ids_40.json`. O `tools/ids_40.gd` desta pasta é o do 4.0 com mais arquivos na lista `SCENERY`; use este enquanto o 3º andar só existir aqui.
+**Tabela de encaixe refeita:** `scenes/cenario_ids_40.json`. O `tools/ids_40.gd` é igual nas duas pastas.
 
 **Testes prendiam o mouse do usuário:** a área de trabalho invisível dividia a estação de janelas com a dele, e a captura do mouse pelo jogo valia para a tela toda. `tools/segundo-plano.ps1` (pasta do 4.0) agora cria uma estação própria.
 

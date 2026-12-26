@@ -123,6 +123,10 @@ func engrossar_chuva() -> void:
 	var gota := StandardMaterial3D.new()
 	gota.albedo_color = Color(0.75, 0.80, 0.85, 0.34)
 	gota.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	# Gota colada na câmera virava uma barra branca atravessando a tela.
+	gota.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+	gota.distance_fade_min_distance = 1.5
+	gota.distance_fade_max_distance = 4.0
 	for no in game.world.architecture.find_children("*", "GPUParticles3D", true, false):
 		chuvas.append({"no": no, "gotas": no.amount, "material": no.material_override})
 		no.amount = CHUVA

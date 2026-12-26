@@ -266,6 +266,8 @@ func leave_shaft_early(late: RefCounted) -> void:
 	await frames(3)
 	check(late.research.portal_panel.visible and not late.research.portal_wall.visible, "Whoever is inside the extra flight always gets a door out")
 	var culling: Node = game.world.light_culling
+	# A medida certa sai no quadro 30; so com --late-only o teste chega antes.
+	while culling.ticks <= culling.REFRESH_AT[0]: await frames(1)
 	for index in culling.lamps.size():
 		if culling.lamps[index].global_position.distance_to(Vector3(-8.75, 8.04, -4.6)) < 0.1:
 			check(culling.volumes[index].position.y < 4.3, "The lamp over the strip is measured down to the floor, so it stays lit by the door")

@@ -20,6 +20,8 @@ uniform bool upper_layout = false;
 uniform bool facade_faces = false;
 uniform bool force_facade = false;
 uniform bool outdoor_ground = false;
+// 1 com Ultra Graphics ligado (ultra_graphics.gd). Em 0 nada aqui muda.
+global uniform float ultra_graphics;
 varying vec3 wp;
 varying vec3 wn;
 // Sin-free hash avoids large-coordinate precision bands on broad surfaces.
@@ -54,7 +56,16 @@ void fragment() {
  if(abs(wn.x)>0.7) p=wp.zy;
  else if(abs(wn.z)>0.7) p=wp.xy;
  vec2 uv=p*texture_scale;
- vec3 color=texture(base_color,uv).rgb*tint.rgb;
+ bool ultra=ultra_graphics>0.5;
+ vec3 paint=tint.rgb;
+ // Rodameio: a mesma tinta no predio todo (0.3,0.4,0.35 em sRGB, aqui linear).
+ // No Ultra o 2o andar vira madeira e o 3o (e a copia dele no corredor
+ // repetido, a 160 m) branco clinico; o terreo continua verde.
+ if(ultra && distance(paint,vec3(0.0732,0.1329,0.1004))<0.004) {
+  if(wp.y>8.2 || (wp.x>100.0 && wp.z<0.0)) paint=vec3(0.342,0.448,0.477);
+  else if(wp.y>4.1) paint=vec3(0.147,0.0593,0.022);
+ }
+ vec3 color=texture(base_color,uv).rgb*paint;
  vec3 bump=texture(base_normal,uv).xyz*2.0-1.0;
  int style=pattern;
  if(upper_layout) {
@@ -145,4 +156,20 @@ void fragment() {
  AO=mix(1.0,texture(ao_map,uv).r,0.4);
  AO_LIGHT_AFFECT=0.5;
  SPECULAR=wall ? 0.10 : mix(0.06,0.24,wet);
+ if(ultra) {
+  if(outdoor_ground) {
+   float dry=smoothstep(0.45,0.75,fbm(wp.xz*0.35+21.0));
+   ROUGHNESS=mix(0.10,0.55,dry)*mix(1.0,0.5,wet);
+   ALBEDO*=mix(0.5,0.85,dry);
+   SPECULAR=0.5;
+  } else if(!wall && wn.y>0.5 && style!=6) {
+   // Cera gasta em manchas: brilha onde ninguem pisou nem juntou poeira.
+   float wax=smoothstep(0.35,0.7,fbm(wp.xz*0.9+4.0));
+   ROUGHNESS=mix(0.26,0.62,max(wax*0.8,dirt));
+   SPECULAR=0.5;
+  } else if(wall && !exterior && mod(wp.y,4.2)<1.05) {
+   ROUGHNESS=0.38;
+   SPECULAR=0.4;
+  }
+ }
 }

@@ -4,6 +4,29 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-25 — Claude — opção Ultra Graphics (só no 4.7)
+
+**Estado:** commitado na branch local `feat/godot-4.7-andar3`, sem envio ao GitHub. O 4.0 não tem (o tom AgX não existe lá).
+
+**Pedido do usuário:** pôr no jogo, como opção, os efeitos testados na pesquisa de clima.
+
+**O que mudou:** botão "ULTRA GRAPHICS" no topo de Configurações → Qualidade de luz, chave `ultra`, **desligada por padrão**. Desligada, o visual é o de sempre; liga e desliga durante o jogo.
+- **Imagem** (`screen_filters.gd`): oclusão, luz rebatida, reflexo na tela, tom AgX, sombra fria e luz quente. Convive com o filtro anime.
+- **Superfícies** (`aged_architecture.gdshader`, uniforme global `ultra_graphics` em `project.godot`): piso encerado, asfalto molhado, rodameio verde no térreo, madeira no 2º e claro no 3º.
+- **Cena** (`ultra_graphics.gd`): cor das lâmpadas por andar, chuva mais densa, luz da rua pelas janelas, poeira e marcas de água. Fica num nó próprio fora de `world`, para o cenário editável, a oclusão e a energia não tratarem como cenário.
+
+**Não mexer sem pensar:**
+- Só muda a cor de lâmpada com luminária. Emergência, pistas, telas e o Mêmesis ficam como estão. O corredor repetido e a recepção reproduzida seguem a cor do lugar que copiam.
+- A luz da rua cai junto no apagão. A sala branca do final usa a imagem original: com o Ultra o amanhecer ficava leitoso.
+- O reflexo do piso é fraco de propósito, pela decisão do Lucas de não ter ponto especular limpo.
+- Ficaram de fora do que a pesquisa testou: a marca de quadro retirado (podia parecer pista, por causa das fotos que somem no corredor repetido), a mancha de teto (parecia um anel solto) e as sondas de reflexo (guardariam a sala acesa no apagão).
+
+**Teste ajustado:** com `--late-only` a medida da lâmpada do lance extra podia ser conferida antes do quadro 30 e falhava em máquina ocupada, com ou sem Ultra. Agora o teste espera esse quadro.
+
+**Validação:** suíte completa com código 0, incluindo `ULTRA_GRAPHICS_TEST_OK` (ligar, desligar, junto do filtro e volta exata aos valores originais); capítulos 3 a 5 rodados com o Ultra ligado; botão acionado por código no menu, com a preferência gravada; fotos ligado/desligado de 15 lugares, olhadas por mim. **Não validado:** partida jogada por uma pessoa e o peso final na placa (a medida saiu com outro jogo aberto e não vale; no teste da pesquisa eram ~1,5 ms a mais por quadro nas salas, em 1080p na RTX 4060).
+
+---
+
 ## 2026-12-25 — Claude — 3º andar empilhado em cima do 2º (só no 4.7)
 
 **Estado:** commitado na branch local `feat/godot-4.7-andar3`, criada de `feat/godot-4.7-mapa`, sem envio ao GitHub. O 4.0 continua com o 3º andar no bolsão até o usuário testar e aprovar.

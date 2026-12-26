@@ -10,6 +10,10 @@ Author: Lennart Demes / ambientCG. Downloaded from the official asset pages. Onl
 
 License: Creative Commons Zero / public domain, commercial use allowed. https://docs.ambientcg.com/license/
 
+## Ultra Graphics — original do projeto
+
+`textures/ultra/escorrido.png` e `trilho.png` (água escorrida na parede e caminho gasto no piso): geradas por código para o projeto, sem fonte externa.
+
 ## Kenney Furniture Kit 2.0 — CC0
 
 Author: Kenney, https://kenney.nl/assets/furniture-kit

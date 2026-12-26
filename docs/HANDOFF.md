@@ -4,6 +4,27 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-26 — Claude — prédio empilhado e Ultra Graphics também no 4.0
+
+**Estado:** commitado na branch local `feat/mapa-objetos`, sem envio ao GitHub.
+
+**Pedido do usuário:** aplicar no 4.0 a opção Ultra Graphics e o mapa novo do 4.7.
+
+**Prédio empilhado:** o mesmo código do 4.7 (`ab0d4a9` e `4a0419f`). O 3º andar fica em cima do 2º, com acesso a pé pelo lance extra da escada de serviço e bloco cego visível por fora. O subsolo, o corredor repetido e a recepção reproduzida seguem nos bolsões. Os detalhes e os cuidados estão no `docs/HANDOFF.md` da pasta do 4.7, entrada "3º andar empilhado". Checkpoint salvo no bolsão antigo volta no andar novo.
+
+**Ultra Graphics:** botão no topo de Configurações → Qualidade de luz, chave `ultra`, **desligada por padrão**. Mesmo conteúdo do 4.7, com três diferenças:
+- **Tom da imagem:** o 4.0 não tem AgX. Usa Filmic com exposição 1,7 e luz ambiente 0,17 (`screen_filters.gd`), escolhidos comparando fotos com o 4.7. ACES afundava o escuro.
+- **Chuva e poeira:** `CPUParticles3D`, como o resto do 4.0.
+- **Névoa:** um pouco mais fina que no 4.7 nas salas.
+
+**Nas duas versões:** gota de chuva a menos de 4 m da câmera some aos poucos; colada na câmera ela virava uma barra branca na tela.
+
+**Pendente, página do mapa 3D:** `tools/mapa_sketch.py` ainda procura o 3º andar em x = 160 e para em "Corredor de pesquisa nao tem piso livre". `docs/mapa/mapa.html` continua a versão de 24/12, com o prédio antigo em "Mapa atual". A medida nova está em `.local/map-export-empilhado.json`.
+
+**Validação:** suíte completa com código 0 e 12 `_TEST_OK` no 4.0 e no 4.7; capítulos 3 a 5 do 4.0 com o Ultra ligado; botão acionado por código no menu, com a preferência gravada; fotos do 4.0 ao lado das do 4.7 em 12 lugares, olhadas por mim. Peso na RTX 4060 em 1080p, 4.0, ligado menos desligado: recepção +2,5 ms, rua +1,5 ms, RH +1,2 ms por quadro. **Não validado:** partida jogada por uma pessoa e luz assada com o prédio novo.
+
+---
+
 ## 2026-12-25 — Claude — teste em segundo plano não prende mais o mouse
 
 **Estado:** commitado na branch local `feat/mapa-objetos`, sem envio ao GitHub.

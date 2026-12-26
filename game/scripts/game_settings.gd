@@ -23,6 +23,8 @@ const DEFAULTS := {
 	"shadow_filter_quality": 2,
 	"render_scale_3d": 0.9,
 	"filtro": "nenhum",
+	# Visual opcional (ultra_graphics.gd). Desligado: o visual padrao e o do Lucas.
+	"ultra": false,
 }
 
 static func load_all() -> Dictionary:
@@ -67,7 +69,8 @@ static func apply(game: Node, values: Dictionary) -> void:
 	if game.world != null and game.world.baked_light != null:
 		game.world.baked_light.aplicar(bool(values.baked_light))
 	if game.world != null and game.world.filters != null:
-		game.world.filters.aplicar(String(values.get("filtro", "nenhum")))
+		game.world.filters.aplicar(String(values.get("filtro", "nenhum")), bool(values.get("ultra", false)))
+		game.world.ultra.aplicar(bool(values.get("ultra", false)))
 	if game.computer != null:
 		game.computer.feed_hz = float(values.cctv_hz)
 		game.computer.cctv_escala = float(values.get("cctv_resolucao", 0.2))

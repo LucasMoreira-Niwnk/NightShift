@@ -70,6 +70,8 @@ func run() -> void:
 		return
 	check(game.scenery_applied and game.get_node_or_null("CenarioEditavel") == null,"Editable scenery is applied without duplicate preview collisions")
 	preload("res://scripts/prop_layout_tests.gd").new().run(game,self)
+	var ultra_cases = preload("res://scripts/ultra_graphics_tests.gd").new()
+	await ultra_cases.run(game, self)
 	check(game.player.is_on_floor(), "Player settles on entrance floor")
 	var tablet_cases = preload("res://scripts/tablet_console_tests.gd").new()
 	await tablet_cases.run(game, self)

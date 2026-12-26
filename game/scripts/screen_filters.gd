@@ -25,12 +25,18 @@ const PROPRIEDADES := [
 	"adjustment_enabled", "adjustment_brightness", "adjustment_contrast", "adjustment_saturation",
 	"glow_hdr_threshold", "glow_intensity", "glow_bloom", "glow_blend_mode",
 	"fog_enabled", "fog_light_color", "fog_light_energy", "fog_density",
-	"tonemap_mode", "tonemap_white",
+	"tonemap_mode", "tonemap_white", "tonemap_exposure",
+	# Só o Ultra Graphics mexe nestes.
+	"ssao_enabled", "ssao_radius", "ssao_intensity", "ssao_light_affect",
+	"ssil_enabled", "ssil_radius", "ssil_intensity",
+	"ssr_enabled", "ssr_max_steps",
+	"adjustment_color_correction", "ambient_light_color", "ambient_light_energy",
 ]
 
 var game: Node
 var environment: Environment
 var atual := "nenhum"
+var com_ultra := false
 var original := {}
 var camada: CanvasLayer
 var degrade: ColorRect
@@ -50,12 +56,15 @@ func _ready() -> void:
 	camada.add_child(degrade)
 	camada.visible = false
 
-func aplicar(nome: String) -> void:
+func aplicar(nome: String, com_ultra_graphics := false) -> void:
 	if not NOMES.has(nome): nome = "nenhum"
-	if nome == atual: return
+	if nome == atual and com_ultra_graphics == com_ultra: return
 	if original.is_empty(): guardar_original()
 	restaurar()
 	atual = nome
+	com_ultra = com_ultra_graphics
+	# Antes do filtro: ele parte desta imagem e manda no que os dois mexem.
+	if com_ultra: ultra()
 	match nome:
 		"anime":
 			anime()
@@ -70,6 +79,34 @@ func restaurar() -> void:
 	camada.visible = false
 	if game.player != null and game.player.camera != null:
 		game.player.camera.attributes = null
+
+# Parte de imagem do Ultra Graphics (o resto está em ultra_graphics.gd).
+func ultra() -> void:
+	# Canto escuro onde peça encosta em peça, e luz que rebate na parede.
+	environment.ssao_enabled = true
+	environment.ssao_radius = 1.2
+	environment.ssao_intensity = 3.0
+	environment.ssao_light_affect = 0.15
+	environment.ssil_enabled = true
+	environment.ssil_radius = 4.0
+	environment.ssil_intensity = 1.4
+	environment.ssr_enabled = true
+	environment.ssr_max_steps = 48
+	# No 4.7 é AgX, que não existe no 4.0. Filmic com esta exposição e um pouco
+	# mais de luz ambiente é o que chega mais perto; ACES afundava o escuro.
+	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	environment.tonemap_exposure = 1.7
+	# Sem este piso de luz a oclusão afundava os cômodos em preto puro.
+	environment.ambient_light_color = Color(0.20, 0.29, 0.36)
+	environment.ambient_light_energy = 0.17
+	# Sombra fria, luz quente.
+	var curva := Gradient.new()
+	curva.offsets = PackedFloat32Array([0.0, 0.22, 0.6, 1.0])
+	curva.colors = PackedColorArray([Color(0.014, 0.022, 0.028), Color(0.205, 0.235, 0.235), Color(0.63, 0.60, 0.56), Color(1.0, 0.97, 0.90)])
+	var textura := GradientTexture1D.new()
+	textura.gradient = curva
+	environment.adjustment_enabled = true
+	environment.adjustment_color_correction = textura
 
 # Composição de anime (撮影): foco seletivo, difusão nas altas luzes, névoa
 # atmosférica, preto levantado e degradê de cima para baixo. O sombreamento
@@ -97,6 +134,7 @@ func anime() -> void:
 	environment.fog_density = 0.02
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	environment.tonemap_white = 6.0
+	environment.tonemap_exposure = 1.0
 	# Foco seletivo bem gradual, na escala do corredor principal (20 m): começa
 	# a borrar a 4,5 m e só chega ao desfoque cheio a ~24,5 m, o fundo do
 	# corredor visto da recepção. Transições curtas (4 m, depois 16 m) borravam portas e

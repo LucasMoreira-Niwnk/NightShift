@@ -41,3 +41,10 @@ lightmapping/bake_performance/region_size=128
 lightmapping/bake_performance/max_rays_per_probe_pass=16
 occlusion_culling/use_occlusion_culling=true
 lights_and_shadows/positional_shadow/atlas_size=2048
+
+[shader_globals]
+
+ultra_graphics={
+"type": "float",
+"value": 0.0
+}

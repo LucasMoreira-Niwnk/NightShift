@@ -62,7 +62,7 @@ func setup() -> void:
 	game.ui.add_child(fade)
 	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	install_building_details()
-	for id in ["research_portal", "research_return", "basement_portal", "basement_return", "fake_door", "fake_exit", "loop_back", "loop_far", "sim_exit"]:
+	for id in ["research_portal", "basement_portal", "basement_return", "fake_door", "fake_exit", "loop_back", "loop_far", "sim_exit"]:
 		var door: Node = game.world.doors[id]
 		door.override_action = portal.bind(id)
 	game.world.doors.research_gate.override_action = func() -> bool: return three.gate_override()
@@ -131,7 +131,7 @@ func install_building_details() -> void:
 		world.emergency_lights.append(red)
 	occupant = world.humanoid(Color(0.19, 0.28, 0.24))
 	world.upper.mesh_layers(occupant, 1)
-	occupant.position = Vector3(-6.1, -0.32, 1.55)
+	occupant.position = Vector3(-5.15, -0.32, 0.2)
 	occupant.scale = Vector3(1, 0.86, 1)
 	occupant.hide()
 
@@ -198,7 +198,11 @@ func in_box(point: Vector3, origin: Vector3, x0: float, x1: float, z0: float, z1
 	return local.x > x0 and local.x < x1 and local.z > z0 and local.z < z1 and local.y > y0 and local.y < y1
 
 func in_research(point: Vector3) -> bool:
-	return in_box(point, Research.RESEARCH, -9, 9, -15, 18, -4, 4)
+	return in_shaft(point) or in_box(point, Research.RESEARCH, -8, 8.2, -14.2, 8.2, -0.5, 3.6)
+
+# Lance extra, entre a porta do patamar do 2º andar e a porta de crachá.
+func in_shaft(point: Vector3) -> bool:
+	return point.x < -8 and game.world.staircases.is_extra(point)
 
 func in_loop(point: Vector3) -> bool:
 	return in_box(point, Research.LOOP, -3, 3, -30, 2)
@@ -253,14 +257,15 @@ func portal(id: String) -> bool:
 	var s := stage()
 	match id:
 		"research_portal":
-			if s < 20: say("Uma porta onde antes havia só o guarda-corpo. Trancada.")
-			elif s == 34: say("A porta não abre por este lado durante a contenção.")
-			else: travel(Research.ARRIVAL, 0)
-		"research_return":
-			if s == 25 and not flag("c3_loop_exited"): three.enter_loop()
-			else: travel(Vector3(-13.0, 2.15, -8.9), PI)
+			# Porta de verdade: devolver false deixa a folha abrir.
+			var inside := in_research(player_point())
+			if not portal_exists(): say("Uma porta onde antes havia só parede. Trancada.")
+			elif s == 34 and not inside: say("A porta não abre por este lado durante a contenção.")
+			elif s == 25 and inside and not flag("c3_loop_exited"): three.enter_loop()
+			else: return false
 		"basement_portal":
-			if not flag("subsolo_unlocked"): say("SUBSOLO — ACESSO PROIBIDO.\nO protocolo é claro: não tente acessar o subsolo.")
+			# O F4 (build de teste) entra a qualquer hora, sem destrancar na história.
+			if not flag("subsolo_unlocked") and not Engine.get_main_loop().has_meta("debug_free_roam"): say("SUBSOLO — ACESSO PROIBIDO.\nO protocolo é claro: não tente acessar o subsolo.")
 			else: travel(Basement.ARRIVAL, 0)
 		"basement_return":
 			if ending_active: say("A porta não abre.")
@@ -392,6 +397,22 @@ func tick(delta: float) -> void:
 	elif s >= C5: five.tick(delta)
 	panels.tick(delta)
 	sync_sector_clocks()
+	if not research.portal_panel.visible and portal_exists(): research.set_portal(true)
+	seal_research()
+
+# A porta do lance extra aparece no estágio 20. O F4 (build de teste) atravessa
+# parede e chega lá antes: quem está dentro sempre tem por onde sair.
+func portal_exists() -> bool:
+	return stage() >= 20 or Engine.get_main_loop().has_meta("debug_free_roam") or in_research(player_point())
+
+# O 3º andar tem portas reais: uma folha esquecida aberta deixaria sair a pé do
+# corredor repetido (25) e da validação (33). Fecham sozinhas, fora do vão.
+func seal_research() -> void:
+	if not ((stage() == 25 and not flag("c3_loop_exited")) or stage() == 33): return
+	if travelling or not in_research(player_point()): return
+	for id in ["research_gate", "research_portal"]:
+		var door: Node3D = game.world.doors[id]
+		if door.is_open and not door.moving and not door.viewer_in_doorway(): door.set_open(false)
 
 func sync_sector_clocks() -> void:
 	var now: String = game.world.clocks[0].displayed_time
@@ -401,7 +422,7 @@ func sync_sector_clocks() -> void:
 func apply_world() -> void:
 	if not prepared: return
 	var s := stage()
-	research.set_portal(s >= 20)
+	research.set_portal(portal_exists())
 	game.world.objects.desk_lamp.collision_layer = 1 if s >= C4 else 0
 	var red := s == 34
 	for light in game.world.emergency_lights: light.visible = red
@@ -446,8 +467,8 @@ func zone(point: Vector3) -> String:
 	if in_fake(point): return "RECEPÇÃO"
 	if in_research(point):
 		var local := point - Research.RESEARCH
-		if local.z > 7.9: return "ESCADA / SEM REGISTRO"
-		if local.x < -1.5: return "3º / RECURSOS HUMANOS" if local.z > -5 else "3º / ARQUIVO HISTÓRICO"
+		if in_shaft(point): return "ESCADA / SEM REGISTRO"
+		if local.x < -1.5 and (local.z > -3.2 or local.z < -5): return "3º / RECURSOS HUMANOS" if local.z > -5 else "3º / ARQUIVO HISTÓRICO"
 		if local.x > 1.5: return "3º / OBSERVAÇÃO" if local.z > -3 else "3º / EQUIPAMENTOS"
 		return "3º / CORREDOR DE PESQUISA"
 	if in_basement(point):

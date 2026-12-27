@@ -4,6 +4,227 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-27 — Claude — mão segurando a lanterna de verdade, com movimento
+
+**Estado:** na branch `feat/godot-4.7-andar3`, enviada ao GitHub em 2026-12-27 a pedido do usuário. O mesmo está na outra versão. A 4.0 entrou no `main` pelo PR 3 e esta foi integrada na `feat/godot-4.7`, a branch principal da 4.7, também por pull request: o `main` só comporta uma versão do Godot.
+
+**Pedido do usuário:** o jeito que a mão segura a lanterna não fazia sentido; ver se dá para pôr mais movimento nela. Abrir porta fica sem gesto.
+
+**Causa:** no 4.7 a mão aparecia aberta, com a lanterna encostada na palma. Os ossos dobravam, mas a pele não: desde o Godot 4.6 a malha não segue mais o esqueleto pai sozinha. `mao_lanterna.tscn` agora diz `skeleton = NodePath("..")`. No 4.0 a linha não muda nada. Malha com pele posta à mão numa cena precisa dela; modelo importado já vem certo.
+
+**Pegada (vale nas duas versões):** os dedos passavam até 14 mm longe do cano, e a base da mão entrava 12 mm nele. Mão, dedos, polegar e antebraço foram recalculados sobre a malha: cada dedo fica a no máximo 2 mm do cano. Tudo continua editável na cena, como o README explica.
+
+**Movimentos (`hand.gd`, `mover("nome")`):**
+- `sacar`: a mão sobe ao pegar a lanterna e ao voltar de documento ou monitor, em vez de surgir pronta.
+- `clicar`: o polegar aperta quando se liga ou desliga (F).
+- `usar`: a mão vai à frente ao interagir com qualquer coisa que não seja porta.
+- Ao virar a câmera, a mão atrasa um pouco. O facho acompanha a mão, no máximo uns 3 graus.
+
+**Testes:** `chapter_tests.gd` confere que a pele segue o esqueleto, que os cinco dedos encostam no cano e que cada gesto volta ao lugar. A conta antiga do polegar tratava a lanterna como reta, mas o modelo tem 2 graus de inclinação; por isso ela aceitava o polegar longe do cano.
+
+**Validado nesta versão (Godot 4.7):**
+- Suíte completa (`--smoke-test`): código 0 e 13 `_TEST_OK`.
+- Conferência das salas do abandono: 0 falhas.
+- Fotos da mão isolada, no jogo e no meio de cada gesto, olhadas uma a uma.
+
+**Não validado:** a sensação dos movimentos com uma pessoa jogando; as fotos mostram a pose, não o ritmo.
+
+---
+
+## 2026-12-27 — Claude — rua com asfalto e calçada separando o pátio
+
+**Estado:** na branch `feat/godot-4.7-andar3`, enviada ao GitHub em 2026-12-27 a pedido do usuário e integrada na `feat/godot-4.7` por pull request no mesmo dia. O mesmo está na outra versão.
+
+**Pedido do usuário:** a rua tracejada ao lado de onde o jogador nasce era uma chapa cinza; pôr asfalto nela e separá-la do estacionamento.
+
+**No jogo (`game/scripts/rua.gd`):**
+- A rua era uma floreira do código esticada no editor (z 30,8 a 37,4). A peça e a posição continuam as mesmas; ela só ganhou asfalto próprio, mais escuro que o do pátio, com marca de pneu, remendo e poça na sarjeta (`rua` no `aged_architecture.gdshader`).
+- Entre a rua e o pátio há agora calçada com meio-fio, amarelo perto da entrada, e uma entrada rebaixada para carro em x 0,5 a 6,5. Do outro lado da rua também há calçada.
+- Das três filas de traço ficou a do meio, amarela e gasta; nas beiradas entrou linha contínua. As outras duas faziam pista de 2 m.
+- Saíram as "rachaduras" de arame do pátio, que o asfalto novo já desenha, e o mato do meio da rua foi para a beirada.
+- A tinta gasta (`weathered_road_paint.gdshader`) perdeu o quadriculado; isso vale também para as vagas.
+
+**Onde mexer:** as medidas são constantes no topo do `rua.gd`. O meio-fio tem 7 cm de propósito: o jogador não pula, e a cápsula dele só sobe até uns 8 cm.
+
+**Teste novo:** em `architecture_tests.gd`, o jogador atravessa a calçada a pé, ida e volta, pelo meio-fio e pela entrada dos carros.
+
+**Validado nesta versão (Godot 4.7):**
+- Suíte completa (`--smoke-test`): código 0 e 13 `_TEST_OK`.
+- Conferência das salas do abandono: 0 falhas.
+- Fotos de seis pontos da rua, com Ultra ligado e desligado, olhadas uma a uma.
+
+**Não validado:** partida jogada por uma pessoa, placa de vídeo fraca e o peso da rua no 4.7 (medido só no 4.0, sem diferença). O mapa 3D fica só na branch do 4.0.
+
+---
+
+## 2026-12-27 — Claude — buracos com fundo, goteiras, subsolo no F4 e asfalto
+
+**Estado:** commitado na branch local `feat/godot-4.7-andar3`, sem envio ao GitHub. O mesmo está no 4.0 (`feat/mapa-objetos`).
+
+**Pedido do usuário:** manter o abandono como estava e acrescentar buraco na parede com cara de fundo; mais variação nas manchas; lógica na água (mancha no teto = goteira e pocinha no andar de cima); entrar no subsolo pelo F4; asfalto melhor na rua do começo.
+
+**No jogo:**
+- **Buracos:** dez paredes têm agora um buraco com tijolo e profundidade. É um plano com mapa de profundidade (`buraco.gdshader`), sem furar a parede nem baixar modelo: ela continua inteira e a colisão não muda.
+- **Variação:** 10 rebocos, 9 mofos, 7 infiltrações, 4 rachaduras e 6 buracos. O jogo distribui os modelos em sequência, então nenhum volta antes de todos passarem, e na volta vem espelhado, com outra inclinação e outro tom.
+- **Água:** onze prumos descem o prédio a partir do telhado (`goteiras.gd`). Cada mancha de teto tem em cima dela uma goteira fraca (uma gota a cada 5 a 11 s) e uma pocinha, no mesmo ponto. Sem som.
+- **F4:** a porta do subsolo abre com o modo desenvolvedor ligado, entra e volta. Não destranca nada na história.
+- **Asfalto:** a foto usada era barro com folhas. Dela ficaram só as folhas; o resto é piche com brita, remendo e rachadura, feito no `aged_architecture.gdshader`.
+
+**Onde mexer:**
+- `tools/texturas_abandono.py` faz as texturas novas a partir das fotos que já estavam no projeto. Só gera o que falta: apague um PNG para refazer.
+- `k.reboco`, `k.mofo` e `k.trinca` não recebem mais o número do modelo. `k.infiltracao` só pode ser usada pelo `goteiras.gd`.
+- O material do asfalto fica guardado em `cenario_editavel.tscn`. Mudar só o `materials.gd` não muda a rua.
+
+**Teste novo:** dentro do `ABANDONO_TEST_OK`: toda mancha de teto tem goteira ou telhado em cima, toda pocinha tem de onde pingar e fica em chão livre, nenhuma sala repete o mesmo modelo igual, buraco não leva outra mancha por cima e parede quebrada não pega folha de porta. No `LATE_CHAPTERS_TEST_OK`: sem F4 o subsolo continua fechado, com F4 entra e volta, e a história continua trancada.
+
+**Validação:** suíte completa com código 0 e 13 `_TEST_OK`, com o código final. Fotos da rua, da gota, do subsolo pelo F4, dos buracos, do mofo e de parte das salas. O peso na placa foi medido só no 4.0. **Não validado:** partida jogada por uma pessoa e placa de vídeo fraca.
+
+---
+
+## 2026-12-27 — Claude — prédio com cara de abandonado, sala por sala
+
+**Estado:** commitado na branch local `feat/godot-4.7-andar3`, sem envio ao GitHub.
+
+**Pedido do usuário:** deixar o prédio com mais cara de abandonado e pôr objeto onde faltava, nas duas versões, sem mudar a história.
+
+**O que mudou:** o mesmo do 4.0: `game/scripts/abandono/` (um arquivo por sala), `abandono_tests.gd`, as texturas de `game/assets/textures/abandono/`, o desgaste das paredes e o piso frio do sanitário do 2º andar (`aged_architecture.gdshader`, com o som do passo em `soundscape.gd`), e as paredes da escada de serviço que piscavam dentro das salas. Os detalhes e os cuidados estão no `docs/HANDOFF.md` da pasta do 4.0, entrada de mesmo título.
+
+**Validação:** suíte completa com código 0 e 13 `_TEST_OK`, com o código final. Fotos de todas as salas, olhadas por mim. Peças comparadas com o 4.0: mesma quantidade, portas iguais, nenhuma peça grande diferente dentro do prédio. A parede de z = -10,6 da escada de serviço tem 8 cm a mais aqui, por um ajuste salvo na cena editável; termina dentro da parede do prédio e não aparece. **Não validado:** partida jogada por uma pessoa, a luz assada com as peças novas e o peso na placa nesta versão (medido só no 4.0).
+
+---
+
+## 2026-12-25 — Claude — opção Ultra Graphics
+
+**Estado:** commitado na branch local `feat/godot-4.7-andar3`, sem envio ao GitHub. Desde 26/12 o 4.0 também tem, com outro tom no lugar do AgX (ver o `docs/HANDOFF.md` de lá).
+
+**Em 26/12:** gota de chuva a menos de 4 m da câmera some aos poucos; colada na câmera virava uma barra branca. Suíte completa de novo com código 0 e 12 `_TEST_OK`.
+
+**Pedido do usuário:** pôr no jogo, como opção, os efeitos testados na pesquisa de clima.
+
+**O que mudou:** botão "ULTRA GRAPHICS" no topo de Configurações → Qualidade de luz, chave `ultra`, **desligada por padrão**. Desligada, o visual é o de sempre; liga e desliga durante o jogo.
+- **Imagem** (`screen_filters.gd`): oclusão, luz rebatida, reflexo na tela, tom AgX, sombra fria e luz quente. Convive com o filtro anime.
+- **Superfícies** (`aged_architecture.gdshader`, uniforme global `ultra_graphics` em `project.godot`): piso encerado, asfalto molhado, rodameio verde no térreo, madeira no 2º e claro no 3º.
+- **Cena** (`ultra_graphics.gd`): cor das lâmpadas por andar, chuva mais densa, luz da rua pelas janelas, poeira e marcas de água. Fica num nó próprio fora de `world`, para o cenário editável, a oclusão e a energia não tratarem como cenário.
+
+**Não mexer sem pensar:**
+- Só muda a cor de lâmpada com luminária. Emergência, pistas, telas e o Mêmesis ficam como estão. O corredor repetido e a recepção reproduzida seguem a cor do lugar que copiam.
+- A luz da rua cai junto no apagão. A sala branca do final usa a imagem original: com o Ultra o amanhecer ficava leitoso.
+- O reflexo do piso é fraco de propósito, pela decisão do Lucas de não ter ponto especular limpo.
+- Ficaram de fora do que a pesquisa testou: a marca de quadro retirado (podia parecer pista, por causa das fotos que somem no corredor repetido), a mancha de teto (parecia um anel solto) e as sondas de reflexo (guardariam a sala acesa no apagão).
+
+**Teste ajustado:** com `--late-only` a medida da lâmpada do lance extra podia ser conferida antes do quadro 30 e falhava em máquina ocupada, com ou sem Ultra. Agora o teste espera esse quadro.
+
+**Validação:** suíte completa com código 0, incluindo `ULTRA_GRAPHICS_TEST_OK` (ligar, desligar, junto do filtro e volta exata aos valores originais); capítulos 3 a 5 rodados com o Ultra ligado; botão acionado por código no menu, com a preferência gravada; fotos ligado/desligado de 15 lugares, olhadas por mim. **Não validado:** partida jogada por uma pessoa e o peso final na placa (a medida saiu com outro jogo aberto e não vale; no teste da pesquisa eram ~1,5 ms a mais por quadro nas salas, em 1080p na RTX 4060).
+
+---
+
+## 2026-12-25 — Claude — 3º andar empilhado em cima do 2º
+
+**Estado:** commitado na branch local `feat/godot-4.7-andar3`, criada de `feat/godot-4.7-mapa`, sem envio ao GitHub. Desde 26/12 o 4.0 tem o mesmo prédio, a pedido do usuário.
+
+**Pedido do usuário:** testar no jogo o prédio empilhado do mapa 3D, com o 3º andar visível por fora. O subsolo fica como está, no bolsão e com porta de transição. Sem mudar a história.
+
+**O que mudou:**
+- `RESEARCH` passou de (160, 0, 0) para (0, 8,4, 0). Corredor repetido e recepção reproduzida seguem nos bolsões.
+- **Acesso a pé, sem teletransporte:** no patamar do 2º andar da escada de serviço há parede lisa até o estágio 20; depois, a porta `research_portal`. Atrás dela, o lance extra (`folded_stairs.extra_flight`) dá uma volta por cima da galeria e chega à porta de crachá `research_gate`, agora a oeste. `research_return` deixou de existir.
+- **Planta:** passagem nova entre RH e arquivo (z -5 a -3,2), com os móveis do RH deslocados; observação e equipamentos foram até as pontas do prédio. A nota de exportação foi para a parede do fundo dos equipamentos.
+- **Por fora** (`building_exterior.blind_storey`): bloco cego recuado da frente, torre mais alta, ar-condicionado no telhado novo e quatro arandelas; sem elas o bloco some na neblina.
+- **Regras:** nos estágios 25 (antes de sair do corredor repetido) e 33 as portas do setor se fecham sozinhas, para ninguém sair a pé do roteiro (`late_chapters.seal_research`). Na contenção a porta só abre por dentro.
+- **Jogo salvo** no bolsão antigo volta no andar novo (`building_layout.research_point`).
+- **Desempenho e luz:** o 3º andar só é desenhado para quem está na torre alta, no próprio andar ou vendo por câmera (`chapter_world.update_research_visibility`).
+- Só o texto do objetivo do estágio 20 mudou: "patamar do 2º andar" no lugar de "galeria a meia altura".
+
+**Primeiro teste do usuário:** com o F4 (voo livre) ele entrou no lance extra no estágio 19, desligou o modo e ficou preso, porque a porta do 2º andar ainda era parede. Agora a porta existe no estágio 20 em diante, com o F4 ligado ou sempre que o jogador estiver lá dentro (`late_chapters.portal_exists`). Jogando normal nada muda: antes da hora é só parede. O teste `leave_shaft_early` faz esse caminho a pé até o 2º andar.
+
+**Lâmpada que apagava perto da porta:** `light_culling` media o alcance das lâmpadas com `cenario_editavel.tscn` ainda carregado, e o teto antigo da torre, que só existe lá, cortava o volume. Agora mede de novo no quadro 30, com a cena já descarregada. Só as lâmpadas da torre mudaram de verdade. Suíte completa de novo com código 0 e 11 `_TEST_OK`. No 4.0 entrou em 26/12.
+
+**Cuidado:** o topo de um lance tem de cair na beirada exata da laje. Com 1 cm de sobra o contato passa de 45° e o jogador trava.
+
+**Tabela de encaixe refeita:** `scenes/cenario_ids_40.json`. O `tools/ids_40.gd` é igual nas duas pastas.
+
+**Testes prendiam o mouse do usuário:** a área de trabalho invisível dividia a estação de janelas com a dele, e a captura do mouse pelo jogo valia para a tela toda. `tools/segundo-plano.ps1` (pasta do 4.0) agora cria uma estação própria.
+
+**Validação:** suíte completa com código 0 e 11 `_TEST_OK` no 4.7 e no 4.0; subida e descida inteiras feitas pelo controlador do jogador nos testes; trava do mouse medida durante as duas suítes (7.971 medidas, nenhuma presa); fotos de fora, da torre, da passagem e das salas, olhadas por mim. **Não validado:** partida jogada por uma pessoa, FPS e luz assada.
+
+---
+
+## 2026-12-24 — Claude — dois extintores do corredor e a skill do mapa
+
+**Estado:** commitado neste PC, sem envio ao GitHub: `feat/mapa-objetos` (4.0) e `feat/godot-4.7-mapa` (4.7).
+
+**Pedido do usuário:** colocar no jogo as posições que ele editou no mapa e transformar o processo numa skill.
+
+**No jogo (4.0 e 4.7), corredor do térreo:**
+- O extintor que estava no chão, do lado do arquivo, foi para a parede: base a 1,25 m do piso.
+- O do lado do quadro de avisos desceu 26 cm e andou 1,15 m; não fica mais em cima do quadro.
+- As alturas são as que o usuário escolheu (pontas de cima a 1,84 m e 1,70 m), acima do 1,60 m que a revisão usa como normal. Não "corrigir".
+
+**Ferramentas:**
+- (ficam na pasta do 4.0) Skill `.claude/skills/mapa-vesper/`: abrir o mapa, aplicar o que foi editado, conferir nas duas versões.
+- `tools/mapa_editar.py --conferir` mede se a peça ficou onde a pessoa pôs e passa a edição de `mapa_edicoes.json` para `mapa_aplicadas.json`. Não confere giro. A revisão não reclama mais da altura de peça que está nesse arquivo.
+- O `-Mode test` da pasta 4.7 ainda abre janela; o comando oculto está na skill.
+
+**Continuam no chão ou altos, sem mexer:** no chão, copa, almoxarifado, pessoal e corredor do 2º andar; altos, recepção e sala técnica.
+
+**Validação:** suíte `test` com código 0 nas duas versões; as duas medidas e comparadas (nenhuma porta diferente; só duas peças sem largura, a 5 cm uma da outra, na Segurança, que não são desta mudança); `--conferir` achou os dois extintores no lugar; fotos do corredor nas duas versões, olhadas por mim. **Não validado:** luz assada; edição com giro e edição no subsolo aplicadas de verdade.
+
+---
+
+## 2026-12-24 — Claude — 30 correções de posição e a revisão `de1b3dd` do 4.0
+
+**Estado:** commitado na branch local `feat/godot-4.7-mapa`, sem envio ao GitHub. As mesmas correções estão no 4.0, na branch local `feat/mapa-objetos`.
+
+**Trazido do 4.0:** `de1b3dd` (revisão de posição dos assets, do Lucas), que nunca tinha vindo para cá e deixava estantes dentro da parede. Entrou num commit próprio, com a autoria dele, junto com `prop_audit.gd` e `ui_capture.gd`. As correções abaixo dependem dele.
+
+**Pedido do usuário:** corrigir sem pedir licença o que estivesse claramente errado (altura, janela tapada, porta que bate, peça atravessada), marcar no HTML o que foi corrigido e deixar o resto para ele decidir. Sem mudar a história.
+
+**Corrigido (30 itens; antes e depois de cada um na aba Revisão do mapa, na pasta do 4.0):**
+- **Altura e apoio:** luminárias encostadas no teto (recepção, marquise, segurança, arquivo, técnica, topo da escada) e a do patamar presa na parede; luzes de emergência do 3º andar no teto; aviso da técnica e placa do rack 2B na parede; projetor em cima da mesa de reunião; placa do corredor do 2º andar com chapa e hastes; livros apoiados nas tábuas do RH e do arquivo histórico.
+- **Janelas:** duas placas da escada e a grade de ventilação saíram da frente do vidro; a janela leste da reunião andou 30 cm para sair de trás do pilar.
+- **Portas:** laboratório, perfis, servidores, RH e arquivo histórico abrem para dentro da sala. Trancas e gatilhos iguais.
+- **Atravessadas ou apertadas:** estante da segurança, caixa de força do 3º andar (estava de lado), passagem da gerência com 84 cm.
+- **Placas que não dava para ler:** as três da escada estavam 2 mm dentro da chapa escura, e o letreiro da portaria, meio dentro da viga.
+
+**Esperando o usuário (não mexi):** os três extintores altos, a pedido dele; a etiqueta "CAM-04 / RACK 2B — PORTA 07", escondida atrás da planta de emergência, porque é pista; `it_terminal` 5 cm acima da mesa e `test_switch` no ar atrás do terminal, porque a história usa.
+
+**Tabela de encaixe refeita:** `scenes/cenario_ids_40.json`, com `tools/ids_40.gd` da pasta do 4.0. Continua valendo: criou ou tirou peça no código, refaz.
+
+**Validação:** check dos 89 scripts sem erro; suíte `test` completa com código 0; prédio montado no 4.0 e no 4.7 comparado peça por peça, sem diferença (8.688 peças em cada, portas iguais); capturas de escada, reunião, portaria, corredor do 2º andar e estantes, olhadas por mim.
+
+**Não validado:** luz assada com as luminárias e paredes novas.
+
+---
+
+## 2026-12-24 — Claude — correções do mapa no térreo e no 2º andar
+
+**Estado:** commitado na branch local `feat/godot-4.7-mapa`, criada a partir de `feat/godot-4.7`, sem envio ao GitHub. Mesmo patch do 4.0 (`feat/mapa-objetos`), menos `ui_capture.gd`, que não existe aqui.
+
+**Pedido do usuário:** aplicar no jogo a ideia do mapa para o térreo e o 2º andar, nas duas versões, sem mudar a história. Subsolo e 3º andar empilhados ficaram fora desta etapa.
+
+**O que mudou:**
+- **Gerência (2º andar):** a sala da frente que não tinha porta ganhou porta para o corredor, luz e móveis. Sem item de história.
+- **Janelas da frente do 2º andar:** deslocadas para x = ±3,075 e ±5,675; a divisória do corredor não corta mais o vidro.
+- **Copa:** janela real na fachada leste. Saíram a parede interna duplicada de `novas_salas.tscn` e as três paredes de `cenario_editavel.tscn` que tapavam o vão.
+- **Saída de emergência:** dá num recuo coberto, **aberto para os fundos** (`building_exterior.gd > emergency_recess`). No desenho do mapa ele abria para o leste; para os fundos mexe bem menos na fachada. A porta continua sendo só objeto de inspeção, no mesmo lugar.
+- **Sanitários (térreo e 2º andar):** portas trancadas com aviso, porque o projeto não tem louça. Falta baixar: vaso, pia, espelho, divisória.
+- **Porta do pátio (torre de serviço):** trancada com corrente. O chão entre o corrimão e a parede tem uns 58 cm, então o jogador vê e aciona a porta, mas talvez não encoste nela.
+- **Portas que invadiam o corredor:** segurança, almoxarifado, técnica, administração e TI abrem para dentro.
+- **Outros:** setas da escada, telhado e platibanda até a parede do fundo, 1968 nas duas placas, armação no rack 2B, tela do projetor.
+- **Móveis:** 33 peças em `ambientacao.tscn`, só com modelos que o projeto já tinha.
+- **Plantas:** parede (térreo e 2º andar) e tablet mostram as salas novas. As plantas de parede do térreo continuam sem copa e almoxarifado, como antes.
+
+**Não mexi:** os extintores altos. O usuário vai decidir pela aba Revisão do mapa.
+
+**Tabela de encaixe refeita:** `scenes/cenario_ids_40.json` guarda a ordem das peças e ficou velha com as peças novas; a primeira suíte falhou, com portas para o lado errado e a janela da copa tapada. Refiz com `tools/ids_40.gd` (fica na pasta do 4.0), que roda no Godot 4.0 com o código do 4.7. **Refazer sempre que o código criar ou tirar peça.** Passou de 2.888 para 4.801 entradas.
+
+**Criatura:** `criatura.glb` não carregava, porque o cache importado citava texturas `.jpg` que não estavam mais na pasta. Reimportei; o Godot recria três `.jpg` ao lado do modelo. Ficaram fora do commit: são gerados na importação, e apagá-los quebra o modelo de novo até reimportar.
+
+**Validação:** check dos 87 scripts sem erro; suíte `test` completa com código 0 (cinco capítulos, três finais). A rodada guardada de 1/12 tinha uma falha ("Service doorway reached by walking from administration") que não apareceu desta vez; não investiguei o motivo. Comparei o prédio montado no 4.0 e no 4.7 peça por peça: portas, paredes e janelas iguais; diferem só os móveis e plantas da revisão de posições `de1b3dd`, que nunca foi trazida para cá.
+
+**Não validado:** não olhei capturas das salas no 4.7, nem a luz assada com as paredes novas. O `godot.ps1` daqui ainda abre janela no modo `test`; usei o `segundo-plano.ps1` da pasta do 4.0.
+
+---
+
 ## 2026-12-04 — Claude — quais configurações pedem reinício (nenhuma) e sombra do cenário ao religar
 
 **Estado:** commitado no 4.0 e no 4.7.

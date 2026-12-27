@@ -1,8 +1,8 @@
 extends RefCounted
 # Ferramentas para os setores sem registro (3º andar, subsolo e salas da
-# simulação). Os setores ficam em "bolsões" afastados do terreno, além do
-# alcance da câmera do jogador (70 m), e se ligam ao prédio por portas de
-# transição. Assim fachada, culling por andar e saves antigos ficam intactos.
+# simulação). O 3º andar fica em cima do 2º. Os outros ficam em "bolsões"
+# afastados do terreno, além do alcance da câmera do jogador (70 m), e se ligam
+# ao prédio por portas de transição.
 const Art = preload("res://scripts/art.gd")
 const HEIGHT := 3.0
 var world: Node3D

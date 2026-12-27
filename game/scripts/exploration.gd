@@ -105,6 +105,7 @@ func objective() -> String:
 
 func zone(point: Vector3) -> String:
 	if point.y > 3.5 and point.x > 1.7 and point.x < 8 and point.z > 5: return "2º / PESSOAL"
+	if point.y > 3.5 and point.x > -8 and point.x < -1.7 and point.z > 7: return "2º / GERÊNCIA"
 	if point.y < 1 and point.x < -2 and point.x > -8 and point.z > -6 and point.z < -2: return "ALMOXARIFADO"
 	if point.y < 1 and point.x > 2 and point.x < 8 and point.z > -2 and point.z < 4: return "COPA / FUNCIONÁRIOS"
 	return ""

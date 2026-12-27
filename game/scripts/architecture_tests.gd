@@ -77,6 +77,7 @@ func run(game: Node, test: Node) -> void:
 	for tick in range(42): await game.get_tree().physics_frame
 	Input.action_release("move_right")
 	test.check(game.player.position.x < 7.75 and game.player.position.y > -0.1, "Player cannot walk through facade glass")
+	await corrected_plan(game, test, space)
 	var legacy: Dictionary = original.duplicate(true)
 	legacy.erase("map_revision")
 	legacy.position = [-6.6, 4.25, -31.5]
@@ -91,6 +92,62 @@ func run(game: Node, test: Node) -> void:
 	test.check(game.chapter.load_game(), "Current architecture checkpoint restores unchanged")
 	test.check(game.player.position.distance_to(Vector3(original.position[0], original.position[1], original.position[2])) < 0.01, "Current checkpoint is not transformed a second time")
 	if test.failures == 0: print("ARCHITECTURE_TEST_OK: stacked floors, facade glass, exterior access, checkpoint migration")
+
+# Correções do mapa de 12/2026: salas que não tinham porta, sentido de abertura,
+# janela da copa e recuo da saída de emergência.
+func corrected_plan(game: Node, test: Node, space: PhysicsDirectSpaceState3D) -> void:
+	var world: Node = game.world
+	for id in ["restrooms", "restrooms_upper", "patio"]:
+		world.doors[id].interact()
+		test.check(not world.doors[id].is_open, "Closed-off door stays locked: " + id)
+	for id in ["security", "stores", "technical", "administration", "it", "management"]:
+		var door: Node3D = world.doors[id]
+		var open_leaf: Vector3 = door.to_global(Vector3(-0.75, 1.2, 0.75))
+		test.check(open_leaf.x < door.global_position.x - 0.5, "Door opens into its room, not the corridor: " + id)
+	test.check(world.is_outdoors(Vector3(5, 1, -13.2)) and not world.is_outdoors(Vector3(5, 1, -11)) and not world.is_outdoors(Vector3(0, 1, -13.2)), "Emergency recess is outside; restrooms and corridor are not")
+	test.check(space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(5, 1.5, -17), Vector3(5, 1.5, -12.6))).is_empty(), "Emergency recess opens to the rear yard")
+	test.check(not space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(4, 1.2, -13.4), Vector3(0, 1.2, -13.4))).is_empty(), "Emergency exit remains a solid wall")
+	for id in ["lab", "profiles", "servers", "rh", "hist_archive"]:
+		var door: Node3D = world.doors[id]
+		test.check(door.to_global(Vector3(-0.75, 1.2, 0.75)).x < door.global_position.x - 0.5, "Sector door opens into its room: " + id)
+	test.check(space.intersect_ray(PhysicsRayQueryParameters3D.create(world.objects.meeting_terminal.global_position, world.objects.meeting_terminal.global_position + Vector3.DOWN * 0.3, 4294967295, [world.objects.meeting_terminal.get_rid()])).size() > 0, "Meeting projector rests on the table")
+	var pantry := space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(7, 1.7, 1.4), Vector3(9, 1.7, 1.4)))
+	test.check(not pantry.is_empty() and absf(pantry.position.x - 8) < 0.03, "Pantry window has glass in the outer wall")
+	world.doors.management.restore_open(true)
+	game.player.position = Vector3(-0.4, 4.25, 8.5)
+	game.player.rotation.y = PI / 2
+	game.player.velocity = Vector3.ZERO
+	Input.action_press("move_forward")
+	for tick in range(70): await game.get_tree().physics_frame
+	Input.action_release("move_forward")
+	test.check(game.player.position.x < -2.3 and game.player.position.y > 4.1, "Management office can be entered from the corridor")
+	world.doors.management.restore_open(false)
+	await street(game, test)
+
+# A rua tem asfalto próprio, a calçada a separa do pátio, e se atravessa a pé dos
+# dois jeitos: subindo o meio-fio e pela entrada dos carros.
+func street(game: Node, test: Object) -> void:
+	var Rua = preload("res://scripts/rua.gd")
+	var pista: MeshInstance3D = Rua.leito(game.world)
+	test.check(pista != null and pista.material_override is ShaderMaterial and pista.material_override.get_shader_parameter("rua") == true, "Street has its own asphalt")
+	test.check(game.world.architecture.has_node("Rua/Calcada"), "Sidewalk separates the street from the staff yard")
+	var before: Vector3 = game.player.position
+	game.player.rotation.y = 0
+	for x in [-6.0, 3.5]:
+		game.player.position = Vector3(x, 0.02, 27.6)
+		game.player.velocity = Vector3.ZERO
+		var highest := -1.0
+		for step in [["move_back", 34.0], ["move_forward", 28.0]]:
+			Input.action_press(step[0])
+			for tick in range(150):
+				await game.get_tree().physics_frame
+				highest = maxf(highest, game.player.position.y)
+				if absf(game.player.position.z - step[1]) < 0.1: break
+			Input.action_release(step[0])
+			test.check(absf(game.player.position.z - step[1]) < 0.2, "Player walks across the sidewalk at x " + str(x) + ": " + step[0])
+		test.check(highest > 0.03 if x < 0 else highest < 0.03, "Curb is raised except at the car entrance: x " + str(x))
+	game.player.velocity = Vector3.ZERO
+	game.player.position = before
 
 func top_surfaces(world: Node3D, point: Vector3) -> int:
 	var count := 0

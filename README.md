@@ -9,7 +9,7 @@ Capítulo jogável de terror psicológico 3D em primeira pessoa para Windows, fe
 - Clique em `Jogar.cmd` para atualizar a branch atual, preparar o cache e abrir o menu principal do jogo. Se houver divergência entre commits locais e remotos ou falha de conexão, o inicializador avisa e usa a versão local; a integração deve ser resolvida antes da publicação.
 - WASD move, mouse olha, E interage com portas e computador. F liga/desliga a lanterna. Esc pausa e libera o mouse.
 - Esc > Configurações > **Controles e vídeo** ajusta sensibilidade do mouse, eixo vertical invertido, tela cheia e pausa automática ao trocar de janela (Alt+Tab). As preferências ficam em `user://settings.cfg`; o volume continua em `user://audio.cfg`.
-- F1 (demo da HUD), F3/F5 (vulto na frente da câmera) e F4 (portas destrancadas e voo livre) são ferramentas de desenvolvimento: funcionam pelo editor e pelo launcher (build de debug) e ficam desativadas em exports de release.
+- F1 (demo da HUD), F3/F5 (vulto na frente da câmera) e F4 (portas destrancadas, inclusive a do subsolo, e voo livre) são ferramentas de desenvolvimento: funcionam pelo editor e pelo launcher (build de debug) e ficam desativadas em exports de release.
 
 ### Editar o cenário visualmente
 
@@ -26,7 +26,7 @@ As edições salvas são aplicadas ao iniciar o jogo, sem manter uma segunda có
 
 ### Salas de apoio e bolsa de serviço
 
-O térreo agora tem almoxarifado (entre segurança e técnica) e copa (em frente à segurança). A sala de pessoal ocupa a área após reuniões no segundo andar. As novas salas usam os modelos já licenciados no projeto e aparecem na planta do tablet.
+O térreo agora tem almoxarifado (entre segurança e técnica) e copa (em frente à segurança). A sala de pessoal ocupa a área após reuniões no segundo andar. As novas salas usam os modelos já licenciados no projeto e aparecem na planta do tablet. O segundo andar tem ainda a gerência, ao lado da TI, só com móveis. Os sanitários dos dois andares ficam trancados com aviso, porque o projeto não tem modelos de louça; a porta do pátio, na torre de serviço, também não abre.
 
 Durante o reparo de F1, o cartucho correto está em um armário trancado da TI. O aviso indica a sala de pessoal; o livro de entrega na copa explica onde ficou sua chave. Busque-a na bancada do almoxarifado, abra pessoal e recolha a chave TI. Abra o armário, pegue o cartucho de 20 A e siga a ordem de manutenção. Os itens podem ser encontrados antes da falha, sem exigir uma ordem artificial de leitura dos documentos.
 
@@ -42,6 +42,7 @@ Abra `game/scenes/mao_lanterna.tscn` (no Godot: `res://scenes/mao_lanterna.tscn`
 - Para os dedos, selecione `PoseAnimation`, escolha a animação **Pegada** e coloque o cursor no tempo **0**. Selecione `ArmRig/arms/Skeleton3D`, escolha o osso do dedo e ajuste a rotação no editor 3D/Inspetor. Insira ou atualize a chave de rotação desse osso no tempo 0 e salve a cena. As trilhas `finger_thumb1.r`, `finger_thumb2.r` e `finger_thumb3.r` controlam o polegar.
 - A pose estática também aparece ao abrir a cena. Para mudar o resultado no jogo, atualize as chaves de **Pegada**: uma alteração temporária no osso sem atualizar a animação será substituída pela pose salva ao executar.
 - A cena contém somente o braço direito (`.r`). Para girar dedos, use a ferramenta de rotação do editor; não desloque a malha `arms_mesh` em relação ao esqueleto nem altere manualmente os quatro componentes do quaternion. Isso pode deformar a pele e produzir chaves inválidas. O enquadramento do conjunto deve ser ajustado no nó `MaoLanterna`.
+- Os movimentos (subir ao pegar, apertar o botão, ir à frente ao usar algo) ficam em `scripts/hand.gd` e somam por cima da pose salva; a duração de cada um está em `DURACAO`.
 - `Preview` serve apenas à edição/F6: sua câmera, ambiente e luz são removidos ao equipar no jogo. Mantenha as malhas na camada visual 2 para não aparecerem no CCTV nem gerarem sombras no cenário. A origem do feixe é recalculada pela lente da lanterna ao iniciar.
 
 As malhas nativas em `game/assets/models/viewmodel/` derivam dos modelos CC0 já incluídos (WRAD Arms e Innerscene), com os materiais locais e a manga do projeto. Não é necessário atualizar o Godot 4.0 nem instalar um plugin para editar essa cena.
@@ -58,7 +59,7 @@ Percurso, critérios, compatibilidade de saves e limites: [docs/CHAPTER_2.md](do
 
 A tela de conclusão do capítulo 2 agora oferece **Continuar — O Funcionário Ausente**. Os checkpoints parados no fim do capítulo 2 abrem nessa tela. A noite segue até as 05h00, em três capítulos e três finais.
 
-- **Capítulo 3 (02h00–03h00):** o perfil de Henrique leva a um pavimento que não consta na planta. A partir desse capítulo, uma porta nova na galeria a meia altura da escada de serviço dá acesso ao setor. O capítulo inclui prontuários no RH, gravações de 2006 para pôr em ordem, a sala de observação com vidro, o teste 14, o ramal 000 e um corredor que se repete.
+- **Capítulo 3 (02h00–03h00):** o perfil de Henrique leva a um pavimento que não consta na planta. A partir desse capítulo, uma porta nova no patamar do 2º andar da escada de serviço dá acesso ao setor, que fica em cima do 2º andar. O capítulo inclui prontuários no RH, gravações de 2006 para pôr em ordem, a sala de observação com vidro, o teste 14, o ramal 000 e um corredor que se repete.
 - **Capítulo 4 (03h00–04h00):** o terminal fala como `VESPER//` (âmbar) e pode mentir; o tablet continua com as anotações de Daniel. Há três decisões possíveis na porta de emergência, a CAM-00, que imita o jogador, uma recepção reproduzida, a gravação real de Augusto, uma validação sem fim e o modo de contenção.
 - **Capítulo 5 (04h00–05h00):** o subsolo do Projeto MÍMESIS, aberto pela porta trancada desde o capítulo 1. Inclui laboratório, perfis preservados, três transmissões, o arquivo do Daniel original, a sala de manutenção (opcional) e o núcleo. Os finais **A** e **B** estão sempre disponíveis; o **C** exige as evidências e a exportação preparada. A decisão grava um checkpoint antes da confirmação.
 
@@ -77,6 +78,8 @@ Checkpoints anteriores recebem migração de posição para o novo piso ou um pa
 O arquivo tem estantes metálicas com travessas, ferrugem, livros individuais de volumes/cores variados e etiquetas. O terminal mantém os feeds e ganhou gabinete CRT profundo, grelhas, parafusos, suporte dos três monitores, cabos, torre e nobreak. A vegetação usa folhas curvas, caules e partes secas; os sedãs têm vidros inclinados, pilares, portas, retrovisores, rodas, frisos e ferrugem. Tábuas em alguns vãos, trepadeiras, folhas caídas e fissuras no asfalto reforçam o abandono externo.
 
 Pisos e paredes variam por ambiente: lajota clara na recepção/corredores, vinílico gasto na segurança/TI, piso terroso no arquivo, concreto na técnica/escadas e tábuas na administração/reuniões. Os materiais agora combinam seis conjuntos fotográficos CC0 do Poly Haven — reboco rachado, alvenaria exposta, fachada com musgo, concreto gasto, asfalto com detritos e terra com folhas — com poeira acumulada nos cantos, manchas e escorridos de umidade. As imagens estão em `game/assets/textures/decay/`, com fontes e licenças registradas; não há downloads durante o jogo.
+
+**Ultra Graphics** (Configurações → Qualidade de luz, desligado por padrão): piso encerado e asfalto molhado com reflexo, sombra nos cantos, luz da rua entrando pelas janelas, chuva mais visível, poeira, marcas de água e uma cor por andar. Pesa mais na placa de vídeo. Liga e desliga durante o jogo; desligado, o visual é o de sempre.
 
 Na falha do disjuntor do capítulo 1 e no apagão do capítulo 2, as luminárias dos dois pisos, escadas e terreno, incluindo as lâmpadas emissivas, se apagam. A lanterna continua a bateria. O terminal preserva CCTV/documentos pelo nobreak, mas seu halo de luz também apaga. A iluminação natural e o fenômeno Mêmesis seguem independentes da rede elétrica. O reparo completo do fusível/disjuntores restaura a alimentação; checkpoints preservam a condição de apagão.
 

@@ -413,6 +413,11 @@ func _process(delta: float) -> void:
 	# O alcance dos objetos vale com a sombra do cenario ligada ou desligada,
 	# entao a varredura roda nos dois casos.
 	if REFRESH_AT.has(ticks):
+		# A primeira medida roda com cenario_editavel.tscn ainda carregado: peca que
+		# so existe la recortava o volume, e a lampada apagava com a luz a vista.
+		if ticks == REFRESH_AT[0]:
+			var space: PhysicsDirectSpaceState3D = game.world.get_world_3d().direct_space_state
+			for index in lamps.size(): volumes[index] = lit_volume(space, lamps[index])
 		build()
 		if static_shadows: collect_static()
 		else: set_static_shadows(false)

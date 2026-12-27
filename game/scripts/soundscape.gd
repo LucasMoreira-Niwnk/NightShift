@@ -205,8 +205,8 @@ func synthesize_static() -> AudioStreamWAV:
 func step_surface(point: Vector3) -> String:
 	if game.world.is_outdoors(point): return "hard"
 	if game.world.staircases.is_main(point) or game.world.staircases.is_service(point): return "hard"
-	# Administration and meeting room have wood; TI and corridors do not.
-	if point.y > 3.8 and (point.x > 1.6 or (point.x < -1.6 and point.z < -5)):
+	# Administration and meeting room have wood; TI, restroom and corridors do not.
+	if point.y > 3.8 and point.y < 8.0 and ((point.x > 1.6 and point.z > -9) or (point.x < -1.6 and point.z < -5)):
 		return "wood"
 	return "hard"
 

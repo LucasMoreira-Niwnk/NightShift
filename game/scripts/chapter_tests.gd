@@ -12,6 +12,21 @@ func check(condition: bool, message: String) -> void:
 func dismiss() -> void:
 	if game.ui.modal: game.ui.close_modal()
 
+# Cada gesto tira a mão do lugar e devolve exatamente onde ela estava.
+func hand_motions() -> void:
+	var hand: Node3D = game.player.hand
+	await get_tree().create_timer(0.6).timeout
+	var thumb: Quaternion = hand.polegar_base
+	for motion in hand.DURACAO:
+		var farthest := 0.0
+		hand.mover(motion)
+		while hand.falta[motion] > 0.0:
+			await get_tree().process_frame
+			farthest = maxf(farthest, hand.position.distance_to(hand.base))
+		await get_tree().process_frame
+		check(farthest > 0.004 and hand.position.distance_to(hand.base) < 0.003, "Hand moves and settles: " + motion)
+		check(absf(hand.skeleton.get_bone_pose_rotation(hand.polegar).dot(thumb)) > 0.9999, "Thumb returns to the grip: " + motion)
+
 func reachable(id: String, position: Vector3, height: float = 0.0) -> void:
 	game.player.position = position
 	game.player.velocity = Vector3.ZERO
@@ -33,6 +48,25 @@ func run() -> void:
 	expansion.game = game
 	expansion.test = self
 	await get_tree().create_timer(0.8).timeout
+	# Auditoria de posicionamento dos assets (godot ... -- --smoke-test --prop-audit).
+	if OS.get_cmdline_user_args().has("--prop-audit"):
+		await get_tree().create_timer(1.5).timeout
+		var audit = preload("res://scripts/prop_audit.gd").new()
+		audit.run(game)
+		get_tree().quit(0)
+		return
+	if OS.get_cmdline_user_args().has("--room-capture"):
+		var room_cases = preload("res://scripts/ui_capture.gd").new()
+		await room_cases.rooms(game, self)
+		get_tree().quit(0)
+		return
+	# Capturas da interface para revisão visual (godot ... -- --smoke-test --ui-capture).
+	if OS.get_cmdline_user_args().has("--ui-capture"):
+		# Referência guardada: um RefCounted temporário morre no primeiro await.
+		var ui_cases = preload("res://scripts/ui_capture.gd").new()
+		await ui_cases.run(game, self)
+		get_tree().quit(0 if failures == 0 else 1)
+		return
 	# Atalho de desenvolvimento: só os capítulos 3–5 (godot ... -- --smoke-test --late-only).
 	if OS.get_cmdline_user_args().has("--late-only"):
 		chapter.stage = 18
@@ -51,6 +85,10 @@ func run() -> void:
 		return
 	check(game.scenery_applied and game.get_node_or_null("CenarioEditavel") == null,"Editable scenery is applied without duplicate preview collisions")
 	preload("res://scripts/prop_layout_tests.gd").new().run(game,self)
+	var abandono_cases = preload("res://scripts/abandono_tests.gd").new()
+	await abandono_cases.run(game, self)
+	var ultra_cases = preload("res://scripts/ultra_graphics_tests.gd").new()
+	await ultra_cases.run(game, self)
 	check(game.player.is_on_floor(), "Player settles on entrance floor")
 	var tablet_cases = preload("res://scripts/tablet_console_tests.gd").new()
 	await tablet_cases.run(game, self)
@@ -165,8 +203,12 @@ func run() -> void:
 			var rotation: Quaternion = pose_animation.track_get_key_value(track, key)
 			if not rotation.is_normalized(): valid_rotations = false
 	check(valid_rotations, "Authored finger rotations are normalized")
-	var thumb_fit: Dictionary = preload("res://scripts/hand_pose_tests.gd").thumb_clearance(game.player.hand)
-	check(thumb_fit.samples > 0 and thumb_fit.clearance > 0.0005, "Skinned thumb wraps outside the flashlight body with clearance")
+	# Godot 4.6 stopped binding a mesh to its parent skeleton by default: the
+	# bones curled while the visible fingers stayed straight.
+	check(right_mesh.get_node_or_null(right_mesh.skeleton) == right_skeleton, "Hand mesh follows its skeleton")
+	for finger in ["index", "middle", "ring", "pinky", "thumb"]:
+		var fit: Dictionary = preload("res://scripts/hand_pose_tests.gd").clearance(game.player.hand, "finger_" + finger)
+		check(fit.samples > 0 and fit.clearance > -0.001 and fit.clearance < 0.003, "Finger rests on the flashlight body: %s %.4f" % [finger, fit.clearance])
 	check(game.player.hand.scene_file_path == "res://scenes/mao_lanterna.tscn", "Player equips the authored hand scene")
 	check(not game.player.hand.has_node("Preview"), "Hand preview environment is removed from gameplay")
 	var edited_hand = load("res://scenes/mao_lanterna.tscn").instantiate()
@@ -211,6 +253,7 @@ func run() -> void:
 	await get_tree().process_frame
 	RenderingServer.force_draw(false)
 	check("DESLIGADA" in game.ui.light_label.text, "HUD updates when flashlight switches off")
+	await hand_motions()
 	game.player._unhandled_input(flash_key)
 	await reachable("recorder", Vector3(-7.25, 0.05, 0.7))
 	game.player.interaction_target().interact()

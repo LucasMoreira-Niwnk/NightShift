@@ -81,8 +81,8 @@ func build() -> void:
 		box(Vector3(x, 1.5, -15), Vector3(0.2, 3, 2), Color(0.22, 0.25, 0.23))
 		if x > 0:
 			box(Vector3(x, 1.5, -12), Vector3(0.2, 3, 4), Color(0.22, 0.25, 0.23))
-			box(Vector3(x, 1.5, 3), Vector3(0.2, 3, 2), Color(0.22, 0.25, 0.23))
-	for x in [-5.5, 5.5]: box(Vector3(x, 1.5, -16), Vector3(5, 3, 0.2), Color(0.22, 0.25, 0.23))
+	box(Vector3(-5.5, 1.5, -16), Vector3(5, 3, 0.2), Color(0.22, 0.25, 0.23))
+	emergency_recess()
 	# Rear trim remains here; front/side structural members have one owner in
 	# facade_details.gd, avoiding nested beams and obsolete narrow piers.
 	for x in [-5.65,5.65]: box(Vector3(x,3.55,-16.15),Vector3(5.3,0.25,0.3),Color(0.12,0.16,0.16))
@@ -95,10 +95,13 @@ func build() -> void:
 	# The recessed upper rooms stop at z=10. Carry their slab to the portico
 	# piers at z=12, with a continuous underside and no open ceiling slot.
 	world.box(self,Vector3(0,4.05,11.1),Vector3(16.2,0.3,2.2),"ceiling")
-	box(Vector3(0, 7.45, -2), Vector3(16.6, 0.25, 28.6), Color(0.12, 0.16, 0.16))
+	box(Vector3(0.1, 7.45, -0.95), Vector3(16.4, 0.25, 26.5), Color(0.12, 0.16, 0.16))
 	# Roof parapets and flashings.
-	for x in [-8.15, 8.15]: box(Vector3(x, 7.85, -2), Vector3(0.2, 0.7, 28.5), Color(0.24, 0.26, 0.23))
-	for z in [-16.15, 12.15]: box(Vector3(0, 7.85, z), Vector3(16.5, 0.7, 0.2), Color(0.24, 0.26, 0.23))
+	for x in [-8.15, 8.15]: box(Vector3(x, 7.85, 10.28), Vector3(0.2, 0.7, 3.94), Color(0.24, 0.26, 0.23))
+	box(Vector3(0, 7.85, 12.15), Vector3(16.5, 0.7, 0.2), Color(0.24, 0.26, 0.23))
+	blind_storey()
+	# A platibanda da escadaria encosta na do prédio, que agora termina na parede.
+	for x in [-2.95, 2.95]: box(Vector3(x, 7.7, -15.1), Vector3(0.2, 0.98, 1.9), Color(0.24, 0.26, 0.23))
 	# Downpipes are rear-mounted, clear of the cornice rather than buried in
 	# the front corner piers. Short stand-offs connect them back to the wall.
 	for side in [-1.0,1.0]:
@@ -108,8 +111,8 @@ func build() -> void:
 		for height in [0.8,2.7,4.8,6.8]:
 			world.staircases.pipe(Vector3(side*8.1,height,-15.7),Vector3(pipe_x,height,-15.7),0.018,Color(0.13,0.17,0.15))
 	for x in [-4.5, 4.5]:
-		box(Vector3(x, 7.9, -4), Vector3(2.1, 0.8, 1.4), Color(0.25, 0.29, 0.27))
-		for z in range(7): Art.box(self, Vector3(x, 8.32, -4.55 + z * 0.18), Vector3(1.9, 0.015, 0.06), Color(0.09, 0.13, 0.12))
+		box(Vector3(x, 12.45, -4), Vector3(2.1, 0.8, 1.4), Color(0.25, 0.29, 0.27))
+		for z in range(7): Art.box(self, Vector3(x, 12.87, -4.55 + z * 0.18), Vector3(1.9, 0.015, 0.06), Color(0.09, 0.13, 0.12))
 	var sign: Label3D = world.add_sign("EDIFÍCIO VESPER", Vector3(0, 6.5, 12.5))
 	sign.pixel_size = 0.007
 	sign.modulate = Color(0.53, 0.68, 0.61)
@@ -123,6 +126,42 @@ func build() -> void:
 	grounds()
 	street()
 	weather()
+
+# O 3º andar por fora: recuado da frente e sem janela, passa por casa de
+# máquinas. As salas são de research_floor.gd; o lance até elas, de folded_stairs.gd.
+func blind_storey() -> void:
+	var render := Color(0.24, 0.26, 0.23)
+	box(Vector3(8.2, 9.69, -3), Vector3(0.2, 4.24, 22.2), render)
+	box(Vector3(-8.2, 9.69, -11), Vector3(0.2, 4.24, 6.2), render)
+	box(Vector3(-8.2, 9.69, 5.65), Vector3(0.2, 4.24, 4.9), render)
+	for z in [-14.2, 8.2]: box(Vector3(0, 9.69, z), Vector3(16.6, 4.24, 0.2), render)
+	# Sem estas arandelas o bloco some na neblina e o prédio parece ter 2 andares.
+	for entry in [[Vector3(-4, 10.5, 8.32), 0.0], [Vector3(4, 10.5, 8.32), 0.0], [Vector3(8.32, 10.5, 1), PI / 2], [Vector3(-8.32, 10.5, 5.6), -PI / 2]]:
+		var mount := Node3D.new()
+		mount.position = entry[0]
+		mount.rotation.y = entry[1]
+		add_child(mount)
+		var glow := OmniLight3D.new()
+		glow.position = Vector3(0, 0, 0.7)
+		glow.light_color = Color(0.86, 0.82, 0.66)
+		glow.light_energy = 1.3
+		glow.omni_range = 7.0
+		mount.add_child(glow)
+		world.install_fixture(mount, Vector3.ZERO, glow, true)
+	box(Vector3(0, 11.93, -3), Vector3(16.9, 0.25, 22.9), Color(0.12, 0.16, 0.16))
+	box(Vector3(-11.55, 11.73, -2.35), Vector3(6.2, 0.25, 11.5), Color(0.12, 0.16, 0.16))
+
+# A porta de emergência do corredor (x = 2) dá num recuo coberto, aberto para os
+# fundos. Ela continua sendo só um objeto de inspeção: a parede é inteira.
+# Entre o recuo e o arquivo ficam os sanitários.
+func emergency_recess() -> void:
+	box(Vector3(5, 1.5, -12.2), Vector3(6, 3, 0.2), Color.WHITE)
+	box(Vector3(2.5, 1.5, -14.15), Vector3(0.9, 3, 0.1), Color.WHITE)
+	world.box(self, Vector3(5, -0.05, -13.15), Vector3(6, 0.1, 1.9), "pavers")
+	world.box(self, Vector3(5, -0.05, -11.1), Vector3(6, 0.1, 2.2), "tile")
+	world.box(self, Vector3(5, 3.1, -12), Vector3(6, 0.2, 4), "ceiling")
+	Art.imported(self, "interior_door", Vector3(2.2, 0, -13.4), Vector3(1.3, 2.2, 0.24), PI / 2)
+	world.add_sign("SAÍDA DE EMERGÊNCIA\nMANTER LIVRE", Vector3(2.16, 2.55, -13.4), PI / 2).pixel_size = 0.0012
 
 func grounds() -> void:
 	world.box(self, Vector3(0, -0.18, 0), Vector3(62, 0.3, 80), "asphalt")
@@ -144,7 +183,8 @@ func grounds() -> void:
 		box(Vector3(x, 0.075, 17.5), Vector3(2.5, 0.15, 0.18), Color(0.24, 0.26, 0.23))
 	car(Vector3(-19, 0, 20), Color(0.19, 0.24, 0.22))
 	car(Vector3(18, 0, 20), Color(0.12, 0.14, 0.18))
-	for x in [-28.0, 28.0]:
+	# Copa de até 2,5 m de raio: afastadas da grade (x = ±30) para não a atravessar.
+	for x in [-26.6, 26.6]:
 		for z in [-30.0, -12.0, 7.0, 25.0]: tree(Vector3(x, 0, z))
 	# Perimeter is physical, including behind the new stair towers.
 	for x in [-30.0, 30.0]: fence(Vector3(x, 1.1, 0), 78, PI / 2)
@@ -307,8 +347,8 @@ func details() -> void:
 		Art.model(self,"bench",Vector3(x,0,18.55),Vector3(2.05,1.3,0.85))
 		world.box(self, Vector3(x, 0.48, 18.55), Vector3(2.1, 0.96, 0.85), "metal").hide()
 	# Water is blended into the ground material, without raised opaque discs.
-	Art.model(self, "trashcan", Vector3(8.8, 0, 16), Vector3(0.65, 1.0, 0.65))
-	box(Vector3(8.8, 0.45, 16), Vector3(0.55, 0.9, 0.55), Color(0.1, 0.15, 0.12)).hide()
+	Art.model(self, "trashcan", Vector3(7.9, 0, 17.4), Vector3(0.65, 1.0, 0.65))
+	box(Vector3(7.9, 0.45, 17.4), Vector3(0.55, 0.9, 0.55), Color(0.1, 0.15, 0.12)).hide()
 	box(Vector3(8.22, 1.1, 5), Vector3(0.25, 1.1, 0.7), Color(0.2, 0.27, 0.23))
 	for z in [4.78, 5.22]: world.staircases.pipe(Vector3(8.25, 0, z), Vector3(8.25, 2.7, z), 0.025, Color(0.25, 0.3, 0.26))
 	var plaque: Label3D = world.add_sign("EDIFÍCIO VESPER\nPÁTIO EXCLUSIVO DE FUNCIONÁRIOS\nVISITANTES: APRESENTAR-SE À PORTARIA", Vector3(9, 1.7, 23))

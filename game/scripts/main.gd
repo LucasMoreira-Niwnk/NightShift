@@ -10,6 +10,7 @@ var director: Node
 var shadows: Node3D
 var discomfort: CanvasLayer
 var scenery_applied := false
+var abandono: Array = []
 var exploration: Node
 
 var tablet_hud: Control = null
@@ -121,9 +122,12 @@ func apply_authored_scenery() -> void:
 		world.powered_materials.clear()
 		world.capture_building_power()
 		world.set_interior_power(world.interior_powered)
+		preload("res://scripts/rua.gd").montar(world)
+		abandono = preload("res://scripts/abandono/abandono.gd").montar(self)
 		world.tag_upper_layer(world)
 		world.tag_exterior_layer()
 		scenery_applied = true
+		world.ultra.aplicar(bool(settings.get("ultra", false)))
 	authored.free()
 
 
@@ -368,7 +372,7 @@ func toggle_debug_free_roam() -> void:
 	else:
 		tree.set_meta("debug_free_roam", true)
 		start_debug_figures()
-		ui.say("DEBUG: portas destrancadas e Memesis em ronda no 2o andar (F4).")
+		ui.say("DEBUG: portas destrancadas, inclusive a do subsolo, e Memesis em ronda no 2o andar (F4).")
 
 func start_debug_figures() -> void:
 	if world == null or world.figure == null or world.figure_volume == null: return

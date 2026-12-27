@@ -747,6 +747,7 @@ func show_light_settings() -> void:
 	var culling = game.world.light_culling
 	var values: Dictionary = game.settings
 	label_at(column, Vector2.ZERO, "Medido nesta máquina: a recepção saiu de 34 para 244 fps com tudo isto ligado.", 16)
+	toggle_row("ULTRA GRAPHICS — piso com reflexo, sombra nos cantos, chuva e cor por andar (pesa mais)", bool(values.get("ultra", false)), func(on: bool): game.update_setting("ultra", on))
 	label_at(column, Vector2.ZERO, "— O QUE SOME DE VISTA", 16).modulate = Style.ACCENT
 	toggle_row("Oclusão de lâmpadas (linha de visão)", bool(values.get("light_culling", true)), func(on: bool): game.update_setting("light_culling", on))
 	toggle_row("Oclusão por parede — malha real com os vãos; confira se some algo", bool(values.get("occlusion_culling", false)), func(on: bool): game.update_setting("occlusion_culling", on))
@@ -781,7 +782,7 @@ func show_light_settings() -> void:
 			game.update_setting("filtro", chave)
 			show_light_settings(), filtros)
 	button("Restaurar padrões", func():
-		for chave in ["light_culling", "occlusion_culling", "static_shadows", "shadow_range", "prop_range", "light_cone_extra", "cctv_hz", "cctv_resolucao", "sombra_luzes", "sombra_lua", "qualidade_objetos", "shadow_filter_quality", "render_scale_3d", "filtro"]:
+		for chave in ["light_culling", "occlusion_culling", "static_shadows", "shadow_range", "prop_range", "light_cone_extra", "cctv_hz", "cctv_resolucao", "sombra_luzes", "sombra_lua", "qualidade_objetos", "shadow_filter_quality", "render_scale_3d", "filtro", "ultra"]:
 			game.update_setting(chave, Settings.DEFAULTS[chave])
 		show_light_settings())
 	button("Voltar", show_settings)

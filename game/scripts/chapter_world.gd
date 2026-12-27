@@ -46,6 +46,7 @@ var drifting_fog: Node3D
 var light_culling: Node
 var baked_light: Node
 var filters: Node
+var ultra: Node
 var object_quality: Node
 # Mascara do jogador guardada enquanto o terminal cobre a tela. Sem isto o
 # calculo abaixo partia da propria mascara ja zerada e nunca mais voltava: ao
@@ -81,6 +82,8 @@ const RETAG_AT := [30, 120, 300, 600]
 # mundo, nao dentro do no `upper`: so pelo pai, 95 portas e 70 objetos ficavam
 # de fora do culling. Acima da laje (o terreo termina em 4,20) e segundo andar.
 const UPPER_SLAB := 4.35
+# Daqui para cima é o 3º andar sem registro, com visibilidade própria.
+const THIRD_FLOOR := 8.0
 # Oclusao por occluder: DESLIGADA por padrao ate ser medida de novo.
 # A versao antiga criava uma caixa por parede, cobrindo o vao da porta e da
 # janela junto — era isso que fazia o movel da sala sumir visto do vao aberto.
@@ -147,10 +150,11 @@ func _ready() -> void:
 	wall(Vector3(-5, 1.5, -6), Vector3(6, 3, 0.2))
 	wall(Vector3(-5, 1.5, -14), Vector3(6, 3, 0.2))
 	architecture.window_wall(self, Vector3(8, 1.5, -6), Vector3(0.2, 3, 8), [-1.8, 1.0], 0.9)
+	architecture.window_wall(self, Vector3(8, 1.5, 1), Vector3(0.2, 3, 6), [0.0], 1.8)
 	wall(Vector3(5, 1.5, -2), Vector3(6, 3, 0.2))
 	wall(Vector3(5, 1.5, -10), Vector3(6, 3, 0.2))
 	wall(Vector3(2, 1.5, 1), Vector3(0.2, 3, 6))
-	wall(Vector3(2, 1.5, -13), Vector3(0.2, 3, 6))
+	partition(2, -15.86, -10, -11.1)
 	wall(Vector3(-2, 1.5, -4), Vector3(0.2, 3, 4))
 	wall(Vector3(-2, 1.5, -15), Vector3(0.2, 3, 2))
 	make_door("stairs", Vector3(0, 0, -15.8), "acesso ao segundo andar")
@@ -160,8 +164,11 @@ func _ready() -> void:
 	partition(2, -10, -2, -5)
 	partition(-2, -14, -6, -10)
 	make_door("security", Vector3(-2, 0, 1), "segurança")
+	doors.security.rotation.y = -PI / 2
 	make_door("archive", Vector3(2, 0, -5), "arquivo")
 	make_door("technical", Vector3(-2, 0, -10), "sala técnica")
+	doors.technical.rotation.y = -PI / 2
+	make_door("restrooms", Vector3(2, 0, -11.1), "sanitários")
 	# Furniture and interactable evidence.
 	table(Vector3(-3.3, 0, 7.5), Vector2(3, 1.1))
 	table(Vector3(-6.5, 0, -1.2), Vector2(2.2, 1.3))
@@ -207,12 +214,11 @@ func _ready() -> void:
 	desk_glow(Vector3(-7.25, 1.58, -1.21), Color(1, 0.8, 0.53))
 	dressing.plant(self, Vector3(4.8, 0, 10.8), 1.0, 12)
 	box(self, Vector3(4.8, 0.3, 10.8), Vector3(0.5, 0.6, 0.5), "metal").hide()
-	Art.model(self, "trashcan", Vector3(-7.35, 0, 2.9), Vector3(0.38, 0.65, 0.38))
+	# Lixeira e caixas Kenney da segurança e da técnica foram substituídas pelas
+	# versões fotográficas de ambientacao.tscn, no mesmo lugar: as duas juntas
+	# ficavam uma dentro da outra.
 	Art.model(self, "coatRackStanding", Vector3(4.8, 0, 5), Vector3(0.6, 1.8, 0.6))
 	box(self, Vector3(4.8, 0.8, 5), Vector3(0.35, 1.6, 0.35), "metal").hide()
-	for index in range(3):
-		Art.model(self, "cardboardBoxClosed", Vector3(-6.8 + index * 0.7, 0, -13.55), Vector3(0.55, 0.6, 0.55))
-		box(self, Vector3(-6.8 + index * 0.7, 0.3, -13.55), Vector3(0.55, 0.6, 0.55), "metal").hide()
 	# Imported dressing stays against walls and outside the walking routes.
 	Art.external(self,"korean_fire_extinguisher_01",Vector3(1.65,0.15,5.0),Vector3(0.25,0.65,0.24))
 	Art.external(self,"plastic_broom",Vector3(-7.55,0,-12.6),Vector3(0.35,1.4,0.18))
@@ -220,7 +226,6 @@ func _ready() -> void:
 	Art.external(self,"stationery_supplies",Vector3(-3.9,1.08,7.5),Vector3(0.3,0.16,0.22))
 	Art.external(self,"office_notepads",Vector3(6.1,1.08,-7.9),Vector3(0.3,0.06,0.25))
 	Art.external(self,"clipboard",Vector3(-3.95,1.08,-1.3),Vector3(0.2,0.035,0.29))
-	Art.model(self,"cardboardBoxOpen",Vector3(-3.3,0,3.5),Vector3(0.6,0.5,0.55))
 	add_floor_plan(Vector3(-4.8, 1.55, 4.14), 0, "reception")
 	add_floor_plan(Vector3(-4.4, 1.55, -1.86), 0, "security")
 	add_clock(Vector3(-2.9, 2.28, 4.14))
@@ -300,6 +305,9 @@ func _ready() -> void:
 	filters.game = game
 	filters.environment = environment.environment
 	add_child(filters)
+	ultra = preload("res://scripts/ultra_graphics.gd").new()
+	ultra.game = game
+	add_child(ultra)
 	# Bolhas de nevoa vagando num raio de 10 m do jogador: clima sem custo de
 	# geometria. Depende do volumetric_fog_enabled ligado acima.
 	drifting_fog = preload("res://scripts/drifting_fog.gd").new()
@@ -810,11 +818,10 @@ func tag_upper_layer(node: Node, within: bool = false) -> void:
 		# A escadaria e o exterior nunca somem: a escada e comodo permanente e a
 		# fachada e o que se ve da rua e pela janela.
 		if child == staircases or child == architecture: continue
-		# Setores sem registro (caps. 3–5) ficam em bolsões próprios, com
-		# escadarias de até 9 m: não pertencem ao 2º andar do prédio.
+		# Setores sem registro (caps. 3–5): não pertencem ao 2º andar do prédio.
 		if child == research or child == basement or child == emergency_root: continue
 		var dentro: bool = within or child == upper
-		if child is VisualInstance3D and (dentro or child.global_position.y > UPPER_SLAB):
+		if child is VisualInstance3D and (dentro or (child.global_position.y > UPPER_SLAB and child.global_position.y < THIRD_FLOOR)):
 			if child.layers == 1 or child.layers == (1 | UPPER_LAYER):
 				child.layers = UPPER_LAYER | CCTV_LAYER
 			# Suportes de camera ficam na camada so-do-jogador (2) de proposito:
@@ -823,8 +830,18 @@ func tag_upper_layer(node: Node, within: bool = false) -> void:
 				child.layers = UPPER_LAYER
 		tag_upper_layer(child, dentro)
 
+# O 3º andar é cego: só se desenha (e só ilumina) para quem está nele, no lance
+# extra, ou o vê por uma câmera. Sem isso as luzes dele, que não têm sombra,
+# vazariam pela laje para o 2º andar.
+func update_research_visibility() -> void:
+	if research == null or game.computer == null: return
+	var point: Vector3 = game.player.global_position
+	var near: bool = point.y > 3.2 and (point.y > THIRD_FLOOR or staircases.is_service(point) or staircases.is_extra(point))
+	research.root_research.visible = near or game.computer.active or game.computer.selected in [5, 6]
+
 func update_floor_culling() -> void:
 	if game.player == null: return
+	update_research_visibility()
 	# O overlay do terminal e opaco e cobre a tela: desenhar o 3D atras dele e
 	# trabalho jogado fora (79 -> 110 fps na sala de seguranca).
 	if game.computer != null and game.computer.active:
@@ -838,14 +855,16 @@ func update_floor_culling() -> void:
 		saved_cull_mask = 0
 	var point: Vector3 = game.player.global_position
 	# Visivel da rua tambem, senao as janelas do 2o andar ficariam vazias.
-	var sees_upper: bool = point.y > UPPER_FLOOR_Y or staircases.is_main(point) or staircases.is_service(point) or is_outdoors(point)
+	var sees_upper: bool = (point.y > UPPER_FLOOR_Y and point.y < THIRD_FLOOR) or staircases.is_main(point) or staircases.is_service(point) or is_outdoors(point)
 	var mask: int = game.player.camera.cull_mask
 	game.player.camera.cull_mask = (mask | UPPER_LAYER) if sees_upper else (mask & ~UPPER_LAYER)
 
 func is_outdoors(point: Vector3) -> bool:
 	# Bolsões dos setores sem registro: sempre ambiente interno.
 	if absf(point.x) > 100: return false
-	if absf(point.x) < 8.15 and point.z > -16.15 and point.z < 12: return false
+	# Recuo da saída de emergência: coberto, mas do lado de fora.
+	if point.x > 2.1 and point.x < 7.9 and point.z > -14.2 and point.z < -12.3 and point.y > -0.5 and point.y < 3: return true
+	if absf(point.x) < 8.15 and point.z > -14.2 and point.z < 12: return false
 	if absf(point.x) < 3.05 and point.z > -24.4 and point.z < -14: return false
 	if point.x > -14.5 and point.x < -8 and point.z > -10.7 and point.z < 3.2: return false
 	return true

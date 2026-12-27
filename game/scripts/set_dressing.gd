@@ -62,7 +62,12 @@ func cable(parent: Node3D, points: Array, radius: float = 0.012, color: Color = 
 		var mesh := cylinder(parent, (a + b) / 2, radius, a.distance_to(b), color)
 		mesh.quaternion = Quaternion(Vector3.UP, (b - a).normalized())
 
-func shelf(parent: Node3D, point: Vector3, angle: float, seed_value: int) -> Node3D:
+# Altura de cada tábua e escala do livro que cabe nela.
+const SHELF_ROWS := [[0.108, 0.74], [0.677, 0.76], [1.287, 1.0], [1.677, 1.0]]
+
+# As estantes do térreo passam pela cena editada, que casa pela posição antiga
+# dos livros; por isso o ajuste às tábuas é opcional.
+func shelf(parent: Node3D, point: Vector3, angle: float, seed_value: int, on_boards: bool = false) -> Node3D:
 	var root := Node3D.new()
 	root.name = "AgedArchiveShelf"
 	parent.add_child(root)
@@ -72,7 +77,8 @@ func shelf(parent: Node3D, point: Vector3, angle: float, seed_value: int) -> Nod
 	rng.seed = seed_value
 	Art.external(root,"wooden_bookshelf_worn",Vector3.ZERO,Vector3(1.05,2.08,0.55))
 	for level in range(4):
-		Art.model(root,"books",Vector3(0,0.2+level*0.47,0),Vector3(0.85,0.3,0.3))
+		var row: Array = SHELF_ROWS[level] if on_boards else [0.2+level*0.47, 1.0]
+		Art.model(root,"books",Vector3(0,row[0],0),Vector3(0.85,0.3,0.3)*row[1])
 	return root
 
 func bound_volume(root: Node3D, size: Vector3, color: Color, code: String) -> void:
@@ -140,7 +146,7 @@ func decay(parent: Node3D) -> void:
 	root.name = "AbandonedFacadeDetails"
 	parent.add_child(root)
 	# A few boarded panes retain long views through the other windows.
-	for x in [-5.5,5.5]:
+	for x in [-5.675,5.675]:
 		for index in range(2):
 			var plank := block(root,Vector3(x,5.15+index*0.5,10.15),Vector3(2.15,0.18,0.055),Color(0.27,0.23,0.14),false,true)
 			plank.rotation.z = 0.13 if index==0 else -0.15
@@ -181,7 +187,7 @@ func abandoned_site(parent: Node3D) -> void:
 	# Keep the entrance, maintenance route and all door clearances free.
 	for side in [-1.0,1.0]:
 		for z in [-13.0,-9.5,-6.0,-2.5,1.0,4.5,8.0,11.0]:
-			plant(root,Vector3(side*(14.6 if side<0 and z<3 else 8.45),0,z),rng.randf_range(0.35,0.65),int(abs(z)*30)+19,false)
+			plant(root,Vector3(side*(14.6 if side<0 and z<3 else 8.8),0,z),rng.randf_range(0.35,0.65),int(abs(z)*30)+19,false)
 		for z in [16.0,20.5,26.5]:
 			plant(root,Vector3(side*9.2,-0.02,z),0.55,int(z*20),false)
 		for center in [Vector3(side*7.6,0.02,12.6),Vector3(side*9.0,0.01,21.3),Vector3(side*20.5,-0.01,25.2)]:

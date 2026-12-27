@@ -27,6 +27,8 @@ const DERIVA := 0.12
 # primeiro quadro a partir de `game` em vez de guardado no _ready.
 var game: Node
 var alvo: Node3D
+# Ultra Graphics rareia as bolhas: com a sala mais clara elas lavavam a cena.
+var fator := 1.0
 
 var _bolhas: Array[FogVolume] = []
 var _deriva: Array[Vector3] = []
@@ -69,7 +71,7 @@ func _process(delta: float) -> void:
 		# Entra e sai por fade: sem isto a bolha pisca ao renascer.
 		var fase: float = clampf(_idade[i] / _vida[i], 0.0, 1.0)
 		var janela := sin(fase * PI)
-		(bolha.material as FogMaterial).density = _densidade[i] * janela
+		(bolha.material as FogMaterial).density = _densidade[i] * janela * fator
 
 func _centro() -> Vector3:
 	if alvo == null and game != null:

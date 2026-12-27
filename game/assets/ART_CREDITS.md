@@ -10,6 +10,10 @@ Author: Lennart Demes / ambientCG. Downloaded from the official asset pages. Onl
 
 License: Creative Commons Zero / public domain, commercial use allowed. https://docs.ambientcg.com/license/
 
+## Ultra Graphics — original do projeto
+
+`textures/ultra/escorrido.png` e `trilho.png` (água escorrida na parede e caminho gasto no piso): geradas por código para o projeto, sem fonte externa.
+
 ## Kenney Furniture Kit 2.0 — CC0
 
 Author: Kenney, https://kenney.nl/assets/furniture-kit
@@ -57,6 +61,8 @@ Original unbranded cylindrical flashlight, with embedded materials. Used for bot
 Six additional texture sets supply actual cracked plaster, damaged plaster/exposed masonry, mossy facade, worn concrete, weathered asphalt and muddy leaf litter: `concrete_floor_worn_001`, `worn_cracked_plaster`, `damaged_plaster`, `worn_mossy_plasterwall`, `worn_asphalt`, `brown_mud_leaves_01`.
 
 Diffuse maps are 2K; OpenGL normal, roughness and AO maps are 1K. Contributors, source pages, source download URLs and checksums are recorded in `textures/decay/README.md` and `textures/decay/manifest.json`. License: https://polyhaven.com/license (CC0-1.0). Files are bundled locally; gameplay does not access the network.
+
+`textures/abandono/` (fallen plaster, mould, ceiling damp, cracks, wall holes) was generated for this project by `tools/texturas_abandono.py`: the plaster patches and the plaster rims of the holes come from the `textures/decay/` photos above, the rest is procedural.
 
 
 ## Áudio — Vesper

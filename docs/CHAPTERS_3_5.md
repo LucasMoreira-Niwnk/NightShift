@@ -16,11 +16,11 @@ Teclas novas no terminal de CCTV: **6** CAM-06, **7** CAM-07, **8** CAM-08, **0*
 
 ## Mapa
 
-Os espaços novos não alteram a fachada nem a planta dos dois pisos. Eles ficam em **bolsões fechados a 160 m do terreno**, fora do alcance da câmera do jogador (70 m), e se ligam ao prédio por **portas de transição** (escurecimento curto e deslocamento). Isso é coerente com a ficção (o Vesper é uma reconstrução incompleta) e evita mexer no culling por andar, na chuva e nas migrações de checkpoint.
+O 3º andar fica **em cima do 2º**, cego por fora, e se chega a ele a pé pelo lance extra da torre de serviço. Os outros espaços novos não alteram a fachada nem a planta: ficam em **bolsões fechados a 160 m do terreno**, fora do alcance da câmera do jogador (70 m), e se ligam ao prédio por **portas de transição** (escurecimento curto e deslocamento). Isso é coerente com a ficção (o Vesper é uma reconstrução incompleta) e evita mexer no culling por andar, na chuva e nas migrações de checkpoint.
 
 | Espaço | Script | Entrada |
 |---|---|---|
-| Pavimento sem registro (3º): lance extra, vestíbulo, corredor de pesquisa (CAM-06), RH, Arquivo Histórico, sala de observação (CAM-07) com vidro, sala de equipamentos | `game/scripts/research_floor.gd` | Porta no fechamento de concreto novo na ponta norte da galeria a meia altura da escada de serviço (aparece no estágio 20) |
+| Pavimento sem registro (3º): lance extra, vestíbulo, corredor de pesquisa (CAM-06), RH, Arquivo Histórico, sala de observação (CAM-07) com vidro, sala de equipamentos | `game/scripts/research_floor.gd` | Porta no patamar do 2º andar da escada de serviço, onde antes há só parede (aparece no estágio 20) |
 | Corredor repetido (dois módulos idênticos) | `research_floor.gd` (`build_loop`) | Porta do vestíbulo no estágio 25 |
 | Recepção reproduzida | `research_floor.gd` (`build_fake_reception`) | Porta "RECEPÇÃO" no fim do corredor de pesquisa, só no estágio 31 |
 | Subsolo: escadaria de três lances, corredor de contenção (CAM-08), laboratório, perfis, controle, servidores, manutenção, núcleo | `game/scripts/basement.gd` | Porta "SUBSOLO" na escada de serviço do térreo (face oeste da parede do almoxarifado). Existe desde o capítulo 1, trancada |
@@ -46,11 +46,11 @@ Integrações: `chapter.gd` roteia objetivo, interação, portas, terminal, câm
 
 ### Decisões tomadas onde o roteiro deixava em aberto
 
-- **[DECISÃO C1]** 3º andar como pavimento que não consta na planta (proposta da auditoria). O "lance a mais" é a porta nova na galeria da escada de serviço; do outro lado, um lance de concreto novo sobe até o setor.
+- **[DECISÃO C1]** 3º andar como pavimento que não consta na planta (proposta da auditoria). O "lance a mais" fica atrás da porta nova no patamar do 2º andar da escada de serviço e sobe, dentro da torre, até o setor.
 - **[DECISÃO C2]** Subsolo pela escada de serviço do térreo, porta trancada desde o capítulo 1.
 - **CAM-00** existe só durante a cena 3 do capítulo 4; depois some da lista.
 - **Cap. 4, porta de emergência:** "Abrir" leva a "outro corredor principal" que é o mesmo, pelo lado oposto (transição até a ponta da recepção). O visor mostra luz fluorescente; com `resist`, a CAM-02 mostra Daniel do lado de fora (camada só do CCTV).
-- **Cap. 4, contenção:** rota corredor de pesquisa → escada de serviço → térreo → segurança (o 2º andar fica fora da rota, porque a porta do setor está na galeria a meia altura). A entidade usa o vulto Mêmesis existente, sete marcadores a ≥ 3 m da rota e só troca de marcador fora da tela ou ocluída; parado 20 s, recua.
+- **Cap. 4, contenção:** rota corredor de pesquisa → escada de serviço → térreo → segurança (a pé pelo lance extra; o 2º andar fica fora da rota, porque a porta do setor dá na própria escada de serviço). A entidade usa o vulto Mêmesis existente, sete marcadores a ≥ 3 m da rota e só troca de marcador fora da tela ou ocluída; parado 20 s, recua.
 - **Cap. 5, sala de servidores:** fica livre a partir do puzzle das três salas, porque o medidor de consumo (um dos três sensores) está nela. O arquivo protegido só abre depois da sala B.
 - **Ramal 000 (cap. 3):** o telefone toca quando a fita é recolhida. Ignorar = 25 s sem atender, ou sair do raio de 6 m depois de ter chegado perto, ou deixar o pavimento.
 - **Corredor repetido:** a costura fica 1 m depois do meio do módulo, para o jogador nunca reaparecer encostado na porta de trás; névoa no corredor disfarça a diferença de distância do fundo antes e depois da costura.

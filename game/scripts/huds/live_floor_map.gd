@@ -27,7 +27,7 @@ func _draw() -> void:
 	if game == null or game.player == null: return
 	var live: Vector3 = game.player.position
 	if floor_mode >= 0: sector = floor_mode
-	elif live.x > 100: sector = 2
+	elif live.x > 100 or game.chapter.late.in_research(live): sector = 2
 	elif live.x < -100: sector = 3
 	else: sector = 1 if live.y > 3.5 else 0
 	upper = sector == 1
@@ -57,15 +57,19 @@ func _draw() -> void:
 			["REUNIÕES",Rect2(1.6,-9,6.4,14)]]
 	if upper:
 		rooms.append(["PESSOAL",Rect2(1.6,5,6.4,5)])
+		rooms.append(["GER.",Rect2(-8,7,6.4,3)])
+		rooms.append(["DEP.",Rect2(-8,-5,6.4,2)])
+		rooms.append(["WC",Rect2(1.6,-14,6.4,5)])
 	else:
 		rooms.append(["ALMOX.",Rect2(-8,-6,6,4)])
 		rooms.append(["COPA",Rect2(2,-2,6,6)])
+		rooms.append(["WC",Rect2(2,-12.2,6,2.2)])
 	if sector < 2:
 		rooms.append(["ESCADA PRINCIPAL",Rect2(-2,-25,4,9)])
 		rooms.append(["ESCADA SERVIÇO",Rect2(-12,-14,4,18)])
 	elif sector == 2:
-		rooms = [["CORREDOR • PESQUISA",Rect2(-1.5,-14,3,22)], ["RECURSOS HUMANOS",Rect2(-8,-5,6.5,13)], ["ARQUIVO HISTÓRICO",Rect2(-8,-14,6.5,9)],
-			["OBSERVAÇÃO",Rect2(1.5,-3,6.5,8)], ["EQUIPAMENTOS",Rect2(1.5,-10,6.5,7)], ["ESCADA",Rect2(-2,8,4,9)]]
+		rooms = [["CORREDOR • PESQUISA",Rect2(-1.5,-14,3,22)], ["RECURSOS HUMANOS",Rect2(-8,-3.2,6.5,11.2)], ["ARQUIVO HISTÓRICO",Rect2(-8,-14,6.5,9)],
+			["OBSERVAÇÃO",Rect2(1.5,-3,6.5,11)], ["EQUIPAMENTOS",Rect2(1.5,-14,6.5,11)], ["",Rect2(-8,-5,6.5,1.8)], ["ESCADA",Rect2(-14.3,-7.8,6.3,10.8)]]
 	else:
 		rooms = [["CONTENÇÃO",Rect2(-1.5,-20,3,28)], ["LABORATÓRIO",Rect2(-9,0,7.5,8)], ["PERFIS",Rect2(-9,-9,7.5,9)], ["SERVIDORES",Rect2(-9,-20,7.5,11)],
 			["CONTROLE",Rect2(1.5,-2,7.5,10)], ["MANUTENÇÃO",Rect2(1.5,-20,7.5,10)], ["NÚCLEO",Rect2(-5,-32,10,12)], ["ESCADARIA",Rect2(-2.5,8,5,10)]]
@@ -85,7 +89,8 @@ func _draw() -> void:
 		if not door.visible: continue
 		var local: Vector3 = door.global_position - offset
 		if absf(local.x) > 40 or absf(local.z) > 45: continue
-		if sector < 2 and (door.global_position.y > 3.5) != upper: continue
+		if sector < 2 and ((door.global_position.y > 3.5) != upper or door.global_position.y > 8.0): continue
+		if sector == 2 and door.global_position.y < 8.0 and id != "research_portal": continue
 		var point := project(local)
 		draw_circle(point,3.5,Color("58dbac") if door.is_open else Color("d5ad65"))
 	var positions: Array = preload("res://scripts/security_camera_layout.gd").POSITIONS
@@ -95,7 +100,7 @@ func _draw() -> void:
 		var camera_point := project(positions[i])
 		draw_rect(Rect2(camera_point-Vector2(3,3),Vector2(6,6)),Color("53aaff"))
 		draw_string(font,camera_point+Vector2(7,3),"%02d" % (i+1),HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("53aaff"))
-	if (sector >= 2 and absf(player_point.x) < 40 and absf(player_point.z) < 45) or (sector < 2 and absf(live.x) < 100 and (player_point.y > 3.5) == upper):
+	if ((sector == 3 or (sector == 2 and game.chapter.late.in_research(live))) and absf(player_point.x) < 40 and absf(player_point.z) < 45) or (sector < 2 and absf(live.x) < 100 and live.y < 8.0 and (player_point.y > 3.5) == upper):
 		var dot := project(player_point)
 		var forward := Vector2(-sin(game.player.rotation.y),-cos(game.player.rotation.y))
 		forward = Vector2(forward.y,-forward.x)

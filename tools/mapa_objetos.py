@@ -29,6 +29,8 @@ TYPES = {
     "Arbusto": ("Rua", 0), "Árvore": ("Rua", 0), "Carro": ("Rua", 0), "Rua e calçada": ("Rua", 0), "Fachada": ("Rua", 0),
     "Porta": ("Construção", 0), "Corrimão e escada": ("Construção", 0), "Moldura de janela": ("Construção", 0),
     "Acabamento de parede": ("Construção", 0), "Fio e cano": ("Construção", 0), "Peça solta": ("Construção", 0),
+    # Tipo novo entra sempre no fim: mapa_corrigidos.json guarda o numero do tipo.
+    "Cozinha e banheiro": ("Móveis", 1), "Aparelho e carrinho": ("Equipamentos", 1), "Ferramenta e limpeza": ("Apoio", 0), "Objeto largado": ("Apoio", 0),
 }
 ORDER = list(TYPES)
 
@@ -46,7 +48,7 @@ ASSETS = {  # pedaco do nome do modelo: (tipo, nome)
     "trashcan": ("Lixeira", "Lixeira"), "potted_plant": ("Vaso de planta", "Vaso de planta"), "led_flashlight": ("Chave, fusível e lanterna", "Lanterna"),
     "shrub": ("Arbusto", "Arbusto"), "pine_sapling": ("Árvore", "Pinheiro"), "sedan": ("Carro", "Carro"),
     "interior_door": ("Porta", "Porta de emergência, lado de fora"), "desktop_pc": ("Computador e monitor", "Gabinete de computador"),
-    "computerKeyboard": ("Computador e monitor", "Teclado"), "computerMouse": ("Computador e monitor", "Mouse"),
+    "computerKeyboard": ("Computador e monitor", "Teclado"), "computerMouse": ("Computador e monitor", "Mouse"), "coatRack": ("Objeto largado", "Cabideiro"),
 }
 ITEMS = {  # tipo: ids do jogo; o que falta aqui cai no tipo do modelo que o item usa
     "Papel e envelope": r"envelope|envelope_\d+|report|repair_note|admin_notice|network_log|meeting_minutes|access_log|henrique_photo|test_sheet|"
@@ -57,6 +59,36 @@ ITEMS = {  # tipo: ids do jogo; o que falta aqui cai no tipo do modelo que o ite
     "Porta": r"emergency|knock_door|voice_door|loop_side", "Armário": r"it_cabinet", "Rádio e gravador": r"recorder|test_audio",
     "Chave, fusível e lanterna": r"fuse\d+|fuse_slot|personnel_key|it_key|flashlight", "Arquivo de aço": r"augusto_drawer|test_drawer",
     "Peça solta": r"equipment_floor", "Câmera": r"cam0\d",
+}
+# Pecas do desgaste (game/scripts/abandono) feitas por codigo: nome do grupo -> (tipo, nome).
+# Papel no chao, lasca de reboco, poeira e mancha nao entram: sao acabamento, nao objeto.
+WORN = re.compile(r"(?:.*/)?Abandono_(\w+)(?=/)")
+MADE = {
+    "PiaDaCopa": ("Cozinha e banheiro", "Pia da copa com louça"), "Geladeira": ("Cozinha e banheiro", "Geladeira"),
+    "Garrafao": ("Cozinha e banheiro", "Garrafão de água"), "Bebedouro": ("Cozinha e banheiro", "Bebedouro"),
+    "Vaso": ("Cozinha e banheiro", "Vaso sanitário"), "Lavatorio": ("Cozinha e banheiro", "Bancada com cubas"),
+    "Espelho": ("Cozinha e banheiro", "Espelho"), "Divisoria": ("Cozinha e banheiro", "Divisória de cabine"),
+    "Montante": ("Cozinha e banheiro", "Divisória de cabine"), "PortaCabine": ("Cozinha e banheiro", "Porta de cabine"),
+    "PortaNoChao": ("Cozinha e banheiro", "Porta de cabine caída"), "Toalheiro": ("Cozinha e banheiro", "Toalheiro"),
+    "SuportePapel": ("Cozinha e banheiro", "Suporte de papel vazio"), "Tanque": ("Cozinha e banheiro", "Tanque"),
+    "Bancada": ("Mesa", "Bancada de trabalho"), "Mesinha": ("Mesa", "Mesinha"), "MesaDeControle": ("Mesa", "Mesa de controle"),
+    "Armario": ("Armário", "Armário dos vigias"), "Aparador": ("Armário", "Aparador"), "ArmarioDeVidro": ("Armário", "Armário de vidro"),
+    "ArmarioDeFitas": ("Armário", "Arquivo de fitas"), "EstanteLimpeza": ("Estante", "Estante de limpeza"),
+    "Balde": ("Ferramenta e limpeza", "Balde"), "BaldeEsfregao": ("Ferramenta e limpeza", "Balde com esfregão"),
+    "BaldeComEsfregao": ("Ferramenta e limpeza", "Balde com esfregão"), "Escada": ("Ferramenta e limpeza", "Escada dobrável"),
+    "PainelDeFerramentas": ("Ferramenta e limpeza", "Painel de ferramentas"), "Carretel": ("Fio e cano", "Carretel de cabo"), "Duto": ("Fio e cano", "Duto solto"),
+    "QuadroBranco": ("Quadro, mapa e aviso", "Quadro branco"), "Cavalete": ("Quadro, mapa e aviso", "Cavalete com bloco"),
+    "MolduraVazia": ("Quadro, mapa e aviso", "Moldura vazia"), "LampadaQueimada": ("Luz de teto", "Lâmpada queimada"),
+    "CarrinhoDeInstrumentos": ("Aparelho e carrinho", "Carrinho de instrumentos"), "CarrinhoHospitalar": ("Aparelho e carrinho", "Carrinho hospitalar"),
+    "AparelhoDeMedicao": ("Aparelho e carrinho", "Aparelho de medição"), "Mala": ("Objeto largado", "Maleta de equipamento"),
+    "Cafe": ("Objeto largado", "Garrafa de café e copos"), "Roupa": ("Objeto largado", "Uniforme"), "Dobrado": ("Objeto largado", "Uniforme dobrado"),
+    "PortaGuardaChuva": ("Objeto largado", "Porta-guarda-chuva"), "CapachoEnrolado": ("Objeto largado", "Capacho enrolado"),
+    "FitasEspalhadas": ("Objeto largado", "Fitas no chão"), "FitasEmpilhadas": ("Objeto largado", "Fitas empilhadas"),
+    "CaixaDesmanchada": ("Caixa de papelão", "Caixa desmanchada pela umidade"), "CabecaDoTripe": ("Tripé", "Tripé sem câmera"),
+    "CaixaAberta": ("Caixa de papelão", "Caixa aberta com fitas"), "CaixaAbertaSul": ("Caixa de papelão", "Caixa aberta com fitas"),
+    "CaixaDeBaixo": ("Caixa de papelão", "Caixa de equipamento fechada"), "CaixaDeCima": ("Caixa de papelão", "Caixa de equipamento fechada"), "PilhaDePastas": ("Pasta e caderno", "Pilha de pastas"),
+    "PilhaMenor": ("Pasta e caderno", "Pilha de pastas"), "CalhaDeCabos": ("Fio e cano", "Calha de cabos"), "CaixaDeLigacao": ("Fio e cano", "Caixa de ligação"),
+    "LuminariaDeTeto": ("Luz de teto", "Luminária do Núcleo"), "VisorDeCela": ("Porta", "Visor de cela"),
 }
 # Cores de pecas que so completam outro objeto: chapa de placa, tela de monitor, lampada acesa.
 GLOW = ([0.06, 0.1, 0.09], [0.1, 0.5, 0.3], [0.01, 0.01, 0.01], [1, 0.85, 0.6])
@@ -81,29 +113,9 @@ def gap(level, room, w, zero, has, now, add):
     return dict(l=level, n=room, w=w, zero=names(zero), has=names(has), now=now, add=add)
 
 
+# Vazia desde 27/12/2026: as 22 faltas foram resolvidas. Exemplo de linha:
+# gap(G, "Copa", 1, "Cadeira", "Mesa", "Tem mesa, mas nenhuma cadeira.", "Duas cadeiras."),
 LACK = [
-    gap(G, "Copa", 1, "", "Mesa, Cadeira", "Tem mesa, cadeiras e rádio, mas nada de cozinha. O mural fala da geladeira e do café, e não há nenhum dos dois.", "Pia, geladeira, cafeteira e micro-ondas."),
-    gap(G, "Sala técnica", 1, "Mesa, Estante, Armário, Cadeira", "Quadro elétrico e painel", "Só caixas de papelão, uma vassoura e os quadros de força em 48 m².", "Bancada com ferramentas, prateleira de peças e escada dobrável."),
-    gap(G, "Recepção", 1, "Cadeira, Computador e monitor", "Mesa", "O balcão da portaria não tem cadeira nem computador.", "Cadeira de escritório, monitor e claviculário na parede."),
-    gap(G, "Corredor", 2, "Mesa, Banco, Cadeira", "", "79 m² só com placas, extintores e quadro de avisos.", "Bebedouro, um banco e uma lixeira, encostados na parede."),
-    gap(U, "Administração", 1, "Cadeira, Arquivo de aço, Estante, Computador e monitor", "Mesa", "Uma mesa e dois papéis em 51 m². É a sala mais vazia do 2º andar.", "Cadeira, arquivo, impressora, telefone e mais uma mesa."),
-    gap(U, "TI", 1, "Cadeira, Estante, Rack e servidor", "Mesa, Armário", "A mesa não tem cadeira. O patch panel fica solto na parede, sem rack.", "Cadeira, rack de verdade, gabinetes desmontados e caixas de cabo."),
-    gap(U, "Reuniões", 1, "Quadro, mapa e aviso, Telefone", "Mesa, Cadeira", "Tem projetor, mas nenhuma tela ou parede livre marcada para ele.", "Tela de projeção, quadro branco e aparador com café."),
-    gap(U, "Corredor 2º", 2, "Mesa, Banco, Cadeira", "", "77 m² sem nenhum móvel.", "Bebedouro, vaso de planta e um banco perto da escada."),
-    gap(SUB, "Perfis", 2, "Mesa, Cadeira, Armário", "Computador e monitor", "Seis monitores na parede e mais nada em 67 m².", "Uma cadeira virada para os monitores e uma mesa de controle."),
-    gap(SUB, "Sala de controle", 1, "Cadeira, Armário, Arquivo de aço", "Mesa, Computador e monitor", "Console de três telas sem nenhuma cadeira, em 75 m².", "Cadeiras de operador, arquivo de fitas e prancheta."),
-    gap(SUB, "Laboratório", 1, "Cadeira, Armário, Estante", "Mesa", "Duas mesas sem cadeira e nenhum equipamento de laboratório.", "Cadeiras, armário de vidro e aparelhos de medição."),
-    gap(SUB, "Manutenção", 1, "Mesa, Estante, Caixa de papelão", "Armário", "Três armários e um painel em 75 m².", "Bancada, ferramentas, tubos e caixas."),
-    gap(SUB, "Servidores", 1, "Cadeira", "Mesa, Rack e servidor", "Racks completos, mas a mesa do terminal não tem cadeira.", "Uma cadeira e cabos no chão entre os racks."),
-    gap(SUB, "Núcleo", 1, "Cadeira, Luz de teto", "Mesa, Rack e servidor", "A sala tem luz, mas nenhuma luminária de onde ela saia.", "Luminária no teto e uma cadeira no terminal."),
-    gap(SUB, "Contenção", 2, "Mesa, Banco, Cadeira", "", "O corredor tem 84 m² só com placas e câmera.", "Tubulação aparente, carrinho e portas de cela falsas."),
-    gap(REC, "RH", 1, "Cadeira", "Mesa, Arquivo de aço", "Duas mesas e nenhuma cadeira.", "Uma cadeira para cada mesa."),
-    gap(REC, "Arquivo Histórico", 1, "Cadeira", "Mesa, Estante", "Duas mesas e nenhuma cadeira.", "Uma cadeira no terminal do DVR."),
-    gap(REC, "Equipamentos", 1, "Mesa, Estante, Armário, Caixa de papelão", "Tripé", "Três tripés com câmera e mais nada em 45 m².", "Estante com fitas, caixas de equipamento e rolos de cabo."),
-    gap(REC, "Corredor de pesquisa", 2, "Mesa, Banco, Cadeira", "", "66 m² sem nenhum móvel.", "Um banco de espera em frente à Observação."),
-    gap(G, "Vazio, sem porta", 0, "Luz de teto", "", "Sala fechada: ninguém entra.", "Só precisa de objeto se a sala abrir."),
-    gap(U, "Vazio, sem porta", 0, "Luz de teto", "", "Sala fechada: ninguém entra.", "Só precisa de objeto se a sala abrir."),
-    gap(U, "Vazio com 2 janelas", 0, "Luz de teto", "", "Sala fechada, com duas janelas para a rua.", "Só precisa de objeto se a sala abrir."),
 ]
 FIXED = [n for n, (_, solid) in TYPES.items() if solid]
 
@@ -198,6 +210,9 @@ def split(path):
     """(no agrupador, objeto) ou (no agrupador, None) para peca solta."""
     if path.startswith("../"):
         return "", path.split("/")[1]
+    if worn := WORN.match(path):
+        rest = path[worn.end() + 1:].split("/")
+        return worn[0], (rest[0] if len(rest) > 1 else None)
     for c in CONTAINERS:
         if not c or path.startswith(c + "/"):
             rest = path[len(c) + 1 if c else 0:].split("/")
@@ -212,6 +227,12 @@ def loose_type(where, mesh, b, room):
     """Tipo e nome de uma peca feita por codigo, pelo lugar, cor e medida."""
     s = sorted(b[i + 3] - b[i] for i in range(3))
     tall, color, maker = b[4] - b[1], mesh["color"], mesh["maker"]
+    if WORN.match(where + "/"):
+        if where.endswith("_recepcao") and mesh["shape"] == "BoxMesh":
+            return "Quadro, mapa e aviso", "Quadro de chaves vazio"
+        if where.endswith("_sanitarios_segundo") and mesh["shape"] == "BoxMesh":
+            return "Objeto largado", "Caco do espelho"
+        return "Fio e cano", "Cano aparente" if where.endswith("_subsolo") else "Fio solto"
     if maker in ("building_exterior", "facade_details"):
         return ("Fachada", "Detalhe da fachada") if "Facade" in where or "Neglect" in where or b[4] > 2.5 else ("Rua e calçada", "Meio-fio, cerca ou calçada")
     if where == "LuzesIndependentes":
@@ -317,8 +338,9 @@ def collect(data):
             level = OUT if not inside else storey(lo[1])
         base = {G: 0, U: 4.2, SUB: -6.3, REC: sketch.TOP, OUT: 0, APART: APART_Y}[level]
         room = scene_at(*mid[[0, 2]]) if level == APART else "Fora" if level == OUT else room_at(level, mid2[0], mid2[2])
+        worn = any(WORN.match(p[4]["path"]) for p in parts if len(p) > 4 and "path" in p[4])
         room = room or level in (U, REC) and room_at({U: G, REC: U}[level], mid2[0], mid2[2]) or near_room(level, mid2[0], mid2[2])
-        out.append(dict(t=ORDER.index(kind), l=level, n=name, d=note, r=room, s=story, w=later,
+        out.append(dict(t=ORDER.index(kind), l=level, n=name, d=note, r=room, s=story, w=later, a=int(worn),
                         b=[round(float(v), 2) for v in (*lo2, *hi2)], y=round(float(lo2[1] - base), 2),
                         g=[[p[0], *matrix(p[1], p[2], (mid[0], mid[2]))] for p in parts],
                         c=[round(float(v), 3) for v in mid], p=next((p[4]["path"] for p in parts if len(p) > 4 and "path" in p[4]), ""),
@@ -358,7 +380,10 @@ def collect(data):
     for (where, name), (models, meshes) in groups.items():
         text = " · ".join(texts.get((where, name), []))
         makers = {m["maker"] for m in meshes}
-        if name == "SecurityComputer":
+        plain = re.fullmatch(r"@?(.*?)(@\d+)?", name)[1]  # peca repetida ganha numero no jogo
+        if WORN.match(where + "/") and plain in MADE and (not models or plain == "LampadaQueimada"):
+            add(*MADE[plain], [*map(of_model, models), *map(of_mesh, meshes)])
+        elif name == "SecurityComputer":
             add("Computador e monitor", "Terminal de vigilância (câmeras)", [*map(of_model, models), *map(of_mesh, meshes)], text, 1)
         elif name in items:
             asset = by_asset(models[0]["asset"]) if models else ("Peça solta", "")
@@ -407,6 +432,10 @@ def collect(data):
             level, turn, move = zone(*mid)
             here = turn @ np.array([mid[0], b[1], mid[1]]) + move
             room = room_at(level if level is not None else storey(b[1]), here[0], here[2])
+            if WORN.match(where + "/"):
+                if mesh["shape"] != "PlaneMesh":  # poeira e acabamento
+                    bins[(where, *loose_type(where, mesh, b, room), room)].append(mesh)
+                continue
             shape = sketch.classify(b)
             big = max(b[3] - b[0], b[5] - b[2]) > 2.9 and (b[4] - b[1] > 0.9 or min(b[3] - b[0], b[5] - b[2]) > 0.9)
             if mesh["maker"] in ("building_exterior", "facade_details"):
@@ -453,7 +482,7 @@ def collect(data):
             continue
         at = np.array(item["at"], float)
         if item["visible"]:  # area de clique sobre um objeto que ja esta na lista
-            host = min((o for o in out if not o["s"] and TYPES[ORDER[o["t"]]][0] != "Rua"), key=lambda o: reach(o, at))
+            host = min((o for o in out if not o["s"] and not o["a"] and TYPES[ORDER[o["t"]]][0] != "Rua"), key=lambda o: reach(o, at))
             assert reach(host, at) < 0.6, f"interacao sem objeto por perto: {item['id']}"
             host.update(s=1, d=item["prompt"])
             continue
@@ -463,7 +492,7 @@ def collect(data):
     whole = sum(g[0] >= 3 for o in out for g in o["g"])
     assert whole == len(data["models"]), f"{len(data['models']) - whole} modelos do jogo ficaram fora da lista"
     out = list({(o["t"], *o["b"]): o for o in out}.values())  # a cadeira da CAM-05 existe duas vezes no mesmo lugar
-    out.sort(key=lambda o: (o["l"], o["t"], o["s"]))
+    out.sort(key=lambda o: (o["l"], o["t"], o["s"], o["a"]))
     for o in out:  # codigo da edicao: muda quando a peca muda de lugar no jogo
         o["id"] = "|".join([ORDER[o["t"]], o["n"], o["r"], ",".join(f"{v:.2f}" for v in o["b"])])
     assert len({o["id"] for o in out}) == len(out), "codigo de objeto repetido"
@@ -481,7 +510,6 @@ def collect(data):
             print(f"falta resolvida, fora da lista: {q['n']} (andar {q['l']}), mudou {', '.join(wrong) or 'ganhou movel'}")
             continue
         missing.append(q)
-    assert not any(ORDER[o["t"]] == "Lixeira" and o["l"] != OUT for o in out), "ja existe lixeira dentro do predio: rever o texto da pagina"
     lack = [{k: q[k] for k in ("l", "n", "w", "now", "add", "at")} for q in missing]
     return dict(shapes=shapes, objects=out, lack=lack, rooms=known, types=[[n, *TYPES[n]] for n in ORDER],
                 frame=[sketch.box(kind, level, *b) for kind, level, b in frame])

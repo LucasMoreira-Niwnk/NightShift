@@ -64,7 +64,7 @@ def measured(data):
         b, path = bounds(mesh), mesh["path"]
         cx, cz = mesh["center"][0], mesh["center"][2]
         kind = classify(b)
-        if kind is None or "ParedeLisa" in path:  # tampa o vao da porta do 3o andar ate o capitulo 3
+        if kind is None or "ParedeLisa" in path or "Abandono_" in path:  # tampa o vao da porta do 3o andar ate o capitulo 3; peca do abandono e movel
             continue
         if "Subsolo/" in path and cz < 40:
             # A porta fica na parede do almoxarifado, virada para leste:
@@ -292,9 +292,12 @@ ISSUES = [
     dict(l=SUB, w=1, only=1, at=[-4.8, -5, -11], t="Mobiliar: controle de acesso do subsolo",
          now="Sala nova, sem cena da história. É onde os pesquisadores se identificavam antes de entrar no setor secreto. A placa do Projeto MÍMESIS, que o roteiro põe na entrada, fica aqui.",
          fix="Já temos: mesa, cadeira, PC antigo, impressora, telefone, banco, cabideiro, arquivo de aço, câmera e extintor. Falta baixar: cafeteira, garrafa térmica, copos e bebedouro para o cantinho do café."),
-    dict(l=G, w=1, only=1, at=[6.6, 1, -11.1], t="Mobiliar: sanitários do térreo e do 2º andar",
-         now="Salas novas nos dois andares. A do 2º andar divide espaço com o depósito de limpeza.",
-         fix="Já temos: vassoura, lixeira e caixas. Falta baixar: vaso, pia, espelho, divisória, papeleira, balde e carrinho de limpeza."),
+    dict(l=G, w=1, at=[6.6, 1, -11.1], t="Sanitários vazios",
+         now="Os sanitários do térreo e do 2º andar eram salas sem nada dentro.",
+         ok="Ganharam vasos, pias, espelho, cabines, lixeira e material de limpeza, feitos no próprio jogo, sem baixar modelo."),
+    dict(l=G, w=1, at=[0, 1.2, 2.5], t="Prédio limpo demais para dois anos fechado",
+         now="As salas estavam limpas e quase sem móveis, apesar de o prédio estar fechado há mais de dois anos.",
+         ok="Todas as salas ganharam mofo, reboco caído, poeira, luz queimada, papéis no chão e móveis largados. Na aba Objetos dá para mostrar só o que entrou. O subsolo continua limpo de propósito: lá a máquina nunca parou."),
     dict(l=REC, w=1, at=[6.4, 9.4, 6.6], t="Pontas vazias no 3º andar",
          now="A Observação e os Equipamentos cresceram até as paredes do prédio, e as pontas ficaram sem nada.",
          ok="Ganharam estantes, caixas e luz. A poeira do chão dos Equipamentos continua intacta, porque a cena depende dela."),

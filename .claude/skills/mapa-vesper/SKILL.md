@@ -22,6 +22,7 @@ Explique: clicar no objeto, **Editar posição**, arrastar, **Pronto**. Salva so
 3. **Achar a peça** pelo caminho da lista e **somar o "andou"** na posição dela, convertido para os eixos do pai se ele estiver girado:
    - `Ambientacao/...` → `game/scenes/ambientacao.tscn`.
    - Outras do térreo, 2º andar e rua → `game/scenes/cenario_editavel.tscn`. Nomes se repetem: confirme pela posição atual. Preserve todo `metadata/vesper_*` e `exploration_*`.
+   - `Abandono/Abandono_<sala>/...` ou `.../Abandono_<sala>/...` (mofo, reboco, papel, móvel que entrou para o prédio parecer abandonado) → `game/scripts/abandono/<sala>.gd`, em metros, no sistema da sala. Depois rode a suíte: `ABANDONO_TEST_OK` confere apoio, porta livre e passagem.
    - Subsolo (`basement.gd`, x ≈ -160) e 3º andar (`research_floor.gd`, em cima do 2º, y ≈ 8,4) → só no código.
    - Troque texto exato e pare se ele não aparecer uma única vez. Nunca rode `tools/bake_scenery.gd` nem `tools/add_exploration_rooms.gd`.
 4. **Repetir na 4.7.** Se o código passou a criar ou tirar peças, refaça `cenario_ids_40.json` com `tools/ids_40.gd` no Godot 4.0 (comando no topo do arquivo).
@@ -41,9 +42,10 @@ $g = (Get-Content "$r\.local\godot-path.txt" -Raw).Trim()
 Invoke-SegundoPlano $g @('--audio-driver','Dummy','--disable-render-loop','--path',"$r\game",'--','--smoke-test') "$r\.local\test-47.log"
 ```
 
-- Código 0 e 12 linhas `_TEST_OK` em cada versão. Falhou: leia o log, não repita às cegas.
+- Código 0 e 13 linhas `_TEST_OK` em cada versão. Falhou: leia o log, não repita às cegas.
 - **As duas versões iguais:** rode `soma.gd` (nesta pasta) em cada Godot com `--headless --path <pasta>/game --script <caminho>/soma.gd -- "--saida=<pasta 4.0>/.local/soma40.json"` (e `soma47.json`), com `APPDATA`/`LOCALAPPDATA` da pasta. Depois, na pasta 4.0, `python .claude/skills/mapa-vesper/compara.py`: nenhuma porta diferente e nenhuma peça grande listada dentro do prédio.
 - **Página e posição:** depois do `-Mode mapa`, `python -B tools/mapa_sketch.py` e `python -B tools/mapa_editar.py --conferir`. Ele mede se cada peça ficou onde a pessoa pôs (3 cm) e arquiva em `tools/mapa_aplicadas.json`. Não confere giro: esse, olhe numa captura. Gere a página de novo no fim, porque a revisão deixa de reclamar da altura que a pessoa escolheu.
+- **Tipo de objeto novo no mapa:** entra no **fim** de `TYPES`, em `tools/mapa_objetos.py`. O histórico de correções guarda o número do tipo; no meio da lista ele acusa "objeto corrigido sumiu do jogo".
 - Se `mapa_sketch.py` parar com "achado novo", a posição criou um conflito: conte à pessoa em vez de esconder o achado.
 
 ## Fechar

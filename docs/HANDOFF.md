@@ -4,6 +4,35 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-27 — Claude — prédio com cara de abandonado, sala por sala
+
+**Estado:** commitado na branch local `feat/mapa-objetos`, sem envio ao GitHub. As mesmas peças estão no 4.7 (`feat/godot-4.7-andar3`). A versão de antes do prédio empilhado (`feat/antes-do-predio-empilhado`) não foi tocada.
+
+**Pedido do usuário:** deixar o prédio com mais cara de abandonado e pôr objeto onde faltava, sem mudar a história. Dez agentes, cada um numa branch `feat/abandono-g01` a `g10`, revisados antes de juntar.
+
+**No jogo:**
+- Mofo, reboco caído, poeira, papel e móvel largado nas salas, corredores e escadas dos três andares. É abandono de dois anos, não ruína. O subsolo só ganhou móveis e continua limpo de propósito: ele ainda funciona.
+- Os dois sanitários, que eram salas vazias, ganharam vaso, pia, espelho e cabine. Nenhum modelo foi baixado.
+- Plantas secas, portas mais gastas e água escorrida nas paredes, pior no 2º andar.
+- O piso do sanitário do 2º andar era de madeira; virou piso frio, como o da TI, e o som do passo acompanha.
+- As paredes da escada de serviço que piscavam dentro da administração, da segurança, da TI e do RH param agora no meio da parede.
+
+**Onde mexer:** `game/scripts/abandono/<sala>.gd`, um arquivo por sala. `kit.gd` tem as ferramentas, `louca.gd` a louça e `abandono.gd` monta tudo no `main.gd`.
+
+**Não mexer sem pensar:**
+- Tudo entra **depois** da cena editável, que reconhece peça pela posição, e só acrescenta: nada do cenário nem da história é movido.
+- O corredor repetido do capítulo 3 fica de fora: ali o jogador procura o que mudou, e lixo novo viraria pista falsa. A recepção reproduzida recebe a mesma montagem da original.
+- O chão que a história usa está em `PROTEGIDO`, em `abandono_tests.gd`.
+- No Godot 4.0, `find_children` com filtro diferente de `"*"` não desce por dentro de nó cujo nome não bate.
+
+**Teste novo:** `ABANDONO_TEST_OK`, dentro da suíte. Confere se cada peça cabe na sala, está apoiada, não tapa porta, câmera nem interação, e se o jogador ainda chega em tudo. São agora 13 `_TEST_OK`.
+
+**Mapa 3D:** atualizado, com o filtro "Só o que entrou para o prédio parecer abandonado". A revisão compara agora a forma real das peças, não só a caixa em volta. Tipo de objeto novo entra no fim de `TYPES`.
+
+**Validação:** suíte completa com código 0 e 13 `_TEST_OK` no 4.0 e no 4.7, com o código final. O teste das salas acusa quando um defeito é posto de volta de propósito (objeto boiando, lixeira na frente da porta). Fotos das salas nas duas versões, olhadas por mim. Mapa: 47 etapas da história na mesma ordem, nenhum trecho sem passagem, nenhum achado novo. Peso no 4.0 (RTX 4060, 1080p): de +0,5 a +1,2 ms por quadro na maioria das salas, medido antes dos últimos ajustes de posição. **Não validado:** partida jogada por uma pessoa e a luz assada (opção desligada por padrão) com as peças novas.
+
+---
+
 ## 2026-12-26 — Claude — página do mapa 3D com o prédio empilhado
 
 **Estado:** commitado na branch local `feat/mapa-objetos`, sem envio ao GitHub. Nada do jogo mudou.

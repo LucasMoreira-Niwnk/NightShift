@@ -140,6 +140,18 @@ class Scene:
             return (low + high) / 2 @ basis + r["origin"], basis / scale[:, None], (high - low) / 2 * scale
         return np.array(r["center"], float), basis / scale[:, None], np.array(r["size"]) / 2 * scale
 
+    def enters(self, i, j):
+        """A superficie de verdade de `i` passa por dentro da caixa de `j`? (banco em L tem caixa quase toda vazia)"""
+        center, axes, half = self.solid(j)
+        vertices, faces = self.mesh(i)
+        inner = np.maximum(half - 0.03, half * 0.5)
+        for a, b, c in vertices[faces]:
+            k = int(np.ceil(max(np.linalg.norm(b - a), np.linalg.norm(c - a), np.linalg.norm(c - b)) / 0.04)) + 1
+            u, w = np.array([(p, q) for p in range(k + 1) for q in range(k + 1 - p)]).T / k
+            if np.any(np.all(abs((a + np.outer(u, b - a) + np.outer(w, c - a) - center) @ axes.T) < inner, 1)):
+                return True
+        return False
+
     def near(self, b, gap=0.0):
         return np.flatnonzero(np.all((self.b[:, :3] <= b[3:] + gap) & (self.b[:, 3:] >= b[:3] - gap), 1))
 
@@ -558,7 +570,7 @@ class Review:
                 if any(np.all(p[:3] > q[:3] - 0.06) and np.all(p[3:] < q[3:] + 0.06) for p, q in ((a, b), (b, a))):
                     continue  # guardado dentro do outro
                 over, axis = depth(s.solid(i), s.solid(j))
-                if over > (0.05 if i < s.models and j < s.models else 0.1):
+                if over > (0.05 if i < s.models and j < s.models else 0.1) and s.enters(i, j) and s.enters(j, i):
                     self.part(n, m, over, axis)
             for j in s.near(a):
                 b = s.b[j]

@@ -36,7 +36,7 @@ select{font:inherit;min-height:40px;padding:0 10px;border:1.5px solid var(--ink)
 #show{align-items:center;font-size:14px}.objs #show{flex-basis:100%}#show>span{background:#f3f1eacc;padding:0 4px;border-radius:3px;color:var(--soft)}.objs #show button{min-height:34px;padding:0 11px}
 body:not(.objs) .o,.objs .h,body:not(.rev) .r,.rev #objSide,.rev #s-lack{display:none!important}
 #tags .obj{font-size:12px;font-weight:400;padding:0 4px;background:#fbfaf6e6}#tags .is.picked{background:var(--new)!important}#tags .picked{background:var(--bad);color:#fff;font-size:14px;padding:2px 9px;border-radius:11px}
-#card{position:absolute;left:12px;bottom:66px;width:min(340px,calc(100% - 24px));background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:12px 14px;display:none}
+#card{position:absolute;z-index:2;left:12px;bottom:66px;width:min(340px,calc(100% - 24px));background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:12px 14px;display:none}
 #card.on{display:block}#card b{display:block;font-size:18px;line-height:1.25}#card p{margin:4px 0;font-size:14px;color:var(--soft)}#card div{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#card button{min-height:36px;padding:0 11px;font-size:14px}
 .pair{display:flex;gap:6px;margin:0 0 10px}.pair button{flex:1;padding:0 8px}
 .next [data-l="6"]{display:none}#card.edit .see,#card:not(.edit) .ed{display:none}#card .ed{display:block;margin:0}#card .ed .row{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:14px}#card .row span{flex:1}#card .row button{min-width:40px;font-weight:700}#card input{font:inherit;width:78px;min-height:36px;border:1.5px solid var(--ink);border-radius:6px;padding:0 6px;background:#fff}#saved{font-size:14px}.editing #view{cursor:move}
@@ -69,7 +69,7 @@ li p{margin:0 0 8px}li p+p{color:var(--new)}.next li>button b{background:var(--n
 #finds li>button b{background:var(--new)}#finds.wait li>button b{background:var(--wait)}#finds li[data-a] b{background:var(--ok)!important}#finds li[data-a=undo] b,#finds li[data-a=no] b,#finds li[data-a=later] b{background:var(--soft)!important}
 #finds div{padding-left:34px}#finds p{color:var(--ink)}#finds p b{display:block;font-size:13px}#finds .old b{color:var(--bad)}#finds .new b{color:var(--new)}#finds .why{color:var(--soft);font-size:14px}#finds .say{display:none;padding:0;flex-wrap:wrap;gap:6px}#finds li.on .say{display:flex}#finds .say button{min-height:40px}#finds li{scroll-margin:12px 0 150px}
 #foot{position:sticky;bottom:-18px;background:var(--card);border-top:1.5px solid var(--line);margin:14px -16px -18px;padding:10px 16px 14px}#foot .pair{margin:0}#foot p{margin:0 0 8px;font-size:14px;color:var(--soft)}
-@media(max-width:760px){#tabs button{flex:1;padding:0 8px;font-size:16px}html,body{height:auto}body{grid-template-columns:minmax(0,1fr)}#view{height:82vh}#card{bottom:12px;z-index:2}.objs #low label{display:none}aside{border:0}label input{width:80px}}
+@media(max-width:760px){#tabs button{flex:1;padding:0 8px;font-size:16px}html,body{height:auto}body{grid-template-columns:minmax(0,1fr)}#view{height:82vh}#card{bottom:12px}.objs #low label{display:none}aside{border:0}label input{width:80px}}
 </style></head><body>
 <div id="view"><canvas id="c"></canvas><div id="tags"></div>
 <div id="hud"></div><div id="card" class="o" aria-live="polite"><b></b><p id="c1"></p><p id="c2"></p><p id="c3"></p><p id="c4"></p><div class="see"><button id="c-edit">Editar posição</button><button id="c-hide">Ocultar este tipo</button><button id="c-solo">Só este tipo</button><button id="c-x">Fechar</button></div>
@@ -90,8 +90,8 @@ li p{margin:0 0 8px}li p+p{color:var(--new)}.next li>button b{background:var(--n
 <aside><div class="h"><h1>Edifício Vesper</h1><p id="about"></p><p id="story"></p><ol id="list"></ol></div>
 <div class="o" id="objSide"><h1>Objetos do Vesper</h1><p id="objAbout"></p>
 <div class="pair"><button id="allOn">Mostrar tudo</button><button id="allOff">Ocultar tudo</button></div>
-<label><input type="checkbox" id="only">Só os que a história usa</label><div id="kinds"></div>
-<h2>Onde falta objeto</h2><p>Vermelho: sala sem nenhum móvel. Laranja: falta alguma coisa. Cinza: sala fechada. No prédio inteiro não existe lixeira, tomada nem interruptor de luz.</p><ol id="lack"></ol></div>
+<label><input type="checkbox" id="only">Só os que a história usa</label><label><input type="checkbox" id="worn">Só o que entrou para o prédio parecer abandonado</label><div id="kinds"></div>
+<h2>Onde falta objeto</h2><p id="lackAbout">Vermelho: sala sem nenhum móvel. Laranja: falta alguma coisa. Cinza: sala fechada. No prédio inteiro não existe tomada nem interruptor de luz.</p><ol id="lack"></ol></div>
 <div class="r" id="revSide"><h1>Revisão</h1><p id="revAbout"></p>
 <div class="pair" role="group" aria-label="Qual lista"><button id="r-feito"></button><button id="r-espera"></button><button id="r-edit"></button></div>
 <div id="finds"></div>
@@ -99,7 +99,7 @@ li p{margin:0 0 8px}li p+p{color:var(--new)}.next li>button b{background:var(--n
 <script>{
 const D=/*DADOS*/null
 const $=i=>document.getElementById(i),view=$('view'),cv=$('c'),gl=cv.getContext('webgl',{antialias:true,preserveDrawingBuffer:true})
-const O=D.obj,NT=O.types.length,S={view:'story',types:O.types.map(t=>t[0]=='Porta'||t[1]!='Construção'&&t[0]!='Fachada'),only:0,names:0,labels:1,walls:1,lack:1,obj:-1,place:-1,sx:0,sy:0,ons:{obj:{0:1},rev:{0:1,1:1}},find:-1,edit:0,drag:'flat',list:'feito',mode:'now',on:{0:1,1:1},gap:17,cut:1.8,yaw:-.62,pitch:.72,zoom:19,cx:-1.5,cz:-3,sel:-1,fov:.6,route:-1,walk:null}
+const O=D.obj,NT=O.types.length,S={view:'story',types:O.types.map(t=>t[0]=='Porta'||t[1]!='Construção'&&t[0]!='Fachada'),only:0,worn:0,names:0,labels:1,walls:1,lack:1,obj:-1,place:-1,sx:0,sy:0,ons:{obj:{0:1},rev:{0:1,1:1}},find:-1,edit:0,drag:'flat',list:'feito',mode:'now',on:{0:1,1:1},gap:17,cut:1.8,yaw:-.62,pitch:.72,zoom:19,cx:-1.5,cz:-3,sel:-1,fov:.6,route:-1,walk:null}
 // No jogo atual o subsolo é um setor solto; na ideia tudo é um prédio só.
 const lackAt=q=>S.mode=='now'?q.at:D.roomsNext.find(r=>r.l==q.l&&r.n==q.n)?.r
 const isObj=()=>S.view!='story',grp=l=>S.mode=='now'&&(l==2||l==6)?l:0,levelOf=(q,g)=>g?g:q[1]<-.3?2:q[1]>6.4?3:q[1]>2.15?1:0,K=n=>isObj()&&n=='rooms'&&S.mode=='now'?O.rooms:D[n+(S.mode=='now'?'Now':'Next')],LV=()=>isObj()?[0,1,2,3,6]:[0,1,2,3],shown=l=>S.walk?grp(l)==S.walk.g:S.on[l]
@@ -176,7 +176,7 @@ const was=q=>[...q.c0.map((v,i)=>v-q.c1[i]),-ED[q.id].yaw,1]
 function moved(q,[dx,dy,dz,yaw,s],off){const c=Math.cos(yaw*Math.PI/180)*s,n=Math.sin(yaw*Math.PI/180)*s,[x,y,z]=q.c1.map((v,i)=>v+(i==1?off:0)),t=[c,0,-n,0, 0,s,0,0, n,0,c,0, x+dx-c*x-n*z,y+dy-s*y,z+dz+n*x-c*z,1],m=[]
  for(let j=0;j<4;j++)for(let i=0;i<4;i++)m.push([0,1,2,3].reduce((a,k)=>a+M[k*4+i]*t[j*4+k],0));return m}
 const TINT={'Móveis':[.83,.67,.45],'Equipamentos':[.47,.66,.8],'Papéis':[.93,.62,.62],'Nas paredes':[.5,.75,.58],'Luzes':[1,.82,.3],'Apoio':[.72,.6,.84],'Rua':[.62,.73,.46],'Construção':[.76,.76,.73]}
-const on=q=>!q.gone&&shown(q.l)&&S.types[q.t]&&(!S.only||q.s)
+const on=q=>!q.gone&&shown(q.l)&&S.types[q.t]&&(!S.only||q.s)&&(!S.worn||q.a)
 const FRAMES={now:[...D.now.filter(x=>x.k!='prop'),...O.frame],next:[...D.next.filter(x=>x.k!='prop'),...O.frame.filter(x=>x.l!=6)]}
 let FRAME=FRAMES.now,things,solo=null
 // No mapa novo o objeto e o mesmo, girado e levado para a sala dele (tools/mapa_novo.py).
@@ -202,7 +202,7 @@ function load(){O.objects=LIST[S.mode];FRAME=FRAMES[S.mode];RV=RVS[S.mode];if(th
     for(const v of[a,b,d])T.push(...v,c[0]*g,c[1]*g,c[2]*g,1,99,0,0)}
    for(const i of h.e)L.push(...P[i],c[0]*.42,c[1]*.42,c[2]*.42,1,99,0,0)}
   q.tc=T.length/10-q.ts;q.lc=L.length/10-q.ls
-  const z=runs.at(-1);if(z&&z.l==q.l&&z.t==q.t&&z.s==q.s&&z.gone==q.gone){z.tc+=q.tc;z.lc+=q.lc}else runs.push({gone:q.gone,l:q.l,t:q.t,s:q.s,ts:q.ts,tc:q.tc,ls:q.ls,lc:q.lc})}
+  const z=runs.at(-1);if(z&&z.l==q.l&&z.t==q.t&&z.s==q.s&&z.a==q.a&&z.gone==q.gone){z.tc+=q.tc;z.lc+=q.lc}else runs.push({gone:q.gone,l:q.l,t:q.t,s:q.s,a:q.a,ts:q.ts,tc:q.tc,ls:q.ls,lc:q.lc})}
  const buf=a=>{const o=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,o);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);return o},t=new Float32Array(T),u=new Float32Array(L)
  MADE[S.mode]=things={runs,data:t,data0:t.slice(),edge:u,edge0:u.slice(),tri:buf(t),lin:buf(u)};bakeAll()}
 let T=[]
@@ -236,17 +236,17 @@ function change(){if(S.obj>=0&&!on(O.objects[S.obj]))S.obj=-1,S.edit=0;sync();ca
 for(const q of groups){const box=el('section',null,'kind'),h=el('h2'),b=el('button'),u=el('ul');box.style.setProperty('--c',`rgb(${TINT[q.g].map(v=>v*255|0)})`);b.append(el('i'),el('span',q.g),q.c=el('small'));q.b=b;b.onclick=()=>flip(q.ids,!q.ids.every(i=>S.types[i]));h.append(b);box.append(h,u)
  for(const i of q.ids){const li=el('li'),t=el('button'),z=el('button','só este','solo'),c=el('small');t.append(el('i'),el('span',O.types[i][0]),c);t.onclick=()=>flip([i],!S.types[i]);z.setAttribute('aria-label','Mostrar só '+O.types[i][0]);z.onclick=()=>alone(i);li.append(t,z);u.append(li);rows[i]={t,z,c}}
  $('kinds').append(box)}
-function panel(){const n=O.types.map(()=>[0,0]);for(const o of O.objects)if(!o.gone&&(!S.only||o.s)){n[o.t][1]++;if(S.on[o.l])n[o.t][0]++}
+function panel(){const n=O.types.map(()=>[0,0]);for(const o of O.objects)if(!o.gone&&(!S.only||o.s)&&(!S.worn||o.a)){n[o.t][1]++;if(S.on[o.l])n[o.t][0]++}
  const say=([a,b])=>a==b?b:a+' de '+b;rows.forEach((q,i)=>{q.c.textContent=say(n[i]);q.t.setAttribute('aria-pressed',S.types[i]);q.z.setAttribute('aria-pressed',!!solo&&solo.t==i)})
  for(const q of groups){const k=q.ids.filter(i=>S.types[i]).length;q.b.setAttribute('aria-pressed',k==q.ids.length?true:k?'mixed':false);q.c.textContent=say(q.ids.reduce((a,i)=>[a[0]+n[i][0],a[1]+n[i][1]],[0,0]))}
  $('objAbout').textContent=S.walk?'Ande com W A S D ou as setas e arraste para olhar. Clique num objeto para saber o que é.':'Clique num tipo para ocultar ou revelar todos os objetos dele. Clique num objeto do mapa para saber o que é. Os andares ligam e desligam em cima.'}
-$('allOn').onclick=()=>flip(O.types.map((_,i)=>i),true);$('allOff').onclick=()=>flip(O.types.map((_,i)=>i),false);$('only').onchange=e=>{S.only=+e.target.checked;change()}
+$('allOn').onclick=()=>flip(O.types.map((_,i)=>i),true);$('allOff').onclick=()=>flip(O.types.map((_,i)=>i),false);for(const k of['only','worn'])$(k).onchange=e=>{S[k]=+e.target.checked;change()}
 for(const[i,k]of[['s-rooms','labels'],['s-names','names'],['s-walls','walls'],['s-lack','lack']])$(i).onclick=()=>{S[k]=+!S[k];sync();build()}
 const num=v=>v.toFixed(2).replace('.',',')
 function card(){const q=O.objects[S.obj];if(!q)S.edit=0;$('card').classList.toggle('on',!!q);$('card').classList.toggle('edit',!!S.edit);document.body.classList.toggle('editing',!!S.edit);if(!q)return;const e=edited(q);$('c4').textContent=e?'Você mudou a posição deste objeto. No jogo ele ainda está onde aparece em vermelho.':'';if(document.activeElement!=$('e-y'))$('e-y').value=q.y.toFixed(2);if(document.activeElement!=$('e-w'))$('e-w').value=e?e.yaw:0;$('e-prop').hidden=!proposal(q);$('e-flat').setAttribute('aria-pressed',S.drag=='flat');$('e-up').setAttribute('aria-pressed',S.drag=='up')
  const b=q.b,t=O.types[q.t][0];$('card').firstChild.textContent=q.n;$('c1').textContent=[t,q.r!='Fora'&&q.r,LEVEL[q.l]].filter((v,i,a)=>v&&v!=q.n&&a.indexOf(v)==i).join(' · ')
  $('c2').textContent=`${num(b[3]-b[0])} × ${num(b[5]-b[2])} m, altura ${num(b[4]-b[1])} m. `+(Math.abs(q.y)<.06?'Apoiado no piso.':`Começa a ${num(q.y)} m do piso do andar.`)
- $('c3').textContent=[q.w&&'Só aparece durante a história.',q.s&&'A história usa este objeto.',q.d&&'“'+q.d+'”'].filter(Boolean).join(' ')}
+ $('c3').textContent=[q.w&&'Só aparece durante a história.',q.s&&'A história usa este objeto.',q.a&&'Entrou para o prédio parecer abandonado.',q.d&&'“'+q.d+'”'].filter(Boolean).join(' ')}
 // ---------------------------------------------------------------- editar
 const proposal=q=>{const f=RV.find(f=>f.st=='espera'&&f.o.includes(O.objects.indexOf(q)));return f&&f.to[f.o.indexOf(O.objects.indexOf(q))]}
 // d = passo na vista; guarda no eixo do mapa atual, para valer igual nos dois mapas.
@@ -281,6 +281,7 @@ function hit(px,py){const w=S.walk?0:1,n=[((px-S.sx*w)/W*2-1)*W/H/eye.f,(1-(py-S
  return who}
 O.lack.forEach((q,i)=>{const n=el('li',null,'w'+q.w),b=el('button'),d=el('div');b.append(el('b',q.w?'!':'–'),el('span',q.n+' · '+LEVEL[q.l]));d.append(el('p',q.now),el('p',q.add));n.append(b,d);b.setAttribute('aria-expanded',false)
  b.onclick=()=>{S.place=S.place==i?-1:i;document.querySelectorAll('#lack li').forEach((m,j)=>{m.classList.toggle('on',j==S.place);m.firstChild.setAttribute('aria-expanded',j==S.place)});if(S.place>=0&&!S.walk){for(const l of LV().concat(5))S.on[l]=+(l==q.l);S.lack=1;sync();build();S.yaw=-.62;S.pitch=.8;fit();const at=lackAt(q)||q.at;S.cx=(at[0]+at[2])/2;S.cz=(at[1]+at[3])/2;S.sx=0;S.sy=($('top').offsetHeight-$('low').offsetHeight)/2;S.zoom=Math.min(60,Math.max(S.zoom,Math.min(W,H)*.62/Math.max(at[2]-at[0],at[3]-at[1])));draw()}else build()};$('lack').append(n)})
+if(!O.lack.length){$('lackAbout').textContent='Nenhuma sala do jogo está vazia ou com falta de móvel. No prédio inteiro ainda não existe tomada nem interruptor de luz.';$('s-lack').style.display='none'}
 let first=1
 function show(v){if(S.find>=0)look(S.find);if(v!=S.view){S.obj=-1;S.edit=0;card()}if(v=='rev'&&first){first=0;S.mode='next';S.ons.rev={0:1,1:1,2:1,3:1}}if(v!=S.view){S.ons[S.view]=S.on;S.on=S.ons[v];S.view=v}if(isObj()){S.sel=-1;S.route=-1;$('route').value=-1;if(S.mode=='next')S.on[6]=0;load()}if(v=='rev')finds();history.replaceState(null,'',{obj:'#objetos',rev:'#revisao',story:S.mode=='next'?'#ideia':'#atual'}[v]);sync();if(S.walk){if(S.walk.g==6)leave();else rooms()}build();if(!S.walk)fit()}
 $('story-view').onclick=()=>show('story');$('obj-view').onclick=()=>show('obj');$('rev-view').onclick=()=>show('rev')

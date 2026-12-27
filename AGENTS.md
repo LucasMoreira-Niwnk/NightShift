@@ -7,6 +7,7 @@
 - Codex e Claude devem trabalhar sequencialmente ou em worktrees separados ao editar código.
 - Execute os modos check e test de tools/godot.ps1 após alterações de comportamento.
 - Não afirme validação visual, exportação ou testes que não foram executados.
+- **Teste sempre em segundo plano.** O Lucas usa o computador enquanto os agentes trabalham: nada de abrir janela, roubar foco ou mouse, nem tocar som. Os modos `test`, `shadows` e `export` de `tools/godot.ps1` já rodam numa área de trabalho invisível. Para qualquer outra execução com renderização, use `Invoke-SegundoPlano` de `tools/segundo-plano.ps1` com `--audio-driver Dummy`; sem renderização, use `--headless`. Só abra o jogo na tela se ele pedir para ver.
 
 ## Colaboração Codex + Claude
 

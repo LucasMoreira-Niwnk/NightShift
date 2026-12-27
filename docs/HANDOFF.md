@@ -4,6 +4,20 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-27 — Claude — testes do 4.7 também em segundo plano
+
+**Estado:** commitado na branch local `feat/godot-4.7-andar3`, ainda sem envio ao GitHub. Só no 4.7; o 4.0 já era assim.
+
+**Por quê:** `godot.ps1 -Mode test` daqui abria o jogo na tela, com som, por uns 5 minutos. Aconteceu com o usuário trabalhando.
+
+**O que mudou:** `tools/segundo-plano.ps1` veio igual do 4.0, e os modos `test`, `shadows` e `export` passam por ele. O log fica em `.local/godot--smoke-test.log` (ou o nome do modo). A regra de testar em segundo plano entrou no `AGENTS.md`. `run`, `editor` e `zoo` continuam abrindo janela, porque servem para olhar.
+
+**Validado:** durante 75 segundos do `-Mode test`, nenhuma janela visível do jogo na área de trabalho do usuário, nenhum roubo de foco, mouse livre na tela inteira e áudio em `Dummy`. A suíte completa rodada assim deu código 0 e 13 `_TEST_OK`.
+
+**Não validado:** `shadows` e `export` não foram rodados; usam a mesma função.
+
+---
+
 ## 2026-12-27 — Claude — mão segurando a lanterna de verdade, com movimento
 
 **Estado:** na branch `feat/godot-4.7-andar3`, enviada ao GitHub em 2026-12-27 a pedido do usuário. O mesmo está na outra versão. A 4.0 entrou no `main` pelo PR 3 e esta foi integrada na `feat/godot-4.7`, a branch principal da 4.7, também por pull request: o `main` só comporta uma versão do Godot.

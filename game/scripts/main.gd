@@ -122,6 +122,7 @@ func apply_authored_scenery() -> void:
 		world.powered_materials.clear()
 		world.capture_building_power()
 		world.set_interior_power(world.interior_powered)
+		preload("res://scripts/rua.gd").montar(world)
 		abandono = preload("res://scripts/abandono/abandono.gd").montar(self)
 		world.tag_upper_layer(world)
 		world.tag_exterior_layer()

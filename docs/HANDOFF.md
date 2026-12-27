@@ -4,6 +4,32 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-27 — Claude — tela de vídeo com qualidades prontas e mapa do Tab com foto de cima
+
+**Estado:** commitado na branch local `feat/godot-4.7-video-e-mapa`, criada da principal desta versão, sem envio ao GitHub. O mesmo está na outra versão.
+
+**Pedido do usuário:** qualidades prontas como nos outros jogos, com os valores do print dele como padrão; o Ultra como um extra que soma com qualquer uma, com outro nome; os modos de tela no mesmo lugar; FXAA ligado, com opção de desligar no avançado. No mapa do Tab, usar algo como o mapa 3D: visto de cima, com portas e objetos, andares liberados conforme a história e só com os nomes do jogo.
+
+**Vídeo (`game_settings.gd`, `chapter_ui.gd`):**
+- Configurações > Vídeo: Baixo, Médio, Padrão (recomendado) e Alto. Mudou algo no Avançado, a tela diz que está personalizada.
+- O padrão do jogo agora é o ajuste do Rhuan, no lugar do escolhido pelo Lucas em 2026-12-01. Muda: sombra de lâmpada até 4 m (era 14), CCTV a 1 Hz e 10 % (era 6 Hz e 20 %), render 95 % (era 90 %), objetos 30 % (era 35 %). Quem já tem preferências salvas continua com as suas.
+- Por qualidade (Baixo/Médio/Padrão/Alto): render 60/80/95/100 %, filtro de sombra 0/1/2/3, sombra das lâmpadas 512/1024/1024/2048, qualidade dos objetos 20/25/30/60 %.
+- A sombra do cenário fica ligada até no Baixo: sem ela a luz da lua atravessa a parede e clareia o prédio.
+- Ultra Graphics virou **High Texture** na tela. A chave salva (`ultra`) e o arquivo não mudaram de nome.
+- Modos de tela: `modo_janela` no lugar de `fullscreen`; quem tinha tela cheia salva continua em tela cheia.
+- O filtro de imagem (Anime) não faz parte das qualidades: trocar de qualidade não mexe nele.
+- O título das telas cortava o acento das maiúsculas; ganhou folga no topo.
+
+**Mapa do tablet (`live_floor_map.gd`, `hud_tablet.gd`):** o fundo é uma foto de cada andar sem luz nem teto. As fotos vêm do projeto 4.0 (`tools/godot.ps1 -Mode planta`). Portas (com o arco de abertura), câmeras e Daniel continuam ao vivo. Vulto, duplo e Mêmesis ficam fora da foto, para o mapa não entregar a história. O 2º andar entra na lista quando a escada pode abrir; 3º e subsolo seguem as etapas de antes (20 e 37). O mapa mostra sempre o andar em que o jogador está.
+
+**Atenção:** moveu parede ou móvel, refaça as fotos, senão o mapa do Tab fica antigo.
+
+**Validado nesta versão:** suíte completa (`--smoke-test`) com código 0 e 14 `_TEST_OK`, um deles novo (`VIDEO_SETTINGS_TEST_OK`); conferência das salas do abandono com 0 falhas; fotos da tela de vídeo e do tablet nos quatro andares, olhadas uma a uma; troca entre os três modos de tela. Peso na recepção (GPU, 1600x900, RTX 4060): Baixo 1,6 ms, Médio 1,7, Padrão 2,2, Alto 2,3 e Alto com High Texture 3,6.
+
+**Não validado:** partida jogada por uma pessoa, placa de vídeo fraca e tela cheia num monitor de verdade (a troca de modo foi testada numa área de trabalho invisível).
+
+---
+
 ## 2026-12-27 — Claude — testes do 4.7 também em segundo plano
 
 **Estado:** enviado ao GitHub em 2026-12-27 a pedido do usuário e integrado na `feat/godot-4.7` por pull request. Só no 4.7; o 4.0 já era assim.

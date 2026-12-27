@@ -1,6 +1,6 @@
 extends Node
 ## ==============================================================================
-## NIGHTSHIFT — FILTROS DE IMAGEM (Configurações > Qualidade de luz > Filtros)
+## NIGHTSHIFT — FILTROS DE IMAGEM (Configurações > Vídeo > Avançado > Filtros)
 ## ==============================================================================
 ## FAMÍLIA: Render (res://scripts/screen_filters.gd)
 ## QUEM CRIA: chapter_world.gd, logo depois do WorldEnvironment.

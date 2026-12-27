@@ -175,7 +175,10 @@ func configure_input() -> void:
 			InputMap.action_add_event(action, key)
 
 func update_setting(key: String, value) -> void:
-	settings[key] = value
+	update_settings({key: value})
+
+func update_settings(changes: Dictionary) -> void:
+	settings.merge(changes, true)
 	Settings.apply(self, settings)
 	Settings.save_all(settings)
 

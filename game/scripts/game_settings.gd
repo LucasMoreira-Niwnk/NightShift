@@ -4,44 +4,76 @@ extends RefCounted
 
 const PATH := "user://settings.cfg"
 const BASE_SENSITIVITY := 0.0025
-# Padroes escolhidos pelo Lucas na tela de Qualidade de luz e sombra (2026-12-01).
+# Os de vídeo são a qualidade "Padrão (recomendado)", ajustada pelo Rhuan na
+# tela avançada (2026-12-27); antes valiam os escolhidos pelo Lucas (2026-12-01).
 const DEFAULTS := {
 	"mouse_sensitivity": 1.0,
 	"invert_y": false,
-	"fullscreen": false,
+	# Uma das chaves de WINDOW_MODES.
+	"modo_janela": "janela",
 	"pause_on_focus_loss": true,
 	"light_culling": true,
 	"static_shadows": true,
 	"occlusion_culling": true,
-	"shadow_range": 14.0,
+	"shadow_range": 4.0,
 	"light_cone_extra": 40.0,
 	"prop_range": 9.0,
-	"cctv_hz": 6.0,
-	"cctv_resolucao": 0.2,
+	"cctv_hz": 1.0,
+	"cctv_resolucao": 0.1,
 	"baked_light": false,
 	# Teto de poligonos dos modelos importados (object_quality.gd), 0,2 a 1.
-	"qualidade_objetos": 0.35,
+	"qualidade_objetos": 0.3,
 	# Lua e lampadas separadas, e mais baixas: 2048 deixava a sombra nitida
 	# demais para o clima do jogo. Chaves novas para o padrao valer tambem em
 	# perfil que ja tinha salvo `shadow_resolution`.
 	"sombra_luzes": 1024,
 	"sombra_lua": 512,
 	"shadow_filter_quality": 2,
-	"render_scale_3d": 0.9,
+	"render_scale_3d": 0.95,
+	# Suavização de bordas (antialiasing) por FXAA.
+	"fxaa": true,
 	"filtro": "nenhum",
-	# Visual opcional (ultra_graphics.gd). Desligado: o visual padrao e o do Lucas.
+	# High Texture na tela (ultra_graphics.gd): soma com qualquer qualidade.
+	# Desligado: o visual padrao e o do Lucas.
 	"ultra": false,
 }
+const WINDOW_MODES := {"cheia": "Tela cheia", "sem_borda": "Janela sem borda", "janela": "Janela com borda"}
 
-static func load_all() -> Dictionary:
+# Qualidade em um clique (Configurações > Vídeo). Cada uma diz só o que muda em
+# relação ao padrão; filtro de imagem e High Texture são escolhas à parte.
+# A sombra do cenário fica ligada até no Baixo: sem ela a lua atravessa a parede.
+const PRESET_NAMES := {"baixo": "Baixo", "medio": "Médio", "padrao": "Padrão (recomendado)", "alto": "Alto"}
+const PRESET_KEYS := ["light_culling", "occlusion_culling", "static_shadows", "shadow_range", "prop_range", "light_cone_extra", "cctv_hz", "cctv_resolucao", "baked_light", "sombra_luzes", "sombra_lua", "qualidade_objetos", "shadow_filter_quality", "render_scale_3d", "fxaa"]
+const PRESETS := {
+	"baixo": {"sombra_luzes": 512, "qualidade_objetos": 0.2, "shadow_filter_quality": 0, "render_scale_3d": 0.6, "prop_range": 7.0},
+	"medio": {"qualidade_objetos": 0.25, "shadow_filter_quality": 1, "render_scale_3d": 0.8},
+	"padrao": {},
+	"alto": {"sombra_luzes": 2048, "sombra_lua": 1024, "qualidade_objetos": 0.6, "shadow_filter_quality": 3, "render_scale_3d": 1.0, "shadow_range": 14.0, "prop_range": 20.0, "cctv_hz": 6.0, "cctv_resolucao": 0.3},
+}
+
+static func preset(id: String) -> Dictionary:
+	var values := {}
+	for key in PRESET_KEYS: values[key] = PRESETS[id].get(key, DEFAULTS[key])
+	return values
+
+# Qualidade em uso, ou "" quando algo foi mudado à mão na tela avançada.
+static func preset_of(values: Dictionary) -> String:
+	for id in PRESETS:
+		var wanted := preset(id)
+		if PRESET_KEYS.all(func(key): return is_equal_approx(float(values.get(key, DEFAULTS[key])), float(wanted[key]))): return id
+	return ""
+
+static func load_all(path: String = PATH) -> Dictionary:
 	var values: Dictionary = DEFAULTS.duplicate()
 	var file := ConfigFile.new()
-	if file.load(PATH) != OK: return values
+	if file.load(path) != OK: return values
 	for key in DEFAULTS:
 		var value = file.get_value("game", key, DEFAULTS[key])
 		# Um valor de tipo inesperado (arquivo editado à mão) volta ao padrão.
 		if typeof(value) == typeof(DEFAULTS[key]): values[key] = value
 	values.mouse_sensitivity = clampf(values.mouse_sensitivity, 0.25, 2.5)
+	# Arquivo de antes dos três modos de tela, quando só havia ligar e desligar.
+	if not file.has_section_key("game", "modo_janela") and file.get_value("game", "fullscreen", false) == true: values.modo_janela = "cheia"
 	return values
 
 static func save_all(values: Dictionary) -> void:
@@ -101,13 +133,18 @@ static func apply(game: Node, values: Dictionary) -> void:
 		var filter_q: int = int(values.get("shadow_filter_quality", 1))
 		RenderingServer.positional_soft_shadow_filter_set_quality(filter_q)
 		RenderingServer.directional_soft_shadow_filter_set_quality(filter_q)
+		vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if bool(values.get("fxaa", true)) else Viewport.SCREEN_SPACE_AA_DISABLED
 		var scale_3d: float = clampf(float(values.get("render_scale_3d", 1.0)), 0.5, 1.0)
 		if not is_equal_approx(vp.scaling_3d_scale, scale_3d):
 			vp.scaling_3d_scale = scale_3d
 			vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if scale_3d < 0.99 else Viewport.SCALING_3D_MODE_BILINEAR
 	# Testes automatizados nunca trocam o modo da janela de quem está rodando.
 	if OS.get_cmdline_user_args().has("--smoke-test"): return
-	var mode := DisplayServer.window_get_mode()
-	var fullscreen := mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
-	if bool(values.fullscreen) != fullscreen:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if values.fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
+	apply_window(String(values.get("modo_janela", "janela")))
+
+static func apply_window(id: String) -> void:
+	var wanted: int = {"cheia": DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN, "sem_borda": DisplayServer.WINDOW_MODE_FULLSCREEN}.get(id, DisplayServer.WINDOW_MODE_WINDOWED)
+	var current := DisplayServer.window_get_mode()
+	# Maximizada ou minimizada também é janela com borda: fica como está.
+	if wanted == DisplayServer.WINDOW_MODE_WINDOWED and current in [DisplayServer.WINDOW_MODE_MAXIMIZED, DisplayServer.WINDOW_MODE_MINIMIZED]: return
+	if current != wanted: DisplayServer.window_set_mode(wanted)

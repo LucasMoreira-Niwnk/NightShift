@@ -87,6 +87,7 @@ func run() -> void:
 	preload("res://scripts/prop_layout_tests.gd").new().run(game,self)
 	var abandono_cases = preload("res://scripts/abandono_tests.gd").new()
 	await abandono_cases.run(game, self)
+	preload("res://scripts/video_settings_tests.gd").new().run(game, self)
 	var ultra_cases = preload("res://scripts/ultra_graphics_tests.gd").new()
 	await ultra_cases.run(game, self)
 	check(game.player.is_on_floor(), "Player settles on entrance floor")

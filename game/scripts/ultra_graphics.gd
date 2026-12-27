@@ -1,6 +1,6 @@
 extends Node
 ## ============================================================================
-## NIGHTSHIFT — ULTRA GRAPHICS (Configurações > Qualidade de luz)
+## NIGHTSHIFT — ULTRA GRAPHICS (na tela: HIGH TEXTURE, em Configurações > Vídeo)
 ## ============================================================================
 ## FAMÍLIA: Render (res://scripts/ultra_graphics.gd)
 ## QUEM CRIA: chapter_world.gd, junto dos filtros de imagem.

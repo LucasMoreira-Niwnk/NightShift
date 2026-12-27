@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 const SPEED := 4.0
 const FLY_SPEED := 5.0
+const Door = preload("res://scripts/door.gd")
 const SENSITIVITY := 0.0025
 # Ajustados pelo menu Configurações > Controles e vídeo (game_settings.gd).
 var sensitivity := SENSITIVITY
@@ -47,6 +48,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if has_flashlight and event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F:
 		flashlight.visible = not flashlight.visible
+		hand.mover("clicar")
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		if smoke_test: return
 		rotate_y(-event.relative.x * sensitivity)
@@ -55,6 +57,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		var target := interaction_target()
 		if target != null:
+			# Porta abre sem gesto, a pedido do usuário; o resto leva a mão à frente.
+			if not target is Door: hand.mover("usar")
 			target.interact()
 
 func equip_flashlight(owned: bool) -> void:

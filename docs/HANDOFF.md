@@ -4,9 +4,36 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-27 — Claude — mão segurando a lanterna de verdade, com movimento
+
+**Estado:** commitado na branch local `feat/mapa-objetos`, ainda sem envio ao GitHub. O mesmo está na outra versão.
+
+**Pedido do usuário:** o jeito que a mão segura a lanterna não fazia sentido; ver se dá para pôr mais movimento nela. Abrir porta fica sem gesto.
+
+**Causa:** no 4.7 a mão aparecia aberta, com a lanterna encostada na palma. Os ossos dobravam, mas a pele não: desde o Godot 4.6 a malha não segue mais o esqueleto pai sozinha. `mao_lanterna.tscn` agora diz `skeleton = NodePath("..")`. No 4.0 a linha não muda nada. Malha com pele posta à mão numa cena precisa dela; modelo importado já vem certo.
+
+**Pegada (vale nas duas versões):** os dedos passavam até 14 mm longe do cano, e a base da mão entrava 12 mm nele. Mão, dedos, polegar e antebraço foram recalculados sobre a malha: cada dedo fica a no máximo 2 mm do cano. Tudo continua editável na cena, como o README explica.
+
+**Movimentos (`hand.gd`, `mover("nome")`):**
+- `sacar`: a mão sobe ao pegar a lanterna e ao voltar de documento ou monitor, em vez de surgir pronta.
+- `clicar`: o polegar aperta quando se liga ou desliga (F).
+- `usar`: a mão vai à frente ao interagir com qualquer coisa que não seja porta.
+- Ao virar a câmera, a mão atrasa um pouco. O facho acompanha a mão, no máximo uns 3 graus.
+
+**Testes:** `chapter_tests.gd` confere que a pele segue o esqueleto, que os cinco dedos encostam no cano e que cada gesto volta ao lugar. A conta antiga do polegar tratava a lanterna como reta, mas o modelo tem 2 graus de inclinação; por isso ela aceitava o polegar longe do cano.
+
+**Validado nesta versão (Godot 4.0):**
+- Suíte completa (`--smoke-test`): código 0 e 13 `_TEST_OK`.
+- Conferência das salas do abandono: 0 falhas.
+- Fotos da mão isolada, no jogo e no meio de cada gesto, olhadas uma a uma.
+
+**Não validado:** a sensação dos movimentos com uma pessoa jogando; as fotos mostram a pose, não o ritmo.
+
+---
+
 ## 2026-12-27 — Claude — rua com asfalto e calçada separando o pátio
 
-**Estado:** commitado na branch local `feat/mapa-objetos`, sem envio ao GitHub. O mesmo está na outra versão.
+**Estado:** na branch `feat/mapa-objetos`, enviada ao GitHub em 2026-12-27 a pedido do usuário, sem pull request. O mesmo está na outra versão.
 
 **Pedido do usuário:** a rua tracejada ao lado de onde o jogador nasce era uma chapa cinza; pôr asfalto nela e separá-la do estacionamento.
 

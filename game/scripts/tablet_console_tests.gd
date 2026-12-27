@@ -1,5 +1,20 @@
 extends RefCounted
 
+# Cada andar entra na lista quando a história chega nele, e tem a própria foto.
+func floors(game: Node, test: Node) -> void:
+	var hud: Node = game.tablet_hud
+	var stage: int = game.chapter.stage
+	for etapa in [[0, 2], [9, 3], [20, 4], [37, 5]]:
+		game.chapter.stage = etapa[0]
+		hud.refresh_floors()
+		test.check(hud.floor_buttons.values().filter(func(b): return b.visible).size() == etapa[1], "Tablet floors unlocked at stage %d" % etapa[0])
+	hud.floor_buttons[3].pressed.emit()
+	test.check(hud.map.floor_mode == 3, "Floor button selects the floor")
+	game.chapter.stage = stage
+	hud.refresh_floors()
+	test.check(hud.map.floor_mode == -1, "A locked floor falls back to the current one")
+	for index in hud.map.OFFSETS.size(): test.check(ResourceLoader.exists(hud.map.PLAN % index), "Floor has a plan picture: %d" % index)
+
 func run(game: Node, test: Node) -> void:
 	var point: Vector3 = game.player.position
 	var stage: int = game.chapter.stage
@@ -18,6 +33,7 @@ func run(game: Node, test: Node) -> void:
 	game.player.position = Vector3(0,4.25,-12)
 	await test.capture("tablet-live-upper")
 	test.check(game.tablet_hud.map.upper,"Tablet follows upper floor without opening a different modal")
+	floors(game, test)
 	game.player.position = point
 	game.toggle_tablet()
 	test.check(game.player.controls_enabled and not game.tablet_hud.visible,"Closing tablet restores movement")

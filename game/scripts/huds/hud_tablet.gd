@@ -14,7 +14,8 @@ var signature := ""
 var live_preview: TextureRect
 var preview_status: Label
 var entries: Dictionary = {}
-var floor_picker: OptionButton
+# Botões de andar: -1 acompanha o jogador, os outros seguem live_floor_map.gd.
+var floor_buttons := {}
 
 func label(parent: Node, text: String, font_size: int = 16) -> Label:
 	var item := Label.new()
@@ -67,19 +68,18 @@ func _ready() -> void:
 	map_page.add_child(left)
 	var tools := HBoxContainer.new()
 	left.add_child(tools)
-	var floors := OptionButton.new()
-	for text in ["Piso atual • automático","Térreo / exterior","2º andar"]: floors.add_item(text)
-	floor_picker = floors
-	floors.item_selected.connect(func(index: int): map.floor_mode = index-1)
-	tools.add_child(floors)
+	var floors := {-1: "Piso atual", 0: "Térreo", 1: "2º andar", 2: "3º — SEM REGISTRO", 3: "Subsolo"}
+	for index in floors:
+		floor_buttons[index] = action(tools,floors[index],func(): map.floor_mode = index)
+		floor_buttons[index].toggle_mode = true
 	action(tools,"−",func(): map.zoom = maxf(1.0,map.zoom-0.5))
 	action(tools,"+",func(): map.zoom = minf(3.0,map.zoom+0.5))
-	action(tools,"Centralizar",func(): map.zoom = 1.0; map.floor_mode = -1; floors.select(0))
+	action(tools,"Centralizar",func(): map.zoom = 1.0; map.floor_mode = -1)
 	map = preload("res://scripts/huds/live_floor_map.gd").new()
 	map.game = game
 	map.clip_contents = true
 	left.add_child(map)
-	label(left,"▲ Daniel / direção   ■ Câmera   ● Porta: verde aberta · âmbar fechada",12)
+	label(left,"▲ Daniel / direção   ■ Câmera   ▬ Porta: verde aberta · âmbar fechada",12)
 	var right := VBoxContainer.new()
 	right.custom_minimum_size.x = 310
 	right.size_flags_horizontal = SIZE_EXPAND_FILL
@@ -129,6 +129,21 @@ func refresh_notes() -> void:
 		note_title.text = "Ocorrências registradas"
 		note_body.text = "\n".join(game.chapter.history) if not game.chapter.history.is_empty() else "Nenhuma ocorrência registrada.")
 
+# Um andar só aparece na lista depois que a história deixa chegar nele.
+func floor_unlocked(index: int) -> bool:
+	match index:
+		1: return game.chapter.stage >= 9 or game.chapter.has_flag("fault_inspected")
+		2: return game.chapter.stage >= 20
+		3: return game.chapter.stage >= 37
+	return true
+
+func refresh_floors() -> void:
+	# Checkpoint antigo carregado com um andar escolhido que ele ainda não tem.
+	if not floor_unlocked(map.floor_mode): map.floor_mode = -1
+	for index in floor_buttons:
+		floor_buttons[index].visible = floor_unlocked(index)
+		floor_buttons[index].set_pressed_no_signal(index == map.floor_mode)
+
 func read_entry(id: String) -> void:
 	if not entries.has(id) or not game.chapter.documents.has(id): return
 	note_title.text = entries[id][0]
@@ -138,9 +153,7 @@ func _process(_delta: float) -> void:
 	if not is_visible_in_tree() or game == null: return
 	hint_label.text = game.chapter.objective()
 	state_label.text = "%s  /  %s  /  CAPÍTULO %d  /  LOCALIZAÇÃO ATUALIZADA" % [game.world.clocks[0].displayed_time,game.ui.zone_label.text,game.chapter.chapter_number()]
-	# Andares sem registro entram na lista só depois de liberados.
-	if game.chapter.stage >= 20 and floor_picker.item_count < 4: floor_picker.add_item("3º — SEM REGISTRO")
-	if game.chapter.stage >= 37 and floor_picker.item_count < 5: floor_picker.add_item("Subsolo")
+	refresh_floors()
 	var selected: int = game.computer.selected
 	var signal_ok: bool = game.computer.monitor_power and not (game.computer.signal_lost and selected == 1) and (not selected in [3, 4] or game.chapter.has_flag("cam04_restored"))
 	preview_status.text = "CAM-%s / " % game.computer.camera_names[selected].substr(0,2) + ("AO VIVO" if signal_ok else "SEM SINAL / TERMINAL DESLIGADO" if not game.computer.monitor_power else "SEM SINAL")

@@ -90,7 +90,7 @@ func _ready() -> void:
 	add_child(main_menu)
 	var direto := false
 	for arg in OS.get_cmdline_user_args():
-		if arg in ["--smoke-test", "--export-scene", "--map-shadows", "--map-export"] or arg.begins_with("--capitulo="): direto = true
+		if arg in ["--smoke-test", "--export-scene", "--map-shadows", "--map-export", "--floor-plan"] or arg.begins_with("--capitulo="): direto = true
 	if not direto: main_menu.show_menu()
 	if OS.get_cmdline_user_args().has("--export-scene"):
 		var exportador := preload("res://scripts/scene_export.gd").new()
@@ -102,6 +102,11 @@ func _ready() -> void:
 		shadow_map.game = self
 		add_child(shadow_map)
 		shadow_map.call_deferred("run")
+	if OS.get_cmdline_user_args().has("--floor-plan"):
+		var floor_plan := preload("res://scripts/floor_plan_export.gd").new()
+		floor_plan.game = self
+		add_child(floor_plan)
+		floor_plan.call_deferred("run")
 	if OS.get_cmdline_user_args().has("--map-export"):
 		var map_export := preload("res://scripts/map_export.gd").new()
 		map_export.game = self
@@ -179,7 +184,10 @@ func configure_input() -> void:
 			InputMap.action_add_event(action, key)
 
 func update_setting(key: String, value) -> void:
-	settings[key] = value
+	update_settings({key: value})
+
+func update_settings(changes: Dictionary) -> void:
+	settings.merge(changes, true)
 	Settings.apply(self, settings)
 	Settings.save_all(settings)
 

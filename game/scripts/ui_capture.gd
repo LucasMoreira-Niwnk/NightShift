@@ -46,6 +46,10 @@ func run(game: Node, test: Node) -> void:
 	await step(game, test, "pause")
 	ui.show_settings()
 	await step(game, test, "settings")
+	ui.show_video_settings()
+	await step(game, test, "video")
+	ui.show_light_settings()
+	await step(game, test, "video-avancado")
 	ui.toggle_pause()
 	game.toggle_tablet()
 	await game.get_tree().create_timer(0.3).timeout

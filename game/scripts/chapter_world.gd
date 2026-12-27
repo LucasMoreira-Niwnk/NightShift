@@ -299,7 +299,7 @@ func _ready() -> void:
 	environment.environment.glow_intensity = 0.55
 	environment.environment.glow_bloom = 0.05
 	add_child(environment)
-	# Filtros de imagem escolhidos em Configuracoes > Qualidade de luz.
+	# Filtros de imagem escolhidos em Configuracoes > Video > Avancado.
 	filters = preload("res://scripts/screen_filters.gd").new()
 	filters.game = game
 	filters.environment = environment.environment

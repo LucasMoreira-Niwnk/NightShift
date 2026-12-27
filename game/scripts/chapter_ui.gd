@@ -419,6 +419,10 @@ func clear_panel() -> void:
 func title(text: String) -> void:
 	var head := label_at(column, Vector2.ZERO, text, 30)
 	head.add_theme_font_override("font", display)
+	# Folga no topo: a rolagem cortava o acento das maiúsculas.
+	var room := StyleBoxEmpty.new()
+	room.content_margin_top = 8
+	head.add_theme_stylebox_override("normal", room)
 	var rule := ColorRect.new()
 	rule.color = Style.ACCENT
 	rule.custom_minimum_size = Vector2(120, 2)
@@ -701,6 +705,18 @@ func toggle_row(text: String, pressed: bool, callback: Callable) -> CheckButton:
 	column.add_child(control)
 	return control
 
+# Botões lado a lado em que só um fica marcado. Quem chama redesenha a tela.
+func choice_row(options: Dictionary, selected: String, callback: Callable) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	column.add_child(row)
+	for key in options:
+		var control := button(options[key], func(): callback.call(key), row)
+		control.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		control.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		control.toggle_mode = true
+		control.set_pressed_no_signal(key == selected)
+	return row
+
 func slider_row(text: String, value: float, minimum: float, maximum: float, step: float, suffix: String, callback: Callable) -> HSlider:
 	var caption := label_at(column, Vector2.ZERO, "%s: %s%s" % [text, snappedf(value, step), suffix], 18)
 	var slider := HSlider.new()
@@ -739,15 +755,34 @@ func show_discomfort_settings() -> void:
 	button("Voltar", show_settings)
 	resume_button()
 
+func show_video_settings() -> void:
+	clear_panel()
+	title("VÍDEO")
+	var values: Dictionary = game.settings
+	var quality := Settings.preset_of(values)
+	label_at(column, Vector2.ZERO, "— QUALIDADE" + ("  ·  PERSONALIZADA NO AVANÇADO" if quality.is_empty() else ""), 16).modulate = Style.ACCENT
+	choice_row(Settings.PRESET_NAMES, quality, func(id: String):
+		game.update_settings(Settings.preset(id))
+		show_video_settings())
+	toggle_row("HIGH TEXTURE — piso com reflexo, sombra nos cantos, chuva e cor por andar", bool(values.get("ultra", false)), func(on: bool): game.update_setting("ultra", on))
+	label_at(column, Vector2.ZERO, "Soma com qualquer qualidade acima e pesa mais na placa de vídeo.", 16).modulate = Style.MUTED
+	label_at(column, Vector2.ZERO, "— MODO DE TELA", 16).modulate = Style.ACCENT
+	choice_row(Settings.WINDOW_MODES, String(values.get("modo_janela", "janela")), func(id: String):
+		game.update_setting("modo_janela", id)
+		show_video_settings())
+	button("Avançado", show_light_settings)
+	button("Voltar", show_settings)
+	resume_button()
+
 func show_light_settings() -> void:
 	clear_panel()
 	panel.anchor_top = 0.04
 	panel.anchor_bottom = 0.96
-	title("QUALIDADE DE LUZ E SOMBRA")
+	title("VÍDEO — AVANÇADO")
 	var culling = game.world.light_culling
 	var values: Dictionary = game.settings
 	label_at(column, Vector2.ZERO, "Medido nesta máquina: a recepção saiu de 34 para 244 fps com tudo isto ligado.", 16)
-	toggle_row("ULTRA GRAPHICS — piso com reflexo, sombra nos cantos, chuva e cor por andar (pesa mais)", bool(values.get("ultra", false)), func(on: bool): game.update_setting("ultra", on))
+	toggle_row("Suavização de bordas (FXAA)", bool(values.get("fxaa", true)), func(on: bool): game.update_setting("fxaa", on))
 	label_at(column, Vector2.ZERO, "— O QUE SOME DE VISTA", 16).modulate = Style.ACCENT
 	toggle_row("Oclusão de lâmpadas (linha de visão)", bool(values.get("light_culling", true)), func(on: bool): game.update_setting("light_culling", on))
 	toggle_row("Oclusão por parede — malha real com os vãos; confira se some algo", bool(values.get("occlusion_culling", false)), func(on: bool): game.update_setting("occlusion_culling", on))
@@ -771,37 +806,31 @@ func show_light_settings() -> void:
 	label_at(column, Vector2.ZERO, "%s  (%d lâmpadas, %d vidraças mapeadas)" % [assada.estado(), culling.lamps.size(), culling.panes.size()], 16)
 
 	label_at(column, Vector2.ZERO, "— FILTROS", 16).modulate = Style.ACCENT
-	var filtros := HBoxContainer.new()
-	column.add_child(filtros)
-	var escolhido := String(values.get("filtro", "nenhum"))
-	for chave in game.world.filters.NOMES:
-		var rotulo: String = game.world.filters.NOMES[chave]
-		button(("● " if chave == escolhido else "") + rotulo, func():
-			game.update_setting("filtro", chave)
-			show_light_settings(), filtros)
-	button("Restaurar padrões", func():
-		for chave in ["light_culling", "occlusion_culling", "static_shadows", "shadow_range", "prop_range", "light_cone_extra", "cctv_hz", "cctv_resolucao", "shadow_resolution", "shadow_filter_quality", "render_scale_3d", "filtro", "ultra"]:
-			game.update_setting(chave, Settings.DEFAULTS[chave])
+	choice_row(game.world.filters.NOMES, String(values.get("filtro", "nenhum")), func(id: String):
+		game.update_setting("filtro", id)
 		show_light_settings())
-	button("Voltar", show_settings)
+	button("Restaurar padrões", func():
+		game.update_settings(Settings.preset("padrao"))
+		game.update_setting("filtro", Settings.DEFAULTS.filtro)
+		show_light_settings())
+	button("Voltar", show_video_settings)
 	resume_button()
 
 func show_settings() -> void:
 	clear_panel()
 	title("CONFIGURAÇÕES")
 	button("Som", show_audio_settings)
-	button("Controles e vídeo", show_control_settings)
+	button("Vídeo", show_video_settings)
+	button("Controles", show_control_settings)
 	button("Dificuldade — desconforto", show_discomfort_settings)
-	button("Qualidade de luz", show_light_settings)
 	resume_button()
 
 func show_control_settings() -> void:
 	clear_panel()
-	title("CONTROLES E VÍDEO")
+	title("CONTROLES")
 	var values: Dictionary = game.settings
 	slider_row("Sensibilidade do mouse", float(values.get("mouse_sensitivity", 1.0)), 0.25, 2.5, 0.05, "×", func(value: float): game.update_setting("mouse_sensitivity", value))
 	toggle_row("Inverter eixo vertical", bool(values.get("invert_y", false)), func(on: bool): game.update_setting("invert_y", on))
-	toggle_row("Tela cheia", bool(values.get("fullscreen", false)), func(on: bool): game.update_setting("fullscreen", on))
 	toggle_row("Pausar ao trocar de janela (Alt+Tab)", bool(values.get("pause_on_focus_loss", true)), func(on: bool): game.update_setting("pause_on_focus_loss", on))
 	button("Voltar", show_settings)
 	resume_button()

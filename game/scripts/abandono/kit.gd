@@ -1,0 +1,225 @@
+extends RefCounted
+## NIGHTSHIFT — ABANDONO: ferramentas que as salas usam (res://scripts/abandono/).
+## O prédio está fechado desde 18/08/2006 e o jogo é de 14/11/2008: dois anos de
+## umidade e poeira, sem ruína. Aqui só se ACRESCENTA coisa; nada do cenário nem
+## da história é movido. Tudo em metros, no sistema da sala (`origem` soma).
+## Regras e checagem: abandono_tests.gd.
+
+const Art = preload("res://scripts/art.gd")
+const Mat = preload("res://scripts/materials.gd")
+const TEXTURAS := "res://assets/textures/abandono/%s.png"
+const ALCANCE := 18.0
+
+var world: Node3D
+var raiz: Node3D
+var origem := Vector3.ZERO
+var piso := 0.0
+# Verdadeiro quando a recepção está sendo montada na cópia dela (cap. 4): lá o
+# espaço é o mesmo, os móveis nem todos.
+var copia := false
+# Retângulos do chão da sala (x, z); nada pode sair deles.
+var areas: Array = []
+var rng := RandomNumberGenerator.new()
+# O que o teste confere: [nó, precisa de apoio embaixo]
+var pecas: Array = []
+
+func _init(mundo: Node3D, pai: Node3D, nome: String, onde: Vector3, altura: float) -> void:
+	world = mundo
+	raiz = Node3D.new()
+	raiz.name = nome
+	pai.add_child(raiz)
+	origem = onde
+	piso = altura
+	raiz.global_position = onde + Vector3(0, altura, 0)
+	rng.seed = nome.hash()
+
+# ---------------------------------------------------------------- modelos
+# `modelo`: nome da pasta em assets/models/polyhaven; "kenney/nome" ou
+# "innerscene/nome" para as outras duas. `ponto` é o centro da base, com y
+# contado a partir do piso da sala. `tamanho` em metros (largura, altura, fundo).
+func carregar(pai: Node3D, modelo: String, ponto: Vector3, tamanho: Vector3, giro: float) -> Node3D:
+	if modelo.begins_with("kenney/"): return Art.model(pai, modelo.trim_prefix("kenney/"), ponto, tamanho, giro)
+	if modelo.begins_with("innerscene/"): return Art.imported(pai, modelo.trim_prefix("innerscene/"), ponto, tamanho, giro)
+	return Art.external(pai, modelo, ponto, tamanho, giro)
+
+# Objeto pequeno, sem colisão (vai em cima de mesa, estante ou no canto).
+func objeto(modelo: String, ponto: Vector3, tamanho: Vector3, giro: float = 0.0, nome: String = "") -> Node3D:
+	var no := carregar(raiz, modelo, ponto, tamanho, giro)
+	if not nome.is_empty(): no.name = nome
+	pecas.append([no, true])
+	return no
+
+# Móvel: o jogador esbarra nele.
+func movel(modelo: String, ponto: Vector3, tamanho: Vector3, giro: float = 0.0, nome: String = "") -> Node3D:
+	var no := objeto(modelo, ponto, tamanho, giro, nome)
+	colisao(ponto + Vector3(0, tamanho.y / 2, 0), tamanho, giro, no)
+	return no
+
+# Peça caída. `queda` são os ângulos do tombo (ex.: Vector3(-PI/2, 0, 0) cai de
+# costas, Vector3(0, 0, PI/2) cai de lado); a altura é acertada sozinha para ela
+# encostar em `ponto.y`.
+func tombado(modelo: String, ponto: Vector3, tamanho: Vector3, queda: Vector3, giro: float = 0.0, nome: String = "") -> Node3D:
+	var no := Node3D.new()
+	no.name = nome if not nome.is_empty() else "Tombado"
+	raiz.add_child(no)
+	carregar(no, modelo, Vector3(0, -tamanho.y / 2, 0), tamanho, 0.0)
+	no.transform = Transform3D(Basis(Vector3.UP, giro) * Basis.from_euler(queda), Vector3.ZERO)
+	var caixa := Art.mesh_bounds(no, Transform3D.IDENTITY)
+	no.position = Vector3(ponto.x, ponto.y - caixa.position.y, ponto.z)
+	pecas.append([no, true])
+	if caixa.size.y > 0.12: colisao(no.position + caixa.get_center(), caixa.size, 0.0, no)
+	return no
+
+func colisao(centro: Vector3, tamanho: Vector3, giro: float = 0.0, dono: Node3D = null) -> StaticBody3D:
+	var corpo := StaticBody3D.new()
+	corpo.name = "Colisao" if dono == null else "Colisao_" + str(dono.name)
+	var forma := CollisionShape3D.new()
+	var caixa := BoxShape3D.new()
+	caixa.size = tamanho
+	forma.shape = caixa
+	corpo.add_child(forma)
+	raiz.add_child(corpo)
+	corpo.position = centro
+	corpo.rotation.y = giro
+	return corpo
+
+# Peça feita por código (pia, geladeira, armário...). `material` opcional.
+func bloco(ponto: Vector3, tamanho: Vector3, cor: Color, chanfro: float = 0.0, material: Material = null, pai: Node3D = null) -> MeshInstance3D:
+	var alvo := raiz if pai == null else pai
+	var malha: MeshInstance3D = Art.rounded_box(alvo, ponto, tamanho, cor, chanfro) if chanfro > 0.0 else Art.box(alvo, ponto, tamanho, cor)
+	malha.material_override = material if material != null else world.dressing.surface(cor)
+	return malha
+
+func cilindro(ponto: Vector3, raio: float, altura: float, cor: Color, raio_topo: float = -1.0, pai: Node3D = null) -> MeshInstance3D:
+	return world.dressing.cylinder(raiz if pai == null else pai, ponto, raio, altura, cor, raio_topo)
+
+func fio(pontos: Array, raio: float = 0.012, cor: Color = Color(0.035, 0.042, 0.035)) -> void:
+	world.dressing.cable(raiz, pontos, raio, cor)
+
+# Grupo para uma peça de vários blocos; entra na checagem como uma coisa só.
+func grupo(nome: String, ponto: Vector3, giro: float = 0.0) -> Node3D:
+	var no := Node3D.new()
+	no.name = nome
+	raiz.add_child(no)
+	no.position = ponto
+	no.rotation.y = giro
+	pecas.append([no, true])
+	return no
+
+# ------------------------------------------------------------------- chão
+# Folhas soltas, uma malha só para todas. Espalha em volta do centro, mais denso
+# no meio. `limite` (x0, z0, x1, z1) corta o que passaria da parede.
+func papeis(centro: Vector3, raio: float, quantos: int, limite: Rect2 = Rect2()) -> void:
+	var folha := QuadMesh.new()
+	folha.size = Vector2(0.21, 0.297)
+	folha.orientation = PlaneMesh.FACE_Y
+	espalhar("Papeis", folha, cache_material("papel"), centro, raio, quantos, limite, func(t: Transform3D) -> Transform3D:
+		var solta := Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_euler(Vector3(rng.randf_range(-0.05, 0.05), 0, rng.randf_range(-0.05, 0.05)))
+		return Transform3D(solta, t.origin + Vector3.UP * rng.randf_range(0.010, 0.022)), 0.30)
+
+# Lascas de reboco no pé da parede: use sempre embaixo de um `reboco`.
+func lascas(centro: Vector3, raio: float, quantas: int, limite: Rect2 = Rect2()) -> void:
+	var lasca := BoxMesh.new()
+	lasca.size = Vector3(0.06, 0.010, 0.042)
+	espalhar("Lascas", lasca, cache_material("lasca"), centro, raio, quantas, limite, func(t: Transform3D) -> Transform3D:
+		var escala := rng.randf_range(0.25, 1.5)
+		var solta := Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_euler(Vector3(rng.randf_range(-0.2, 0.2), 0, rng.randf_range(-0.2, 0.2)))
+		return Transform3D(solta.scaled(Vector3(escala, rng.randf_range(0.5, 1.4), escala * rng.randf_range(0.6, 1.2))), t.origin + Vector3.UP * 0.007), 0.55)
+
+func espalhar(nome: String, malha: Mesh, material: Material, centro: Vector3, raio: float, quantos: int, limite: Rect2, girar: Callable, concentra: float) -> void:
+	var lote := MultiMesh.new()
+	lote.transform_format = MultiMesh.TRANSFORM_3D
+	lote.use_colors = true
+	lote.mesh = malha
+	lote.instance_count = quantos
+	for i in quantos:
+		var angulo := rng.randf() * TAU
+		var longe := raio * pow(rng.randf(), 0.5 + concentra)
+		var p := Vector3(cos(angulo) * longe, 0, sin(angulo) * longe)
+		if limite.size != Vector2.ZERO:
+			p.x = clampf(centro.x + p.x, limite.position.x + 0.16, limite.end.x - 0.16) - centro.x
+			p.z = clampf(centro.z + p.z, limite.position.y + 0.16, limite.end.y - 0.16) - centro.z
+		lote.set_instance_transform(i, girar.call(Transform3D(Basis.IDENTITY, p)))
+		var tom := rng.randf_range(0.62, 1.0)
+		lote.set_instance_color(i, Color(tom, tom * rng.randf_range(0.93, 0.99), tom * rng.randf_range(0.78, 0.92)))
+	var no := MultiMeshInstance3D.new()
+	no.name = nome
+	no.multimesh = lote
+	no.material_override = material
+	no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	no.visibility_range_end = ALCANCE
+	no.position = centro
+	raiz.add_child(no)
+
+# Camada de pó em cima de um móvel (y = altura do tampo). Para deixar a marca
+# limpa de onde havia algo, monte com retângulos em volta do vazio.
+func poeira(x0: float, z0: float, x1: float, z1: float, y: float) -> void:
+	var plano := PlaneMesh.new()
+	plano.size = Vector2(x1 - x0, z1 - z0)
+	var no := MeshInstance3D.new()
+	no.name = "Poeira"
+	no.mesh = plano
+	no.material_override = cache_material("poeira")
+	no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	raiz.add_child(no)
+	no.position = Vector3((x0 + x1) / 2, y + 0.004, (z0 + z1) / 2)
+
+# ------------------------------------------------------ paredes e teto
+# `ponto` em cima da face; `normal` aponta para dentro da sala. `tamanho` é
+# largura x altura. Modelos: reboco 1–3, mofo 1–2, infiltracao 1–2 (teto).
+func reboco(modelo: int, ponto: Vector3, tamanho: Vector2, normal: Vector3) -> void: decalque("reboco_%d" % modelo, ponto, tamanho, normal)
+func mofo(modelo: int, ponto: Vector3, tamanho: Vector2, normal: Vector3) -> void: decalque("mofo_%d" % modelo, ponto, tamanho, normal)
+func infiltracao(modelo: int, ponto: Vector3, tamanho: Vector2) -> void: decalque("infiltracao_%d" % modelo, ponto, tamanho, Vector3.DOWN)
+
+func decalque(textura: String, ponto: Vector3, tamanho: Vector2, normal: Vector3) -> void:
+	var no := Decal.new()
+	no.name = textura
+	no.texture_albedo = load(TEXTURAS % textura)
+	# Raso: a divisória tem 20 cm e a mancha não pode sair do outro lado.
+	no.size = Vector3(tamanho.x, 0.16, tamanho.y)
+	var cima := Vector3.UP if absf(normal.y) < 0.5 else Vector3.BACK
+	no.basis = Basis(normal.cross(-cima), normal, -cima)
+	no.position = ponto
+	no.normal_fade = 0.4
+	no.cull_mask = 1 | world.UPPER_LAYER | world.CCTV_LAYER
+	no.distance_fade_enabled = true
+	no.distance_fade_begin = ALCANCE
+	no.distance_fade_length = 4.0
+	raiz.add_child(no)
+
+# Luminária queimada: explica o escuro. `solta` pende de um lado só.
+func lampada_apagada(ponto: Vector3, giro: float = 0.0, solta: bool = false) -> void:
+	var no := Node3D.new()
+	no.name = "LampadaQueimada"
+	raiz.add_child(no)
+	no.position = ponto
+	no.rotation.y = giro
+	if solta: no.basis = no.basis * Basis(Vector3.BACK, -0.30)
+	Art.external(no, "mounted_fluorescent_lights", Vector3(0.0 if not solta else 0.52, -0.14, 0), Vector3(1.12, 0.14, 0.32))
+	if solta: fio([ponto + Vector3(-0.05, 0, 0), ponto + Basis(Vector3.UP, giro) * Vector3(0.95, -0.36, 0)], 0.006)
+	for malha in no.find_children("*", "MeshInstance3D", true, false):
+		for i in malha.mesh.get_surface_count():
+			if malha.get_active_material(i).emission_enabled: malha.set_surface_override_material(i, cache_material("tubo"))
+
+# ---------------------------------------------------------------- material
+static func cache_material(nome: String) -> Material:
+	var feitos := Art.cache("abandono_material")
+	if feitos.has(nome): return feitos[nome]
+	var material := StandardMaterial3D.new()
+	material.roughness = 1.0
+	material.metallic_specular = 0.0
+	match nome:
+		"papel":
+			material.albedo_color = Color(0.50, 0.49, 0.45)
+			material.vertex_color_use_as_albedo = true
+			material.cull_mode = BaseMaterial3D.CULL_DISABLED
+		"lasca":
+			material = Mat.photographic("damaged_plaster", 0.6)
+			material.vertex_color_use_as_albedo = true
+		"poeira":
+			material.albedo_color = Color(0.36, 0.33, 0.27, 0.55)
+			material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		"tubo":
+			material.albedo_color = Color(0.36, 0.36, 0.32)
+	feitos[nome] = material
+	return material

@@ -6,7 +6,7 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ## 2026-12-27 — Claude — mão segurando a lanterna de verdade, com movimento
 
-**Estado:** commitado na branch local `feat/mapa-objetos`, ainda sem envio ao GitHub. O mesmo está na outra versão.
+**Estado:** na branch `feat/mapa-objetos`, enviada ao GitHub em 2026-12-27 a pedido do usuário. O mesmo está na outra versão. Esta versão (4.0) foi para o `main` por pull request, que também encerrou o PR 1; a 4.7 segue só na branch dela.
 
 **Pedido do usuário:** o jeito que a mão segura a lanterna não fazia sentido; ver se dá para pôr mais movimento nela. Abrir porta fica sem gesto.
 

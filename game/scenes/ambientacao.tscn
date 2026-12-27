@@ -185,6 +185,7 @@ script = ExtResource("1_prop")
 asset = "res://assets/models/polyhaven/stationery_supplies/stationery_supplies_1k.gltf"
 dimensions = Vector3(0.3, 0.164, 0.084)
 solid = false
+variante = 1
 
 [node name="Seguranca" type="Node3D" parent="AmbientacaoTerreo"]
 
@@ -676,6 +677,7 @@ script = ExtResource("1_prop")
 asset = "res://assets/models/polyhaven/stationery_supplies/stationery_supplies_1k.gltf"
 dimensions = Vector3(0.3, 0.16, 0.22)
 solid = false
+variante = 2
 
 [node name="EstantePecas" type="Node3D" parent="AmbientacaoTerreo/Tecnica"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 0, -13.62)

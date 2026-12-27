@@ -6,6 +6,7 @@ extends Node3D
 # com portas de transição (late_chapters.gd).
 const Kit = preload("res://scripts/sector_kit.gd")
 const Art = preload("res://scripts/art.gd")
+const Cameras = preload("res://scripts/security_camera_layout.gd")
 const RESEARCH := Vector3(0, 8.4, 0)
 const LOOP := Vector3(160, 0, -100)
 const FAKE := Vector3(160, 0, 100)
@@ -119,8 +120,7 @@ func build_research() -> void:
 	kit = Kit.new(world, root_research, RESEARCH)
 	# Topo do lance extra: porta de crachá, passagem e corredor.
 	kit.door("research_gate", Vector3(-8, 0, -4.1), "pesquisa comportamental")
-	kit.plaque("PESQUISA COMPORTAMENTAL\nACESSO RESTRITO — AUDITORIA", Vector3(-8.13, 2.8, -4.1), -PI / 2, 0.0012)
-	kit.plaque("PESQUISA COMPORTAMENTAL\nSAÍDA / ESCADA DE SERVIÇO", Vector3(-1.38, 2.75, -4.1), PI / 2, 0.0012)
+	world.door_subtitle("research_gate", "ACESSO RESTRITO — AUDITORIA")
 	kit.light(Vector3(-11.2, 2.75, -1.0), Color(0.9, 0.9, 0.86), 1.3, 9.0, true)
 	kit.light(Vector3(-9.0, 2.75, 1.7), Color(0.86, 0.86, 0.8), 0.9, 9.0)
 	# Embaixo do patamar de chegada, sobre o corredor.
@@ -146,17 +146,17 @@ func build_research() -> void:
 	kit.wall_x(-3.2, -8, -1.5, [], "wall_green")
 	observation_glass()
 	kit.door("rh", Vector3(-1.5, 0, 0), "recursos humanos")
+	world.door_subtitle("rh", "PRONTUÁRIOS / ADMISSÃO")
 	kit.door("hist_archive", Vector3(-1.5, 0, -10), "arquivo histórico")
+	world.door_subtitle("hist_archive", "GRAVAÇÕES 2004–2006")
 	for id in ["rh", "hist_archive"]: world.doors[id].rotation.y = -PI / 2 # abrem para dentro da sala
 	kit.door("observation", Vector3(1.5, 0, 1), "sala de observação")
+	world.door_subtitle("observation", "SESSÕES CONTROLADAS")
 	kit.door("equipment", Vector3(6.6, 0, -3), "equipamentos", false)
 	# Fechadura eletrônica da observação: vermelha até as gravações de 2006.
 	lock_light = kit.screen(root_research, Vector3(1.39, 1.3, 2.05), Vector2(0.07, 0.07), Color(0.95, 0.08, 0.04), -PI / 2)
 	lock_light.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	kit.plaque("RECURSOS HUMANOS\nPRONTUÁRIOS / ADMISSÃO", Vector3(-1.38, 2.72, 2.4), PI / 2, 0.0012)
-	kit.plaque("ARQUIVO HISTÓRICO\nGRAVAÇÕES 2004–2006", Vector3(-1.38, 2.72, -7.6), PI / 2, 0.0012)
-	kit.plaque("SALA DE OBSERVAÇÃO\nSESSÕES CONTROLADAS", Vector3(1.38, 2.72, 3.4), -PI / 2, 0.0012)
-	kit.plaque("PAVIMENTO —\nPESQUISA COMPORTAMENTAL", Vector3(0, 2.83, -13.88), 0, 0.0011)
+	kit.plaque("PAVIMENTO —\nPESQUISA COMPORTAMENTAL", Vector3(-1.38, 2.2, -12.9), PI / 2, 0.0011)
 	for z in [4.0, -3.0, -10.0]:
 		kit.light(Vector3(0, 2.75, z), Color(0.7, 0.84, 0.8), 0.55, 5.5, z == -3.0)
 		kit.emergency(Vector3(0, 2.84, z + 1.5))
@@ -342,8 +342,12 @@ func observation_room() -> void:
 		root_research.add_child(stand)
 		for angle in [0.0, 2.1, 4.2]:
 			var leg: MeshInstance3D = world.dressing.cylinder(stand, Vector3(sin(angle) * 0.18, 0.65, cos(angle) * 0.18), 0.012, 1.32, Color(0.18, 0.18, 0.16))
-			leg.rotation = Vector3(cos(angle) * 0.14, 0, -sin(angle) * 0.14)
-		Art.external(stand, "security_camera_01", Vector3(0, 1.32, 0), Vector3(0.22, 0.2, 0.36), PI)
+			leg.rotation = Vector3(-cos(angle) * 0.14, 0, sin(angle) * 0.14)
+		world.dressing.cylinder(stand, Vector3(0, 1.31, 0), 0.1, 0.022, Color(0.18, 0.18, 0.16))
+		var old := Art.external(stand, "security_camera_01", Vector3(0, 1.32, 0), Vector3(0.22, 0.2, 0.36), PI)
+		# Sem o pé, o corpo assenta direto no tripé.
+		old.get_child(0).transform = Transform3D(Basis().scaled(Vector3.ONE * 0.85), Vector3(0, -0.11, -0.035))
+		Cameras.remove_bracket(old.get_child(0))
 	kit.item("equipment_floor", "Examinar a poeira no chão", Vector3(4.6, 0.02, -7.2), Vector3(2.4, 0.04, 2.0), "")
 	var dust := Art.box(world.objects.equipment_floor, Vector3.ZERO, Vector3(2.4, 0.004, 2.0), Color(0.36, 0.35, 0.31))
 	dust.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -385,8 +389,9 @@ func camera_mount(point: Vector3, target: Vector3) -> Node3D:
 	var lens := Marker3D.new()
 	lens.name = "Lens"
 	mount.add_child(lens)
-	Art.external(mount, "security_camera_01", Vector3(0, -0.08, 0.22), Vector3(0.28, 0.24, 0.43))
-	Art.box(mount, Vector3(-0.1, 0.05, 0.02), Vector3(0.02, 0.02, 0.02), Color(0.2, 0.8, 0.35))
+	Cameras.housing(mount)
+	Art.box(mount, Cameras.LED, Vector3(0.02, 0.02, 0.02), Color(0.2, 0.8, 0.35))
+	Cameras.hang(mount, RESEARCH.y + 3.0)
 	world.upper.mesh_layers(mount, 2)
 	return mount
 

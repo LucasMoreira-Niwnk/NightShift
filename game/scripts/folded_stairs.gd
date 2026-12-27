@@ -227,7 +227,6 @@ func service_stair() -> void:
 	service_lamp(Vector3(-14.18, 2.55, 1.9), Vector3(-9.2, 0.7, 1), PI / 2)
 	world.add_sign("ESCADA DE SERVIÇO\nTÉRREO / SEGURANÇA", Vector3(-10, 6.65, -10.45)).pixel_size = 0.0013
 	world.add_sign("PATAMAR\nCONTINUE DESCENDO", Vector3(-14.17, 3.0, -4.3), PI / 2).pixel_size = 0.0011
-	world.add_sign("SAÍDA / SEGURANÇA", Vector3(-14.17, 2.0, 1.9), PI / 2).pixel_size = 0.0012
 
 	for child in get_children():
 		if child is MeshInstance3D and child.position.x < -8 and child.material_override is ShaderMaterial:

@@ -222,7 +222,9 @@ func _ready() -> void:
 	Art.external(self,"korean_fire_extinguisher_01",Vector3(1.65,0.15,5.0),Vector3(0.25,0.65,0.24))
 	Art.external(self,"plastic_broom",Vector3(-7.55,0,-12.6),Vector3(0.35,1.4,0.18))
 	Art.external(self,"cardboard_box_01",Vector3(6.6,0,-9.4),Vector3(0.6,0.5,0.45))
-	Art.external(self,"stationery_supplies",Vector3(-3.9,1.08,7.5),Vector3(0.3,0.16,0.22))
+	# O lugar certo está gravado em cenario_editavel.tscn.
+	var papelaria := Art.external(self,"stationery_supplies",Vector3(-3.9,1.08,7.5),Vector3(0.3,0.16,0.22))
+	preload("res://scripts/papelaria.gd").arrumar(papelaria.get_child(0))
 	Art.external(self,"office_notepads",Vector3(6.1,1.08,-7.9),Vector3(0.3,0.06,0.25))
 	Art.external(self,"clipboard",Vector3(-3.95,1.08,-1.3),Vector3(0.2,0.035,0.29))
 	add_floor_plan(Vector3(-4.8, 1.55, 4.14), 0, "reception")
@@ -577,6 +579,10 @@ func decorate_item(body: Node3D, id: String, size: Vector3) -> void:
 		var bar := Vector3(0.05, 0.06, 0.9) if id == "emergency" else Vector3(1.15, 0.06, 0.05)
 		var position := Vector3(-0.1, 0, 0) if id == "emergency" else Vector3(0, 0, 0.1)
 		Art.box(body, position, bar, Color(0.42, 0.43, 0.35))
+
+# Segunda linha na própria folha da porta (o nome e o aviso de tecla não mudam).
+func door_subtitle(id: String, text: String) -> void:
+	for label in doors[id].find_children("*", "Label3D", true, false): label.text += "\n" + text
 
 func add_sign(text: String, location: Vector3, angle: float = 0) -> Label3D:
 	var label := Label3D.new()

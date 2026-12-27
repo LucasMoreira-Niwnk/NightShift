@@ -3,6 +3,7 @@ extends Node3D
 # salas de controle das transmissões e a sala branca do Final C.
 const Kit = preload("res://scripts/sector_kit.gd")
 const Art = preload("res://scripts/art.gd")
+const Cameras = preload("res://scripts/security_camera_layout.gd")
 const Data = preload("res://scripts/late_data.gd")
 const BASE := Vector3(-160, 0, 0)
 const SIM := Vector3(-160, 0, -100)
@@ -64,8 +65,7 @@ func container(label: String, offset: Vector3) -> Node3D:
 func build_door() -> void:
 	world.make_door("basement_portal", DOOR_POINT, "subsolo")
 	world.doors.basement_portal.rotation.y = PI / 2
-	var plate: Label3D = world.add_sign("SUBSOLO — ACESSO RESTRITO\nCIRCUITO D / ISOLADO", DOOR_POINT + Vector3(-0.14, 2.85, 0), -PI / 2)
-	plate.pixel_size = 0.0011
+	world.door_subtitle("basement_portal", "ACESSO RESTRITO · CIRCUITO D / ISOLADO")
 
 func wall_lamp(point: Vector3, color: Color = Color(0.82, 0.86, 0.78), energy: float = 0.9, reach: float = 6.0) -> OmniLight3D:
 	var lamp := OmniLight3D.new()
@@ -152,17 +152,14 @@ func build_rooms() -> void:
 	kit.wall_x(-32, -5, 5, [], "wall_concrete")
 	kit.door("lab", Vector3(-1.5, 0, 4), "laboratório")
 	kit.door("profiles", Vector3(-1.5, 0, -4.5), "perfis")
+	world.door_subtitle("profiles", "PRESERVADOS")
 	kit.door("servers", Vector3(-1.5, 0, -14.5), "servidores")
 	for id in ["lab", "profiles", "servers"]: world.doors[id].rotation.y = -PI / 2 # abrem para dentro da sala
 	kit.door("control", Vector3(1.5, 0, 3), "sala de controle")
+	world.door_subtitle("control", "TRANSMISSÕES")
 	kit.door("maintenance", Vector3(1.5, 0, -15), "manutenção")
+	world.door_subtitle("maintenance", "ACESSO POR MATRÍCULA")
 	kit.door("core", Vector3(0, 0, -20), "núcleo", false)
-	kit.plaque("LABORATÓRIO", Vector3(-1.38, 2.72, 5.9), PI / 2)
-	kit.plaque("PERFIS PRESERVADOS", Vector3(-1.38, 2.72, -2.6), PI / 2)
-	kit.plaque("SERVIDORES", Vector3(-1.38, 2.72, -12.6), PI / 2)
-	kit.plaque("CONTROLE DE TRANSMISSÕES", Vector3(1.38, 2.72, 4.9), -PI / 2)
-	kit.plaque("MANUTENÇÃO\nACESSO POR MATRÍCULA", Vector3(1.38, 2.72, -13.1), -PI / 2)
-	kit.plaque("NÚCLEO", Vector3(0, 2.8, -19.88), 0, 0.0017)
 	laboratory()
 	profiles_room()
 	servers_room()
@@ -361,7 +358,8 @@ func camera_mount(point: Vector3, target: Vector3) -> Node3D:
 	var lens := Marker3D.new()
 	lens.name = "Lens"
 	mount.add_child(lens)
-	Art.external(mount, "security_camera_01", Vector3(0, -0.08, 0.22), Vector3(0.28, 0.24, 0.43))
+	Cameras.housing(mount)
+	Cameras.hang(mount, 3.0)
 	world.upper.mesh_layers(mount, 2)
 	return mount
 

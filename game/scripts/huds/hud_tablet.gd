@@ -7,8 +7,9 @@ var map: Control
 var hint_label: Label
 var state_label: Label
 var note_list: VBoxContainer
-var note_title: Label
-var note_body: RichTextLabel
+var note_buttons := {}
+var note_count: Label
+var clipboard: SubViewportContainer
 var alert_label: Label
 var signature := ""
 var live_preview: TextureRect
@@ -96,38 +97,55 @@ func _ready() -> void:
 	var notes := HBoxContainer.new()
 	notes.name = "Notas lidas"
 	tabs.add_child(notes)
+	var side := VBoxContainer.new()
+	side.custom_minimum_size.x = 300
+	notes.add_child(side)
+	note_count = label(side,"",16)
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size.x = 300
-	notes.add_child(scroll)
+	scroll.size_flags_vertical = SIZE_EXPAND_FILL
+	side.add_child(scroll)
 	note_list = VBoxContainer.new()
 	note_list.size_flags_horizontal = SIZE_EXPAND_FILL
 	scroll.add_child(note_list)
-	var reading := VBoxContainer.new()
-	reading.size_flags_horizontal = SIZE_EXPAND_FILL
-	notes.add_child(reading)
-	note_title = label(reading,"Arquivo pessoal de Daniel",21)
-	note_body = RichTextLabel.new()
-	note_body.size_flags_vertical = SIZE_EXPAND_FILL
-	note_body.selection_enabled = true
-	reading.add_child(note_body)
-	note_body.text = "Somente documentos já lidos aparecem aqui. As notas acompanham o checkpoint."
+	label(side,"Clique na folha para passar; no alto dela, para voltar.\nSetas e roda do mouse também passam as folhas.",12)
+	clipboard = preload("res://scripts/huds/notes_clipboard.gd").new()
+	clipboard.size_flags_horizontal = SIZE_EXPAND_FILL
+	notes.add_child(clipboard)
+	clipboard.turned.connect(mark_open_note)
 	refresh_notes()
 
+# Só refaz a lista e as folhas quando algum texto mudou de verdade.
 func refresh_notes() -> void:
-	if game == null: return
-	entries = game.ui.document_entries()
+	var folder := []
+	if game != null:
+		entries = game.ui.document_entries()
+		for id in game.chapter.documents:
+			if entries.has(id): folder.append({"id": id, "title": entries[id][0], "text": entries[id][1]})
+	if folder.is_empty(): folder.append({"id": "", "title": "Arquivo pessoal de Daniel", "text": "Somente documentos já lidos aparecem aqui. As notas acompanham o checkpoint."})
+	if game != null:
+		folder.append({"id": "transcript", "title": "Registro do turno", "text": "\n\n".join(game.chapter.transcript)})
+		folder.append({"id": "history", "title": "Ocorrências registradas", "text": "\n".join(game.chapter.history) if not game.chapter.history.is_empty() else "Nenhuma ocorrência registrada."})
+	if folder == clipboard.documents: return
 	for child in note_list.get_children():
 		note_list.remove_child(child)
 		child.queue_free()
-	label(note_list,"LIDOS / %02d" % game.chapter.documents.size(),13)
-	for id in game.chapter.documents:
-		if entries.has(id): action(note_list,entries[id][0],read_entry.bind(id))
-	action(note_list,"Mensagens e diálogos",func():
-		note_title.text = "Registro do turno"
-		note_body.text = "\n\n".join(game.chapter.transcript))
-	action(note_list,"Histórico de ocorrências",func():
-		note_title.text = "Ocorrências registradas"
-		note_body.text = "\n".join(game.chapter.history) if not game.chapter.history.is_empty() else "Nenhuma ocorrência registrada.")
+	note_buttons = {}
+	label(note_list,"LIDOS / %02d" % folder.filter(func(note): return not note.id in ["", "transcript", "history"]).size(),13)
+	var names := {"transcript": "Mensagens e diálogos", "history": "Histórico de ocorrências"}
+	for note in folder:
+		if note.id == "": continue
+		note_buttons[note.id] = action(note_list,names.get(note.id,note.title),read_entry.bind(note.id))
+		note_buttons[note.id].toggle_mode = true
+		# O contorno de foco é igual à marca de "aberta"; as setas já são da prancheta.
+		note_buttons[note.id].focus_mode = FOCUS_NONE
+	clipboard.show_documents(folder)
+
+func mark_open_note() -> void:
+	var sheet: Dictionary = clipboard.sheets[clipboard.current]
+	for id in note_buttons: note_buttons[id].set_pressed_no_signal(id == sheet.id)
+	note_count.text = "%d / %d" % [note_buttons.keys().find(sheet.id) + 1, note_buttons.size()]
+	if sheet.parts > 1: note_count.text += "   ·   folha %d de %d" % [sheet.part + 1, sheet.parts]
+	if note_buttons.has(sheet.id): note_list.get_parent().ensure_control_visible(note_buttons[sheet.id])
 
 # Um andar só aparece na lista depois que a história deixa chegar nele.
 func floor_unlocked(index: int) -> bool:
@@ -145,9 +163,8 @@ func refresh_floors() -> void:
 		floor_buttons[index].set_pressed_no_signal(index == map.floor_mode)
 
 func read_entry(id: String) -> void:
-	if not entries.has(id) or not game.chapter.documents.has(id): return
-	note_title.text = entries[id][0]
-	note_body.text = entries[id][1]
+	clipboard.open(id)
+	mark_open_note() # o botão da folha que já estava aberta não pode desmarcar
 
 func _process(_delta: float) -> void:
 	if not is_visible_in_tree() or game == null: return
@@ -159,7 +176,7 @@ func _process(_delta: float) -> void:
 	preview_status.text = "CAM-%s / " % game.computer.camera_names[selected].substr(0,2) + ("AO VIVO" if signal_ok else "SEM SINAL / TERMINAL DESLIGADO" if not game.computer.monitor_power else "SEM SINAL")
 	live_preview.texture = game.computer.feed.get_texture() if signal_ok else null
 	alert_label.text = game.chapter.history.back() if not game.chapter.history.is_empty() else "Nenhuma ocorrência registrada."
-	var current := str(game.chapter.documents) + str(game.chapter.stage) + str(game.chapter.history.size())
+	var current := str(game.chapter.documents) + str(game.chapter.stage) + str(game.chapter.history.size()) + str(game.chapter.transcript.back() if not game.chapter.transcript.is_empty() else "")
 	if current != signature:
 		signature = current
 		refresh_notes()

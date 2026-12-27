@@ -6,7 +6,7 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ## 2026-12-27 — Claude — testes do 4.7 também em segundo plano
 
-**Estado:** commitado na branch local `feat/godot-4.7-andar3`, ainda sem envio ao GitHub. Só no 4.7; o 4.0 já era assim.
+**Estado:** enviado ao GitHub em 2026-12-27 a pedido do usuário e integrado na `feat/godot-4.7` por pull request. Só no 4.7; o 4.0 já era assim.
 
 **Por quê:** `godot.ps1 -Mode test` daqui abria o jogo na tela, com som, por uns 5 minutos. Aconteceu com o usuário trabalhando.
 

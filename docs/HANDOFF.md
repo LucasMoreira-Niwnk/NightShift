@@ -6,7 +6,7 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ## 2026-12-27 — Claude — mão segurando a lanterna de verdade, com movimento
 
-**Estado:** commitado na branch local `feat/godot-4.7-andar3`, ainda sem envio ao GitHub. O mesmo está na outra versão.
+**Estado:** na branch `feat/godot-4.7-andar3`, enviada ao GitHub em 2026-12-27 a pedido do usuário. O mesmo está na outra versão. Quem foi para o `main` foi a 4.0 (`feat/mapa-objetos`), que é o Godot dele; esta branch não foi integrada.
 
 **Pedido do usuário:** o jeito que a mão segura a lanterna não fazia sentido; ver se dá para pôr mais movimento nela. Abrir porta fica sem gesto.
 

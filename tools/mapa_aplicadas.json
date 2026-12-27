@@ -1,0 +1,26 @@
+{
+ "Extintor|Extintor|Corredor|1.55,0.00,-7.42,1.89,0.59,-7.17": {
+  "d": [
+   0.05,
+   1.25,
+   0.1
+  ],
+  "yaw": 0,
+  "mapa": "novo",
+  "nome": "Extintor",
+  "sala": "Corredor",
+  "agora": "Extintor|Extintor|Corredor|1.60,1.25,-7.33,1.94,1.84,-7.08"
+ },
+ "Extintor|Extintor|Corredor|-1.85,1.31,-7.23,-1.61,1.96,-6.98": {
+  "d": [
+   0,
+   -0.26,
+   1.15
+  ],
+  "yaw": 0,
+  "mapa": "novo",
+  "nome": "Extintor",
+  "sala": "Corredor",
+  "agora": "Extintor|Extintor|Corredor|-1.85,1.05,-6.08,-1.61,1.70,-5.83"
+ }
+}

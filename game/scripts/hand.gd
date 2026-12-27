@@ -1,6 +1,10 @@
 extends Node3D
 
-const Art = preload("res://scripts/art.gd")
+# Preserve the dedicated render pass used by the camera discomfort effect.
+const FPV_LAYER := 16
+# Movimentos curtos por cima da pegada, em segundos. `mover("usar")` começa um.
+const DURACAO := {"sacar": 0.45, "clicar": 0.22, "usar": 0.4}
+const ATRASO := 0.06  # quanto a mão pode ficar para trás quando a câmera vira
 var time := 0.0
 var walking := false
 var light: SpotLight3D
@@ -8,51 +12,54 @@ var rig: Node3D
 var skeleton: Skeleton3D
 var torch: Node3D
 var lens_point := Vector3.ZERO
-var base := Vector3(0.32, -0.29, -0.58)
+var base := Vector3.ZERO
+var standalone_preview := false
+var falta := {"sacar": 0.0, "clicar": 0.0, "usar": 0.0}  # de 1 até 0
+var giro_base := Vector3.ZERO
+var arrasto := Vector2.ZERO
+var camera_antes := Basis.IDENTITY
+var polegar := -1
+var polegar_base := Quaternion.IDENTITY
 
 func _ready() -> void:
-	position = base
-	var packed := load("res://assets/models/wrad_arms/right_arm.glb") as PackedScene
-	rig = packed.instantiate() as Node3D
-	rig.set_meta("source_scene", packed)
-	add_child(rig)
-	skeleton = rig.find_child("Skeleton3D", true, false) as Skeleton3D
-	Art.preserve_pbr(rig)
-	var wrist := skeleton.find_bone("wrist.r")
-	var wrist_rest := rig.global_transform.affine_inverse() * skeleton.global_transform * skeleton.get_bone_global_rest(wrist)
-	# Align the authored wrist, not the mesh bounds, to the first-person grip.
-	var palm_axis := Vector3(-0.6, 0.8, 0)
-	var grip_basis := Basis(palm_axis.cross(Vector3.FORWARD), palm_axis, Vector3.FORWARD).rotated(palm_axis, 0.45).scaled(Vector3.ONE * 0.095)
-	rig.transform = Transform3D(grip_basis, Vector3.ZERO) * wrist_rest.affine_inverse()
-	for finger in ["index", "middle", "ring", "pinky"]:
-		for joint in range(1, 4):
-			var index := skeleton.find_bone("finger_%s%d.r" % [finger, joint])
-			var curl: float = [0.5, 0.9, 0.65][joint - 1]
-			skeleton.set_bone_pose_rotation(index, Quaternion(Vector3.BACK, curl))
-	var thumb := skeleton.find_bone("finger_thumb2.r")
-	skeleton.set_bone_pose_rotation(thumb, Quaternion(Vector3.BACK, 0.25))
-	var socket := skeleton.find_bone("socket.r")
-	var grip: Vector3 = global_transform.affine_inverse() * skeleton.global_transform * skeleton.get_bone_global_pose(socket).origin
-	torch = Art.flashlight(self, grip - Vector3(0, 0.027, 0), 0.22)
+	rig = $ArmRig
+	skeleton = $ArmRig/arms/Skeleton3D
+	torch = $Lanterna
+	light = $FlashlightBeam
+	base = position
+	giro_base = rotation
 	fpv_layer(rig)
 	fpv_layer(torch)
+	fpv_layer($UniformSleeve)
+	# Play the pose authored in the 3D editor once. Never rebuild the scene's
+	# bones, meshes or flashlight transform here: visual edits must survive.
+	var pose: AnimationPlayer = $PoseAnimation
+	pose.play("Pegada")
+	pose.advance(0)
+	pose.stop(true)
+	skeleton.force_update_all_bone_transforms()
+	polegar = skeleton.find_bone("finger_thumb2.r")
+	polegar_base = skeleton.get_bone_pose_rotation(polegar)
+	var view := get_parent() as Camera3D
+	standalone_preview = view == null
+	if standalone_preview:
+		view = $Preview/PreviewCamera
+		# Match the player's camera origin even after editing the root placement.
+		view.global_transform = Transform3D.IDENTITY
+		view.make_current()
+	else:
+		# Authoring lights/environment must never leak into the actual level/CCTV.
+		$Preview.free()
 	lens_point = find_lens(torch)
-	var fill := OmniLight3D.new()
-	fill.position = Vector3(-0.14, 0.18, 0.25)
-	fill.light_cull_mask = 2
-	fill.light_color = Color(0.78, 0.84, 0.83)
-	fill.light_energy = 0.65
-	fill.omni_range = 1.2
-	add_child(fill)
-	light = SpotLight3D.new()
 	light.position = lens_point + Vector3(0, 0, -0.008)
-	light.light_color = Color(1, 0.94, 0.8)
-	light.light_energy = 3
-	light.spot_range = 18
-	light.spot_angle = 29
-	light.visible = false
-	add_child(light)
-	light.look_at(get_parent().to_global(Vector3(0, 0, -15)), Vector3.UP)
+	light.look_at(view.to_global(Vector3(0, 0, -15)), Vector3.UP)
+	light.visible = standalone_preview
+	# Ao pegar a lanterna e ao voltar de um documento ou do monitor, a mão sobe
+	# em vez de surgir pronta.
+	visibility_changed.connect(func(): if visible: mover("sacar"))
+
+func mover(nome: String) -> void:
+	falta[nome] = 1.0
 
 func find_lens(node: Node3D) -> Vector3:
 	if node is MeshInstance3D and "front lens" in node.name.to_lower().replace("_", " "):
@@ -65,11 +72,24 @@ func find_lens(node: Node3D) -> Vector3:
 
 func fpv_layer(node: Node) -> void:
 	if node is MeshInstance3D:
-		node.layers = 2
+		node.layers = 2 | FPV_LAYER
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for child in node.get_children(): fpv_layer(child)
 
 func _process(delta: float) -> void:
+	if standalone_preview: return
 	time += delta * (7.5 if walking else 1.5)
 	var amplitude := 0.005 if walking else 0.0012
+	var clicando: bool = falta.clicar > 0.0
+	for nome in falta: falta[nome] = maxf(falta[nome] - delta / DURACAO[nome], 0.0)
+	var descida: float = falta.sacar * falta.sacar
+	var clique := sin(falta.clicar * PI)
+	var uso := sin(falta.usar * PI)
+	if clicando: skeleton.set_bone_pose_rotation(polegar, polegar_base * Quaternion(Vector3.BACK, 0.45 * clique))
+	var camera: Basis = get_parent().global_transform.basis.orthonormalized()
+	var virada := (camera_antes.inverse() * camera).get_euler()
+	camera_antes = camera
+	arrasto = ((arrasto + Vector2(virada.x, virada.y) * 0.3) * exp(-9.0 * delta)).limit_length(ATRASO)
 	position = base + Vector3(sin(time) * amplitude, cos(time * 2) * amplitude, 0)
+	position += Vector3(0.03, -0.24, 0.05) * descida + Vector3(-0.02, 0.014, -0.055) * uso + Vector3(0, -0.004, 0.003) * clique
+	rotation = giro_base + Vector3(-0.5 * descida - 0.05 * uso + 0.025 * clique - arrasto.x, -arrasto.y, 0.1 * uso)

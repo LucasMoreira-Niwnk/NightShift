@@ -1,0 +1,1371 @@
+[
+ {
+  "id": "altura-lampada-fluorescente-arquivo-50x-60",
+  "k": "altura",
+  "l": 0,
+  "r": "Arquivo",
+  "n": "Lâmpada fluorescente",
+  "what": "Está no ar, sem nada segurando: 14 cm abaixo do teto.",
+  "v": [
+   0.0,
+   0.0
+  ],
+  "at": [
+   5.0,
+   2.79,
+   -6.0
+  ],
+  "did": "Subi a luminária.",
+  "now": "Encostada no teto.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "Lâmpada fluorescente",
+    "t": 22,
+    "b": [
+     4.44,
+     2.72,
+     -6.16,
+     5.56,
+     2.86,
+     -5.84
+    ]
+   }
+  ]
+ },
+ {
+  "id": "altura-lampada-fluorescente-recepcao-0x80",
+  "k": "altura",
+  "l": 0,
+  "r": "Recepção",
+  "n": "Lâmpada fluorescente",
+  "what": "Está no ar, sem nada segurando: 14 cm abaixo do teto.",
+  "v": [
+   0.0,
+   0.0
+  ],
+  "at": [
+   0.0,
+   2.79,
+   8.0
+  ],
+  "did": "Subi a luminária.",
+  "now": "Encostada no teto.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "Lâmpada fluorescente",
+    "t": 22,
+    "b": [
+     -0.56,
+     2.72,
+     7.84,
+     0.56,
+     2.86,
+     8.16
+    ]
+   }
+  ]
+ },
+ {
+  "id": "altura-lampada-fluorescente-sala-tecnica--50x-100",
+  "k": "altura",
+  "l": 0,
+  "r": "Sala técnica",
+  "n": "Lâmpada fluorescente",
+  "what": "Está no ar, sem nada segurando: 14 cm abaixo do teto.",
+  "v": [
+   0.0,
+   0.0
+  ],
+  "at": [
+   -5.0,
+   2.79,
+   -10.0
+  ],
+  "did": "Subi a luminária.",
+  "now": "Encostada no teto.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "Lâmpada fluorescente",
+    "t": 22,
+    "b": [
+     -5.56,
+     2.72,
+     -10.16,
+     -4.44,
+     2.86,
+     -9.84
+    ]
+   }
+  ]
+ },
+ {
+  "id": "altura-ler-aviso-de-manutencao-sala-tecnica--77x-96",
+  "k": "altura",
+  "l": 0,
+  "r": "Sala técnica",
+  "n": "Ler aviso de manutenção",
+  "what": "Está no ar, sem nada segurando: 1,10 m abaixo do teto e a 14 cm da parede.",
+  "v": [
+   1.0,
+   0.0
+  ],
+  "at": [
+   -7.75,
+   1.6,
+   -9.6
+  ],
+  "did": "Encostei o aviso na parede, na mesma altura.",
+  "now": "Colado na parede. O clique continua igual.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "Ler aviso de manutenção",
+    "t": 19,
+    "b": [
+     -7.76,
+     1.3,
+     -9.8,
+     -7.74,
+     1.9,
+     -9.4
+    ]
+   }
+  ]
+ },
+ {
+  "id": "altura-lampada-fluorescente-seguranca--50x10",
+  "k": "altura",
+  "l": 0,
+  "r": "Segurança",
+  "n": "Lâmpada fluorescente",
+  "what": "Está no ar, sem nada segurando: 14 cm abaixo do teto.",
+  "v": [
+   0.0,
+   0.0
+  ],
+  "at": [
+   -5.0,
+   2.79,
+   1.0
+  ],
+  "did": "Subi a luminária.",
+  "now": "Encostada no teto.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "Lâmpada fluorescente",
+    "t": 22,
+    "b": [
+     -5.56,
+     2.72,
+     0.84,
+     -4.44,
+     2.86,
+     1.16
+    ]
+   }
+  ]
+ },
+ {
+  "id": "altura-pavimento-administrativo-adm-corredor-2-0x-122",
+  "k": "altura",
+  "l": 1,
+  "r": "Corredor 2º",
+  "n": "Placa “PAVIMENTO ADMINISTRATIVO ADMIN…”",
+  "what": "Está no ar, sem nada segurando: 30 cm abaixo do teto e a 51 cm da parede.",
+  "v": [
+   -1.0,
+   0.0
+  ],
+  "at": [
+   0.0,
+   6.7,
+   -12.17
+  ],
+  "did": "Dei uma chapa e duas hastes até o teto, e cheguei a placa 30 cm para o lado, longe da câmera.",
+  "now": "Pendurada no teto, com o texto inteiro à vista.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "PAVIMENTO ADMINISTRATIVO ADMINISTRAÇÃO → · ← SALA DO CONSELHO TI / RACK 2B: FUNDO À DIREITA",
+    "t": 18,
+    "b": [
+     -0.9,
+     6.5,
+     -12.18,
+     0.9,
+     6.9,
+     -12.16
+    ]
+   }
+  ]
+ },
+ {
+  "id": "altura-lampada-fluorescente-escada-principal-0x-234",
+  "k": "altura",
+  "l": 1,
+  "r": "Escada principal",
+  "n": "Lâmpada fluorescente",
+  "what": "Está no ar, sem nada segurando: 2,31 m abaixo do teto e a 64 cm da parede.",
+  "v": [
+   0.0,
+   0.0
+  ],
+  "at": [
+   0.0,
+   4.87,
+   -23.4
+  ],
+  "did": "Prendi a luminária deitada na parede do patamar. A luz continua no mesmo ponto.",
+  "now": "Encostada na parede do fundo.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "Lâmpada fluorescente",
+    "t": 22,
+    "b": [
+     -0.56,
+     4.8,
+     -23.56,
+     0.56,
+     4.94,
+     -23.24
+    ]
+   }
+  ]
+ },
+ {
+  "id": "altura-lampada-fluorescente-escada-principal-14x-163",
+  "k": "altura",
+  "l": 1,
+  "r": "Escada principal",
+  "n": "Lâmpada fluorescente",
+  "what": "Está no ar, sem nada segurando: 21 cm abaixo do teto e a 89 cm da parede.",
+  "v": [
+   0.0,
+   0.0
+  ],
+  "at": [
+   1.4,
+   6.97,
+   -16.3
+  ],
+  "did": "Subi a luminária.",
+  "now": "Encostada no teto.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "Lâmpada fluorescente",
+    "t": 22,
+    "b": [
+     0.84,
+     6.9,
+     -16.46,
+     1.96,
+     7.04,
+     -16.14
+    ]
+   }
+  ]
+ },
+ {
+  "id": "altura-usar-projetor-arquivo-da-reu-reunioes-70x-20",
+  "k": "altura",
+  "l": 1,
+  "r": "Reuniões",
+  "n": "Usar projetor / arquivo da reunião",
+  "what": "Está no ar, a 95 cm do piso e a 34 cm da mesa de escritório.",
+  "v": [
+   0.0,
+   0.0
+  ],
+  "at": [
+   6.96,
+   5.3,
+   -2.0
+  ],
+  "did": "Pus o projetor em cima da mesa de reunião.",
+  "now": "Apoiado no tampo. O clique continua igual.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "Usar projetor / arquivo da reunião",
+    "t": 6,
+    "b": [
+     6.74,
+     5.15,
+     -2.2,
+     7.18,
+     5.45,
+     -1.8
+    ]
+   }
+  ]
+ },
+ {
+  "id": "altura-rack-2b-patch-panel-ti--76x20",
+  "k": "altura",
+  "l": 1,
+  "r": "TI",
+  "n": "Placa “RACK 2B — PATCH PANEL”",
+  "what": "Está no ar, sem nada segurando: 45 cm abaixo do teto e a 34 cm da parede.",
+  "v": [
+   1.0,
+   0.0
+  ],
+  "at": [
+   -7.56,
+   6.65,
+   2.0
+  ],
+  "did": "Encostei a placa na parede, logo acima do rack.",
+  "now": "Colada na parede, em cima do rack.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "RACK 2B — PATCH PANEL",
+    "t": 18,
+    "b": [
+     -7.58,
+     6.55,
+     1.55,
+     -7.55,
+     6.75,
+     2.45
+    ]
+   }
+  ]
+ },
+ {
+  "id": "altura-fileira-de-livros-arquivo-historico-estantes",
+  "k": "altura",
+  "l": 3,
+  "r": "Arquivo Histórico",
+  "n": "Fileira de livros",
+  "what": "As fileiras de 30 cm são mais altas que o vão da estante e atravessam as tábuas.",
+  "v": [
+   1.0,
+   0.0
+  ],
+  "at": [
+   -7.45,
+   8.75,
+   -6.0
+  ],
+  "did": "Pus cada fileira de pé na sua tábua e diminuí as duas de baixo, que têm menos vão.",
+  "now": "Nenhum livro atravessa a madeira.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     8.6,
+     -6.22,
+     -7.31,
+     8.9,
+     -5.78
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     9.07,
+     -6.22,
+     -7.31,
+     9.37,
+     -5.78
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     9.54,
+     -6.22,
+     -7.31,
+     9.84,
+     -5.78
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     10.01,
+     -6.22,
+     -7.31,
+     10.31,
+     -5.78
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     8.6,
+     -7.52,
+     -7.31,
+     8.9,
+     -7.08
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     9.07,
+     -7.52,
+     -7.31,
+     9.37,
+     -7.08
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     9.54,
+     -7.52,
+     -7.31,
+     9.84,
+     -7.08
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     10.01,
+     -7.52,
+     -7.31,
+     10.31,
+     -7.08
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     8.6,
+     -8.82,
+     -7.31,
+     8.9,
+     -8.38
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     9.07,
+     -8.82,
+     -7.31,
+     9.37,
+     -8.38
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     9.54,
+     -8.82,
+     -7.31,
+     9.84,
+     -8.38
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     10.01,
+     -8.82,
+     -7.31,
+     10.31,
+     -8.38
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     8.6,
+     -13.12,
+     -7.31,
+     8.9,
+     -12.68
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     9.07,
+     -13.12,
+     -7.31,
+     9.37,
+     -12.68
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     9.54,
+     -13.12,
+     -7.31,
+     9.84,
+     -12.68
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     10.01,
+     -13.12,
+     -7.31,
+     10.31,
+     -12.68
+    ]
+   }
+  ]
+ },
+ {
+  "id": "altura-fileira-de-livros-rh-estantes",
+  "k": "altura",
+  "l": 3,
+  "r": "RH",
+  "n": "Fileira de livros",
+  "what": "As fileiras de 30 cm são mais altas que o vão da estante e atravessam as tábuas.",
+  "v": [
+   1.0,
+   0.0
+  ],
+  "at": [
+   -7.45,
+   8.75,
+   -2.52
+  ],
+  "did": "Pus cada fileira de pé na sua tábua e diminuí as duas de baixo, que têm menos vão.",
+  "now": "Nenhum livro atravessa a madeira.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     8.6,
+     -2.74,
+     -7.31,
+     8.9,
+     -2.3
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     9.07,
+     -2.74,
+     -7.31,
+     9.37,
+     -2.3
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     9.54,
+     -2.74,
+     -7.31,
+     9.84,
+     -2.3
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     10.01,
+     -2.74,
+     -7.31,
+     10.31,
+     -2.3
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     8.6,
+     0.98,
+     -7.31,
+     8.9,
+     1.42
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     9.07,
+     0.98,
+     -7.31,
+     9.37,
+     1.42
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     9.54,
+     0.98,
+     -7.31,
+     9.84,
+     1.42
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     10.01,
+     0.98,
+     -7.31,
+     10.31,
+     1.42
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     8.6,
+     6.68,
+     -7.31,
+     8.9,
+     7.12
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     9.07,
+     6.68,
+     -7.31,
+     9.37,
+     7.12
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     9.54,
+     6.68,
+     -7.31,
+     9.84,
+     7.12
+    ]
+   },
+   {
+    "n": "Fileira de livros",
+    "t": 14,
+    "b": [
+     -7.59,
+     10.01,
+     6.68,
+     -7.31,
+     10.31,
+     7.12
+    ]
+   }
+  ]
+ },
+ {
+  "id": "altura-lampada-fluorescente-fora-0x140",
+  "k": "altura",
+  "l": 5,
+  "r": "Fora",
+  "n": "Lâmpada fluorescente",
+  "what": "Está no ar, sem nada segurando: 14 cm abaixo do teto.",
+  "v": [
+   0.0,
+   0.0
+  ],
+  "at": [
+   0.0,
+   2.79,
+   14.0
+  ],
+  "did": "Subi a luminária.",
+  "now": "Encostada no teto.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "Lâmpada fluorescente",
+    "t": 22,
+    "b": [
+     -0.56,
+     2.72,
+     13.84,
+     0.56,
+     2.86,
+     14.16
+    ]
+   }
+  ]
+ },
+ {
+  "id": "janela-peca-da-escada-escada-principal--29x-173",
+  "k": "janela",
+  "l": 0,
+  "r": "Escada principal",
+  "n": "Placa “← TÉRREO / RECEPÇÃO”",
+  "what": "Passa na frente da janela e tapa 15% do vidro.",
+  "v": [
+   1.0,
+   0.0
+  ],
+  "at": [
+   -2.86,
+   2.25,
+   -17.3
+  ],
+  "did": "Passei a placa para o trecho de parede entre as duas janelas.",
+  "now": "Janela livre, placa na parede.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "← TÉRREO / RECEPÇÃO",
+    "t": 18,
+    "b": [
+     -2.85,
+     2.15,
+     -17.72,
+     -2.82,
+     2.35,
+     -16.88
+    ]
+   }
+  ]
+ },
+ {
+  "id": "janela-peca-da-escada-escada-principal-29x-163",
+  "k": "janela",
+  "l": 1,
+  "r": "Escada principal",
+  "n": "Placa “02 / ADMINISTRAÇÃO”",
+  "what": "Passa na frente da janela e tapa 4% do vidro.",
+  "v": [
+   -1.0,
+   0.0
+  ],
+  "at": [
+   2.86,
+   6.25,
+   -16.3
+  ],
+  "did": "Andei com a placa 65 cm, para fora da janela.",
+  "now": "Janela livre, placa ao lado da porta.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "02 / ADMINISTRAÇÃO",
+    "t": 18,
+    "b": [
+     2.82,
+     6.15,
+     -16.7,
+     2.85,
+     6.35,
+     -15.9
+    ]
+   }
+  ]
+ },
+ {
+  "id": "janela-detalhe-da-fachada-fora-81x28",
+  "k": "janela",
+  "l": 5,
+  "r": "Fora",
+  "n": "Caixa na fachada",
+  "what": "Passa na frente da janela e tapa 17% do vidro.",
+  "v": [
+   -1.0,
+   0.0
+  ],
+  "at": [
+   8.1,
+   5.4,
+   2.8
+  ],
+  "did": "Desci a grade de ventilação para baixo da janela.",
+  "now": "Janela da sala de reuniões livre.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "Detalhe da fachada",
+    "t": 37,
+    "b": [
+     8.07,
+     5.08,
+     2.5,
+     8.24,
+     5.73,
+     3.5
+    ]
+   },
+   {
+    "n": "Friso",
+    "t": 41,
+    "b": [
+     7.97,
+     5.73,
+     1.75,
+     8.03,
+     5.77,
+     3.85
+    ]
+   }
+  ]
+ },
+ {
+  "id": "janela-detalhe-da-fachada-fora-82x38",
+  "k": "janela",
+  "l": 5,
+  "r": "Fora",
+  "n": "Pilar da fachada",
+  "what": "Passa na frente da janela e tapa 12% do vidro.",
+  "v": [
+   1.0,
+   0.0
+  ],
+  "at": [
+   8.25,
+   2.5,
+   3.8
+  ],
+  "did": "Andei com a janela da sala de reuniões 30 cm; o pilar ficou onde estava.",
+  "now": "O pilar não tampa mais o vidro.",
+  "turn": 0,
+  "was": []
+ },
+ {
+  "id": "porta-porta-laboratorio-contencao--1615x40",
+  "k": "porta",
+  "l": 2,
+  "r": "Contenção",
+  "n": "Porta: laboratório",
+  "what": "Abre para dentro do corredor, e a folha aberta toma 48% da largura.",
+  "v": [
+   0.0,
+   1.0
+  ],
+  "at": [
+   5.56,
+   -5.1,
+   -5.5
+  ],
+  "did": "Virei a folha para dentro da sala. Tranca e ordem da história iguais.",
+  "now": "Aberta, a porta não ocupa o corredor.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "Porta: laboratório",
+    "t": 38,
+    "b": [
+     4.78,
+     -6.3,
+     -5.5,
+     4.84,
+     -3.9,
+     -4.05
+    ]
+   }
+  ]
+ },
+ {
+  "id": "porta-porta-perfis-contencao--1615x-45",
+  "k": "porta",
+  "l": 2,
+  "r": "Contenção",
+  "n": "Porta: perfis",
+  "what": "Abre para dentro do corredor, e a folha aberta toma 48% da largura.",
+  "v": [
+   0.0,
+   1.0
+  ],
+  "at": [
+   14.06,
+   -5.1,
+   -5.5
+  ],
+  "did": "Virei a folha para dentro da sala. Tranca e ordem da história iguais.",
+  "now": "Aberta, a porta não ocupa o corredor.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "Porta: perfis",
+    "t": 38,
+    "b": [
+     13.28,
+     -6.3,
+     -5.5,
+     13.34,
+     -3.9,
+     -4.05
+    ]
+   }
+  ]
+ },
+ {
+  "id": "porta-porta-servidores-contencao--1615x-145",
+  "k": "porta",
+  "l": 2,
+  "r": "Contenção",
+  "n": "Porta: servidores",
+  "what": "Abre para dentro do corredor, e a folha aberta toma 48% da largura.",
+  "v": [
+   0.0,
+   1.0
+  ],
+  "at": [
+   24.06,
+   -5.1,
+   -5.5
+  ],
+  "did": "Virei a folha para dentro da sala. Tranca e ordem da história iguais.",
+  "now": "Aberta, a porta não ocupa o corredor.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "Porta: servidores",
+    "t": 38,
+    "b": [
+     23.28,
+     -6.3,
+     -5.5,
+     23.34,
+     -3.9,
+     -4.05
+    ]
+   }
+  ]
+ },
+ {
+  "id": "porta-porta-arquivo-historico-corredor-de-pesquisa-1585x-100",
+  "k": "porta",
+  "l": 3,
+  "r": "Corredor de pesquisa",
+  "n": "Porta: arquivo histórico",
+  "what": "Abre para dentro do corredor, e a folha aberta toma 48% da largura.",
+  "v": [
+   1.0,
+   -0.0
+  ],
+  "at": [
+   -1.5,
+   9.6,
+   -10.0
+  ],
+  "did": "Virei a folha para dentro da sala. Tranca e ordem da história iguais.",
+  "now": "Aberta, a porta não ocupa o corredor.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "Porta: arquivo histórico",
+    "t": 38,
+    "b": [
+     -1.5,
+     8.4,
+     -9.28,
+     -0.05,
+     10.8,
+     -9.22
+    ]
+   }
+  ]
+ },
+ {
+  "id": "porta-porta-recursos-humanos-corredor-de-pesquisa-1585x0",
+  "k": "porta",
+  "l": 3,
+  "r": "Corredor de pesquisa",
+  "n": "Porta: recursos humanos",
+  "what": "Abre para dentro do corredor, e a folha aberta toma 48% da largura.",
+  "v": [
+   1.0,
+   -0.0
+  ],
+  "at": [
+   -1.5,
+   9.6,
+   0.0
+  ],
+  "did": "Virei a folha para dentro da sala. Tranca e ordem da história iguais.",
+  "now": "Aberta, a porta não ocupa o corredor.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "Porta: recursos humanos",
+    "t": 38,
+    "b": [
+     -1.5,
+     8.4,
+     0.72,
+     -0.05,
+     10.8,
+     0.78
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cruza-estante-de-madeira-seguranca--70x36",
+  "k": "cruza",
+  "l": 0,
+  "r": "Segurança",
+  "n": "Estante de madeira",
+  "what": "Entra 8 cm dentro de outra estante de madeira.",
+  "v": [
+   0.0,
+   -1.0
+  ],
+  "at": [
+   -7.03,
+   1.04,
+   3.6
+  ],
+  "did": "Afastei uma estante da outra, com os livros junto.",
+  "now": "Lado a lado, sem se atravessar.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "Estante de madeira",
+    "t": 3,
+    "b": [
+     -7.55,
+     0.0,
+     3.33,
+     -6.5,
+     2.08,
+     3.88
+    ]
+   },
+   {
+    "n": "Livros encadernados",
+    "t": 14,
+    "b": [
+     -7.43,
+     0.11,
+     3.42,
+     -6.63,
+     0.33,
+     3.64
+    ]
+   },
+   {
+    "n": "Livros encadernados",
+    "t": 14,
+    "b": [
+     -7.43,
+     0.4,
+     3.42,
+     -6.63,
+     0.62,
+     3.64
+    ]
+   },
+   {
+    "n": "Livros encadernados",
+    "t": 14,
+    "b": [
+     -7.43,
+     0.68,
+     3.42,
+     -6.63,
+     0.9,
+     3.64
+    ]
+   },
+   {
+    "n": "Livros encadernados",
+    "t": 14,
+    "b": [
+     -7.43,
+     0.97,
+     3.42,
+     -6.63,
+     1.19,
+     3.64
+    ]
+   },
+   {
+    "n": "Livros encadernados",
+    "t": 14,
+    "b": [
+     -7.43,
+     1.29,
+     3.42,
+     -6.63,
+     1.51,
+     3.64
+    ]
+   },
+   {
+    "n": "Livros encadernados",
+    "t": 14,
+    "b": [
+     -7.43,
+     1.68,
+     3.42,
+     -6.63,
+     1.9,
+     3.64
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cruza-abrir-quadro-de-manutencao-d-corredor-de-pesquisa-1612x-122",
+  "k": "cruza",
+  "l": 3,
+  "r": "Corredor de pesquisa",
+  "n": "Abrir quadro de manutenção do andar",
+  "what": "Está de lado e entra 19 cm na parede.",
+  "v": [
+   -1.0,
+   0.0
+  ],
+  "at": [
+   1.24,
+   9.85,
+   -12.2
+  ],
+  "did": "Girei a caixa de força, que estava de lado.",
+  "now": "Chapada na parede, de frente para o corredor. O clique continua igual.",
+  "turn": 90.0,
+  "was": [
+   {
+    "n": "Abrir quadro de manutenção do andar",
+    "t": 11,
+    "b": [
+     0.89,
+     9.4,
+     -12.31,
+     1.59,
+     10.3,
+     -12.09
+    ]
+   }
+  ]
+ },
+ {
+  "id": "passagem-mesa-de-escritorio-gerencia--60x90",
+  "k": "passagem",
+  "l": 1,
+  "r": "Gerência",
+  "n": "Mesa de escritório",
+  "what": "Passagem apertada: sobram 64 cm, e o corpo do jogador ocupa 60 cm. É o único caminho para 0,7 m² da sala.",
+  "v": [
+   0.0,
+   -1.0
+  ],
+  "at": [
+   -6.0,
+   4.74,
+   8.95
+  ],
+  "did": "Cheguei o arquivo de aço 20 cm para o lado.",
+  "now": "Passagem com 84 cm.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "Arquivo de aço",
+    "t": 4,
+    "b": [
+     -5.0,
+     4.2,
+     7.13,
+     -3.8,
+     5.45,
+     7.79
+    ]
+   }
+  ]
+ },
+ {
+  "id": "placa-terreo-recepcao-escada-principal--28x-173",
+  "k": "placa",
+  "l": 0,
+  "r": "Escada principal",
+  "n": "Placa “← TÉRREO / RECEPÇÃO”",
+  "what": "A placa está enfiada dentro de outra peça, e o texto não aparece inteiro.",
+  "v": [
+   1.0,
+   0.0
+  ],
+  "at": [
+   -2.83,
+   2.25,
+   -17.3
+  ],
+  "did": "Trouxe o texto 1 cm para a frente da chapa escura que o cobria.",
+  "now": "Texto claro sobre a chapa.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "← TÉRREO / RECEPÇÃO",
+    "t": 18,
+    "b": [
+     -2.85,
+     2.15,
+     -17.72,
+     -2.82,
+     2.35,
+     -16.88
+    ]
+   }
+  ]
+ },
+ {
+  "id": "placa-edificio-vesper-1968-portari-recepcao-0x121",
+  "k": "placa",
+  "l": 0,
+  "r": "Recepção",
+  "n": "Placa “EDIFÍCIO VESPER · 1968 PORTARI…”",
+  "what": "A placa está enfiada dentro de outra peça, e o texto não aparece inteiro.",
+  "v": [
+   1.0,
+   0.0
+  ],
+  "at": [
+   0.0,
+   2.8,
+   12.15
+  ],
+  "did": "Trouxe a placa da portaria para a frente da viga.",
+  "now": "Texto inteiro à vista, sobre a porta.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "EDIFÍCIO VESPER · 1968 PORTARIA / ACESSO DE FUNCIONÁRIOS",
+    "t": 18,
+    "b": [
+     -0.61,
+     2.67,
+     12.13,
+     0.61,
+     2.93,
+     12.16
+    ]
+   }
+  ]
+ },
+ {
+  "id": "placa-02-administracao-escada-principal-28x-163",
+  "k": "placa",
+  "l": 1,
+  "r": "Escada principal",
+  "n": "Placa “02 / ADMINISTRAÇÃO”",
+  "what": "A placa está enfiada dentro de outra peça, e o texto não aparece inteiro.",
+  "v": [
+   -1.0,
+   0.0
+  ],
+  "at": [
+   2.83,
+   6.25,
+   -16.3
+  ],
+  "did": "Trouxe o texto 1 cm para a frente da chapa escura que o cobria.",
+  "now": "Texto claro sobre a chapa.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "02 / ADMINISTRAÇÃO",
+    "t": 18,
+    "b": [
+     2.82,
+     6.15,
+     -16.7,
+     2.85,
+     6.35,
+     -15.9
+    ]
+   }
+  ]
+ },
+ {
+  "id": "placa-patamar-2-andar-escada-principal--28x-234",
+  "k": "placa",
+  "l": 1,
+  "r": "Escada principal",
+  "n": "Placa “← PATAMAR / 2º ANDAR”",
+  "what": "A placa está enfiada dentro de outra peça, e o texto não aparece inteiro.",
+  "v": [
+   1.0,
+   0.0
+  ],
+  "at": [
+   -2.83,
+   4.15,
+   -23.4
+  ],
+  "did": "Trouxe o texto 1 cm para a frente da chapa escura que o cobria.",
+  "now": "Texto claro sobre a chapa.",
+  "turn": 0,
+  "was": [
+   {
+    "n": "← PATAMAR / 2º ANDAR",
+    "t": 18,
+    "b": [
+     -2.85,
+     4.05,
+     -23.83,
+     -2.82,
+     4.25,
+     -22.97
+    ]
+   }
+  ]
+ }
+]

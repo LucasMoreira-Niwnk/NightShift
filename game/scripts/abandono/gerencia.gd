@@ -7,7 +7,7 @@ const MESA := 1.08
 
 static func montar(k: RefCounted) -> void:
 	# A faixa sem pó na frente do monitor é onde ficava o teclado.
-	k.poeira(-6.41, 8.11, -6.36, 9.79, MESA)
+	k.poeira(-6.39, 8.11, -6.36, 9.79, MESA)
 	k.poeira(-6.36, 8.11, -6.17, 8.22, MESA)
 	k.poeira(-6.36, 8.70, -6.17, 9.79, MESA)
 	k.poeira(-6.17, 8.11, -5.59, 9.79, MESA)
@@ -20,8 +20,8 @@ static func montar(k: RefCounted) -> void:
 
 static func caixa_pela_metade(k: RefCounted, ponto: Vector3) -> void:
 	k.movel("cardboard_box_01", ponto, Vector3(0.52, 0.34, 0.42), 0.18, "CaixaDePertences")
-	k.objeto("binder_notebook", ponto + Vector3(-0.08, 0.34, 0.02), Vector3(0.24, 0.05, 0.31), -0.35)
-	k.objeto("office_notepads", ponto + Vector3(0.1, 0.34, -0.06), Vector3(0.22, 0.05, 0.18), 0.7)
+	k.objeto("binder_notebook", ponto + Vector3(-0.08, 0.315, 0.02), Vector3(0.24, 0.05, 0.31), -0.35)
+	k.objeto("office_notepads", ponto + Vector3(0.1, 0.315, -0.06), Vector3(0.22, 0.05, 0.18), 0.7)
 
 # Moldura sem foto, pendurada torta na parede oeste.
 static func moldura_vazia(k: RefCounted, ponto: Vector3) -> void:

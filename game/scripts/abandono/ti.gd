@@ -27,9 +27,9 @@ static func posto_desmontado(k: RefCounted) -> void:
 static func canto_das_caixas(k: RefCounted) -> void:
 	k.movel("drawer_cabinet", Vector3(-2.7, 0, -2.6), Vector3(1.15, 1.25, 0.55), 0.0, "Arquivo")
 	k.movel("cardboard_box_01", Vector3(-3.75, 0, -2.5), Vector3(0.5, 0.42, 0.66), 0.12, "CaixaGrande")
-	k.objeto("cardboard_box_01", Vector3(-3.74, 0.42, -2.5), Vector3(0.4, 0.3, 0.5), -0.2, "CaixaDeCima")
+	k.objeto("cardboard_box_01", Vector3(-3.74, 0.39, -2.5), Vector3(0.4, 0.3, 0.5), -0.2, "CaixaDeCima")
 	k.tombado("cardboard_box_01", Vector3(-4.45, 0, -2.5), Vector3(0.4, 0.34, 0.52), Vector3(0, 0, PI / 2), 0.7, "CaixaVirada")
-	k.objeto("binder_notebook", Vector3(-2.95, 1.25, -2.6), Vector3(0.24, 0.05, 0.31), 0.4)
+	k.objeto("binder_notebook", Vector3(-2.95, 1.166, -2.6), Vector3(0.24, 0.05, 0.31), 0.4)
 
 static func umidade(k: RefCounted) -> void:
 	k.infiltracao(1, Vector3(-6.4, 3.0, -1.3), Vector2(3.0, 2.8))

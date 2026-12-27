@@ -51,7 +51,7 @@ static func porta_de_armario(k: RefCounted, pai: Node3D, dobradica: Vector3, abe
 
 static func caixa_de_roupa(k: RefCounted, ponto: Vector3) -> void:
 	k.movel("cardboard_box_01", ponto, Vector3(0.56, 0.36, 0.44), -0.15, "CaixaDeRoupa")
-	var no: Node3D = k.grupo("Roupa", ponto + Vector3(0, 0.36, 0), -0.15)
+	var no: Node3D = k.grupo("Roupa", ponto + Vector3(0, 0.335, 0), -0.15)
 	k.bloco(Vector3(-0.05, 0.035, 0), Vector3(0.36, 0.07, 0.30), PANO, 0.03, null, no)
 	var farda: MeshInstance3D = k.bloco(Vector3(0.08, 0.085, 0.02), Vector3(0.30, 0.055, 0.32), FARDA, 0.025, null, no)
 	farda.rotation = Vector3(0.05, 0.4, -0.08)

@@ -14,7 +14,7 @@ static func montar(k: RefCounted) -> void:
 static func poeira_parada(k: RefCounted) -> void:
 	k.poeira(-4.88, -1.83, -3.92, -1.70, 1.08)
 	k.poeira(-4.88, -1.70, -4.78, -0.87, 1.08)
-	k.poeira(-4.66, 3.27, -3.54, 3.84, 1.25)
+	k.poeira(-4.66, 3.27, -3.54, 3.84, 1.166)
 
 static func caixa_esquecida(k: RefCounted) -> void:
 	k.papeis(Vector3(-3.1, 0, 2.85), 0.55, 6, AREAS[0])

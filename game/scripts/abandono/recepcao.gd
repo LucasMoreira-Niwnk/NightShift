@@ -45,7 +45,7 @@ static func quadro_de_chaves(k: RefCounted, centro: Vector3) -> void:
 
 static func mudanca_interrompida(k: RefCounted) -> void:
 	k.movel("cardboard_box_01", Vector3(-7.45, 0, 11.45), Vector3(0.6, 0.48, 0.5), 0.08, "CaixaBase")
-	k.objeto("cardboard_box_01", Vector3(-7.42, 0.48, 11.45), Vector3(0.46, 0.38, 0.44), -0.3, "CaixaDeCima")
+	k.objeto("cardboard_box_01", Vector3(-7.42, 0.45, 11.45), Vector3(0.46, 0.38, 0.44), -0.3, "CaixaDeCima")
 	k.movel("cardboard_box_01", Vector3(-6.68, 0, 11.42), Vector3(0.52, 0.42, 0.5), -0.18, "CaixaDoLado")
 	k.tombado("cardboard_box_01", Vector3(-7.25, 0, 10.45), Vector3(0.44, 0.4, 0.52), Vector3(0, 0, PI / 2), 0.5, "CaixaVirada")
 	k.tombado("SchoolChair_01", Vector3(-6.15, 0, 10.55), Vector3(0.56, 0.92, 0.66), Vector3(0, 0, PI / 2), -0.6, "CadeiraDeLado")

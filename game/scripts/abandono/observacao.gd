@@ -29,7 +29,7 @@ static func mesa_de_anotacao(k: RefCounted) -> void:
 # Na parede leste, longe do vidro.
 static func arquivo_esvaziado(k: RefCounted) -> void:
 	k.movel("drawer_cabinet", Vector3(7.6, 0, 2.4), Vector3(1.15, 1.25, 0.55), -PI / 2, "Gaveteiro")
-	k.objeto("binder_notebook", Vector3(7.58, 1.25, 2.15), Vector3(0.24, 0.05, 0.31), -1.2)
+	k.objeto("binder_notebook", Vector3(7.58, 1.166, 2.15), Vector3(0.24, 0.05, 0.31), -1.2)
 	k.papeis(Vector3(7.1, 0, 2.7), 0.5, 6, AREAS[0])
 
 static func umidade(k: RefCounted) -> void:

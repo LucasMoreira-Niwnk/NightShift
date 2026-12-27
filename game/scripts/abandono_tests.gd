@@ -57,6 +57,8 @@ func conferir(k: RefCounted, sala: String) -> void:
 		if not is_instance_valid(no): continue
 		var caixa := Art.mesh_bounds(no, no.get_parent().global_transform)
 		cabe(k, sala, no, caixa)
+		# O que está em cima de um móvel já foi conferido com ele.
+		if caixa.position.y < k.piso + 0.05: porta_livre(sala, no, caixa)
 		falha(apoiada(no, caixa), sala, "%s flutua ou está enterrada em %s (base em y %.3f)" % [no.name, ponto(caixa.get_center()), caixa.position.y - k.piso])
 		for acao in acoes:
 			falha(not caixa.grow(-0.01).intersects(acao[1]), sala, "%s em %s tapa a interação %s" % [no.name, ponto(caixa.get_center()), acao[0]])
@@ -85,18 +87,19 @@ func apoiada(no: Node3D, caixa: AABB) -> bool:
 			if x < outra.position.x or x > outra.end.x or z < outra.position.z or z > outra.end.z: continue
 			if caixa.position.y < outra.position.y - 0.03 or caixa.position.y > outra.end.y + 0.03: continue
 			if no.is_ancestor_of(entrada[0]) or not is_instance_valid(entrada[0]): continue
-			if absf(outra.end.y - caixa.position.y) < 0.03: return true
 			if face_embaixo(entrada[0], Vector3(x, caixa.position.y, z)): return true
 	return false
 
-# Prateleira do meio: a caixa da estante não diz onde está a tábua, a malha diz.
+# A caixa da estante ou do armário não diz onde está a tábua, a malha diz.
 func face_embaixo(no: MeshInstance3D, p: Vector3) -> bool:
 	var paraLocal := no.global_transform.affine_inverse()
-	var a := paraLocal * (p + Vector3.UP * 0.03)
-	var b := paraLocal * (p - Vector3.UP * 0.03)
+	# Raio longo: num curto, o Godot descarta triângulo pequeno como se fosse paralelo.
+	var a := paraLocal * (p + Vector3.UP)
+	var b := paraLocal * (p - Vector3.UP)
 	var faces := faces_de(no.mesh)
 	for i in range(0, faces.size(), 3):
-		if Geometry3D.segment_intersects_triangle(a, b, faces[i], faces[i + 1], faces[i + 2]) != null: return true
+		var toque: Variant = Geometry3D.segment_intersects_triangle(a, b, faces[i], faces[i + 1], faces[i + 2])
+		if toque != null and absf((no.global_transform * toque).y - p.y) < 0.03: return true
 	return false
 
 var faces_prontas := {}
@@ -136,12 +139,7 @@ func solido(k: RefCounted, sala: String, corpo: StaticBody3D) -> void:
 		var outro: Node = achado.collider
 		falha(false, sala, "%s em %s atravessa %s" % [corpo.name, ponto(corpo.global_position), descreve(outro)])
 	var caixa: AABB = forma.global_transform * AABB(-forma.shape.size / 2, forma.shape.size)
-	for id in game.world.doors:
-		var porta: Node3D = game.world.doors[id]
-		if porta.global_position.distance_to(caixa.get_center()) > 4.0: continue
-		# Vão mais a área da folha, dos dois lados.
-		var vao: AABB = porta.global_transform * AABB(Vector3(-0.85, 0.05, -1.25), Vector3(1.7, 2.4, 2.5))
-		falha(not vao.intersects(caixa), sala, "%s em %s está na frente da porta %s" % [corpo.name, ponto(corpo.global_position), id])
+	porta_livre(sala, corpo, caixa)
 	for area in PROTEGIDO:
 		if area[0] != sala.trim_suffix(" (cópia)"): continue
 		var local: Vector3 = caixa.position - k.raiz.global_position
@@ -149,6 +147,14 @@ func solido(k: RefCounted, sala: String, corpo: StaticBody3D) -> void:
 		falha(not chao.intersects(Rect2(area[1], area[2], area[3] - area[1], area[4] - area[2])), sala, "%s está em chão reservado: %s" % [corpo.name, area[5]])
 	for montagem in cameras():
 		falha(not caixa.grow(0.05).intersects_segment(montagem[0], montagem[1]), sala, "%s tapa a visão de uma câmera do CFTV" % corpo.name)
+
+# Vão mais a área da folha, dos dois lados. Vale também para o que não tem colisão.
+func porta_livre(sala: String, no: Node3D, caixa: AABB) -> void:
+	for id in game.world.doors:
+		var porta: Node3D = game.world.doors[id]
+		if porta.global_position.distance_to(caixa.get_center()) > 4.0: continue
+		var vao: AABB = porta.global_transform * AABB(Vector3(-0.85, 0.05, -1.25), Vector3(1.7, 2.4, 2.5))
+		falha(not vao.intersects(caixa), sala, "%s em %s está na frente da porta %s" % [no.name, ponto(caixa.get_center()), id])
 
 func descreve(no: Node) -> String:
 	var id: Variant = game.world.objects.find_key(no)

@@ -70,7 +70,8 @@ void fragment() {
  int style=pattern;
  if(upper_layout) {
   if(wp.x < -1.6 && wp.z < -5.0) style=3;
-  else if(wp.x < -1.6) {style=1; color=texture(dust_color,p*0.42).rgb*vec3(0.7,0.85,0.73);}
+  // TI e sanitarios: piso frio.
+  else if(wp.x < -1.6 || (wp.x > 1.6 && wp.z < -9.0)) {style=1; color=texture(dust_color,p*0.42).rgb*vec3(0.7,0.85,0.73);}
   else if(wp.x > 1.6) style=3;
  }
  if(style==3) {

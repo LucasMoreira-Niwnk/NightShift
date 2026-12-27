@@ -48,7 +48,7 @@ static func restos(k: RefCounted) -> void:
 	k.cilindro(Vector3(0, 0.302, 0), 0.145, 0.004, Color(0.05, 0.045, 0.03), -1.0, balde)
 	k.fio([Vector3(5.19, 0.29, -11.85), Vector3(5.25, 0.40, -11.82), Vector3(5.45, 0.40, -11.82), Vector3(5.51, 0.29, -11.85)], 0.005, Louca.METAL)
 	k.colisao(Vector3(5.35, 0.15, -11.85), Vector3(0.32, 0.30, 0.32), 0.0, balde)
-	k.objeto("kenney/trashcan", Vector3(2.45, 0, -10.35), Vector3(0.3, 0.4, 0.3))
+	k.objeto("kenney/trashcan", Vector3(4.98, 0, -11.9), Vector3(0.3, 0.4, 0.3))
 	k.papeis(Vector3(4.7, 0, -11.45), 0.55, 10, AREAS[0])
 	k.papeis(Vector3(6.9, 0, -11.55), 0.4, 6, Rect2(6.6, -12.1, 1.2, 0.95))
 

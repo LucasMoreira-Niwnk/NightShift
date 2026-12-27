@@ -5,6 +5,9 @@ extends RefCounted
 const AREAS := [Rect2(-8, -13, 6.4, 8)]
 const MESA := 1.08
 const ARQUIVO := 1.25
+# A tábua do arquivo fica abaixo do arco de metal; a tampa da caixa, abaixo da borda.
+const TABUA := 1.166
+const TAMPA := 0.365
 
 static func montar(k: RefCounted) -> void:
 	posto_com_monitor(k)
@@ -34,9 +37,9 @@ static func posto_levado(k: RefCounted) -> void:
 # Parede norte: o único ponto com papel no chão.
 static func arquivo_revirado(k: RefCounted) -> void:
 	k.movel("drawer_cabinet", Vector3(-6.5, 0, -12.6), Vector3(1.15, ARQUIVO, 0.55), 0.0, "ArquivoNorte")
-	k.objeto("binder_notebook", Vector3(-6.8, ARQUIVO, -12.6), Vector3(0.24, 0.05, 0.31), 0.3)
-	k.objeto("binder_notebook", Vector3(-6.78, ARQUIVO + 0.05, -12.6), Vector3(0.24, 0.05, 0.31), -0.15)
-	k.objeto("kenney/books", Vector3(-6.25, ARQUIVO, -12.65), Vector3(0.3, 0.28, 0.25))
+	k.objeto("binder_notebook", Vector3(-6.8, TABUA, -12.6), Vector3(0.24, 0.05, 0.31), 0.3)
+	k.objeto("binder_notebook", Vector3(-6.78, TABUA + 0.05, -12.6), Vector3(0.24, 0.05, 0.31), -0.15)
+	k.objeto("kenney/books", Vector3(-6.25, TABUA, -12.65), Vector3(0.3, 0.28, 0.25))
 	for pasta in [[-6.9, -12.05, 0.7], [-6.55, -11.8, -0.4], [-6.3, -12.15, 1.9], [-6.75, -11.45, 2.6]]:
 		k.objeto("binder_notebook", Vector3(pasta[0], 0, pasta[1]), Vector3(0.24, 0.05, 0.31), pasta[2])
 	k.papeis(Vector3(-6.55, 0, -11.75), 0.8, 18, AREAS[0])
@@ -44,11 +47,11 @@ static func arquivo_revirado(k: RefCounted) -> void:
 # Segundo gaveteiro e as caixas que não chegaram a sair.
 static func encaixotamento(k: RefCounted) -> void:
 	k.movel("drawer_cabinet", Vector3(-1.99, 0, -7.3), Vector3(1.15, ARQUIVO, 0.55), -PI / 2, "ArquivoLeste")
-	k.objeto("binder_notebook", Vector3(-1.98, ARQUIVO, -7.55), Vector3(0.24, 0.05, 0.31), PI / 2 + 0.2)
-	k.objeto("book_encyclopedia_set_01", Vector3(-1.95, ARQUIVO, -7.05), Vector3(0.8, 0.22, 0.21), -PI / 2)
+	k.objeto("binder_notebook", Vector3(-1.98, TABUA, -7.55), Vector3(0.24, 0.05, 0.31), PI / 2 + 0.2)
+	k.objeto("book_encyclopedia_set_01", Vector3(-1.95, TABUA, -7.05), Vector3(0.8, 0.22, 0.21), -PI / 2)
 	k.movel("cardboard_box_01", Vector3(-7.6, 0, -5.45), Vector3(0.46, 0.4, 0.55), 0.1, "CaixaMeioCheia")
-	k.objeto("binder_notebook", Vector3(-7.63, 0.4, -5.5), Vector3(0.24, 0.05, 0.31), 0.2)
-	k.objeto("binder_notebook", Vector3(-7.6, 0.45, -5.47), Vector3(0.24, 0.05, 0.31), -0.25)
+	k.objeto("binder_notebook", Vector3(-7.63, TAMPA, -5.5), Vector3(0.24, 0.05, 0.31), 0.2)
+	k.objeto("binder_notebook", Vector3(-7.6, TAMPA + 0.05, -5.47), Vector3(0.24, 0.05, 0.31), -0.25)
 	k.movel("cardboard_box_01", Vector3(-7.55, 0, -6.1), Vector3(0.45, 0.42, 0.5), -0.25, "CaixaFechada")
 	k.objeto("kenney/trashcan", Vector3(-3.25, 0, -12.6), Vector3(0.3, 0.4, 0.3))
 

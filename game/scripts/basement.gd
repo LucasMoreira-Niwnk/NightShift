@@ -173,7 +173,7 @@ func build_rooms() -> void:
 func laboratory() -> void:
 	wall_lamp(Vector3(-5.2, 2.8, 4.0), Color(0.9, 0.86, 0.74), 0.8, 6.5)
 	kit.table(Vector3(-5.2, 0, 2.2), Vector2(3.0, 1.2))
-	kit.table(Vector3(-4.0, 0, 6.6), Vector2(2.2, 1.0))
+	kit.table(Vector3(-4.0, 0, 6.6), Vector2(2.2, 1.0), PI)
 	for index in range(4):
 		var doc := kit.item("incident_doc_%d" % index, "Ler documento: " + Data.INCIDENT_DOCS[[2, 0, 3, 1][index]][0], Vector3(-6.3 + index * 0.72, 1.1, 2.2), Vector3(0.36, 0.02, 0.28), "paper")
 		doc.rotation.y = (index - 1.5) * 0.1
@@ -183,7 +183,7 @@ func laboratory() -> void:
 		Art.box(board, Vector3(0.03, 0.1, -0.7 + index * 0.47), Vector3(0.01, 0.42, 0.34), Color(0.7, 0.67, 0.54))
 		Art.box(board, Vector3(0.04, 0.32, -0.7 + index * 0.47), Vector3(0.02, 0.03, 0.03), Color(0.75, 0.1, 0.08))
 	Art.imported(root_base, "crt_monitor", Vector3(-4.4, 1.08, 6.6), Vector3(0.55, 0.42, 0.45), PI)
-	Art.external(root_base, "vintage_radio_transceiver", Vector3(-3.4, 1.08, 6.6), Vector3(0.32, 0.18, 0.3))
+	Art.external(root_base, "vintage_radio_transceiver", Vector3(-3.4, 1.08, 6.6), Vector3(0.32, 0.18, 0.3), PI)
 	var terminal := kit.item("lab_terminal", "Usar terminal de monitoramento — CAM-08", Vector3(-4.4, 1.3, 6.6), Vector3(0.55, 0.45, 0.45), "")
 	terminal.rotation.y = PI
 	for index in range(5):
@@ -280,8 +280,7 @@ func servers_room() -> void:
 	reflection.hide()
 	kit.table(Vector3(-4.2, 0, -12.2), Vector2(2.2, 1.1))
 	var terminal := kit.item("original_terminal", "Abrir arquivo protegido — DANIEL_REIS_ORIGINAL", Vector3(-4.2, 1.4, -12.4), Vector3(0.7, 0.6, 0.5), "")
-	Art.imported(terminal, "crt_monitor", Vector3(0, -0.32, 0), Vector3(0.62, 0.5, 0.48))
-	kit.screen(terminal, Vector3(0, -0.02, 0.26), Vector2(0.42, 0.3), Color(0.25, 0.08, 0.06), 0)
+	kit.tube(Art.imported(terminal, "crt_monitor", Vector3(0, -0.32, 0), Vector3(0.62, 0.5, 0.48)), Color(0.25, 0.08, 0.06))
 	var meter := kit.item("power_meter", "Ler medidor de consumo", Vector3(-3.5, 1.6, -9.12), Vector3(0.6, 0.5, 0.05), "")
 	Art.box(meter, Vector3.ZERO, Vector3(0.6, 0.5, 0.04), Color(0.06, 0.08, 0.07))
 	var reading := Label3D.new()
@@ -297,11 +296,10 @@ func servers_room() -> void:
 
 func control_room() -> void:
 	wall_lamp(Vector3(5.2, 2.8, 3.0), Color(0.75, 0.85, 0.8), 0.65, 6.5)
-	kit.table(Vector3(5.2, 0, 6.6), Vector2(3.4, 1.2))
+	kit.table(Vector3(5.2, 0, 6.6), Vector2(3.4, 1.2), PI)
 	var console := kit.item("control_console", "Usar console — três transmissões", Vector3(5.2, 1.3, 6.5), Vector3(2.6, 0.6, 0.6), "")
 	for index in range(3):
-		Art.imported(console, "crt_monitor", Vector3(-0.85 + index * 0.85, -0.22, 0), Vector3(0.6, 0.46, 0.46), PI)
-		kit.screen(console, Vector3(-0.85 + index * 0.85, 0.05, -0.25), Vector2(0.4, 0.28), Color(0.05, 0.2, 0.14), PI)
+		kit.tube(Art.imported(console, "crt_monitor", Vector3(-0.85 + index * 0.85, -0.22, 0), Vector3(0.6, 0.46, 0.46), PI), Color(0.05, 0.2, 0.14))
 		var label := Label3D.new()
 		label.text = ["A", "B", "C"][index]
 		label.position = Vector3(-0.85 + index * 0.85, 0.36, -0.2)
@@ -353,8 +351,7 @@ func core() -> void:
 	kit.box(Vector3(4.4, 1.2, -26.5), Vector3(0.9, 2.4, 10), "metal", true).hide()
 	kit.table(Vector3(0, 0, -28.2), Vector2(2.0, 1.1))
 	var terminal := kit.item("core_terminal", "Usar terminal do núcleo", Vector3(0, 1.4, -28.3), Vector3(0.7, 0.6, 0.5), "")
-	Art.imported(terminal, "crt_monitor", Vector3(0, -0.32, 0), Vector3(0.62, 0.5, 0.48))
-	kit.screen(terminal, Vector3(0, -0.02, 0.26), Vector2(0.42, 0.3), Color(0.08, 0.2, 0.3), 0)
+	kit.tube(Art.imported(terminal, "crt_monitor", Vector3(0, -0.32, 0), Vector3(0.62, 0.5, 0.48)), Color(0.08, 0.2, 0.3))
 
 func camera_mount(point: Vector3, target: Vector3) -> Node3D:
 	var mount := Node3D.new()
@@ -393,14 +390,14 @@ func build_simulation() -> void:
 	Art.box(root_sim, Vector3(0, 2.95, 0), Vector3(0.6, 0.06, 0.25), Color(0.85, 0.85, 0.8))
 	# Mesa no canto noroeste: longe da porta de saída e dentro do quadro da CAM-00.
 	sim.table(Vector3(-2.2, 0, -2.2), Vector2(1.0, 0.8))
-	Art.external(root_sim, "desk_lamp_arm_01", Vector3(-2.2, 1.08, -2.2), Vector3(0.4, 0.65, 0.35))
+	Art.external(root_sim, "desk_lamp_arm_01", Vector3(-2.2, 1.08, -2.2), Vector3(0.4, 0.65, 0.35), PI)
 	sim_lamp = OmniLight3D.new()
 	sim_lamp.light_color = Color(1, 0.8, 0.53)
 	sim_lamp.light_energy = 0.7
 	sim_lamp.omni_range = 2.4
 	world.emergency_root.add_child(sim_lamp)
 	sim_lamp.global_position = SIM + Vector3(-2.1, 1.65, -2.0)
-	sim_lamp_glow = sim.screen(root_sim, Vector3(-2.1, 1.6, -1.95), Vector2(0.08, 0.08), Color(1, 0.85, 0.6), 0)
+	sim_lamp_glow = sim.screen(root_sim, Vector3(-2.2, 1.58, -2.06), Vector2(0.08, 0.08), Color(1, 0.85, 0.6), 0)
 	# Uma porta fora do quadro: só o rangido aparece na transmissão.
 	Art.box(root_sim, Vector3(2.98, 1.25, -1.6), Vector3(0.05, 2.5, 1.4), Color(0.25, 0.27, 0.24))
 	sim_figure = world.humanoid(Color(0.08, 0.09, 0.09), root_sim)
@@ -455,8 +452,7 @@ func build_transmissions() -> void:
 		digits.modulate = Color(0.95, 0.35, 0.25)
 		room.add_child(digits)
 		room_kit.table(Vector3(0.6, 0, -1.6), Vector2(1.6, 0.9))
-		Art.imported(room, "crt_monitor", Vector3(0.6, 1.08, -1.6), Vector3(0.62, 0.5, 0.48))
-		var tube := room_kit.screen(room, Vector3(0.6, 1.35, -1.35), Vector2(0.42, 0.3), Color(0.1, 0.5, 0.3) if data[3] else Color(0.01, 0.012, 0.012), 0)
+		var tube := room_kit.tube(Art.imported(room, "crt_monitor", Vector3(0.6, 1.08, -1.6), Vector3(0.62, 0.5, 0.48)), Color(0.1, 0.5, 0.3) if data[3] else Color(0.01, 0.012, 0.012))
 		if not data[3]: tube.material_override.emission_enabled = false
 		room_cameras.append([ROOMS + offset + Vector3(-2.1, 2.5, 2.1), ROOMS + offset + Vector3(0.8, 1.2, -1.2)])
 
@@ -503,6 +499,6 @@ func build_white_room() -> void:
 	world.emergency_root.add_child(fill)
 	fill.global_position = WHITE + Vector3(0, 2.6, 1.0)
 	Art.external(root_white, "SchoolChair_01", Vector3(0.9, 0, 0.6), Vector3(0.65, 1.2, 0.65), PI * 0.9)
-	room.table(Vector3(-1.6, 0, 1.6), Vector2(1.4, 0.8))
+	room.table(Vector3(-1.6, 0, 1.6), Vector2(1.4, 0.8), PI)
 	var computer := room.item("white_computer", "Usar computador", Vector3(-1.6, 1.35, 1.55), Vector3(0.62, 0.5, 0.48), "")
 	Art.imported(computer, "crt_monitor", Vector3(0, -0.27, 0), Vector3(0.62, 0.5, 0.48), PI)

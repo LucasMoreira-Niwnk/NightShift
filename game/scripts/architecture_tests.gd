@@ -1,4 +1,5 @@
 extends RefCounted
+const Art = preload("res://scripts/art.gd")
 
 const Layout = preload("res://scripts/building_layout.gd")
 
@@ -77,6 +78,7 @@ func run(game: Node, test: Node) -> void:
 	for tick in range(42): await game.get_tree().physics_frame
 	Input.action_release("move_right")
 	test.check(game.player.position.x < 7.75 and game.player.position.y > -0.1, "Player cannot walk through facade glass")
+	tidy_details(game, test)
 	await corrected_plan(game, test, space)
 	var legacy: Dictionary = original.duplicate(true)
 	legacy.erase("map_revision")
@@ -92,6 +94,46 @@ func run(game: Node, test: Node) -> void:
 	test.check(game.chapter.load_game(), "Current architecture checkpoint restores unchanged")
 	test.check(game.player.position.distance_to(Vector3(original.position[0], original.position[1], original.position[2])) < 0.01, "Current checkpoint is not transformed a second time")
 	if test.failures == 0: print("ARCHITECTURE_TEST_OK: stacked floors, facade glass, exterior access, checkpoint migration")
+
+# Imagem dentro do vidro da TV, batente fora da parede e luminaria fora da janela.
+func tidy_details(game: Node, test: Node) -> void:
+	var glasses: Array = game.computer.find_children("*", "MeshInstance3D", true, false).filter(func(m): return str(m.name) == "Glass")
+	test.check(glasses.size() == 4, "Every surveillance TV has its picture on the glass")
+	for glass in glasses:
+		var body: AABB = glass.get_parent().get_aabb()
+		test.check(glass.mesh.get_faces().size() == 486 and body.grow(0.002).encloses(glass.get_aabb()), "Picture is cut from the TV glass and stays inside its body")
+	var door: Node3D = game.world.doors.research_portal
+	var frame: Array = door.find_children("*", "MeshInstance3D", true, false).filter(func(m): return str(m.name).begins_with("Frame"))
+	test.check(frame.size() >= 3, "Third-floor door frame parts found")
+	for part in frame:
+		test.check((part.global_transform * part.get_aabb()).end.x < -8.09, "Third-floor door frame stays out of the building wall")
+	var panes: Array = game.world.find_children("*", "MeshInstance3D", true, false).filter(func(m): return m.mesh != null and m.material_override is ShaderMaterial and m.material_override.shader == game.world.architecture.glass.shader)
+	test.check(panes.size() >= 20, "Window panes found")
+	for fixture in game.world.lighting_fixtures:
+		if fixture.get("wall_mount") != true: continue
+		for lamp in fixture.find_children("*", "MeshInstance3D", true, false):
+			var box: AABB = (lamp.global_transform * lamp.get_aabb()).grow(0.12)
+			test.check(not panes.any(func(p): return box.intersects(p.global_transform * p.get_aabb())), "Wall lamp is not hung over a window: " + str(box.get_center()))
+	desk_objects(game, test)
+
+# O que está na mesa olha para quem senta, que é o lado das gavetas (+z do modelo).
+# A luminária é o contrário: no arquivo dela a cúpula aponta para -z.
+func desk_objects(game: Node, test: Node) -> void:
+	var placed: Array = game.world.find_children("*", "Node3D", true, false).filter(func(n): return not n.scene_file_path.is_empty())
+	placed.append_array(game.computer.find_children("*", "Node3D", true, false).filter(func(n): return not n.scene_file_path.is_empty()))
+	var checked := 0
+	for desk in placed.filter(func(n): return "metal_office_desk" in n.scene_file_path):
+		var top: AABB = Art.mesh_bounds(desk, desk.get_parent().global_transform)
+		for prop in placed:
+			var asset: String = prop.scene_file_path.get_file()
+			var turn := -1.0 if asset.begins_with("desk_lamp") else 1.0
+			if turn > 0 and not ["office_phone.glb", "crt_monitor.glb", "vintage_radio_transceiver_1k.gltf", "office_printer.glb"].has(asset): continue
+			var box: AABB = Art.mesh_bounds(prop, prop.get_parent().global_transform)
+			var center := box.get_center()
+			if absf(box.position.y - top.end.y) > 0.1 or not top.has_point(Vector3(center.x, top.get_center().y, center.z)): continue
+			checked += 1
+			test.check(desk.global_transform.basis.z.normalized().dot(prop.global_transform.basis.z.normalized()) * turn > 0.7, "Desk object faces the seat: %s at %s" % [asset, center])
+	test.check(checked >= 20, "Desk objects found: %d" % checked)
 
 # Correções do mapa de 12/2026: salas que não tinham porta, sentido de abertura,
 # janela da copa e recuo da saída de emergência.

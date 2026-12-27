@@ -186,7 +186,7 @@ func _ready() -> void:
 	Art.rounded_box(fuse, Vector3.ZERO, Vector3(0.15, 0.2, 0.28), Color(0.08, 0.07, 0.05))
 	item("phone", "Examinar telefone", Vector3(-2.4, 1.18, 7.5), Vector3(0.34, 0.2, 0.3), Color(0.15, 0.16, 0.15))
 	phone_display = add_sign("SEM LINHA", Vector3(-2.4, 1.31, 7.55))
-	phone_display.pixel_size = 0.00045
+	phone_display.pixel_size = 0.0008
 	phone_display.font_size = 24
 	item("report", "Ler relatório impresso", Vector3(-4.4, 1.086, -0.93), Vector3(0.36, 0.06, 0.28), Color(0.85, 0.86, 0.75))
 	objects.report.hide()
@@ -522,11 +522,12 @@ func make_door(id: String, location: Vector3, label: String) -> void:
 		if game.sound != null:
 			game.sound.play("door_open" if opened else "door_close", door.global_position + Vector3.UP, -18))
 
-func table(location: Vector3, size: Vector2) -> void:
+# As gavetas (lado de quem senta) ficam em +z; `angle` vira a mesa.
+func table(location: Vector3, size: Vector2, angle: float = 0.0) -> void:
 	box(self, location + Vector3(0, 1, 0), Vector3(size.x, 0.16, size.y), "wood").hide()
 	for x in [-size.x * 0.4, size.x * 0.4]:
 		box(self, location + Vector3(x, 0.46, 0), Vector3(0.12, 0.92, size.y * 0.8), "metal").hide()
-	Art.external(self, "metal_office_desk", location, Vector3(size.x, 1.08, size.y))
+	Art.external(self, "metal_office_desk", location, Vector3(size.x, 1.08, size.y), angle)
 
 func item(id: String, prompt: String, location: Vector3, size: Vector3, color: Color, visible_box: bool = true) -> StaticBody3D:
 	var body := Item.new()

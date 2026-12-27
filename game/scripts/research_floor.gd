@@ -61,7 +61,8 @@ func _ready() -> void:
 
 # No patamar do 2º andar da escada de serviço: parede lisa até o capítulo 3,
 # depois a porta "que não existia" para o lance extra.
-const PORTAL := Vector3(-8.8, 4.2, -7.8)
+# O batente vai 0,85 m para cada lado e encosta na parede do predio (x -8,1).
+const PORTAL := Vector3(-8.96, 4.2, -7.8)
 var portal_wall: Node3D
 var portal_body: StaticBody3D
 
@@ -73,18 +74,18 @@ func build_portal() -> void:
 	Art.box(portal_panel, PORTAL + Vector3(0, 2.8, -0.115), Vector3(0.62, 0.24, 0.02), Color(0.72, 0.72, 0.68))
 	# Arandela ao lado da porta: sem ela o patamar é um breu e a porta não é vista.
 	var glow := OmniLight3D.new()
-	glow.position = PORTAL + Vector3(-1.02, 2.1, -0.5)
+	glow.position = PORTAL + Vector3(-1.02, 2.3, -0.5)
 	glow.light_color = Color(0.8, 0.88, 0.84)
 	glow.light_energy = 0.9
 	glow.omni_range = 4.5
 	glow.shadow_enabled = true
 	portal_panel.add_child(glow)
-	world.install_fixture(portal_panel, PORTAL + Vector3(-1.02, 2.1, -0.12), glow, true).rotation.y = PI
+	world.install_fixture(portal_panel, PORTAL + Vector3(-1.02, 2.3, -0.12), glow, true).rotation.y = PI
 	portal_wall = Node3D.new()
 	portal_wall.name = "ParedeLisa"
 	add_child(portal_wall)
-	var size := Vector3(1.5, 2.5, 0.24)
-	var middle := PORTAL + Vector3(0, 1.25, -0.03)
+	var size := Vector3(1.66, 2.5, 0.24)
+	var middle := PORTAL + Vector3(0.08, 1.25, -0.03)
 	world.box(portal_wall, middle, size, "service_wall", false)
 	portal_body = StaticBody3D.new()
 	var shape := CollisionShape3D.new()
@@ -258,8 +259,7 @@ func human_resources() -> void:
 	tag.modulate = Color(0.2, 0.18, 0.12)
 	augusto_leaf.add_child(tag)
 	var terminal := kit.item("validation_terminal", "Usar terminal do RH", Vector3(-5.2, 1.4, 4.35), Vector3(0.7, 0.6, 0.5), "")
-	Art.imported(terminal, "crt_monitor", Vector3(0, -0.32, 0), Vector3(0.62, 0.5, 0.48))
-	kit.screen(terminal, Vector3(0, -0.02, 0.26), Vector2(0.42, 0.3), Color(0.05, 0.25, 0.14), 0)
+	kit.tube(Art.imported(terminal, "crt_monitor", Vector3(0, -0.32, 0), Vector3(0.62, 0.5, 0.48)), Color(0.05, 0.25, 0.14))
 	kit.plaque("RECURSOS HUMANOS — MATRÍCULAS\nSEGURANÇA PATRIMONIAL: 0__", Vector3(-2.5, 2.5, -3.08), 0, 0.0011)
 
 func historical_archive() -> void:
@@ -269,8 +269,7 @@ func historical_archive() -> void:
 			kit.box(Vector3(x, 1, z), Vector3(0.6, 2, 1.1), "metal").hide()
 	kit.table(Vector3(-4.6, 0, -8.6), Vector2(2.6, 1.2))
 	var dvr := kit.item("dvr_terminal", "Usar terminal do DVR — gravações de 2006", Vector3(-4.6, 1.4, -8.85), Vector3(0.7, 0.6, 0.5), "")
-	Art.imported(dvr, "crt_monitor", Vector3(0, -0.32, 0), Vector3(0.62, 0.5, 0.48))
-	kit.screen(dvr, Vector3(0, -0.02, 0.26), Vector2(0.42, 0.3), Color(0.06, 0.2, 0.18), 0)
+	kit.tube(Art.imported(dvr, "crt_monitor", Vector3(0, -0.32, 0), Vector3(0.62, 0.5, 0.48)), Color(0.06, 0.2, 0.18))
 	var rack := kit.item("sv2_module", "Examinar rack do DVR", Vector3(-4.2, 1.05, -13.55), Vector3(1.2, 2.1, 0.55), "")
 	Art.rounded_box(rack, Vector3.ZERO, Vector3(1.2, 2.1, 0.55), Color(0.05, 0.065, 0.06))
 	for index in range(6):
@@ -290,12 +289,12 @@ func historical_archive() -> void:
 	Art.box(sv2_lever, Vector3(0, 0.07, 0.04), Vector3(0.04, 0.16, 0.04), Color(0.75, 0.15, 0.08))
 	kit.table(Vector3(-2.9, 0, -12.4), Vector2(1.2, 1.0))
 	var phone := kit.item("hist_phone", "Examinar telefone com visor", Vector3(-2.9, 1.18, -12.4), Vector3(0.34, 0.2, 0.3), "phone")
-	phone.rotation.y = PI / 2
 	phone_display = Label3D.new()
 	phone_display.text = "RAMAL —"
-	phone_display.position = Vector3(0, 0.14, 0.08)
-	phone_display.rotation.x = -0.6
-	phone_display.pixel_size = 0.00045
+	# Deitado sobre o visor do modelo.
+	phone_display.position = Vector3(0.0385, 0.0205, -0.0834)
+	phone_display.rotation.x = -PI / 2
+	phone_display.pixel_size = 0.0008
 	phone_display.font_size = 24
 	phone_display.outline_size = 0
 	phone_display.modulate = Color(0.55, 0.95, 0.6)
@@ -307,8 +306,7 @@ func observation_room() -> void:
 	kit.box(Vector3(4.3, 0.45, 2.6), Vector3(0.55, 0.9, 0.55), "metal").hide()
 	kit.table(Vector3(4.3, 0, 0.9), Vector2(1.8, 1.0))
 	var terminal := kit.item("test_terminal", "Usar terminal — teste 14", Vector3(4.3, 1.4, 0.75), Vector3(0.7, 0.6, 0.5), "")
-	Art.imported(terminal, "crt_monitor", Vector3(0, -0.32, 0), Vector3(0.62, 0.5, 0.48))
-	test_screen = kit.screen(terminal, Vector3(0, -0.02, 0.26), Vector2(0.42, 0.3), Color(0.05, 0.25, 0.14), 0)
+	test_screen = kit.tube(Art.imported(terminal, "crt_monitor", Vector3(0, -0.32, 0), Vector3(0.62, 0.5, 0.48)), Color(0.05, 0.25, 0.14))
 	# Cabo grosso atrás do terminal até o interruptor com fita "NÃO".
 	world.dressing.cable(root_research, [Vector3(4.3, 1.3, 0.45), Vector3(4.3, 1.1, 0.42), Vector3(4.9, 0.1, 0.3), Vector3(5.6, 0.1, 0.25)], 0.03)
 	var power := kit.item("test_switch", "Examinar interruptor atrás do terminal", Vector3(5.62, 0.35, 0.25), Vector3(0.2, 0.3, 0.16), "box")

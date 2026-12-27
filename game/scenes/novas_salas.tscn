@@ -2413,7 +2413,7 @@ font_size = 38
 outline_size = 0
 
 [node name="Bancada" type="Node3D" parent="Almoxarifado"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -6.2, 0, -5.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, -5.4)
 metadata/source_scene = ExtResource("32_xtxte")
 
 [node name="@metal_office_desk_1k@3951" type="Node3D" parent="Almoxarifado/Bancada" instance=ExtResource("32_xtxte")]
@@ -2813,7 +2813,7 @@ material_override = SubResource("StandardMaterial3D_eejn1")
 mesh = SubResource("BoxMesh_pk5m4")
 
 [node name="vintage_radio_transceiver_1kModel" type="Node3D" parent="CopaFuncionarios"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.08, 2.9)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.9, 1.08, 3.02)
 metadata/source_scene = ExtResource("39_m0gx7")
 
 [node name="@vintage_radio_transceiver_1k@3959" type="Node3D" parent="CopaFuncionarios/vintage_radio_transceiver_1kModel" instance=ExtResource("39_m0gx7")]
@@ -3172,7 +3172,7 @@ mesh = SubResource("BoxMesh_u3sse")
 shape = SubResource("BoxShape3D_bah47")
 
 [node name="CadernoDePessoal" type="Node3D" parent="SalaPessoal" instance=ExtResource("27_pdj7e")]
-transform = Transform3D(1.87523, 0, 0, 0, 1.58169, 0, 0, 0, 1.20025, 4.15887, 5.28431, 8.94956)
+transform = Transform3D(-1.87523, 0, 0, 0, 1.58169, 0, 0, 0, -1.20025, 5.44113, 5.28431, 8.95044)
 
 [node name="ArmarioTI" type="Node3D" parent="."]
 

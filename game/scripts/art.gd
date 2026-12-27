@@ -110,6 +110,41 @@ static func preserve_pbr(node: Node) -> void:
 			node.mesh.surface_set_material(index, material)
 	for child in node.get_children(): preserve_pbr(child)
 
+# O vidro da TV (crt_monitor) como malha propria: sao os triangulos do modelo,
+# entao a imagem segue a curva do tubo, cabe na moldura e acompanha a TV.
+# GLASS e a parte do vidro que a moldura deixa ver, no espaco do modelo.
+const GLASS := Rect2(-0.2495, 0.1195, 0.3675, 0.28)
+
+static func crt_glass(tv: Node3D) -> MeshInstance3D:
+	var body: MeshInstance3D = tv.find_children("*", "MeshInstance3D", true, false)[0]
+	var made := cache("crt_glass")
+	if not made.has("mesh"): made["mesh"] = cut_glass(body.mesh)
+	var glass := MeshInstance3D.new()
+	glass.name = "Glass"
+	glass.mesh = made["mesh"]
+	glass.position.z = 0.0015
+	glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	body.add_child(glass)
+	return glass
+
+static func cut_glass(source: Mesh) -> ArrayMesh:
+	var data := source.surface_get_arrays(0)
+	var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
+	var order: PackedInt32Array = data[Mesh.ARRAY_INDEX]
+	var tube := AABB(Vector3(-0.259, 0.112, 0.16), Vector3(0.387, 0.294, 0.035))
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for first in range(0, order.size(), 3):
+		var corners := [order[first], order[first + 1], order[first + 2]]
+		if not corners.all(func(v): return tube.has_point(points[v])): continue
+		for v in corners:
+			tool.set_normal(normals[v])
+			tool.set_uv(Vector2((points[v].x - GLASS.position.x) / GLASS.size.x, 1.0 - (points[v].y - GLASS.position.y) / GLASS.size.y))
+			tool.add_vertex(points[v])
+	tool.index()
+	return tool.commit()
+
 static func mesh_bounds(node: Node3D, parent_transform: Transform3D) -> AABB:
 	if not node.visible: return AABB()
 	var transform := parent_transform * node.transform

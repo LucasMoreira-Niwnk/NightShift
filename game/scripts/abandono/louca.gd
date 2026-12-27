@@ -60,9 +60,9 @@ static func espelho(k: RefCounted, ponto: Vector3, giro: float, tamanho: Vector2
 	no.rotation.y = giro
 	k.bloco(Vector3(0, 0, 0.012), Vector3(tamanho.x + 0.04, tamanho.y + 0.04, 0.02), METAL, 0.0, null, no)
 	var vidro := StandardMaterial3D.new()
-	vidro.albedo_color = Color(0.13, 0.15, 0.14)
-	vidro.roughness = 0.32
-	vidro.metallic = 0.45
+	vidro.albedo_color = Color(0.36, 0.40, 0.38)
+	vidro.roughness = 0.30
+	vidro.metallic = 0.25
 	k.bloco(Vector3(0, 0, 0.026), Vector3(tamanho.x, tamanho.y, 0.01), Color.WHITE, 0.0, vidro, no)
 
 # Divisória entre cabines, saindo da parede para a frente.

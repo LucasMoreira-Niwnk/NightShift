@@ -108,7 +108,7 @@ void fragment() {
  } else if(wall) {
   // Photograph carries the cracks; broad layers add peeling and rising damp.
   // O 2o andar esta fechado ha mais tempo (roteiro, cap. 2) e o subsolo ainda
-  // funciona: a agua desce mais num, quase nada no outro.
+  // funciona: a agua desce mais num e nao desce no outro.
   float gasto=wp.x<-100.0 ? 0.0 : (wp.y>4.1 && wp.y<8.2 ? 1.0 : 0.5);
   float peeled=smoothstep(0.72-gasto*0.08,0.85,fbm(p*0.37+12.0))*(0.2+gasto*0.25);
   color=mix(color,texture(broken_color,p*0.42).rgb*vec3(0.83,0.8,0.69),peeled);
@@ -119,7 +119,7 @@ void fragment() {
   float onde=smoothstep(0.60-gasto*0.12,0.72-gasto*0.08,fbm(vec2(p.x*0.42+plano*3.1,plano*1.7+4.0)));
   float comprido=0.7+2.6*noise(vec2(p.x*1.4+plano,plano*2.3));
   float queda=1.0-smoothstep(comprido*0.45,comprido,3.0-mod(wp.y,4.2));
-  damp=max(damp,smoothstep(0.46,0.72,fbm(vec2(p.x*3.2+plano*5.0,p.y*0.25)))*onde*queda*0.8);
+  damp=max(damp,smoothstep(0.46,0.72,fbm(vec2(p.x*3.2+plano*5.0,p.y*0.25)))*onde*queda*0.8*min(gasto*2.0,1.0));
   color=mix(color,color*vec3(0.32,0.37,0.24),damp);
  } else if(style==6) {
   // Lime-painted ceiling: faint water halos and hairline cracks, no floor dirt.

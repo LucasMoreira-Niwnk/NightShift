@@ -87,11 +87,13 @@ func colisao(centro: Vector3, tamanho: Vector3, giro: float = 0.0, dono: Node3D 
 func bloco(ponto: Vector3, tamanho: Vector3, cor: Color, chanfro: float = 0.0, material: Material = null, pai: Node3D = null) -> MeshInstance3D:
 	var alvo := raiz if pai == null else pai
 	var malha: MeshInstance3D = Art.rounded_box(alvo, ponto, tamanho, cor, chanfro) if chanfro > 0.0 else Art.box(alvo, ponto, tamanho, cor)
-	malha.material_override = material if material != null else world.dressing.surface(cor)
+	malha.material_override = material if material != null else pintura(cor)
 	return malha
 
 func cilindro(ponto: Vector3, raio: float, altura: float, cor: Color, raio_topo: float = -1.0, pai: Node3D = null) -> MeshInstance3D:
-	return world.dressing.cylinder(raiz if pai == null else pai, ponto, raio, altura, cor, raio_topo)
+	var malha: MeshInstance3D = world.dressing.cylinder(raiz if pai == null else pai, ponto, raio, altura, cor, raio_topo)
+	malha.material_override = pintura(cor)
+	return malha
 
 func fio(pontos: Array, raio: float = 0.012, cor: Color = Color(0.035, 0.042, 0.035)) -> void:
 	world.dressing.cable(raiz, pontos, raio, cor)
@@ -202,6 +204,27 @@ func lampada_apagada(ponto: Vector3, giro: float = 0.0, solta: bool = false) -> 
 			if malha.get_active_material(i).emission_enabled: malha.set_surface_override_material(i, cache_material("tubo"))
 
 # ---------------------------------------------------------------- material
+# O material comum do projeto (dressing.surface) tem um grão forte, que em peça
+# clara e pequena vira estampa. Mesmo brilho médio, grão discreto.
+static func pintura(cor: Color) -> StandardMaterial3D:
+	var feitos := Art.cache("abandono_material")
+	var chave := "tinta" + cor.to_html()
+	if feitos.has(chave): return feitos[chave]
+	if not feitos.has("grao"):
+		var rampa := Gradient.new()
+		rampa.set_color(0, Color(0.60, 0.58, 0.52))
+		rampa.set_color(1, Color(0.80, 0.785, 0.72))
+		feitos["grao"] = Mat.noise_texture(0.03, 3, 128, 128, rampa)
+	var material := StandardMaterial3D.new()
+	material.albedo_color = cor
+	material.roughness = 0.85
+	material.albedo_texture = feitos["grao"]
+	material.uv1_triplanar = true
+	material.uv1_world_triplanar = true
+	material.uv1_scale = Vector3.ONE * 2
+	feitos[chave] = material
+	return material
+
 static func cache_material(nome: String) -> Material:
 	var feitos := Art.cache("abandono_material")
 	if feitos.has(nome): return feitos[nome]

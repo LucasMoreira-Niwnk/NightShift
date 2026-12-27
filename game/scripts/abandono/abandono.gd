@@ -27,11 +27,12 @@ static func montar(game: Node) -> Array:
 	var geral := Node3D.new()
 	geral.name = "Abandono"
 	game.world.add_child(geral)
-	envelhecer(game.world)
 	var feitos: Array = []
 	for entrada in SALAS:
 		var caminho: String = "res://scripts/abandono/%s.gd" % entrada[0]
 		if ResourceLoader.exists(caminho): feitos.append_array(montar_uma(game.world, geral, load(caminho), entrada[0], entrada[1]))
+	# Depois das salas: a planta que elas puseram também seca.
+	envelhecer(game.world)
 	return feitos
 
 # A sala e as cópias dela. O 3º andar e os bolsões somem e reaparecem com o setor
@@ -58,8 +59,11 @@ static func montar_em(world: Node3D, sala: GDScript, pai: Node3D, nome: String, 
 # O que já está no cenário e não aguentaria dois anos assim: planta sem rega e
 # porta com cara de nova. Só a cor muda; malha, posição e colisão ficam.
 static func envelhecer(world: Node3D) -> void:
-	for vaso in world.find_children("potted_plant_01*Model*", "Node3D", true, false):
-		tingir(vaso, Color(0.62, 0.40, 0.20), ["leaves", "stem"])
+	# Busca por "*" e filtro à mão: no Godot 4.0, find_children com outro padrão não
+	# desce por dentro de nó cujo nome não bate. Muito mais vermelho que verde,
+	# senão a folha só escurece e continua viva.
+	for malha in world.find_children("*", "MeshInstance3D", true, false):
+		if str(malha.name).begins_with("potted_plant_01_leaves"): tingir(malha.get_parent(), Color(0.90, 0.53, 0.34), ["leaves", "stem"])
 	for id in world.doors:
 		var porta: Node3D = world.doors[id]
 		# O subsolo continua em uso e limpo.

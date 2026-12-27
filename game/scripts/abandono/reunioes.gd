@@ -12,16 +12,11 @@ static func montar(k: RefCounted) -> void:
 	aparador(k, Vector3(3.6, 0, 4.66))
 	quadro_branco(k, Vector3(1.71, 1.55, 1.9))
 	cavalete(k, Vector3(2.35, 0, 3.75), 2.36)
-	vaso_seco(k, Vector3(7.4, 0, -8.4))
+	k.movel("potted_plant_01", Vector3(7.4, 0, -8.4), Vector3(0.7, 1.1, 0.7), 0.4, "VasoSeco")
 	k.papeis(Vector3(3.9, 0, 3.8), 0.8, 11, AREAS[0])
 	umidade(k)
 	k.lampada_apagada(Vector3(4.8, 3.0, -6.2), 0.0, true)
 	k.lampada_apagada(Vector3(4.8, 3.0, 2.2))
-
-# O modelo sai verde; a tinta de planta morta é a mesma do resto do prédio.
-static func vaso_seco(k: RefCounted, ponto: Vector3) -> void:
-	var no: Node3D = k.movel("potted_plant_01", ponto, Vector3(0.7, 1.1, 0.7), 0.4, "VasoSeco")
-	preload("res://scripts/abandono/abandono.gd").tingir(no, Color(0.62, 0.40, 0.20), ["leaves", "stem"])
 
 # Móvel baixo de três portas, com a bandeja do café. `ponto`: meio, no chão.
 static func aparador(k: RefCounted, ponto: Vector3) -> void:

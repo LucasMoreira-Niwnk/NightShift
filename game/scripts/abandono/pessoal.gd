@@ -63,8 +63,7 @@ static func dobrado(k: RefCounted, ponto: Vector3) -> void:
 	k.bloco(Vector3(0.02, 0.07, 0), Vector3(0.28, 0.04, 0.22), FARDA, 0.018, null, no)
 
 static func umidade(k: RefCounted) -> void:
-	k.reboco(2, Vector3(1.7, 1.85, 9.2), Vector2(1.7, 1.6), Vector3(1, 0, 0))
+	k.reboco(Vector3(1.7, 1.85, 9.2), Vector2(1.7, 1.6), Vector3(1, 0, 0))
 	k.lascas(Vector3(1.95, 0, 9.2), 0.45, 24, AREAS[0])
-	k.mofo(1, Vector3(1.7, 2.6, 9.45), Vector2(1.6, 1.2), Vector3(1, 0, 0))
-	k.mofo(2, Vector3(7.9, 2.55, 9.35), Vector2(1.7, 1.3), Vector3(-1, 0, 0))
-	k.infiltracao(1, Vector3(7.0, 3.0, 9.0), Vector2(2.2, 2.0))
+	k.mofo(Vector3(1.7, 2.6, 9.45), Vector2(1.6, 1.2), Vector3(1, 0, 0))
+	k.mofo(Vector3(7.9, 2.55, 9.35), Vector2(1.7, 1.3), Vector3(-1, 0, 0))

@@ -41,8 +41,58 @@ func run(jogo: Node, teste: Object, so: Array = []) -> void:
 		if not so.is_empty() and not sala in so: continue
 		if k.copia: sala += " (cópia)"
 		conferir(k, sala)
+	if so.is_empty():
+		goteiras()
+		variedade()
 	terminou = true
 	if test.failures == antes: print("ABANDONO_TEST_OK: %d montagens cabem, apoiam e deixam portas, câmeras, interações e história livres" % game.abandono.size())
+
+# Toda mancha de teto tem, no mesmo prumo, a pocinha do andar de cima ou o
+# telhado; e toda pocinha tem a mancha de onde pinga e cai em chão livre.
+func goteiras() -> void:
+	var manchas: Array = []
+	for no in game.world.find_children("*", "Decal", true, false):
+		if no.texture_albedo.resource_path.get_file().begins_with("infiltracao"): manchas.append(no.global_position)
+	var pocas: Array = []
+	for no in game.world.find_children("*", "MeshInstance3D", true, false):
+		if str(no.name).begins_with("Pocinha"): pocas.append(no.global_position)
+	var juntas := func(lista: Array, p: Vector3) -> bool: return lista.any(func(q): return p.distance_to(q) < 0.05)
+	falha(manchas.size() >= 20 and pocas.size() == manchas.size(), "goteiras", "%d manchas para %d pocinhas" % [manchas.size(), pocas.size()])
+	for m in manchas:
+		# O 2º andar vai até z 10 e o 3º até z 8.
+		var telhado: bool = m.y > 11.0 or m.x > 100.0 or m.z > (8.0 if m.y > 7.0 else 10.0)
+		falha(telhado or juntas.call(pocas, m + Vector3(0, 1.206, 0)), "goteiras", "a mancha em %s não tem goteira em cima" % ponto(m))
+	for p in pocas:
+		falha(juntas.call(manchas, p + Vector3(0, 2.994, 0)), "goteiras", "a pocinha em %s não tem de onde pingar" % ponto(p))
+		for entrada in malhas:
+			var caixa: AABB = entrada[1]
+			if caixa.position.y > p.y + 1.0 or caixa.end.y < p.y + 0.08 or caixa.size.x > 5.0 or caixa.size.z > 5.0 or str(entrada[0].name).begins_with("Gota"): continue
+			falha(not caixa.has_point(Vector3(p.x, clampf(p.y + 0.1, caixa.position.y, caixa.end.y), p.z)), "goteiras", "%s fica em cima da pocinha em %s" % [entrada[0].name, ponto(p)])
+
+# Nenhuma sala repete o mesmo modelo com o mesmo espelho; buraco não leva outra
+# mancha por cima (o decalque achataria a profundidade) e parede quebrada não
+# continua na folha da porta. Mofo pode escorrer até o batente.
+func variedade() -> void:
+	for k in game.abandono:
+		var vistos := {}
+		var buracos: Array = []
+		for no in k.raiz.get_children():
+			if no is MeshInstance3D and str(no.name).begins_with("buraco"): buracos.append(no)
+			if not no is Decal: continue
+			var qual := "%s %s" % [no.texture_albedo.resource_path.get_file(), no.basis.determinant() > 0]
+			falha(not vistos.has(qual), str(k.raiz.name), "repete a mancha " + qual)
+			vistos[qual] = true
+			if not qual.begins_with("mofo"): fora_da_porta(str(k.raiz.name), no, AABB(-no.size * 0.42, no.size * 0.84))
+		for buraco in buracos:
+			fora_da_porta(str(k.raiz.name), buraco, AABB(Vector3(-0.5, -0.05, -0.5), Vector3(1.0, 0.1, 1.0)))
+			var vao: AABB = (buraco.transform * AABB(Vector3(-0.5, -0.05, -0.5), Vector3(1.0, 0.1, 1.0)))
+			for no in k.raiz.get_children():
+				if no is Decal: falha(not vao.intersects(no.transform * AABB(-no.size / 2, no.size)), str(k.raiz.name), "%s cobre %s" % [no.name, buraco.name])
+
+func fora_da_porta(sala: String, no: Node3D, caixa: AABB) -> void:
+	for id in game.world.doors:
+		var folha: AABB = game.world.doors[id].global_transform * AABB(Vector3(-0.6, 0.0, -0.2), Vector3(1.2, 2.25, 0.4))
+		falha(not folha.intersects(no.global_transform * caixa), sala, "%s em %s pega a porta %s" % [no.name, ponto(no.global_position), id])
 
 func falha(certo: bool, sala: String, texto: String) -> void:
 	test.check(certo, "Abandono/%s: %s" % [sala, texto])

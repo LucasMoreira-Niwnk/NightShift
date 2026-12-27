@@ -5,6 +5,7 @@ extends RefCounted
 ## largura, fundo)]` e `static func montar(k)`, onde `k` é o kit.gd.
 
 const Kit = preload("res://scripts/abandono/kit.gd")
+const Goteiras = preload("res://scripts/abandono/goteiras.gd")
 const TERREO := 0.0
 const SEGUNDO := 4.2
 const TERCEIRO := 8.4
@@ -31,6 +32,7 @@ static func montar(game: Node) -> Array:
 	for entrada in SALAS:
 		var caminho: String = "res://scripts/abandono/%s.gd" % entrada[0]
 		if ResourceLoader.exists(caminho): feitos.append_array(montar_uma(game.world, geral, load(caminho), entrada[0], entrada[1]))
+	Goteiras.montar(game.world, geral)
 	# Depois das salas: a planta que elas puseram também seca.
 	envelhecer(game.world)
 	return feitos

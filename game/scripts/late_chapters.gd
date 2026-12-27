@@ -264,7 +264,8 @@ func portal(id: String) -> bool:
 			elif s == 25 and inside and not flag("c3_loop_exited"): three.enter_loop()
 			else: return false
 		"basement_portal":
-			if not flag("subsolo_unlocked"): say("SUBSOLO — ACESSO PROIBIDO.\nO protocolo é claro: não tente acessar o subsolo.")
+			# O F4 (build de teste) entra a qualquer hora, sem destrancar na história.
+			if not flag("subsolo_unlocked") and not Engine.get_main_loop().has_meta("debug_free_roam"): say("SUBSOLO — ACESSO PROIBIDO.\nO protocolo é claro: não tente acessar o subsolo.")
 			else: travel(Basement.ARRIVAL, 0)
 		"basement_return":
 			if ending_active: say("A porta não abre.")

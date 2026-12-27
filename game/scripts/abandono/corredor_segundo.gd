@@ -25,21 +25,23 @@ static func encharcar(no: Node3D) -> void:
 			molhado.albedo_color = molhado.albedo_color * Color(0.38, 0.34, 0.28)
 			malha.set_surface_override_material(i, molhado)
 
-# [modelo, lado, z, altura, tamanho]: cada falha com as lascas logo abaixo.
+# [lado, z, altura, tamanho]: cada falha com as lascas logo abaixo.
 static func paredes(k: RefCounted) -> void:
-	var falhas := [[1, LESTE, -6.3, 1.9, Vector2(2.6, 2.1)], [2, OESTE, -6.4, 2.0, Vector2(2.2, 1.9)],
-		[3, OESTE, -0.6, 1.8, Vector2(2.6, 2.0)], [2, LESTE, 3.6, 2.05, Vector2(2.4, 1.9)], [1, OESTE, 6.1, 2.0, Vector2(2.0, 1.8)]]
+	var falhas := [[LESTE, -6.3, 1.9, Vector2(2.6, 2.1)], [OESTE, -6.4, 2.0, Vector2(2.2, 1.9)],
+		[LESTE, 3.6, 2.05, Vector2(2.4, 1.9)], [OESTE, 6.1, 2.0, Vector2(2.0, 1.8)]]
 	for falha in falhas:
-		var lado: Vector3 = falha[1]
-		k.reboco(falha[0], Vector3(-lado.x * 1.5, falha[3], falha[2]), falha[4], lado)
-		k.lascas(Vector3(-lado.x * 1.3, 0, falha[2]), 0.5, 26, AREAS[0])
-	k.mofo(1, Vector3(-1.5, 2.55, -13.1), Vector2(1.7, 1.2), OESTE)
-	k.mofo(2, Vector3(1.5, 2.55, -4.2), Vector2(1.8, 1.2), LESTE)
+		var lado: Vector3 = falha[0]
+		k.reboco(Vector3(-lado.x * 1.5, falha[2], falha[1]), falha[3], lado)
+		k.lascas(Vector3(-lado.x * 1.3, 0, falha[1]), 0.5, 26, AREAS[0])
+	k.buraco(Vector3(-OESTE.x * 1.5, 1.7, -0.6), OESTE)
+	k.lascas(Vector3(-OESTE.x * 1.3, 0, -0.6), 0.5, 26, AREAS[0])
+	k.mofo(Vector3(-1.5, 2.55, -13.1), Vector2(1.7, 1.2), OESTE)
+	k.mofo(Vector3(1.5, 2.55, -4.2), Vector2(1.8, 1.2), LESTE)
 
 static func teto(k: RefCounted) -> void:
-	k.infiltracao(1, Vector3(0.1, 3.0, -5.6), Vector2(2.8, 2.8))
-	k.infiltracao(2, Vector3(-0.2, 3.0, 4.6), Vector2(2.6, 2.6))
-	k.mofo(1, Vector3(-0.6, 3.0, -12.9), Vector2(2.0, 1.8), Vector3.DOWN)
-	k.mofo(2, Vector3(0.6, 3.0, 8.9), Vector2(1.8, 1.8), Vector3.DOWN)
+	k.mofo(Vector3(-0.6, 3.0, -12.9), Vector2(2.0, 1.8), Vector3.DOWN)
+	k.mofo(Vector3(0.6, 3.0, 8.9), Vector2(1.8, 1.8), Vector3.DOWN)
+	k.trinca(Vector3(1.5, 1.9, 0.4), Vector2(1.5, 1.5), LESTE)
+	k.trinca(Vector3(-1.5, 1.8, 4.1), Vector2(1.3, 1.3), OESTE)
 	k.lampada_apagada(Vector3(-0.5, 3.0, -7.4), PI / 2, true)
 	k.lampada_apagada(Vector3(0.0, 3.0, 5.8))

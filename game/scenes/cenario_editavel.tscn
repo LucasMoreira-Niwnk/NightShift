@@ -1900,6 +1900,7 @@ shader_parameter/upper_layout = false
 shader_parameter/facade_faces = false
 shader_parameter/force_facade = false
 shader_parameter/outdoor_ground = true
+shader_parameter/asfalto = true
 shader_parameter/base_color = ExtResource("24_2y5bv")
 shader_parameter/base_normal = ExtResource("25_4xiq3")
 shader_parameter/rough_map = ExtResource("26_1gkfo")

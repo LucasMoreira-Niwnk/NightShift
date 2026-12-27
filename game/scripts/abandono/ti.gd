@@ -32,7 +32,7 @@ static func canto_das_caixas(k: RefCounted) -> void:
 	k.objeto("binder_notebook", Vector3(-2.95, 1.166, -2.6), Vector3(0.24, 0.05, 0.31), 0.4)
 
 static func umidade(k: RefCounted) -> void:
-	k.infiltracao(1, Vector3(-6.4, 3.0, -1.3), Vector2(3.0, 2.8))
-	k.reboco(3, Vector3(-5.9, 1.95, -2.9), Vector2(2.0, 1.7), Vector3(0, 0, 1))
-	k.mofo(1, Vector3(-7.0, 2.6, -2.9), Vector2(2.0, 1.4), Vector3(0, 0, 1))
+	k.reboco(Vector3(-5.9, 1.95, -2.9), Vector2(2.0, 1.7), Vector3(0, 0, 1))
+	k.mofo(Vector3(-7.0, 2.6, -2.9), Vector2(2.0, 1.4), Vector3(0, 0, 1))
+	k.trinca(Vector3(-1.7, 1.8, 4.2), Vector2(1.6, 1.6), Vector3(-1, 0, 0))
 	k.lascas(Vector3(-5.9, 0, -2.62), 0.55, 26, AREAS[0])

@@ -375,7 +375,7 @@ func toggle_debug_free_roam() -> void:
 	else:
 		tree.set_meta("debug_free_roam", true)
 		start_debug_figures()
-		ui.say("DEBUG: portas destrancadas e Memesis em ronda no 2o andar (F4).")
+		ui.say("DEBUG: portas destrancadas, inclusive a do subsolo, e Memesis em ronda no 2o andar (F4).")
 
 func start_debug_figures() -> void:
 	if world == null or world.figure == null or world.figure_volume == null: return

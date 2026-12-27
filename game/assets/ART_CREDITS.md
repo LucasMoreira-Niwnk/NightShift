@@ -62,7 +62,7 @@ Six additional texture sets supply actual cracked plaster, damaged plaster/expos
 
 Diffuse maps are 2K; OpenGL normal, roughness and AO maps are 1K. Contributors, source pages, source download URLs and checksums are recorded in `textures/decay/README.md` and `textures/decay/manifest.json`. License: https://polyhaven.com/license (CC0-1.0). Files are bundled locally; gameplay does not access the network.
 
-`textures/abandono/` (fallen plaster, mould, ceiling damp) was generated for this project: the plaster patches are cut from `damaged_plaster` above, the rest is procedural.
+`textures/abandono/` (fallen plaster, mould, ceiling damp, cracks, wall holes) was generated for this project by `tools/texturas_abandono.py`: the plaster patches and the plaster rims of the holes come from the `textures/decay/` photos above, the rest is procedural.
 
 
 ## Áudio — Vesper

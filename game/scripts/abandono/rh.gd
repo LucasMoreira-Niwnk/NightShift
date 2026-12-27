@@ -53,12 +53,11 @@ static func caixa_desmanchada(k: RefCounted) -> void:
 		pasta.rotation.z = -0.12 - i * 0.22
 
 static func umidade(k: RefCounted) -> void:
-	k.infiltracao(1, Vector3(-6.3, 3.0, 6.2), Vector2(3.4, 3.2))
-	k.infiltracao(2, Vector3(-6.9, 3.0, 3.0), Vector2(1.8, 1.8))
-	k.mofo(1, Vector3(-7.9, 2.55, 3.7), Vector2(2.2, 1.3), Vector3(1, 0, 0))
-	k.mofo(2, Vector3(-6.7, 2.5, 7.9), Vector2(2.2, 1.6), Vector3(0, 0, -1))
-	k.reboco(2, Vector3(-5.7, 1.75, 7.9), Vector2(2.0, 1.8), Vector3(0, 0, -1))
-	k.reboco(1, Vector3(-7.9, 1.45, 3.75), Vector2(1.6, 1.5), Vector3(1, 0, 0))
+	k.mofo(Vector3(-7.9, 2.75, 3.7), Vector2(2.2, 0.9), Vector3(1, 0, 0))
+	k.mofo(Vector3(-6.7, 2.5, 7.9), Vector2(2.2, 1.6), Vector3(0, 0, -1))
+	k.trinca(Vector3(-1.6, 1.8, 4.9), Vector2(1.4, 1.4), Vector3(-1, 0, 0))
+	k.reboco(Vector3(-5.7, 1.75, 7.9), Vector2(2.0, 1.8), Vector3(0, 0, -1))
+	k.buraco(Vector3(-7.9, 1.68, 3.75), Vector3(1, 0, 0))
 	k.lascas(Vector3(-5.7, 0, 7.72), 0.6, 26, AREAS[0])
 	k.lascas(Vector3(-7.7, 0, 3.75), 0.45, 16, AREAS[0])
 	k.lampada_apagada(Vector3(-4.8, 3.0, 6.6), 0.0, true)

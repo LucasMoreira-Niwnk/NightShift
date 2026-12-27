@@ -21,8 +21,8 @@ static func caixa_tombada(k: RefCounted) -> void:
 	k.papeis(Vector3(3.05, 0, -2.75), 0.45, 9, Rect2(2.1, -3.3, 1.5, 1.2))
 
 static func umidade(k: RefCounted) -> void:
-	k.mofo(1, Vector3(3.0, 2.55, -9.9), Vector2(2.0, 1.5), Vector3(0, 0, 1))
-	k.reboco(2, Vector3(3.45, 1.55, -9.9), Vector2(1.8, 1.5), Vector3(0, 0, 1))
+	k.mofo(Vector3(3.0, 2.78, -9.9), Vector2(2.0, 0.9), Vector3(0, 0, 1))
+	k.buraco(Vector3(3.45, 1.7, -9.9), Vector3(0, 0, 1))
 	k.lascas(Vector3(3.45, 0, -9.65), 0.45, 20, AREAS[0])
-	k.mofo(2, Vector3(6.9, 2.6, -9.9), Vector2(1.6, 1.2), Vector3(0, 0, 1))
+	k.mofo(Vector3(6.9, 2.6, -9.9), Vector2(1.6, 1.2), Vector3(0, 0, 1))
 	k.lampada_apagada(Vector3(3.4, 3.0, -3.6), PI / 2, true)

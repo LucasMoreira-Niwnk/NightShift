@@ -21,4 +21,4 @@ static func caixa_esquecida(k: RefCounted) -> void:
 	k.objeto("kenney/trashcan", Vector3(-2.35, 0, 3.6), Vector3(0.3, 0.4, 0.3), 0.3, "Lixeira")
 
 static func umidade(k: RefCounted) -> void:
-	k.mofo(2, Vector3(-3.1, 2.55, 3.9), Vector2(2.2, 1.3), Vector3(0, 0, -1))
+	k.mofo(Vector3(-3.1, 2.55, 3.9), Vector2(2.2, 1.3), Vector3(0, 0, -1))

@@ -141,11 +141,9 @@ static func garrafao(k: RefCounted, ponto: Vector3, giro: float) -> void:
 	k.colisao(ponto + Vector3(0, 0.14, 0), Vector3(0.3, 0.28, 0.46), giro, no)
 
 static func umidade(k: RefCounted) -> void:
-	k.mofo(1, Vector3(5.45, 2.15, -1.9), Vector2(2.2, 1.9), Vector3(0, 0, 1))
-	k.mofo(2, Vector3(5.2, 2.7, -1.9), Vector2(1.6, 1.1), Vector3(0, 0, 1))
+	k.mofo(Vector3(5.45, 2.15, -1.9), Vector2(2.2, 1.9), Vector3(0, 0, 1))
+	k.mofo(Vector3(5.2, 2.7, -1.9), Vector2(1.6, 1.1), Vector3(0, 0, 1))
 	# o aviso da parede sul (x 4.0..4.4, y 1.39..1.91) fica limpo
-	k.mofo(2, Vector3(3.45, 2.45, 3.9), Vector2(1.9, 1.3), Vector3(0, 0, -1))
-	k.mofo(1, Vector3(4.95, 2.05, 3.9), Vector2(1.5, 1.4), Vector3(0, 0, -1))
-	k.infiltracao(2, Vector3(4.3, 3.0, 3.1), Vector2(2.4, 2.2))
-	k.infiltracao(1, Vector3(5.6, 3.0, -1.2), Vector2(2.0, 1.8))
-	k.reboco(2, Vector3(2.9, 1.5, 3.9), Vector2(1.5, 1.4), Vector3(0, 0, -1))
+	k.mofo(Vector3(3.45, 2.45, 3.9), Vector2(1.9, 1.3), Vector3(0, 0, -1))
+	k.mofo(Vector3(4.95, 2.05, 3.9), Vector2(1.5, 1.4), Vector3(0, 0, -1))
+	k.reboco(Vector3(2.9, 1.5, 3.9), Vector2(1.5, 1.4), Vector3(0, 0, -1))

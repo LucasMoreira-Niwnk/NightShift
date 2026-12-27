@@ -59,6 +59,6 @@ static func tripe_fechado(k: RefCounted, pe: Vector3) -> void:
 	k.pecas.pop_back()  # a cabeça se apoia nas pernas, que são fio e não contam como apoio
 
 static func umidade(k: RefCounted) -> void:
-	k.infiltracao(1, Vector3(2.9, 3.0, -12.8), Vector2(2.6, 2.4))
-	k.mofo(1, Vector3(2.4, 2.55, -13.9), Vector2(2.0, 1.4), Vector3(0, 0, 1))
-	k.mofo(2, Vector3(1.6, 2.65, -13.0), Vector2(1.6, 1.0), Vector3(1, 0, 0))
+	k.mofo(Vector3(2.4, 2.55, -13.9), Vector2(2.0, 1.4), Vector3(0, 0, 1))
+	k.mofo(Vector3(1.6, 2.65, -13.0), Vector2(1.6, 1.0), Vector3(1, 0, 0))
+	k.trinca(Vector3(1.6, 1.8, -8.0), Vector2(1.5, 1.5), Vector3(1, 0, 0))

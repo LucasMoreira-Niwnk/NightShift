@@ -4,6 +4,30 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-27 — Claude — buracos com fundo, goteiras, subsolo no F4 e asfalto
+
+**Estado:** commitado na branch local `feat/mapa-objetos`, sem envio ao GitHub. O mesmo está no 4.7 (`feat/godot-4.7-andar3`).
+
+**Pedido do usuário:** manter o abandono como estava e acrescentar buraco na parede com cara de fundo; mais variação nas manchas; lógica na água (mancha no teto = goteira e pocinha no andar de cima); entrar no subsolo pelo F4; asfalto melhor na rua do começo.
+
+**No jogo:**
+- **Buracos:** dez paredes têm agora um buraco com tijolo e profundidade. É um plano com mapa de profundidade (`buraco.gdshader`), sem furar a parede nem baixar modelo: ela continua inteira e a colisão não muda.
+- **Variação:** 10 rebocos, 9 mofos, 7 infiltrações, 4 rachaduras e 6 buracos. O jogo distribui os modelos em sequência, então nenhum volta antes de todos passarem, e na volta vem espelhado, com outra inclinação e outro tom.
+- **Água:** onze prumos descem o prédio a partir do telhado (`goteiras.gd`). Cada mancha de teto tem em cima dela uma goteira fraca (uma gota a cada 5 a 11 s) e uma pocinha, no mesmo ponto. Sem som.
+- **F4:** a porta do subsolo abre com o modo desenvolvedor ligado, entra e volta. Não destranca nada na história.
+- **Asfalto:** a foto usada era barro com folhas. Dela ficaram só as folhas; o resto é piche com brita, remendo e rachadura, feito no `aged_architecture.gdshader`.
+
+**Onde mexer:**
+- `tools/texturas_abandono.py` faz as texturas novas a partir das fotos que já estavam no projeto. Só gera o que falta: apague um PNG para refazer.
+- `k.reboco`, `k.mofo` e `k.trinca` não recebem mais o número do modelo. `k.infiltracao` só pode ser usada pelo `goteiras.gd`.
+- O material do asfalto fica guardado em `cenario_editavel.tscn`. Mudar só o `materials.gd` não muda a rua.
+
+**Teste novo:** dentro do `ABANDONO_TEST_OK`: toda mancha de teto tem goteira ou telhado em cima, toda pocinha tem de onde pingar e fica em chão livre, nenhuma sala repete o mesmo modelo igual, buraco não leva outra mancha por cima e parede quebrada não pega folha de porta. No `LATE_CHAPTERS_TEST_OK`: sem F4 o subsolo continua fechado, com F4 entra e volta, e a história continua trancada.
+
+**Validação:** suíte completa com código 0 e 13 `_TEST_OK` no 4.0 e no 4.7, com o código final. Fotos da rua, da gota, do subsolo pelo F4 e dos buracos nas duas versões; as salas, os rebocos, as rachaduras e o mofo foram fotografados numa versão ou na outra. Peso (4.0, RTX 4060, 1080p): asfalto novo e buraco a 90 cm ficaram dentro da variação da medida. Mapa 3D medido de novo: nada mudou nele, porque buraco e pocinha não entram como objeto. **Não validado:** partida jogada por uma pessoa e placa de vídeo fraca.
+
+---
+
 ## 2026-12-27 — Claude — prédio com cara de abandonado, sala por sala
 
 **Estado:** commitado na branch local `feat/mapa-objetos`, sem envio ao GitHub. As mesmas peças estão no 4.7 (`feat/godot-4.7-andar3`). A versão de antes do prédio empilhado (`feat/antes-do-predio-empilhado`) não foi tocada.

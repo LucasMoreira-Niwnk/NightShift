@@ -90,15 +90,13 @@ static func capacho_enrolado(k: RefCounted, ponto: Vector3) -> void:
 	k.colisao(ponto + Vector3(0, 0.095, 0), Vector3(0.97, 0.19, 0.19), 0.06, no)
 
 static func umidade(k: RefCounted) -> void:
-	k.infiltracao(1, Vector3(-5.6, 3.0, 10.0), Vector2(4.0, 3.4))
-	k.infiltracao(2, Vector3(5.8, 3.0, 5.6), Vector2(2.4, 2.2))
-	k.reboco(3, Vector3(-7.9, 1.9, 8.0), Vector2(1.8, 1.7), Vector3(1, 0, 0))
+	k.buraco(Vector3(-7.9, 1.9, 8.0), Vector3(1, 0, 0))
 	k.lascas(Vector3(-7.65, 0, 8.0), 0.55, 24, AREAS[0])
-	k.reboco(2, Vector3(5.35, 1.75, 4.11), Vector2(2.0, 1.7), Vector3(0, 0, 1))
+	k.reboco(Vector3(5.35, 1.75, 4.11), Vector2(2.0, 1.7), Vector3(0, 0, 1))
 	k.lascas(Vector3(5.35, 0, 4.35), 0.5, 20, AREAS[0])
-	k.mofo(1, Vector3(7.0, 2.6, 4.11), Vector2(2.2, 1.3), Vector3(0, 0, 1))
-	k.mofo(2, Vector3(7.9, 2.55, 4.7), Vector2(1.6, 1.3), Vector3(-1, 0, 0))
-	k.mofo(2, Vector3(-7.9, 2.6, 11.3), Vector2(1.8, 1.3), Vector3(1, 0, 0))
+	k.mofo(Vector3(7.0, 2.6, 4.11), Vector2(2.2, 1.3), Vector3(0, 0, 1))
+	k.mofo(Vector3(7.9, 2.55, 4.7), Vector2(1.6, 1.3), Vector3(-1, 0, 0))
+	k.mofo(Vector3(-7.9, 2.6, 11.3), Vector2(1.8, 1.3), Vector3(1, 0, 0))
 
 static func luzes_queimadas(k: RefCounted) -> void:
 	k.lampada_apagada(Vector3(-4.6, 3.0, 6.2))

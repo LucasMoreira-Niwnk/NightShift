@@ -56,12 +56,10 @@ static func encaixotamento(k: RefCounted) -> void:
 	k.objeto("kenney/trashcan", Vector3(-3.25, 0, -12.6), Vector3(0.3, 0.4, 0.3))
 
 static func umidade(k: RefCounted) -> void:
-	k.infiltracao(1, Vector3(-6.6, 3.0, -11.6), Vector2(2.6, 2.4))
-	k.infiltracao(2, Vector3(-2.8, 3.0, -6.2), Vector2(2.0, 2.0))
-	k.mofo(1, Vector3(-7.0, 2.55, -12.9), Vector2(1.9, 1.3), Vector3(0, 0, 1))
-	k.mofo(2, Vector3(-7.9, 2.55, -12.0), Vector2(1.7, 1.3), Vector3(1, 0, 0))
-	k.mofo(1, Vector3(-1.7, 2.55, -5.9), Vector2(1.6, 1.2), Vector3(-1, 0, 0))
-	k.reboco(1, Vector3(-7.9, 1.85, -6.3), Vector2(2.0, 1.7), Vector3(1, 0, 0))
+	k.mofo(Vector3(-7.0, 2.55, -12.9), Vector2(1.9, 1.3), Vector3(0, 0, 1))
+	k.mofo(Vector3(-7.9, 2.55, -12.0), Vector2(1.7, 1.3), Vector3(1, 0, 0))
+	k.mofo(Vector3(-1.7, 2.55, -5.9), Vector2(1.6, 1.2), Vector3(-1, 0, 0))
+	k.buraco(Vector3(-7.9, 1.85, -6.3), Vector3(1, 0, 0))
 	k.lascas(Vector3(-7.72, 0, -6.1), 0.45, 24, AREAS[0])
-	k.reboco(3, Vector3(-1.7, 2.0, -12.0), Vector2(1.8, 1.6), Vector3(-1, 0, 0))
+	k.reboco(Vector3(-1.7, 2.0, -12.0), Vector2(1.8, 1.6), Vector3(-1, 0, 0))
 	k.lascas(Vector3(-1.85, 0, -12.45), 0.4, 18, AREAS[0])

@@ -33,6 +33,6 @@ static func arquivo_esvaziado(k: RefCounted) -> void:
 	k.papeis(Vector3(7.1, 0, 2.7), 0.5, 6, AREAS[0])
 
 static func umidade(k: RefCounted) -> void:
-	k.mofo(1, Vector3(7.9, 2.6, 7.2), Vector2(2.0, 1.4), Vector3(-1, 0, 0))
-	k.mofo(2, Vector3(7.0, 2.65, 7.9), Vector2(2.0, 1.2), Vector3(0, 0, -1))
-	k.infiltracao(1, Vector3(6.9, 3.0, 6.9), Vector2(2.0, 2.0))
+	k.mofo(Vector3(7.9, 2.6, 7.2), Vector2(2.0, 1.4), Vector3(-1, 0, 0))
+	k.mofo(Vector3(7.0, 2.65, 7.9), Vector2(2.0, 1.2), Vector3(0, 0, -1))
+	k.trinca(Vector3(1.6, 1.8, 3.4), Vector2(1.5, 1.5), Vector3(1, 0, 0))

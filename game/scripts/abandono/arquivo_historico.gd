@@ -58,8 +58,8 @@ static func fita(k: RefCounted, pai: Node3D, base: Vector3, giro: float) -> void
 	rotulo.rotation.y = giro
 
 static func umidade(k: RefCounted) -> void:
-	k.infiltracao(2, Vector3(-6.7, 3.0, -12.7), Vector2(2.4, 2.4))
-	k.mofo(1, Vector3(-7.1, 2.6, -13.9), Vector2(1.8, 1.2), Vector3(0, 0, 1))
-	k.reboco(3, Vector3(-7.9, 2.0, -11.85), Vector2(1.2, 1.2), Vector3(1, 0, 0))
+	k.mofo(Vector3(-7.1, 2.6, -13.9), Vector2(1.8, 1.2), Vector3(0, 0, 1))
+	k.trinca(Vector3(-1.6, 1.85, -7.1), Vector2(1.5, 1.5), Vector3(-1, 0, 0))
+	k.reboco(Vector3(-7.9, 2.0, -11.85), Vector2(1.2, 1.2), Vector3(1, 0, 0))
 	k.lascas(Vector3(-7.7, 0, -11.85), 0.35, 12, AREAS[0])
 	k.lampada_apagada(Vector3(-4.8, 3.0, -6.6), 0.0, true)

@@ -14,8 +14,8 @@ static func montar(k: RefCounted) -> void:
 	caixa_pela_metade(k, Vector3(-4.5, 0, 9.55))
 	moldura_vazia(k, Vector3(-7.9, 1.68, 9.0))
 	k.papeis(Vector3(-4.05, 0, 8.15), 0.6, 9, AREAS[0])
-	k.mofo(1, Vector3(-7.9, 2.45, 7.65), Vector2(1.8, 1.3), Vector3(1, 0, 0))
-	k.mofo(2, Vector3(-7.45, 2.6, 7.08), Vector2(1.4, 1.1), Vector3(0, 0, 1))
+	k.mofo(Vector3(-7.9, 2.45, 7.65), Vector2(1.8, 1.3), Vector3(1, 0, 0))
+	k.mofo(Vector3(-7.45, 2.6, 7.08), Vector2(1.4, 1.1), Vector3(0, 0, 1))
 	k.lampada_apagada(Vector3(-2.9, 3.0, 8.4), PI / 2)
 
 static func caixa_pela_metade(k: RefCounted, ponto: Vector3) -> void:

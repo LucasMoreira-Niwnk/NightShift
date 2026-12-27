@@ -53,12 +53,11 @@ static func restos(k: RefCounted) -> void:
 	k.papeis(Vector3(6.9, 0, -11.55), 0.4, 6, Rect2(6.6, -12.1, 1.2, 0.95))
 
 static func umidade(k: RefCounted) -> void:
-	k.infiltracao(2, Vector3(5.6, 3.0, -11.1), Vector2(2.6, 2.0))
-	k.mofo(1, Vector3(5.5, 2.55, -12.1), Vector2(2.2, 1.5), Vector3(0, 0, 1))
-	k.mofo(2, Vector3(7.4, 2.5, -12.1), Vector2(1.6, 1.5), Vector3(0, 0, 1))
-	k.mofo(2, Vector3(3.0, 2.65, -10.1), Vector2(1.8, 1.2), Vector3(0, 0, -1))
-	k.mofo(1, Vector3(7.9, 2.5, -10.8), Vector2(2.0, 1.4), Vector3(-1, 0, 0))
-	k.reboco(1, Vector3(5.2, 1.5, -10.1), Vector2(1.8, 1.5), Vector3(0, 0, -1))
+	k.mofo(Vector3(5.5, 2.55, -12.1), Vector2(2.2, 1.5), Vector3(0, 0, 1))
+	k.mofo(Vector3(7.4, 2.5, -12.1), Vector2(1.6, 1.5), Vector3(0, 0, 1))
+	k.mofo(Vector3(3.0, 2.65, -10.1), Vector2(1.8, 1.2), Vector3(0, 0, -1))
+	k.mofo(Vector3(7.9, 2.5, -10.8), Vector2(2.0, 1.4), Vector3(-1, 0, 0))
+	k.reboco(Vector3(5.2, 1.5, -10.1), Vector2(1.8, 1.5), Vector3(0, 0, -1))
 	k.lascas(Vector3(5.2, 0, -10.35), 0.4, 18, AREAS[0])
 	k.lampada_apagada(Vector3(4.6, 3.0, -11.1))
 

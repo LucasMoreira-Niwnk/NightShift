@@ -4,6 +4,34 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-27 — Claude — rua com asfalto e calçada separando o pátio
+
+**Estado:** commitado na branch local `feat/mapa-objetos`, sem envio ao GitHub. O mesmo está na outra versão.
+
+**Pedido do usuário:** a rua tracejada ao lado de onde o jogador nasce era uma chapa cinza; pôr asfalto nela e separá-la do estacionamento.
+
+**No jogo (`game/scripts/rua.gd`):**
+- A rua era uma floreira do código esticada no editor (z 30,8 a 37,4). A peça e a posição continuam as mesmas; ela só ganhou asfalto próprio, mais escuro que o do pátio, com marca de pneu, remendo e poça na sarjeta (`rua` no `aged_architecture.gdshader`).
+- Entre a rua e o pátio há agora calçada com meio-fio, amarelo perto da entrada, e uma entrada rebaixada para carro em x 0,5 a 6,5. Do outro lado da rua também há calçada.
+- Das três filas de traço ficou a do meio, amarela e gasta; nas beiradas entrou linha contínua. As outras duas faziam pista de 2 m.
+- Saíram as "rachaduras" de arame do pátio, que o asfalto novo já desenha, e o mato do meio da rua foi para a beirada.
+- A tinta gasta (`weathered_road_paint.gdshader`) perdeu o quadriculado; isso vale também para as vagas.
+
+**Onde mexer:** as medidas são constantes no topo do `rua.gd`. O meio-fio tem 7 cm de propósito: o jogador não pula, e a cápsula dele só sobe até uns 8 cm.
+
+**Teste novo:** em `architecture_tests.gd`, o jogador atravessa a calçada a pé, ida e volta, pelo meio-fio e pela entrada dos carros.
+
+**Validado nesta versão (Godot 4.0):**
+- Suíte completa (`--smoke-test`): código 0 e 13 `_TEST_OK`.
+- Conferência das salas do abandono: 0 falhas.
+- Fotos de seis pontos da rua, com Ultra ligado e desligado, olhadas uma a uma.
+- Peso na placa (RTX 4060, 1280x720): 4,1 a 5,1 ms com a rua nova e 4,1 a 5,1 ms sem ela; a diferença some na oscilação.
+- Mapa 3D (`docs/mapa/mapa.html`) medido e gerado de novo: saíram os traços e os arames, entrou a calçada. As pedras do meio-fio são MultiMesh e não aparecem nele.
+
+**Não validado:** partida jogada por uma pessoa e placa de vídeo fraca.
+
+---
+
 ## 2026-12-27 — Claude — buracos com fundo, goteiras, subsolo no F4 e asfalto
 
 **Estado:** commitado na branch local `feat/mapa-objetos`, sem envio ao GitHub. O mesmo está no 4.7 (`feat/godot-4.7-andar3`).

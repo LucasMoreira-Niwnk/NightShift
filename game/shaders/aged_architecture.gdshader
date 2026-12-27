@@ -21,6 +21,8 @@ uniform bool facade_faces = false;
 uniform bool force_facade = false;
 uniform bool outdoor_ground = false;
 uniform bool asfalto = false;
+// Com `asfalto`: a rua de z 30,8 a 37,4, e não o pátio (rua.gd).
+uniform bool rua = false;
 // 1 com Ultra Graphics ligado (ultra_graphics.gd). Em 0 nada aqui muda.
 global uniform float ultra_graphics;
 varying vec3 wp;
@@ -64,6 +66,27 @@ vec3 pista(vec2 p, vec2 uv, vec3 foto) {
  float emenda=tem*(1.0-smoothstep(0.02,0.045,abs(fora)));
  piche*=1.0-0.75*max(risco,emenda);
  return mix(piche,foto*0.8,smoothstep(0.10,0.24,foto.r-foto.b));
+}
+// A rua é outro asfalto: mais escuro, mais fino e gasto no sentido do trânsito.
+// Duas faixas em volta de z 34,07; a sujeira corre para as sarjetas.
+float do_meio(vec2 p) { return abs(p.y-34.07); }
+vec3 via(vec2 p, vec2 uv, vec3 foto) {
+ float brita=texture(ao_map,uv*2.9).r;
+ float lado=do_meio(p);
+ vec3 piche=vec3(0.043,0.046,0.052)*(0.5+brita*0.9)*mix(0.74,1.26,fbm(vec2(p.x*0.16,p.y*1.1)+5.0));
+ // Onde o pneu passa a pedra aparece polida; no meio da faixa pinga óleo.
+ float faixa=lado-1.62;
+ float roda=1.0-smoothstep(0.12,0.46,abs(abs(faixa)-0.72)+(noise(p*vec2(0.5,2.0))-0.5)*0.16);
+ piche*=1.0+roda*0.34;
+ piche*=1.0-(1.0-smoothstep(0.05,0.40,abs(faixa)))*0.30*fbm(p*vec2(0.5,1.3));
+ // Emenda da obra: um fio de piche ao longo da pista e um corte de lado a lado
+ // a cada quinze metros, onde passaram cano.
+ float fio=1.0-smoothstep(0.012,0.032,abs(p.y-34.62+(noise(vec2(p.x*0.7,3.0))-0.5)*0.12));
+ float vala=abs(mod(p.x+4.0,15.0)-7.5)-0.42+(noise(p*vec2(1.0,2.6))-0.5)*0.05;
+ piche*=1.0-0.38*(1.0-smoothstep(-0.02,0.02,vala));
+ piche*=1.0-0.65*max(fio,1.0-smoothstep(0.018,0.04,abs(vala)));
+ float sarjeta=smoothstep(2.62,3.22,lado+(fbm(p*1.7)-0.5)*0.7);
+ return mix(piche,foto*0.62,sarjeta*0.8);
 }
 float floor_edge() {
  float d=2.0-abs(wp.x);
@@ -169,9 +192,10 @@ void fragment() {
   color*=1.0-stains;
  }
  if(outdoor_ground) {
-  if(asfalto) color=pista(p,uv,color);
+  if(rua) color=via(p,uv,color);
+  else if(asfalto) color=pista(p,uv,color);
   float encroach=smoothstep(0.64,0.84,fbm(p*0.24+vec2(2.0,8.4)))*(asfalto ? 0.0 : 0.35);
-  encroach=max(encroach,smoothstep(20.0,29.0,abs(wp.x))*0.8);
+  encroach=max(encroach,smoothstep(rua ? 26.0 : 20.0,rua ? 31.0 : 29.0,abs(wp.x))*(rua ? 0.55 : 0.8));
   color=mix(color,texture(mud_color,p*0.7).rgb*vec3(0.82,0.85,0.7),encroach);
   bump=mix(bump,texture(mud_normal,p*0.7).xyz*2.0-1.0,encroach);
  }
@@ -180,10 +204,12 @@ void fragment() {
   // Shallow water retains the asphalt below it; feathered, irregular banks.
   vec2 q=(wp.xz-vec2(3.5,24.0))/vec2(2.2,1.15);
   vec2 q2=(wp.xz-vec2(-14.0,23.0))/vec2(1.7,1.2);
-  vec2 q3=(wp.xz-vec2(20.0,29.0))/vec2(2.6,1.4);
+  vec2 q3=(wp.xz-vec2(20.0,27.0))/vec2(2.6,1.4);
   float basin=min(length(q),min(length(q2),length(q3)));
   float bank=basin+fbm(p*2.1)*0.5+noise(p*7.0)*0.12;
   wet=1.0-smoothstep(0.82,1.22,bank);
+  // Na rua a água empoça na sarjeta, em trechos.
+  if(rua) wet=smoothstep(2.45,2.95,do_meio(p)+(noise(p*2.4)-0.5)*0.6)*smoothstep(0.46,0.60,fbm(vec2(p.x*0.23,floor(p.y/34.07)*9.0+2.0)));
   color*=mix(1.0,0.78,wet);
   bump*=mix(1.0,0.2,wet);
  }

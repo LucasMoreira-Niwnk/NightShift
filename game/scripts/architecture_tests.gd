@@ -122,6 +122,32 @@ func corrected_plan(game: Node, test: Node, space: PhysicsDirectSpaceState3D) ->
 	Input.action_release("move_forward")
 	test.check(game.player.position.x < -2.3 and game.player.position.y > 4.1, "Management office can be entered from the corridor")
 	world.doors.management.restore_open(false)
+	await street(game, test)
+
+# A rua tem asfalto próprio, a calçada a separa do pátio, e se atravessa a pé dos
+# dois jeitos: subindo o meio-fio e pela entrada dos carros.
+func street(game: Node, test: Object) -> void:
+	var Rua = preload("res://scripts/rua.gd")
+	var pista: MeshInstance3D = Rua.leito(game.world)
+	test.check(pista != null and pista.material_override is ShaderMaterial and pista.material_override.get_shader_parameter("rua") == true, "Street has its own asphalt")
+	test.check(game.world.architecture.has_node("Rua/Calcada"), "Sidewalk separates the street from the staff yard")
+	var before: Vector3 = game.player.position
+	game.player.rotation.y = 0
+	for x in [-6.0, 3.5]:
+		game.player.position = Vector3(x, 0.02, 27.6)
+		game.player.velocity = Vector3.ZERO
+		var highest := -1.0
+		for step in [["move_back", 34.0], ["move_forward", 28.0]]:
+			Input.action_press(step[0])
+			for tick in range(150):
+				await game.get_tree().physics_frame
+				highest = maxf(highest, game.player.position.y)
+				if absf(game.player.position.z - step[1]) < 0.1: break
+			Input.action_release(step[0])
+			test.check(absf(game.player.position.z - step[1]) < 0.2, "Player walks across the sidewalk at x " + str(x) + ": " + step[0])
+		test.check(highest > 0.03 if x < 0 else highest < 0.03, "Curb is raised except at the car entrance: x " + str(x))
+	game.player.velocity = Vector3.ZERO
+	game.player.position = before
 
 func top_surfaces(world: Node3D, point: Vector3) -> int:
 	var count := 0

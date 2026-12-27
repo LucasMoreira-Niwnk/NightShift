@@ -118,6 +118,7 @@ func chapter_three(chapter: Node, late: RefCounted) -> void:
 	check(chapter.stage == 19 and not game.ui.ending, "Chapter two ending continues into chapter three")
 	check(not late.available_cameras().has(5), "CAM-06 unavailable before the audit")
 	await leave_shaft_early(late)
+	await basement_debug(late)
 	late.portal("basement_portal")
 	check(not late.in_basement(game.player.global_position), "Basement stays locked in chapter three")
 	game.computer.interact()
@@ -288,6 +289,26 @@ func leave_shaft_early(late: RefCounted) -> void:
 	game.player.global_position = before
 	late.apply_world()
 	check(late.research.portal_wall.visible and game.world.doors.research_portal.collision_layer == 0, "Back in the story the landing is plain wall again")
+
+# Sem F4 a porta do subsolo só avisa; com F4 ela entra e volta, sem destrancar nada.
+func basement_debug(late: RefCounted) -> void:
+	var before: Vector3 = game.player.global_position
+	var portal: Node = game.world.doors.basement_portal
+	check(not late.flag("subsolo_unlocked"), "The basement is still locked in the story at this point")
+	portal.interact()
+	await wait(0.2)
+	check(not late.in_basement(game.player.global_position), "Without F4 the basement door stays shut")
+	game.get_tree().set_meta("debug_free_roam", true)
+	portal.interact()
+	await wait(0.4)
+	check(late.in_basement(game.player.global_position), "F4 opens the basement door")
+	check(late.basement.root_base.is_visible_in_tree(), "The basement is visible when reached through F4")
+	game.world.doors.basement_return.interact()
+	await wait(0.4)
+	check(not late.in_basement(game.player.global_position), "The basement door leads back to the ground floor")
+	game.get_tree().remove_meta("debug_free_roam")
+	check(not late.flag("subsolo_unlocked"), "F4 does not unlock the basement in the story")
+	game.player.global_position = before
 
 # Do patamar do 2º andar ao corredor de pesquisa, a pé, sem teletransporte.
 func climb(late: RefCounted, r: Vector3) -> void:

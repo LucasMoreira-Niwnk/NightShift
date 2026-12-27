@@ -72,7 +72,7 @@ static func rolo(k: RefCounted, centro: Vector3, raio: float, cor: Color) -> voi
 
 # Nada na parede oeste.
 static func umidade(k: RefCounted) -> void:
-	k.mofo(1, Vector3(-6.7, 2.55, -5.9), Vector2(2.1, 1.4), Vector3(0, 0, 1))
-	k.reboco(2, Vector3(-4.6, 1.9, -5.9), Vector2(1.9, 1.6), Vector3(0, 0, 1))
+	k.mofo(Vector3(-6.7, 2.55, -5.9), Vector2(2.1, 1.4), Vector3(0, 0, 1))
+	k.reboco(Vector3(-4.6, 1.9, -5.9), Vector2(1.9, 1.6), Vector3(0, 0, 1))
 	k.lascas(Vector3(-4.6, 0, -5.68), 0.55, 24, AREAS[0])
-	k.mofo(2, Vector3(-3.0, 2.6, -2.1), Vector2(1.8, 1.2), Vector3(0, 0, -1))
+	k.mofo(Vector3(-3.0, 2.6, -2.1), Vector2(1.8, 1.2), Vector3(0, 0, -1))

@@ -20,6 +20,7 @@ uniform bool upper_layout = false;
 uniform bool facade_faces = false;
 uniform bool force_facade = false;
 uniform bool outdoor_ground = false;
+uniform bool asfalto = false;
 // 1 com Ultra Graphics ligado (ultra_graphics.gd). Em 0 nada aqui muda.
 global uniform float ultra_graphics;
 varying vec3 wp;
@@ -35,6 +36,35 @@ float noise(vec2 p) {
  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);
 }
 float fbm(vec2 p) { return noise(p)*0.57+noise(p*2.03)*0.28+noise(p*4.1)*0.15; }
+// A foto do asfalto é barro com folhas: dela ficam só as folhas. A brita vem do
+// mapa de sombra, e por cima entram remendo, rachadura e emenda de piche.
+vec3 pista(vec2 p, vec2 uv, vec3 foto) {
+ float brita=texture(ao_map,uv*1.7).r;
+ vec3 piche=vec3(0.066,0.069,0.075)*(0.45+brita*1.0)*mix(0.72,1.3,fbm(p*0.33+3.0));
+ vec2 q=p/vec2(8.3,6.1);
+ vec2 casa=floor(q);
+ vec2 meio=abs(fract(q)-vec2(0.35)-0.3*vec2(hash(casa+4.0),hash(casa+9.0)))*vec2(8.3,6.1);
+ vec2 metade=vec2(0.6+1.5*hash(casa+2.0),0.45+0.9*hash(casa+7.0));
+ float fora=max(meio.x-metade.x,meio.y-metade.y)+(noise(p*3.0)-0.5)*0.05;
+ float tem=step(0.45,hash(casa));
+ piche*=1.0-tem*0.42*(1.0-smoothstep(-0.02,0.02,fora));
+ // Rachadura: a divisa entre placas tortas, só onde o chão cedeu.
+ vec2 g=p*0.85+vec2(noise(p*6.0),noise(p*6.0+9.0))*0.13+vec2(noise(p*21.0),noise(p*21.0+5.0))*0.05;
+ vec2 placa=floor(g);
+ float perto=9.0;
+ float depois=9.0;
+ for(int i=0;i<9;i++) {
+  vec2 c=placa+vec2(float(i%3)-1.0,float(i/3)-1.0);
+  float d=distance(c+vec2(hash(c),hash(c+31.7)),g);
+  depois=min(depois,max(d,perto));
+  perto=min(perto,d);
+ }
+ float risco=1.0-smoothstep(0.004,0.019,depois-perto);
+ risco*=smoothstep(0.46,0.60,fbm(p*0.21+vec2(17.0,2.0)));
+ float emenda=tem*(1.0-smoothstep(0.02,0.045,abs(fora)));
+ piche*=1.0-0.75*max(risco,emenda);
+ return mix(piche,foto*0.8,smoothstep(0.10,0.24,foto.r-foto.b));
+}
 float floor_edge() {
  float d=2.0-abs(wp.x);
  if(wp.y<1.0) {
@@ -139,7 +169,8 @@ void fragment() {
   color*=1.0-stains;
  }
  if(outdoor_ground) {
-  float encroach=smoothstep(0.64,0.84,fbm(p*0.24+vec2(2.0,8.4)))*0.35;
+  if(asfalto) color=pista(p,uv,color);
+  float encroach=smoothstep(0.64,0.84,fbm(p*0.24+vec2(2.0,8.4)))*(asfalto ? 0.0 : 0.35);
   encroach=max(encroach,smoothstep(20.0,29.0,abs(wp.x))*0.8);
   color=mix(color,texture(mud_color,p*0.7).rgb*vec3(0.82,0.85,0.7),encroach);
   bump=mix(bump,texture(mud_normal,p*0.7).xyz*2.0-1.0,encroach);

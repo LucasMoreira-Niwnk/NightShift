@@ -14,8 +14,7 @@ static func espera(k: RefCounted) -> void:
 	k.papeis(Vector3(-0.9, 0, 7.45), 0.5, 7, AREAS[0])
 
 static func umidade(k: RefCounted) -> void:
-	k.infiltracao(2, Vector3(-0.55, 3.0, 6.4), Vector2(2.2, 2.4))
-	k.mofo(1, Vector3(-1.4, 2.6, 7.2), Vector2(1.8, 1.2), Vector3(1, 0, 0))
-	k.reboco(2, Vector3(1.4, 1.9, -5.2), Vector2(1.8, 1.6), Vector3(-1, 0, 0))
-	k.lascas(Vector3(1.18, 0, -5.2), 0.45, 20, AREAS[0])
-	k.mofo(2, Vector3(1.4, 2.65, -9.4), Vector2(1.6, 1.0), Vector3(-1, 0, 0))
+	k.mofo(Vector3(-1.4, 2.6, 7.2), Vector2(1.8, 1.2), Vector3(1, 0, 0))
+	k.reboco(Vector3(1.4, 1.9, -4.85), Vector2(1.8, 1.6), Vector3(-1, 0, 0))
+	k.lascas(Vector3(1.18, 0, -4.85), 0.45, 20, AREAS[0])
+	k.mofo(Vector3(1.4, 2.65, -9.4), Vector2(1.6, 1.0), Vector3(-1, 0, 0))

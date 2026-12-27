@@ -88,8 +88,8 @@ static func cavalete(k: RefCounted, ponto: Vector3, giro: float) -> void:
 
 # Canto noroeste: a água desce pelo teto, o reboco cai.
 static func umidade(k: RefCounted) -> void:
-	k.infiltracao(2, Vector3(2.9, 3.0, -7.8), Vector2(2.8, 2.6))
-	k.reboco(1, Vector3(1.7, 1.9, -7.4), Vector2(2.2, 1.9), Vector3(1, 0, 0))
-	k.mofo(2, Vector3(1.7, 2.55, -8.2), Vector2(1.8, 1.4), Vector3(1, 0, 0))
-	k.mofo(1, Vector3(2.5, 2.6, -8.9), Vector2(1.9, 1.3), Vector3(0, 0, 1))
+	k.buraco(Vector3(1.7, 1.6, -7.4), Vector3(1, 0, 0))
+	k.mofo(Vector3(1.7, 2.75, -8.2), Vector2(1.8, 0.9), Vector3(1, 0, 0))
+	k.mofo(Vector3(2.5, 2.6, -8.9), Vector2(1.9, 1.3), Vector3(0, 0, 1))
+	k.trinca(Vector3(1.7, 1.85, -4.6), Vector2(1.6, 1.6), Vector3(1, 0, 0))
 	k.lascas(Vector3(1.98, 0, -7.4), 0.55, 30, AREAS[0])

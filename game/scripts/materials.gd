@@ -155,6 +155,7 @@ static func architectural(kind: String) -> ShaderMaterial:
 		"asphalt":
 			source = "worn_asphalt"
 			scale = 0.32
+			material.set_shader_parameter("asfalto", true)
 			material.set_shader_parameter("outdoor_ground", true)
 		"pavers":
 			scale = 0.45

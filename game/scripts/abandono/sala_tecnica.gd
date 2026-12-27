@@ -147,12 +147,10 @@ static func estante_de_pecas(k: RefCounted) -> void:
 	k.movel("cardboard_box_01", Vector3(-2.5, 0, -11.35), Vector3(0.45, 0.36, 0.5), 0.3, "CaixaAoLado")
 
 static func umidade(k: RefCounted) -> void:
-	k.infiltracao(1, Vector3(-3.4, 3.0, -7.4), Vector2(2.8, 2.6))
-	k.infiltracao(2, Vector3(-6.6, 3.0, -12.8), Vector2(2.2, 2.0))
-	k.mofo(1, Vector3(-2.1, 2.4, -7.0), Vector2(2.2, 1.7), Vector3(-1, 0, 0))
-	k.mofo(2, Vector3(-3.0, 2.3, -6.1), Vector2(1.8, 1.6), Vector3(0, 0, -1))
-	k.reboco(2, Vector3(-5.5, 1.9, -6.1), Vector2(1.6, 1.4), Vector3(0, 0, -1))
-	k.mofo(1, Vector3(-7.2, 2.55, -13.9), Vector2(1.8, 1.3), Vector3(0, 0, 1))
-	k.reboco(1, Vector3(-2.1, 2.0, -13.2), Vector2(1.6, 1.5), Vector3(-1, 0, 0))
+	k.mofo(Vector3(-2.1, 2.4, -7.0), Vector2(2.2, 1.7), Vector3(-1, 0, 0))
+	k.mofo(Vector3(-3.0, 2.3, -6.1), Vector2(1.8, 1.6), Vector3(0, 0, -1))
+	k.buraco(Vector3(-5.5, 1.9, -6.1), Vector3(0, 0, -1))
+	k.mofo(Vector3(-7.2, 2.55, -13.9), Vector2(1.8, 1.3), Vector3(0, 0, 1))
+	k.reboco(Vector3(-2.1, 2.0, -13.2), Vector2(1.6, 1.5), Vector3(-1, 0, 0))
 	k.lascas(Vector3(-2.35, 0, -13.2), 0.45, 18, AREAS[0])
 	k.lascas(Vector3(-5.5, 0, -6.35), 0.4, 14, AREAS[0])

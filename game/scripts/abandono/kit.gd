@@ -9,6 +9,9 @@ const Art = preload("res://scripts/art.gd")
 const Mat = preload("res://scripts/materials.gd")
 const TEXTURAS := "res://assets/textures/abandono/%s.png"
 const ALCANCE := 18.0
+# Quantos modelos há de cada mancha (tools/texturas_abandono.py).
+const MODELOS := {"reboco": 10, "mofo": 9, "infiltracao": 7, "trinca": 4, "buraco": 6}
+const LADO_BURACO := 1.3
 
 var world: Node3D
 var raiz: Node3D
@@ -168,19 +171,43 @@ func poeira(x0: float, z0: float, x1: float, z1: float, y: float) -> void:
 
 # ------------------------------------------------------ paredes e teto
 # `ponto` em cima da face; `normal` aponta para dentro da sala. `tamanho` é
-# largura x altura. Modelos: reboco 1–3, mofo 1–2, infiltracao 1–2 (teto).
-func reboco(modelo: int, ponto: Vector3, tamanho: Vector2, normal: Vector3) -> void: decalque("reboco_%d" % modelo, ponto, tamanho, normal)
-func mofo(modelo: int, ponto: Vector3, tamanho: Vector2, normal: Vector3) -> void: decalque("mofo_%d" % modelo, ponto, tamanho, normal)
-func infiltracao(modelo: int, ponto: Vector3, tamanho: Vector2) -> void: decalque("infiltracao_%d" % modelo, ponto, tamanho, Vector3.DOWN)
+# largura x altura. O modelo de cada mancha é sorteado: ver `escolhe`.
+func reboco(ponto: Vector3, tamanho: Vector2, normal: Vector3) -> void: decalque("reboco", ponto, tamanho, normal, 0.09)
+func mofo(ponto: Vector3, tamanho: Vector2, normal: Vector3) -> void: decalque("mofo", ponto, tamanho, normal)
+func trinca(ponto: Vector3, tamanho: Vector2, normal: Vector3) -> void: decalque("trinca", ponto, tamanho, normal, 0.25)
+# Mancha de água no teto. Só goteiras.gd usa: em cima dela tem de haver goteira.
+func infiltracao(ponto: Vector3, tamanho: Vector2) -> void: decalque("infiltracao", ponto, tamanho, Vector3.DOWN, PI)
 
-func decalque(textura: String, ponto: Vector3, tamanho: Vector2, normal: Vector3) -> void:
+# Cada mancha pega o modelo seguinte da família, então nenhum volta antes de todos
+# passarem, e na volta seguinte ele sai espelhado. A escolha fica presa ao lugar
+# dentro da sala: a cópia da recepção (cap. 4) sai igual à original. Devolve o
+# modelo, o espelho (1 ou -1) e três acasos de 0 a 1.
+func escolhe(familia: String, ponto: Vector3) -> Array:
+	var feitos := Art.cache("abandono_manchas")
+	var chave := "%s %s %.2f %.2f %.2f" % [raiz.name, familia, ponto.x, ponto.y, ponto.z]
+	if not feitos.has(chave):
+		feitos[chave] = feitos.get(familia, 1)
+		feitos[familia] = feitos[chave] + 1
+	var acaso := RandomNumberGenerator.new()
+	acaso.seed = chave.hash()
+	var vez: int = feitos[chave]
+	return [vez % MODELOS[familia] + 1, 1.0 if vez / MODELOS[familia] % 2 == 0 else -1.0, acaso.randf(), acaso.randf(), acaso.randf()]
+
+func base_da_parede(normal: Vector3) -> Basis:
+	var cima := Vector3.UP if absf(normal.y) < 0.5 else Vector3.BACK
+	return Basis(normal.cross(-cima), normal, -cima)
+
+func decalque(familia: String, ponto: Vector3, tamanho: Vector2, normal: Vector3, inclina: float = 0.0) -> void:
+	var sorte := escolhe(familia, ponto)
 	var no := Decal.new()
-	no.name = textura
-	no.texture_albedo = load(TEXTURAS % textura)
+	no.name = "%s_%d" % [familia, sorte[0]]
+	no.texture_albedo = load(TEXTURAS % no.name)
 	# Raso: a divisória tem 20 cm e a mancha não pode sair do outro lado.
 	no.size = Vector3(tamanho.x, 0.16, tamanho.y)
-	var cima := Vector3.UP if absf(normal.y) < 0.5 else Vector3.BACK
-	no.basis = Basis(normal.cross(-cima), normal, -cima)
+	# Nenhuma com a mesma inclinação e o mesmo tom.
+	no.basis = Basis(normal, (sorte[2] - 0.5) * 2.0 * inclina) * base_da_parede(normal) * Basis.from_scale(Vector3(sorte[1], 1, 1))
+	var tom: float = lerpf(0.78, 1.0, sorte[3])
+	no.modulate = Color(tom, tom * lerpf(0.94, 1.0, sorte[4]), tom * lerpf(0.86, 1.0, sorte[4]))
 	no.position = ponto
 	no.normal_fade = 0.4
 	no.cull_mask = 1 | world.UPPER_LAYER | world.CCTV_LAYER
@@ -188,6 +215,26 @@ func decalque(textura: String, ponto: Vector3, tamanho: Vector2, normal: Vector3
 	no.distance_fade_begin = ALCANCE
 	no.distance_fade_length = 4.0
 	raiz.add_child(no)
+
+# Buraco na parede: um plano com mapa de profundidade (buraco.gdshader), sem furar
+# nada; a parede continua inteira atrás. Não ponha outra mancha em cima dele.
+func buraco(ponto: Vector3, normal: Vector3) -> void:
+	var sorte := escolhe("buraco", ponto)
+	var plano := PlaneMesh.new()
+	plano.size = Vector2.ONE * LADO_BURACO
+	var no := MeshInstance3D.new()
+	no.name = "buraco_%d" % sorte[0]
+	no.mesh = plano
+	no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://shaders/buraco.gdshader")
+	material.set_shader_parameter("mapa", load(TEXTURAS % no.name))
+	material.set_shader_parameter("lado", LADO_BURACO)
+	material.set_shader_parameter("espelho", sorte[1])
+	no.material_override = material
+	raiz.add_child(no)
+	no.basis = base_da_parede(normal)
+	no.position = ponto + normal * 0.004
 
 # Luminária queimada: explica o escuro. `solta` pende de um lado só.
 func lampada_apagada(ponto: Vector3, giro: float = 0.0, solta: bool = false) -> void:

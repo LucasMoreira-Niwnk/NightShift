@@ -13,6 +13,8 @@ func run(game: Node, test: Node) -> void:
 	test.check(sound.step_surface(hard) == "hard", "Reception uses hard footfalls")
 	test.check(sound.step_surface(wood) == "wood", "Administration uses wood footfalls")
 	test.check(sound.step_surface(Vector3(-4.8, 4.2, 2)) == "hard", "TI keeps hard footfalls")
+	test.check(sound.step_surface(Vector3(4.8, 4.2, -11)) == "hard", "Upstairs restroom has tile footfalls")
+	test.check(sound.step_surface(Vector3(4.8, 4.2, -2)) == "wood", "Meeting room keeps wood footfalls")
 	test.check(sound.step_surface(Vector3(-9.7, 4.2, -9)) == "hard", "Service landing keeps concrete footfalls")
 	for point in [hard, wood]:
 		var previous: AudioStreamWAV = null

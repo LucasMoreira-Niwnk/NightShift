@@ -212,7 +212,9 @@ func service_stair() -> void:
 	for entry in [[0.0, [-3.7, 1.5, 4.3]], [4.2, [-5.45]]]:
 		world.architecture.window_wall(self, Vector3(-14.35, entry[0] + 1.5, -3.75), Vector3(0.2, 3, 13.5), entry[1], 1.4)
 	box(Vector3(-14.35, 3.6, -3.75), Vector3(0.2, 1.2, 13.5), "wall")
-	box(Vector3(-11.15, 3.65, -10.6), Vector3(6.5, 7.3, 0.2), "wall")
+	# As paredes que encostam no prédio param no meio da parede dele (x = -8): na
+	# face elas piscavam dentro da administração, da segurança, da TI e do RH.
+	box(Vector3(-11.2, 3.65, -10.6), Vector3(6.4, 7.3, 0.2), "wall")
 	patio_door()
 	box(Vector3(-11.15, 7.35, -9.2), Vector3(6.5, 0.2, 2.8), "ceiling")
 	extra_flight()
@@ -263,14 +265,14 @@ func extra_flight() -> void:
 	for z in [-5.15, -3.05]: landing_guard(Vector3(-9.2, 8.4, z), Vector3(-8.1, 8.4, z))
 	# A torre sobe até o teto do 3º andar.
 	box(Vector3(-14.35, 9.3, -2.35), Vector3(0.2, 4.2, 10.7), "wall")
-	box(Vector3(-11.15, 9.35, 3.1), Vector3(6.5, 4.1, 0.2), "wall")
+	box(Vector3(-11.2, 9.35, 3.1), Vector3(6.4, 4.1, 0.2), "wall")
 	box(Vector3(-8, 7.75, -2.35), Vector3(0.2, 1.1, 10.7), "wall")
 	box(Vector3(-11.15, 11.5, -2.35), Vector3(6.5, 0.2, 11.1), "ceiling")
 
 # "Saída de serviço" tem para onde sair, mas a corrente mantém Daniel no turno.
 func patio_door() -> void:
 	box(Vector3(-12.175, 3.65, 3.1), Vector3(4.45, 7.3, 0.2), "wall")
-	box(Vector3(-8.175, 3.65, 3.1), Vector3(0.55, 7.3, 0.2), "wall")
+	box(Vector3(-8.225, 3.65, 3.1), Vector3(0.45, 7.3, 0.2), "wall")
 	box(Vector3(-9.2, 4.9, 3.1), Vector3(1.5, 4.8, 0.2), "wall")
 	world.make_door("patio", Vector3(-9.2, 0, 3.1), "pátio")
 	world.doors.patio.rotation.y = 0

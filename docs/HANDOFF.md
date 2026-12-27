@@ -4,6 +4,18 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-27 — Claude — prédio com cara de abandonado, sala por sala
+
+**Estado:** commitado na branch local `feat/godot-4.7-andar3`, sem envio ao GitHub.
+
+**Pedido do usuário:** deixar o prédio com mais cara de abandonado e pôr objeto onde faltava, nas duas versões, sem mudar a história.
+
+**O que mudou:** o mesmo do 4.0: `game/scripts/abandono/` (um arquivo por sala), `abandono_tests.gd`, as texturas de `game/assets/textures/abandono/`, o desgaste das paredes e o piso frio do sanitário do 2º andar (`aged_architecture.gdshader`, com o som do passo em `soundscape.gd`), e as paredes da escada de serviço que piscavam dentro das salas. Os detalhes e os cuidados estão no `docs/HANDOFF.md` da pasta do 4.0, entrada de mesmo título.
+
+**Validação:** suíte completa com código 0 e 13 `_TEST_OK`, com o código final. Fotos de todas as salas, olhadas por mim. Peças comparadas com o 4.0: mesma quantidade, portas iguais, nenhuma peça grande diferente dentro do prédio. A parede de z = -10,6 da escada de serviço tem 8 cm a mais aqui, por um ajuste salvo na cena editável; termina dentro da parede do prédio e não aparece. **Não validado:** partida jogada por uma pessoa, a luz assada com as peças novas e o peso na placa nesta versão (medido só no 4.0).
+
+---
+
 ## 2026-12-25 — Claude — opção Ultra Graphics
 
 **Estado:** commitado na branch local `feat/godot-4.7-andar3`, sem envio ao GitHub. Desde 26/12 o 4.0 também tem, com outro tom no lugar do AgX (ver o `docs/HANDOFF.md` de lá).

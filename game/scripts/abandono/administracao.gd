@@ -19,7 +19,7 @@ static func montar(k: RefCounted) -> void:
 
 # Parede leste, entre a porta e o canto nordeste.
 static func posto_com_monitor(k: RefCounted) -> void:
-	k.movel("metal_office_desk", Vector3(-2.2, 0, -11.05), Vector3(1.6, MESA, 0.95), PI / 2, "MesaDoMonitor")
+	k.movel("metal_office_desk", Vector3(-2.2, 0, -11.05), Vector3(1.6, MESA, 0.95), -PI / 2, "MesaDoMonitor")
 	k.objeto("innerscene/crt_monitor", Vector3(-2.08, MESA, -11.2), Vector3(0.46, 0.42, 0.44), -PI / 2)
 	k.objeto("office_notepads", Vector3(-2.3, MESA, -10.55), Vector3(0.3, 0.05, 0.24), -1.2)
 	k.poeira(-2.66, -11.83, -1.74, -11.5, MESA)
@@ -27,7 +27,7 @@ static func posto_com_monitor(k: RefCounted) -> void:
 
 # Canto sudeste: levaram o computador e a marca limpa ficou na poeira.
 static func posto_levado(k: RefCounted) -> void:
-	k.movel("metal_office_desk", Vector3(-2.6, 0, -5.6), Vector3(1.6, MESA, 0.95), 0.0, "MesaVazia")
+	k.movel("metal_office_desk", Vector3(-2.6, 0, -5.6), Vector3(1.6, MESA, 0.95), PI, "MesaVazia")
 	k.poeira(-3.36, -6.03, -2.92, -5.16, MESA)
 	k.poeira(-2.36, -6.03, -1.84, -5.16, MESA)
 	k.poeira(-2.92, -6.03, -2.36, -5.78, MESA)

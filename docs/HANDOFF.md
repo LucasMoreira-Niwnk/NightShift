@@ -4,6 +4,61 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-27 — Claude — prancheta das notas, folhas, copo caído, câmeras, letreiros e plantas
+
+**Estado:** commitado na branch local `feat/godot-4.7-video-e-mapa`, sem envio ao GitHub. O mesmo está na outra versão.
+
+**Pedido do usuário (sete prints):** prancheta 3D nas notas lidas com a folha dobrando; canetas e borracha flutuando; folhas das mesas tão bonitas quanto o documento aberto; tirar o pé que sobra na câmera; nome da sala só na porta, não em cima dela; conferir se as plantas da parede estão atuais.
+
+**Notas lidas (`huds/notes_clipboard.gd`, `shaders/clipboard_sheet.gdshader`):** cada documento é uma ou mais folhas presas numa prancheta 3D. Clique embaixo passa; clique em cima, botão direito ou roda voltam; a lista e as setas também. O texto é dividido em folhas sem perder linha. Só desenha com a aba aberta.
+
+**Folha única:** `huds/paper_page.gd` é a mesma folha do documento aberto, usada na prancheta e em `Art.paper` (mesas). Na mesa o título é o do aviso de interação e o corpo é rabisco ilegível de propósito: algumas leituras só liberam mais tarde. `handover` e `staff_register`, gravados como caixas em `novas_salas.tscn`, são trocados em `exploration.gd`. O relatório da impressora foi para dentro da mesa.
+
+**Copo caído (`papelaria.gd`):** o modelo `stationery_supplies` vem em pé, como mostruário. O script deita o copo e espalha as peças em tamanho real, com uma variante por lugar (recepção, almoxarifado, técnica).
+
+**Câmeras (`security_camera_layout.gd`):** o corpo estava virado para trás, com a lente e o LED grudados no pé. O pé é cortado da malha por partes conectadas, o corpo gira 180° e toda câmera tem haste até o teto. `Lens` não mudou: a imagem dos monitores é a mesma. Os tripés da sala de equipamentos estavam de ponta-cabeça.
+
+**Letreiros:** saíram os que ficavam sobre portas (almoxarifado, copa, pessoal, 3º andar, subsolo, escada de serviço). O que só eles diziam foi para a folha da porta (`world.door_subtitle`). "PAVIMENTO — PESQUISA COMPORTAMENTAL" foi para a parede ao lado, porque ficava em cima da porta falsa do capítulo 4. "SAÍDA / ESCADA DE SERVIÇO" (vão do 3º) e "SAÍDA / SEGURANÇA" não existem mais.
+
+**Plantas da parede:** as três estavam velhas (faltavam salas, escadas e portas) e foram refeitas com as medidas do jogo montado. A da segurança e a do 2º andar são giradas para quem lê naquela parede. 3º andar não aparece. O gerador agora é `tools/create_floor_plan.py`, chamado por `tools/build_signage.ps1`; o `.mjs` antigo saiu.
+
+**Tabela de encaixe refeita:** `scenes/cenario_ids_40.json`, porque saíram placas do código.
+
+**Validado nesta versão:** suíte completa (`--smoke-test`) com código 0 e 14 `_TEST_OK`, já com tudo junto; conferência das salas do abandono com 0 falhas; fotos das folhas, copos, câmera, portas, plantas da parede e prancheta (parada e com a folha no meio da dobra), olhadas uma a uma. As fotos dos andares do mapa do Tab foram refeitas depois da suíte.
+
+**Não validado:** partida jogada por uma pessoa.
+
+---
+
+## 2026-12-27 — Claude — imagem no vidro das TVs, porta e luminária da escada, objetos das mesas
+
+**Estado:** commitado na branch local `feat/godot-4.7-video-e-mapa`, sem envio ao GitHub. O mesmo está na outra versão.
+
+**Pedido do usuário (com três prints):** a imagem dos monitores tem de parecer que está na tela; a porta da pesquisa atravessa a parede; luminária em cima da janela da escada. Depois: conferir se o que está nas mesas (luminária, telefone) combina com o lado da mesa.
+
+**TVs:** a imagem era um retângulo solto na frente do aparelho. Agora sai do próprio vidro do modelo (`Art.crt_glass`, recortado de `crt_monitor.glb`), curvo e recebendo a luz da sala. `crt_screen.gdshader` corta as laterais da câmera em vez de achatar. Vale para as quatro da segurança e, com cor lisa, para as do 3º andar e do subsolo (`sector_kit.tube`).
+
+**Escada de serviço:** a porta `PESQUISA — SEM REGISTRO` foi 16 cm para oeste (`PORTAL` em x -8,96) e a parede dela acompanhou. Saíram os dois tocos de corrimão que furavam a parede. A luminária saiu da frente do vidro.
+
+**Tabela de encaixe refeita:** `scenes/cenario_ids_40.json`. Tirar as duas grades do código fez sumir parede em volta da porta e da janela até a tabela ser refeita com `tools/ids_40.gd`.
+
+**Mesas:** as 33 mesas foram vistas de cima. Regra: gaveta é o lado de quem senta, e o objeto olha para lá.
+- As quatro luminárias tinham a cúpula virada para longe de quem senta. No modelo ela aponta para -z, então a luminária vai virada 180° em relação à mesa. O ponto de luz da segurança e o da simulação ficavam fora da cúpula e agora estão dentro.
+- Telefone da recepção e o do arquivo do 3º andar viraram para quem usa. O texto do visor boiava 4 cm acima do aparelho e foi deitado no visor.
+- Mesas viradas (gaveta contra a parede ou longe da cadeira): almoxarifado, as duas do canto da administração, laboratório, console das transmissões e sala branca. `world.table` e `kit.table` ganharam o ângulo.
+- Terminal da TI estava de costas para a cadeira, na beira da mesa: foi para o fundo, de frente para ela.
+- Rádio e fichário da copa, caderno do pessoal e gravador do laboratório viraram. Impressora e prancheta da segurança não se encostam mais nem passam da mesa.
+
+As fotos do mapa do Tab foram refeitas.
+
+**Testes novos** em `architecture_tests.gd`: imagem dentro do corpo da TV, batente fora da parede do prédio, luminária de parede longe de janela, e objeto de mesa virado para quem senta.
+
+**Validado nesta versão:** suíte completa (`--smoke-test`) com código 0 e 14 `_TEST_OK`; conferência das salas do abandono com 0 falhas; fotos das TVs, da porta, da escada e das mesas, olhadas uma a uma.
+
+**Não validado:** partida jogada por uma pessoa.
+
+---
+
 ## 2026-12-27 — Claude — tela de vídeo com qualidades prontas e mapa do Tab com foto de cima
 
 **Estado:** commitado na branch local `feat/godot-4.7-video-e-mapa`, criada da principal desta versão, sem envio ao GitHub. O mesmo está na outra versão.

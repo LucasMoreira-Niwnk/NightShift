@@ -6,6 +6,7 @@ extends Node3D
 # da rotação do nó). Mova/gire o nó no editor; ajuste o tamanho em `dimensions`.
 # O modelo e a colisão são recriados ao abrir a cena e não são salvos nela.
 
+const Papelaria = preload("res://scripts/papelaria.gd")
 const MODEL_NAME := "PropModel"
 const BODY_NAME := "PropCollision"
 
@@ -29,6 +30,12 @@ const BODY_NAME := "PropCollision"
 		visible_parts = value
 		rebuild()
 
+# Só para a papelaria derrubada: qual das três arrumações.
+@export var variante := 0:
+	set(value):
+		variante = value
+		rebuild()
+
 func _ready() -> void:
 	rebuild()
 
@@ -44,6 +51,10 @@ func rebuild() -> void:
 	if model == null: return
 	model.name = MODEL_NAME
 	add_child(model)
+	if "stationery_supplies" in asset:
+		# Tamanho real: não passa pela caixa de `dimensions`.
+		Papelaria.arrumar(model, variante)
+		return
 	if not visible_parts.is_empty():
 		for part in model.find_children("*", "MeshInstance3D", true, false):
 			part.visible = visible_parts.has(String(part.name))

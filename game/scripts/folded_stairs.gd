@@ -206,8 +206,6 @@ func service_stair() -> void:
 	landing_guard(Vector3(-9,0,-0.05),Vector3(-8.06,0,-0.05))
 	# Passagem até a porta do pátio; a grade impede dar a volta por baixo do lance.
 	landing_guard(Vector3(-10.2,0,2.05),Vector3(-10.2,0,3.0))
-	for segment in [[-10.05,-9.8],[-8.2,-7.95]]:
-		landing_guard(Vector3(-8.06,4.2,segment[0]),Vector3(-8.06,4.2,segment[1]))
 	# Em cima só a janela do patamar: o resto da parede esconde o lance extra.
 	for entry in [[0.0, [-3.7, 1.5, 4.3]], [4.2, [-5.45]]]:
 		world.architecture.window_wall(self, Vector3(-14.35, entry[0] + 1.5, -3.75), Vector3(0.2, 3, 13.5), entry[1], 1.4)
@@ -229,7 +227,6 @@ func service_stair() -> void:
 	service_lamp(Vector3(-14.18, 2.55, 1.9), Vector3(-9.2, 0.7, 1), PI / 2)
 	world.add_sign("ESCADA DE SERVIÇO\nTÉRREO / SEGURANÇA", Vector3(-10, 6.65, -10.45)).pixel_size = 0.0013
 	world.add_sign("PATAMAR\nCONTINUE DESCENDO", Vector3(-14.17, 3.0, -4.3), PI / 2).pixel_size = 0.0011
-	world.add_sign("SAÍDA / SEGURANÇA", Vector3(-14.17, 2.0, 1.9), PI / 2).pixel_size = 0.0012
 
 	for child in get_children():
 		if child is MeshInstance3D and child.position.x < -8 and child.material_override is ShaderMaterial:
@@ -247,9 +244,9 @@ func slab(x0: float, z0: float, x1: float, z1: float, top: float) -> void:
 # fechada em cima da galeria e chega ao 3º andar. A porta dele é de
 # research_floor.gd; até o capítulo 3 ali só existe parede.
 func extra_flight() -> void:
-	# Parede da porta (vão x -9,55 a -8,05).
-	box(Vector3(-9.82, 7.72, -7.8), Vector3(0.54, 7.35, 0.2), "wall")
-	box(Vector3(-8.8, 9.05, -7.8), Vector3(1.5, 4.7, 0.2), "wall")
+	# Parede da porta (vão x -9,71 a -8,21).
+	box(Vector3(-9.9, 7.72, -7.8), Vector3(0.38, 7.35, 0.2), "wall")
+	box(Vector3(-8.88, 9.05, -7.8), Vector3(1.66, 4.7, 0.2), "wall")
 	box(Vector3(-12.17, 8.77, -7.8), Vector3(4.16, 5.26, 0.2), "wall")
 	# Piso do corredor e plataforma a meia altura, com peitoril nas beiradas.
 	slab(-10.08, -7.9, -8.1, 3.0, 4.2)

@@ -88,52 +88,40 @@ func build_monitor() -> void:
 	collider.shape = shape
 	collider.position.y = 0.4
 	add_child(collider)
-	preload("res://scripts/art.gd").imported(self,"crt_monitor",Vector3(0,0.08,-0.17),Vector3(1.05,0.72,0.62))
 	var art = preload("res://scripts/art.gd")
+	screen_material = glass_material(art.imported(self,"crt_monitor",Vector3(0,0.08,-0.17),Vector3(1.05,0.72,0.62)))
+	tube_feed(screen_material, feed.get_texture())
 	art.model(self, "computerKeyboard", Vector3(0, 0.02, 0.42), Vector3(0.85, 0.06, 0.27))
 	art.model(self, "computerMouse", Vector3(0.57, 0.02, 0.28), Vector3(0.13, 0.06, 0.22))
-	var screen := MeshInstance3D.new()
-	var quad := QuadMesh.new()
-	quad.size = Vector2(0.75, 0.5)
-	screen.mesh = quad
-	screen.position = Vector3(-0.07, 0.45, 0.151)
-	# CCTV excludes layer 2 to avoid a recursive image of its own monitor.
-	screen.layers = 2
-	var material := crt_material()
-	tube_feed(material, feed.get_texture())
-	screen_material = material
-	screen.material_override = material
-	add_child(screen)
 	var glow := OmniLight3D.new()
 	monitor_glow = glow
 	glow.position = Vector3(0, 0.5, 0.4)
 	glow.light_color = Color(0.3, 0.85, 0.7)
 	glow.light_energy = 0.45
 	glow.omni_range = 2
+	# Sem isto a luz da tela vira um ponto de brilho no proprio vidro.
+	glow.light_specular = 0
 	add_child(glow)
 	# Three physical surveillance displays share the selected viewport. Other
 	# channels retain their last inspected frame rather than rendering 3 worlds.
 	for index in range(3):
-		var image := MeshInstance3D.new()
-		var quad_screen := QuadMesh.new()
-		quad_screen.size = Vector2(0.48, 0.28)
-		image.mesh = quad_screen
-		image.position = Vector3(-0.7 + index * 0.7, 1.18, 0.02)
-		image.layers = 2
-		var bezel = preload("res://scripts/art.gd")
-		bezel.imported(self,"crt_monitor",Vector3(-0.65+index*0.7,0.98,-0.16),Vector3(0.65,0.4,0.35))
-		var surface := crt_material()
+		var surface := glass_material(art.imported(self,"crt_monitor",Vector3(-0.65+index*0.7,0.98,-0.16),Vector3(0.65,0.4,0.35)))
 		tube_feed(surface, null)
-		image.material_override = surface
-		add_child(image)
 		channel_screens.append(surface)
 	game.world.dressing.terminal(self)
 
 # Todo vidro de monitor passa pelo mesmo tubo: curvatura, varredura e vinheta
 # na propria textura da tela, nao na tela do jogo.
-func crt_material() -> ShaderMaterial:
+func glass_material(tv: Node3D) -> ShaderMaterial:
+	var art = preload("res://scripts/art.gd")
+	var screen: MeshInstance3D = art.crt_glass(tv)
+	# CCTV excludes layer 2 to avoid a recursive image of its own monitor.
+	screen.layers = 2
 	var material := ShaderMaterial.new()
 	material.shader = load("res://shaders/crt_screen.gdshader")
+	var size: Vector3 = screen.global_transform.basis.get_scale()
+	material.set_shader_parameter("glass_aspect", size.x * art.GLASS.size.x / (size.y * art.GLASS.size.y))
+	screen.material_override = material
 	return material
 
 # Sem sinal o tubo fica apagado, nao preto chapado: e o brilho que cai.

@@ -4,6 +4,41 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-28 — Claude — falas traduzidas nos sete idiomas
+
+**Estado:** branch `feat/idiomas`, enviada e integrada em `main` a pedido do usuário. O mesmo está na outra versão.
+
+- As 130 falas que estão no jogo hoje foram traduzidas, a pedido do usuário. As gravações novas de `docs/personagens/GRAVACOES.md` ficaram de fora: não estão aprovadas. Nenhuma fala em português mudou.
+- **Mudou uma fala?** Troque o `msgid` e a tradução nos sete `.po`. `idioma_tests.gd` agora cobra as falas e confere se a legenda ainda reconhece quem fala (`Nome: `). `falas.pot` saiu.
+- Diálogos montados em nome + fala usam `late.line()`, que põe as aspas de cada idioma.
+- `ui_capture.gd` fotografa também a legenda e a ligação do capítulo 2.
+- **Limite:** no registro do turno, os diálogos dos capítulos 3 a 5 ficam no idioma em que foram ouvidos; trocar o idioma depois não muda os antigos.
+
+**Testes (nas duas versões):** suíte completa com código 0 e 16 `_TEST_OK` (`IDIOMA_TEST_OK`: 1.369 textos no 4.0 e 1.371 no 4.7, com as 130 falas). Fotos escondidas da legenda e da ligação nos sete idiomas no 4.0; no 4.7, em alemão, russo e chinês, sem aviso de texto cortado (só a legenda em alemão foi vista a olho).
+
+**Não validado:** revisão por falante nativo (a tradução é de IA) e partida jogada por uma pessoa em outro idioma. As vozes não foram tocadas.
+
+---
+
+## 2026-12-28 — Claude — jogo em oito idiomas
+
+**Estado:** branch `feat/idiomas`, enviada e integrada em `main` a pedido do usuário. O mesmo está na outra versão.
+
+- **Idiomas:** português (padrão), inglês, chinês simplificado, russo, espanhol da América Latina, japonês, coreano e alemão, em interface, objetivos, tablet, terminal, bolsa, placas e documentos. Troca em Configurações > Idioma / Language, na hora, e fica guardada.
+- **A tradução foi feita por IA e precisa da revisão de falantes nativos.**
+- **Como funciona:** tradução nativa do Godot. A frase em português é a chave (`game/locale/*.po`); código, testes e checkpoint continuam em português. `idioma.gd` tem a lista de idiomas e a tradução linha por linha. Como mexer: [TRADUCAO.md](TRADUCAO.md).
+- **Falas ainda em português**, de propósito: estão em `game/locale/falas.pot`, para quando o texto delas fechar.
+- Frase nova no código precisa entrar em todos os `.po`: `idioma_tests.gd`, na suíte, acusa a que faltar, o encaixe trocado e o número que sumiu.
+- `ui_capture.gd` aceita `--idioma=de,ru`, ganhou terminal, disjuntores e telas dos capítulos 3 a 5, e avisa texto que não cabe e placa larga demais.
+
+**Falta:** fonte livre para chinês, japonês, coreano e russo (hoje vale a do Windows do jogador; baixar depende do usuário) e as palavras desenhadas nas plantas da parede (`assets/signage`, são imagens).
+
+**Testes (nas duas versões):** suíte completa com código 0 e 16 `_TEST_OK`, com o novo `IDIOMA_TEST_OK` (1.241 textos no 4.0 e 1.243 no 4.7, em 7 idiomas, 130 falas pendentes). Fotos escondidas nos sete idiomas no 4.0 e em alemão, russo e chinês no 4.7, sem texto cortado. Em português, as telas comparadas com as de antes no 4.0 são iguais, fora o botão novo e 1 pixel no rodapé.
+
+**Não validado:** partida jogada por uma pessoa em outro idioma; revisão por falante nativo; computador sem as fontes asiáticas do Windows.
+
+---
+
 ## 2026-12-28 — Claude — personagens: personalidade, carisma e modelos 3D
 
 **Estado:** branch `feat/historia`, enviada e integrada em `main` a pedido do usuário. O mesmo está na outra versão. Jogo e roteiro não mudaram: **nenhum modelo foi colocado no jogo ainda**.

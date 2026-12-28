@@ -4,12 +4,20 @@ func _ready() -> void:
 	if text == "SEM LINHA": return
 	call_deferred("build_plate")
 
+# A chapa é medida pelo texto traduzido: trocar o idioma refaz a chapa.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and get_child_count() > 0: rebuild.call_deferred()
+
+func rebuild() -> void:
+	for part in get_children(): part.free()
+	build_plate()
+
 func build_plate() -> void:
 	var face := SystemFont.new()
 	face.font_names = PackedStringArray(["Georgia","Times New Roman"])
 	font = face
 	modulate = Color(0.22,0.19,0.13)
-	var measured := face.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_CENTER,-1,font_size)
+	var measured := face.get_multiline_string_size(tr(text),HORIZONTAL_ALIGNMENT_CENTER,-1,font_size)
 	var dimensions := measured * pixel_size + Vector2(0.18,0.13)
 	var plate := MeshInstance3D.new()
 	var quad := QuadMesh.new()

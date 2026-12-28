@@ -1,5 +1,7 @@
 extends Control
 
+const Idioma = preload("res://scripts/idioma.gd")
+
 var computer: Node
 var game: Node
 var panels: Array = []
@@ -213,7 +215,7 @@ func feed_input(event: InputEvent, index: int) -> void:
 func open_report() -> void:
 	report_camera = computer.selected
 	var heading: Label = report_dialog.get_child(0).get_child(0)
-	heading.text = "OCORRÊNCIA / CAM-%02d\nSelecione o tipo observado" % (report_camera+1)
+	heading.text = Idioma.t("OCORRÊNCIA / CAM-%02d\nSelecione o tipo observado") % (report_camera+1)
 	report_dialog.show()
 
 func submit_report(category: int) -> void:
@@ -258,7 +260,7 @@ func _process(delta: float) -> void:
 	accent = Color("d35550") if contaminated else Color("00d97d")
 	header.modulate = accent
 	clock.modulate = accent
-	clock.text = "OPERADOR: REIS, D.  |  " + game.world.clocks[0].displayed_time
+	clock.text = tr("OPERADOR: REIS, D.") + "  |  " + game.world.clocks[0].displayed_time
 	channel_ids = channel_triplet()
 	for i in range(3):
 		var id: int = channel_ids[i]
@@ -269,7 +271,7 @@ func _process(delta: float) -> void:
 			previews[i].render_target_update_mode = SubViewport.UPDATE_DISABLED
 		lenses[i].position = computer.camera_positions[id]
 		lenses[i].look_at(computer.camera_targets[id],Vector3.UP)
-		titles[i].text = "● CAM-" + computer.camera_names[id]
+		titles[i].text = "● CAM-" + tr(computer.camera_names[id])
 		titles[i].modulate = accent
 		images[i].texture = computer.picture.texture if id == computer.selected else previews[i].get_texture()
 		var offline: bool = (computer.signal_lost and id == 1) or (id in [3, 4] and not chapter.has_flag("cam04_restored"))
@@ -277,19 +279,19 @@ func _process(delta: float) -> void:
 		reflections[i].visible = computer.reflection.visible and id == computer.selected
 		interference_masks[i].visible = id == computer.selected
 		contaminated_labels[i].visible = contaminated
-		contaminated_labels[i].text = ["DANIEL ESTÁ AQUI\n[ORIGEM NÃO VERIFICADA]","PROXIMIDADE DETECTADA","ELE ESTÁ\nAPRENDENDO\nA SER VOCÊ"][i]
-		statuses[i].text = ("SEM SINAL" if offline else "AO VIVO") + (" / SELECIONADA" if id == computer.selected else " / CLIQUE PARA INSPECIONAR")
+		contaminated_labels[i].text = Idioma.t(["DANIEL ESTÁ AQUI\n[ORIGEM NÃO VERIFICADA]","PROXIMIDADE DETECTADA","ELE ESTÁ\nAPRENDENDO\nA SER VOCÊ"][i])
+		statuses[i].text = tr("SEM SINAL" if offline else "AO VIVO") + " / " + tr("SELECIONADA" if id == computer.selected else "CLIQUE PARA INSPECIONAR")
 		if id == computer.selected and computer.recording.active: statuses[i].text = computer.recording.label()
 		var style := preload("res://scripts/ui_style.gd").card(Color("080e0c"),2)
 		style.border_color = accent if id == computer.selected else Color("1b382b")
 		panels[i].add_theme_stylebox_override("panel",style)
-	incident.text = "ÚLTIMO INCIDENTE\n" + (str(chapter.history.back()) if not chapter.history.is_empty() else "Nenhuma ocorrência registrada.")
-	patrol.text = "STATUS DA RONDA\n"
-	for i in range(3): patrol.text += "%s %s  " % [["Recepção","Corredor","Arquivo"][i],"✓" if chapter.verified.has(i) else "○"]
-	message.text = feedback if not feedback.is_empty() else game.ui.subtitle.text
+	incident.text = Idioma.t("ÚLTIMO INCIDENTE\n" + (str(chapter.history.back()) if not chapter.history.is_empty() else "Nenhuma ocorrência registrada."))
+	patrol.text = tr("STATUS DA RONDA") + "\n"
+	for i in range(3): patrol.text += "%s %s  " % [tr(["Recepção","Corredor","Arquivo"][i]),"✓" if chapter.verified.has(i) else "○"]
+	message.text = Idioma.t(feedback if not feedback.is_empty() else game.ui.subtitle.text)
 	message.modulate = accent if contaminated else (Color("e0a040") if message.text.begins_with("VESPER//") else Color("b7c9bc"))
 	if contaminated:
-		message.text = "MÊMESIS / TRANSMISSÃO INTERCEPTADA\n" + (contamination_text if not contamination_text.is_empty() else "OPERADOR: DANIEL REIS\nLOCALIZAÇÃO DUPLICADA — RECEPÇÃO / SEGURANÇA")
+		message.text = Idioma.t("MÊMESIS / TRANSMISSÃO INTERCEPTADA\n" + (contamination_text if not contamination_text.is_empty() else "OPERADOR: DANIEL REIS\nLOCALIZAÇÃO DUPLICADA — RECEPÇÃO / SEGURANÇA"))
 	inspection.visible = chapter.stage == 1
 	chapter_row.visible = chapter.stage >= 9
 	alert_button.visible = chapter.stage == 9

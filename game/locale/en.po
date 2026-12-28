@@ -1,0 +1,4145 @@
+# Tradução feita por IA a partir do português; precisa de revisão de um falante nativo.
+# A chave (msgid) é a frase exata que está no código, em português.
+msgid ""
+msgstr ""
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Nenhum bake em disco. Gere com tools/godot.ps1 -Mode export e asse cada parte no editor."
+msgstr "No baked light on disk. Generate it with tools/godot.ps1 -Mode export and bake each part in the editor."
+
+msgid "ainda não montado"
+msgstr "not built yet"
+
+msgid "Bake em disco, desligado (%s)."
+msgstr "Baked light on disk, turned off (%s)."
+
+msgid "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas apagadas."
+msgstr "Baked light active on %d of %d meshes (%s); %d lamps off."
+
+msgid "%s: sem bake"
+msgstr "%s: no bake"
+
+msgid "%s: bake velho"
+msgstr "%s: outdated bake"
+
+msgid "ACESSO RESTRITO · CIRCUITO D / ISOLADO"
+msgstr "RESTRICTED ACCESS · CIRCUIT D / ISOLATED"
+
+msgid "escada de serviço"
+msgstr "service stairs"
+
+msgid "SUBSOLO 1"
+msgstr "BASEMENT 1"
+
+msgid "SUBSOLO 2"
+msgstr "BASEMENT 2"
+
+msgid "SUBSOLO 3"
+msgstr "BASEMENT 3"
+
+msgid "SUBSOLO 7\nPROJETO MÍMESIS"
+msgstr "BASEMENT 7\nPROJECT MÍMESIS"
+
+msgid "PROJETO MÍMESIS — PRESERVAÇÃO COGNITIVA"
+msgstr "PROJECT MÍMESIS — COGNITIVE PRESERVATION"
+
+msgid "Ler painel de portas"
+msgstr "Read door panel"
+
+msgid "PAINEL DE PORTAS\nNÚCLEO — PORTA ABERTA\nSERVIDORES — LIVRE\nMANUTENÇÃO — TECLADO"
+msgstr "DOOR PANEL\nCORE — DOOR OPEN\nSERVERS — CLEAR\nMAINTENANCE — KEYPAD"
+
+msgid "laboratório"
+msgstr "laboratory"
+
+msgid "PRESERVADOS"
+msgstr "PRESERVED"
+
+msgid "sala de controle"
+msgstr "control room"
+
+msgid "TRANSMISSÕES"
+msgstr "TRANSMISSIONS"
+
+msgid "manutenção"
+msgstr "maintenance"
+
+msgid "ACESSO POR MATRÍCULA"
+msgstr "ACCESS BY EMPLOYEE NUMBER"
+
+msgid "núcleo"
+msgstr "core"
+
+msgid "Organizar documentos no quadro de cortiça"
+msgstr "Arrange documents on the corkboard"
+
+msgid "Usar terminal de monitoramento — CAM-08"
+msgstr "Use monitoring terminal — CAM-08"
+
+msgid "Examinar vidro do rack"
+msgstr "Examine rack glass"
+
+msgid "Abrir arquivo protegido — DANIEL_REIS_ORIGINAL"
+msgstr "Open protected file — DANIEL_REIS_ORIGINAL"
+
+msgid "Ler medidor de consumo"
+msgstr "Read power meter"
+
+msgid "MEDIDOR DE CONSUMO\nMONITOR CTRL — 38 W — ATIVO\nSALAS A/C — SEM CARGA"
+msgstr "POWER METER\nCTRL MONITOR — 38 W — ACTIVE\nROOMS A/C — NO LOAD"
+
+msgid "Examinar papel dobrado sob o teclado"
+msgstr "Examine folded paper under the keyboard"
+
+msgid "Usar console — três transmissões"
+msgstr "Use console — three transmissions"
+
+msgid "Usar painel de exportação de instância"
+msgstr "Use instance export panel"
+
+msgid "EXPORTAÇÃO DE INSTÂNCIA\nMANUTENÇÃO — USO RESTRITO"
+msgstr "INSTANCE EXPORT\nMAINTENANCE — RESTRICTED USE"
+
+msgid "Usar terminal do núcleo"
+msgstr "Use core terminal"
+
+msgid "saída"
+msgstr "exit"
+
+msgid "Usar computador"
+msgstr "Use computer"
+
+msgid "EDIFÍCIO VESPER"
+msgstr "VESPER BUILDING"
+
+msgid "ADMINISTRAÇÃO PREDIAL · DESDE 1968"
+msgstr "BUILDING ADMINISTRATION · SINCE 1968"
+
+msgid "SAÍDA DE EMERGÊNCIA\nMANTER LIVRE"
+msgstr "EMERGENCY EXIT\nKEEP CLEAR"
+
+msgid "EDIFÍCIO VESPER\nPÁTIO EXCLUSIVO DE FUNCIONÁRIOS\nVISITANTES: APRESENTAR-SE À PORTARIA"
+msgstr "VESPER BUILDING\nSTAFF COURTYARD ONLY\nVISITORS: REPORT TO THE FRONT DESK"
+
+msgid "Entre no Edifício Vesper pela porta à sua frente."
+msgstr "Enter the Vesper Building through the door in front of you."
+
+msgid "Recepção: encontre o envelope sobre o balcão e recolha seu crachá/chave."
+msgstr "Reception: find the envelope on the counter and collect your badge and key."
+
+msgid "Entre na sala de segurança — primeira porta à esquerda no corredor."
+msgstr "Enter the security room — first door on the left in the hallway."
+
+msgid "Pegue a lanterna sobre a mesa da segurança."
+msgstr "Take the flashlight from the desk in the security room."
+
+msgid "Reproduza a gravação 001 sobre a mesa da segurança."
+msgstr "Play recording 001 on the desk in the security room."
+
+msgid "No computador: confira relógio, porta e cadeira. Confirme cada câmera (%d/3)."
+msgstr "At the computer: check the clock, the door and the chair. Confirm each camera (%d/3)."
+
+msgid "Ronda: inspecione a saída de emergência e leia o livro no arquivo. Depois retorne ao terminal."
+msgstr "Patrol: inspect the emergency exit and read the logbook in the archive. Then return to the terminal."
+
+msgid "Investigue a alteração na CAM-03 e registre a ocorrência no terminal."
+msgstr "Investigate the change on CAM-03 and log the incident at the terminal."
+
+msgid "Vá ao arquivo e examine a cadeira deslocada junto à porta."
+msgstr "Go to the archive and examine the chair that was moved next to the door."
+
+msgid "Examine as marcas e observe o arquivo."
+msgstr "Examine the marks and look around the archive."
+
+msgid "Retorne ao terminal para conferir a cadeira."
+msgstr "Return to the terminal to check on the chair."
+
+msgid "Sala técnica: inspecione o quadro e identifique a falha."
+msgstr "Electrical room: inspect the panel and identify the fault."
+
+msgid "A ordem de manutenção foi arquivada na administração do segundo andar. Use o crachá na escada."
+msgstr "The maintenance order was filed in Administration on the second floor. Use your badge at the stairs."
+
+msgid "Busque na TI a reposição de F1."
+msgstr "Look for the F1 replacement in the IT room."
+
+msgid "Retorne ao quadro, isole os circuitos, retire o cartucho queimado e instale a reposição."
+msgstr "Return to the panel, isolate the circuits, remove the blown cartridge and install the replacement."
+
+msgid "Rearme os circuitos na ordem descrita na nota de manutenção."
+msgstr "Re-energize the circuits in the order described in the maintenance note."
+
+msgid "Volte à segurança e confira a CAM-02 no terminal."
+msgstr "Go back to the security room and check CAM-02 at the terminal."
+
+msgid "Há alguém na CAM-02. Investigue e registre a ocorrência sem sair da segurança."
+msgstr "Someone is on CAM-02. Investigate and log the incident without leaving the security room."
+
+msgid "Observe a CAM-02 e alterne com outras câmeras. Permaneça na segurança."
+msgstr "Watch CAM-02 and switch to other cameras. Stay in the security room."
+
+msgid "CAM-01 mostra você na recepção. Siga o protocolo: DESLIGUE O MONITOR."
+msgstr "CAM-01 shows you in the reception. Follow the protocol: TURN OFF THE MONITOR."
+
+msgid "Leia o relatório impresso ao lado do computador."
+msgstr "Read the printed report next to the computer."
+
+msgid "O ramal 000 está tocando. Investigue a recepção ou permaneça na segurança."
+msgstr "Extension 000 is ringing. Investigate the reception or stay in the security room."
+
+msgid "O Primeiro Turno — concluído."
+msgstr "The First Shift — complete."
+
+msgid "Protocolo de Vigilância"
+msgstr "Surveillance Protocol"
+
+msgid "Lanterna equipada. Pressione F para ligar ou desligar."
+msgstr "Flashlight equipped. Press F to turn it on or off."
+
+msgid "Gravação 001 — transcrição"
+msgstr "Recording 001 — transcript"
+
+msgid "Livro de registros"
+msgstr "Logbook"
+
+msgid "Manutenção"
+msgstr "Maintenance"
+
+msgid "Saída de emergência: fechada. Barra de segurança intacta. Inspeção registrada."
+msgstr "Emergency exit: closed. Panic bar intact. Inspection logged."
+
+msgid "Quadro do térreo — aviso"
+msgstr "Ground floor panel — notice"
+
+msgid "DIAGRAMA RETIRADO PARA AUDITORIA\n\nConsulte a ordem de manutenção arquivada na administração, segundo andar.\nEstoque de cartuchos: sala de TI. Não energize o subsolo."
+msgstr "DIAGRAM REMOVED FOR AUDIT\n\nSee the maintenance order filed in Administration, second floor.\nCartridge stock: IT room. Do not energize the basement."
+
+msgid "Ordem de manutenção"
+msgstr "Maintenance order"
+
+msgid "Aviso administrativo"
+msgstr "Administrative notice"
+
+msgid "Diagnóstico de rede"
+msgstr "Network diagnostics"
+
+msgid "A reposição está trancada. Leia o aviso no armário da TI."
+msgstr "The replacement is locked away. Read the notice on the IT cabinet."
+
+msgid "Fusível 20 A guardado. Compare o calibre com a ordem de manutenção antes da troca."
+msgstr "20 A fuse stored. Compare its rating with the maintenance order before replacing."
+
+msgid "Fusível 10 A guardado. A etiqueta adverte: utilize somente o calibre especificado para F1."
+msgstr "10 A fuse stored. The label warns: use only the rating specified for F1."
+
+msgid "Inspecione primeiro o quadro elétrico."
+msgstr "Inspect the electrical panel first."
+
+msgid "Cartucho novo instalado. Agora é necessário rearmar na sequência correta."
+msgstr "New cartridge installed. Now the circuits must be switched back on in the right sequence."
+
+msgid "Isole todos os circuitos antes de tocar no cartucho."
+msgstr "Isolate all circuits before touching the cartridge."
+
+msgid "Cartucho queimado retirado. O suporte F1 está vazio; instale uma reposição compatível."
+msgstr "Blown cartridge removed. The F1 holder is empty; install a compatible replacement."
+
+msgid "O fusível de 10 A é incompatível. Procure o calibre indicado na ordem de manutenção."
+msgstr "The 10 A fuse is not compatible. Find the rating given in the maintenance order."
+
+msgid "Você ainda não tem uma reposição para F1. Estoque na TI, segundo andar."
+msgstr "You don't have a replacement for F1 yet. Stock is in the IT room, second floor."
+
+msgid "Fusível de 20 A instalado. Retorne ao painel e execute a partida a frio."
+msgstr "20 A fuse installed. Return to the panel and perform the cold start."
+
+msgid "Quadro sob controle da manutenção. Nenhuma falha detectada."
+msgstr "Panel under maintenance control. No faults detected."
+
+msgid "F1 queimado. Circuitos desarmados. Crachá autorizado para manutenção no segundo andar."
+msgstr "F1 blown. Circuits tripped. Badge authorized for maintenance on the second floor."
+
+msgid "Cadeira do arquivo. Há riscos antigos no piso."
+msgstr "The archive chair. There are old scratches on the floor."
+
+msgid "RAMAL 000. [A ligação termina antes de ser atendida.]"
+msgstr "EXTENSION 000. [The call ends before it is answered.]"
+
+msgid "Telefone sem linha. O visor está apagado."
+msgstr "The phone is dead. The display is off."
+
+msgid "Relatório impossível"
+msgstr "Impossible report"
+
+msgid "CAM-04 — etiqueta"
+msgstr "CAM-04 — label"
+
+msgid "Alimentação presente.\nRACK 2B — PORTA 07.\nO diagnóstico do sinal depende da autorização da central."
+msgstr "Power present.\nRACK 2B — PORT 07.\nThe signal diagnosis requires authorization from the central office."
+
+msgid "Diagnóstico de rede reservado à inspeção da CAM-04. O cartucho de 10 A fica na bancada. A reposição F1 está no armário trancado."
+msgstr "Network diagnostics reserved for the CAM-04 inspection. The 10 A cartridge is on the workbench. The F1 replacement is in the locked cabinet."
+
+msgid "Leitor sem alimentação. Procure uma rota alternativa pela administração."
+msgstr "The reader has no power. Look for another route through Administration."
+
+msgid "Acesso restrito. O crachá só libera a escada mediante ordem de manutenção ou inspeção."
+msgstr "Restricted access. The badge only opens the stairs with a maintenance or inspection order."
+
+msgid "Sala de reuniões lacrada pela auditoria."
+msgstr "Meeting room sealed by the audit."
+
+msgid "Escada de serviço sob controle da auditoria. Utilize a escadaria principal."
+msgstr "Service stairs under audit control. Use the main staircase."
+
+msgid "Porta de serviço bloqueada pelo setor administrativo."
+msgstr "Service door locked by Administration."
+
+msgid "A segurança está trancada. A chave e o crachá estão no envelope da recepção."
+msgstr "The security room is locked. The key and the badge are in the envelope at the reception."
+
+msgid "Sala técnica trancada. A manutenção controla o acesso."
+msgstr "Electrical room locked. Maintenance controls access."
+
+msgid "Sanitários interditados. A água deste lado do prédio está cortada."
+msgstr "Restrooms closed. The water on this side of the building is shut off."
+
+msgid "Corrente e cadeado nos puxadores. Por aqui ninguém sai para o pátio."
+msgstr "Chain and padlock on the handles. Nobody gets to the courtyard this way."
+
+msgid "Encontre o envelope e entre pela porta da segurança."
+msgstr "Find the envelope and enter through the security room door."
+
+msgid "A verificação de inicialização já foi concluída."
+msgstr "The startup check has already been completed."
+
+msgid "Antes da inspeção, ouça a gravação e pegue a lanterna na mesa."
+msgstr "Before the inspection, listen to the recording and take the flashlight from the desk."
+
+msgid "Compare a imagem com o elemento solicitado. Sem penalidade; tente novamente."
+msgstr "Compare the image with the requested item. No penalty; try again."
+
+msgid "CAM-01: relógio visível — confirmado."
+msgstr "CAM-01: clock visible — confirmed."
+
+msgid "CAM-02: porta técnica fechada — confirmado."
+msgstr "CAM-02: electrical room door closed — confirmed."
+
+msgid "CAM-03: cadeira diante da mesa — confirmado."
+msgstr "CAM-03: chair in front of the desk — confirmed."
+
+msgid "001 — CAM-03 / Objeto deslocado"
+msgstr "001 — CAM-03 / Object moved"
+
+msgid "OCORRÊNCIA 001 REGISTRADA. Verificação presencial recomendada no arquivo."
+msgstr "INCIDENT 001 LOGGED. In-person check of the archive recommended."
+
+msgid "002 — CAM-02 / Presença não autorizada"
+msgstr "002 — CAM-02 / Unauthorized presence"
+
+msgid "PRESENÇA CONFIRMADA. Permaneça na sala de segurança. Compare as transmissões."
+msgstr "PRESENCE CONFIRMED. Stay in the security room. Compare the feeds."
+
+msgid "Ocorrência não confirmada. Confira a câmera e a categoria. Você pode tentar novamente."
+msgstr "Incident not confirmed. Check the camera and the category. You can try again."
+
+msgid "OPERADOR: DANIEL REIS\nLOCALIZAÇÃO: RECEPÇÃO / SALA DE SEGURANÇA — ERRO DE SINCRONIZAÇÃO"
+msgstr "OPERATOR: DANIEL REIS\nLOCATION: RECEPTION / SECURITY ROOM — SYNC ERROR"
+
+msgid "Monitor desligado. Pressione E no computador para religar."
+msgstr "Monitor off. Press E at the computer to turn it back on."
+
+msgid "AVISO: circuito D proibido. Proteção desarmou o subsolo. Tente novamente."
+msgstr "WARNING: circuit D is prohibited. Protection tripped the basement. Try again."
+
+msgid "A alimentação não estabiliza. Confira a ordem de manutenção e substitua o cartucho F1."
+msgstr "The power won't stabilize. Check the maintenance order and replace the F1 cartridge."
+
+msgid "Sequência de partida inválida. Isole o quadro e consulte novamente a nota arquivada no diário."
+msgstr "Invalid startup sequence. Isolate the panel and check the note filed in your journal again."
+
+msgid "[Três batidas na porta técnica. O corredor está vazio.]"
+msgstr "[Three knocks on the electrical room door. The hallway is empty.]"
+
+msgid "MOVIMENTO DETECTADO — SALA DE SEGURANÇA\n[Passos. A maçaneta se move. Aguarde dentro da segurança.]"
+msgstr "MOTION DETECTED — SECURITY ROOM\n[Footsteps. The door handle moves. Wait inside the security room.]"
+
+msgid "00:00 — Segurança liberada. Pegue a lanterna e ouça a gravação de Augusto."
+msgstr "00:00 — Security room unlocked. Take the flashlight and listen to Augusto's recording."
+
+msgid "INSPEÇÃO CONCLUÍDA — RONDA PRESENCIAL OBRIGATÓRIA."
+msgstr "INSPECTION COMPLETE — IN-PERSON PATROL REQUIRED."
+
+msgid "Nova imagem na CAM-03. Compare a posição da cadeira com a inspeção inicial."
+msgstr "New image on CAM-03. Compare the position of the chair with the initial inspection."
+
+msgid "CAM-02: porta técnica aberta. Falha de iluminação. Verificação presencial solicitada."
+msgstr "CAM-02: electrical room door open. Lighting failure. In-person check requested."
+
+msgid "CAM-02: há alguém no corredor. Não saia da segurança."
+msgstr "CAM-02: there is someone in the hallway. Do not leave the security room."
+
+msgid "A CAM-01 voltou. Há alguém com seu uniforme na recepção. Desligue o monitor."
+msgstr "CAM-01 is back. Someone wearing your uniform is in the reception. Turn off the monitor."
+
+msgid "A impressora liberou um relatório. Há algo errado com a data."
+msgstr "The printer has issued a report. Something is wrong with the date."
+
+msgid "Não foi possível gravar o checkpoint."
+msgstr "The checkpoint could not be saved."
+
+msgid "Nenhum checkpoint salvo. Inicie sua primeira noite."
+msgstr "No saved checkpoint. Start your first night."
+
+msgid "Checkpoint inválido. Use Nova partida para recomeçar."
+msgstr "Invalid checkpoint. Use New shift to start over."
+
+msgid "Checkpoint principal danificado — cópia de reserva carregada — %s"
+msgstr "Main checkpoint damaged — backup copy loaded — %s"
+
+msgid "Checkpoint carregado — %s"
+msgstr "Checkpoint loaded — %s"
+
+msgid "Chegada ao Vesper"
+msgstr "Arrival at the Vesper"
+
+msgid "A sala de segurança"
+msgstr "The security room"
+
+msgid "Primeira ronda"
+msgstr "First patrol"
+
+msgid "A cadeira deslocada"
+msgstr "The moved chair"
+
+msgid "A porta aberta"
+msgstr "The open door"
+
+msgid "A figura no corredor"
+msgstr "The figure in the hallway"
+
+msgid "O segundo Daniel"
+msgstr "The second Daniel"
+
+msgid "Capítulo concluído"
+msgstr "Chapter complete"
+
+msgid "PROTOCOLO DE VIGILÂNCIA — VESPER\n\n14 de novembro de 2008 — 23h57\nOperador: Daniel Reis\n\nSeu turno começa à meia-noite e termina às seis horas.\nRegistre todas as ocorrências no terminal de segurança.\nNão atenda ligações do ramal 000.\nNão permaneça em áreas sem iluminação.\nCaso encontre alguém, retorne à sala de segurança.\nSe uma câmera mostrar sua própria imagem em outro local, DESLIGUE O MONITOR.\nNão tente acessar o subsolo.\n\nNo envelope: crachá de Daniel e chave da segurança."
+msgstr "SURVEILLANCE PROTOCOL — VESPER\n\nNovember 14, 2008 — 23:57\nOperator: Daniel Reis\n\nYour shift starts at midnight and ends at six o'clock.\nLog every incident at the security terminal.\nDo not answer calls from extension 000.\nDo not remain in unlit areas.\nIf you encounter anyone, return to the security room.\nIf a camera shows your own image somewhere else, TURN OFF THE MONITOR.\nDo not attempt to access the basement.\n\nIn the envelope: Daniel's badge and the security room key."
+
+msgid "GRAVAÇÃO 001 — AUGUSTO\n\nBoa noite, Daniel. Aqui é Augusto, supervisor de segurança do Vesper.\n\nImagino que já tenha encontrado as instruções. O procedimento é simples: observe as câmeras, registre alterações e faça rondas quando o terminal solicitar.\n\nA maioria dos alarmes é causada por sensores antigos. Não há motivo para preocupação.\n\nUma última coisa: o sistema de gravação apresenta atrasos ocasionais. Se encontrar algo estranho, verifique duas vezes antes de reportar.\n\nBom turno."
+msgstr "RECORDING 001 — AUGUSTO\n\nGood evening, Daniel. This is Augusto, security supervisor at the Vesper.\n\nI imagine you've already found the instructions. The procedure is simple: watch the cameras, log any changes and go on patrol when the terminal asks you to.\n\nMost alarms are caused by old sensors. There is no reason for concern.\n\nOne last thing: the recording system has occasional delays. If you find something strange, check twice before you report it.\n\nHave a good shift."
+
+msgid "LIVRO DE REGISTROS\n\n13/11 — Turno encerrado sem ocorrências.\n14/11 — Novo operador: Daniel Reis. Primeira noite.\n\nUma linha foi riscada várias vezes:\n'O operador já conhece o procedimento.'"
+msgstr "LOGBOOK\n\n13/11 — Shift ended without incident.\n14/11 — New operator: Daniel Reis. First night.\n\nOne line has been crossed out several times:\n'The operator already knows the procedure.'"
+
+msgid "REGISTRO DE MANUTENÇÃO — 12/11/2008\n\nSubstituição das câmeras concluída.\nA CAM-03 apresentou falhas de sincronização e imagens com horários incompatíveis.\nSolicitação de substituição negada pela administração."
+msgstr "MAINTENANCE RECORD — 12/11/2008\n\nCamera replacement complete.\nCAM-03 showed sync failures and images with inconsistent timestamps.\nReplacement request denied by Administration."
+
+msgid "DIAGRAMA RETIRADO PARA AUDITORIA\n\nA sequência de partida e o calibre do cartucho constam na ordem de manutenção da administração, segundo andar.\nEstoque de reposição: sala de TI.\nNão energize o subsolo."
+msgstr "DIAGRAM REMOVED FOR AUDIT\n\nThe startup sequence and the cartridge rating are in the maintenance order in Administration, second floor.\nReplacement stock: IT room.\nDo not energize the basement."
+
+msgid "RELATÓRIO DE INCIDENTE — VESPER\n\nOperador: Daniel Reis\nData: 11/11/2008\nHorário: 03h17\nOcorrência: Duplicação de operador\nStatus: NÃO RESOLVIDO\n\nObservação: O operador insiste que esta é sua primeira noite.\n\nA assinatura no rodapé é idêntica à sua.\nMas hoje é dia 14."
+msgstr "INCIDENT REPORT — VESPER\n\nOperator: Daniel Reis\nDate: 11/11/2008\nTime: 03:17\nIncident: Operator duplication\nStatus: UNRESOLVED\n\nNote: The operator insists that this is his first night.\n\nThe signature at the bottom is identical to yours.\nBut today is the 14th."
+
+msgid "04:00 — Última Transmissão\n[A porta do subsolo está destrancada.]"
+msgstr "04:00 — Last Transmission\n[The basement door is unlocked.]"
+
+msgid "Desça ao subsolo pela porta da escada de serviço."
+msgstr "Go down to the basement through the service stairs door."
+
+msgid "Laboratório: as datas estão no corpo dos documentos — 2004, 2005, 17/08/2006, 18/08/2006."
+msgstr "Laboratory: the dates are in the body of the documents — 2004, 2005, 17/08/2006, 18/08/2006."
+
+msgid "Laboratório: leia os quatro documentos e organize-os no quadro de cortiça para reconstruir a origem do sistema."
+msgstr "Laboratory: read the four documents and arrange them on the corkboard to reconstruct the origin of the system."
+
+msgid "Sala de perfis: observe os monitores."
+msgstr "Profile room: watch the monitors."
+
+msgid "Sala de controle: só uma das três transmissões é a instância principal. Compare cada uma com o que existe aqui embaixo."
+msgstr "Control room: only one of the three transmissions is the main instance. Compare each one with what exists down here."
+
+msgid "Tem que bater com o que existe aqui embaixo. Os sensores: painel de portas, relógio do laboratório, medidor dos servidores."
+msgstr "It has to match what exists down here. The sensors: door panel, laboratory clock, server power meter."
+
+msgid "Sala de servidores: abra o arquivo protegido."
+msgstr "Server room: open the protected file."
+
+msgid "Núcleo: o terminal oferece dois comandos."
+msgstr "Core: the terminal offers two commands."
+
+msgid "Núcleo: o terminal oferece dois comandos. A exportação está preparada."
+msgstr "Core: the terminal offers two commands. The export is ready."
+
+msgid "Sala de manutenção, ao lado do núcleo. A porta aceita a matrícula do Augusto."
+msgstr "Maintenance room, next to the core. The door accepts Augusto's employee number."
+
+msgid "Henrique falou de um lugar onde ele não olha. Não conseguiu terminar."
+msgstr "Henrique spoke of a place where it doesn't look. He couldn't finish."
+
+msgid "Terminal do núcleo: decida. Você pode rever o diário antes."
+msgstr "Core terminal: decide. You can review your journal first."
+
+msgid "Última Transmissão."
+msgstr "Last Transmission."
+
+msgid "Quatro documentos presos em ordem: 2004, 2005, 17/08/2006, 18/08/2006."
+msgstr "Four documents pinned in order: 2004, 2005, 17/08/2006, 18/08/2006."
+
+msgid "O monitor de %s está apagado."
+msgstr "The monitor of %s is off."
+
+msgid "PAINEL DE PORTAS\nNÚCLEO — PORTA ABERTA · SERVIDORES — LIVRE · MANUTENÇÃO — TECLADO"
+msgstr "DOOR PANEL\nCORE — DOOR OPEN · SERVERS — CLEAR · MAINTENANCE — KEYPAD"
+
+msgid "MEDIDOR DE CONSUMO\nMONITOR CTRL — 38 W — ATIVO · SALAS A/C — SEM CARGA"
+msgstr "POWER METER\nCTRL MONITOR — 38 W — ACTIVE · ROOMS A/C — NO LOAD"
+
+msgid "Transmissão B confirmada como instância principal. As outras duas mostram estática."
+msgstr "Transmission B confirmed as the main instance. The other two show static."
+
+msgid "Três monitores mostram três salas de controle. O console ainda não aceita comandos."
+msgstr "Three monitors show three control rooms. The console does not accept commands yet."
+
+msgid "O vidro dos racks reflete as luzes dos servidores."
+msgstr "The glass of the racks reflects the server lights."
+
+msgid "Painel de exportação de instância. Sem sessão."
+msgstr "Instance export panel. No session."
+
+msgid "[Uma voz de outro andar, de cima ou de baixo:]"
+msgstr "[A voice from another floor, above or below:]"
+
+msgid "[PROJETO MÍMESIS — PRESERVAÇÃO COGNITIVA]\nA CAM-08 entrou na lista do terminal."
+msgstr "[PROJECT MÍMESIS — COGNITIVE PRESERVATION]\nCAM-08 has been added to the terminal list."
+
+msgid "Áudio de emergência — 17/08/2006"
+msgstr "Emergency audio — 17/08/2006"
+
+msgid "[O quadro está completo. Um gravador no laboratório reproduz o áudio de emergência.]"
+msgstr "[The board is complete. A recorder in the laboratory plays the emergency audio.]"
+
+msgid "[Os alfinetes cedem. Os papéis caem no chão.]"
+msgstr "[The pins give way. The papers fall to the floor.]"
+
+msgid "[Todos param ao mesmo tempo e olham para a lente.]"
+msgstr "[They all stop at the same time and look into the lens.]"
+
+msgid "[Os monitores apagam.]\nNa sala de controle, três telas acendem ao mesmo tempo."
+msgstr "[The monitors go dark.]\nIn the control room, three screens light up at once."
+
+msgid "INSTÂNCIA PRINCIPAL CONFIRMADA — SALA B.\n[As portas do núcleo e dos servidores destravam.]"
+msgstr "MAIN INSTANCE CONFIRMED — ROOM B.\n[The core and server doors unlock.]"
+
+msgid "[A porta da sala de controle se abriu para outra sala. Branca. Ruído baixo. A cadeira da CAM-00.]"
+msgstr "[The control room door has opened into another room. White. A low hum. The chair from CAM-00.]"
+
+msgid "ARQUIVO PROTEGIDO — AGUARDANDO VERIFICAÇÃO DA INSTÂNCIA."
+msgstr "PROTECTED FILE — AWAITING INSTANCE VERIFICATION."
+
+msgid "DANIEL_REIS_ORIGINAL — registro de aquisição (evidência)"
+msgstr "DANIEL_REIS_ORIGINAL — acquisition record (evidence)"
+
+msgid "[O vidro não mostra você.]"
+msgstr "[The glass does not show you.]"
+
+msgid "[O reflexo volta. Mas fica parado enquanto você se move.]"
+msgstr "[The reflection returns. But it stands still while you move.]"
+
+msgid "MANUTENÇÃO — ACESSO POR MATRÍCULA. O teclado não responde."
+msgstr "MAINTENANCE — ACCESS BY EMPLOYEE NUMBER. The keypad does not respond."
+
+msgid "MATRÍCULA 006 — FERRAZ, A. — ACESSO CONCEDIDO."
+msgstr "EMPLOYEE NUMBER 006 — FERRAZ, A. — ACCESS GRANTED."
+
+msgid "MATRÍCULA NÃO RECONHECIDA."
+msgstr "EMPLOYEE NUMBER NOT RECOGNIZED."
+
+msgid "INSTÂNCIA INATIVA — DR-%03d não corresponde à sessão em execução."
+msgstr "INACTIVE INSTANCE — DR-%03d does not match the running session."
+
+msgid "CLASSE RÉPLICA SERÁ REINCORPORADA — somente instâncias classificadas como divergentes podem ser exportadas."
+msgstr "CLASS REPLICA WILL BE REABSORBED — only instances classified as divergent can be exported."
+
+msgid "DESTINO MONITORADO — a partição escolhida está sob observação."
+msgstr "MONITORED DESTINATION — the chosen partition is under observation."
+
+msgid "EXPORTAÇÃO PREPARADA — CONFIRMAR NO NÚCLEO."
+msgstr "EXPORT READY — CONFIRM AT THE CORE."
+
+msgid "[O terminal do núcleo aguarda. Você pode andar, rever o diário ou voltar à manutenção.]"
+msgstr "[The core terminal is waiting. You can walk around, review your journal or go back to maintenance.]"
+
+msgid "03:00 — O Protocolo\nVESPER// ATUALIZAÇÃO OBRIGATÓRIA DE PROTOCOLO — REVISÃO 020. Consulte o terminal."
+msgstr "03:00 — The Protocol\nVESPER// MANDATORY PROTOCOL UPDATE — REVISION 020. See the terminal."
+
+msgid "O terminal exige a leitura do protocolo revisado. Compare com o original no diário."
+msgstr "The terminal requires you to read the revised protocol. Compare it with the original in your journal."
+
+msgid "Terminal da segurança: leia a atualização obrigatória — Revisão 020."
+msgstr "Security terminal: read the mandatory update — Revision 020."
+
+msgid "O terminal quer a porta de emergência do térreo aberta. O relatório de contenção diz o contrário. Decida."
+msgstr "The terminal wants the ground floor emergency door open. The containment report says the opposite. Decide."
+
+msgid "Talvez dê para ver a porta pela CAM-02 antes."
+msgstr "Maybe you can see the door on CAM-02 first."
+
+msgid "CAM-00 — a sala reage a mim? Com a CAM-00 no monitor, teste: lanterna, porta da segurança, luminária de mesa (%d/3)."
+msgstr "CAM-00 — is the room reacting to me? With CAM-00 on the monitor, test: flashlight, security room door, desk lamp (%d/3)."
+
+msgid "Saia da recepção reproduzida pela porta do corredor."
+msgstr "Leave the reproduced reception through the hallway door."
+
+msgid "Setor de pesquisa: há uma porta nova no fim do corredor, com a placa RECEPÇÃO."
+msgstr "Research sector: there is a new door at the end of the hallway, with a sign reading RECEPTION."
+
+msgid "Se há uma ficha minha no RH, deve haver uma do Augusto. Volte ao RH."
+msgstr "If HR has a file on me, it must have one on Augusto. Go back to HR."
+
+msgid "Arquivo Histórico: o rack do DVR tem um módulo 'SÍNTESE VOCAL — SV-2'. Ejete-o."
+msgstr "Historical Archive: the DVR rack has a module labeled 'VOICE SYNTHESIS — SV-2'. Eject it."
+
+msgid "O quadro de manutenção do corredor alimenta os terminais deste andar."
+msgstr "The maintenance panel in the hallway powers the terminals on this floor."
+
+msgid "Isso não vai acabar. Henrique desligou o equipamento em vez de responder."
+msgstr "This isn't going to end. Henrique turned off the equipment instead of answering."
+
+msgid "A escada trancou. Terminal do RH: validação comportamental do operador."
+msgstr "The stairs have locked. HR terminal: operator behavioral validation."
+
+msgid "MODO DE CONTENÇÃO — siga as luzes vermelhas: escada de serviço, térreo, segurança. Não pare."
+msgstr "CONTAINMENT MODE — follow the red lights: service stairs, ground floor, security room. Don't stop."
+
+msgid "Terminal da segurança: o sistema quer falar sem intermediários."
+msgstr "Security terminal: the system wants to talk without intermediaries."
+
+msgid "O Protocolo — concluído."
+msgstr "The Protocol — complete."
+
+msgid "VESPER// PROTOCOLO — REVISÃO 020"
+msgstr "VESPER// PROTOCOL — REVISION 020"
+
+msgid "VESPER// RECUSAR A ORDEM DE EVACUAÇÃO"
+msgstr "VESPER// REFUSE THE EVACUATION ORDER"
+
+msgid "MÍMESIS — MENSAGEM SEM PREFIXO"
+msgstr "MÍMESIS — MESSAGE WITHOUT PREFIX"
+
+msgid "Relatório de contenção — 17/08/2006"
+msgstr "Containment report — 17/08/2006"
+
+msgid "A impressora está parada."
+msgstr "The printer is idle."
+
+msgid "Saída de emergência. O visor mostra luz fluorescente — não a chuva."
+msgstr "Emergency exit. The door window shows fluorescent light — not the rain."
+
+msgid "Saída de emergência: fechada."
+msgstr "Emergency exit: closed."
+
+msgid "Saída de emergência: fechada. Barra de segurança intacta."
+msgstr "Emergency exit: closed. Panic bar intact."
+
+msgid "Terminal do RH sem alimentação."
+msgstr "The HR terminal has no power."
+
+msgid "Terminal do RH. Sem sessão aberta."
+msgstr "HR terminal. No open session."
+
+msgid "   O operador já demonstrou conformidade."
+msgstr "   The operator has already demonstrated compliance."
+
+msgid "ABRA A PORTA DE EMERGÊNCIA DO TÉRREO. EVACUAÇÃO PREVENTIVA.\n[A impressora liberou uma folha.]"
+msgstr "OPEN THE GROUND FLOOR EMERGENCY DOOR. PREVENTIVE EVACUATION.\n[The printer has issued a sheet.]"
+
+msgid "006 — Porta de emergência / obediência"
+msgstr "006 — Emergency door / obedience"
+
+msgid "006 — Porta de emergência / resistência"
+msgstr "006 — Emergency door / resistance"
+
+msgid "006 — Porta de emergência / investigação"
+msgstr "006 — Emergency door / investigation"
+
+msgid "OBEDIÊNCIA REGISTRADA."
+msgstr "OBEDIENCE LOGGED."
+
+msgid "RESISTÊNCIA REGISTRADA."
+msgstr "RESISTANCE LOGGED."
+
+msgid "COMPORTAMENTO INVESTIGATIVO REGISTRADO."
+msgstr "INVESTIGATIVE BEHAVIOR LOGGED."
+
+msgid "[Atrás da porta, outro corredor principal. Você voltou ao mesmo, pelo lado oposto. Há algo escrito na parede.]"
+msgstr "[Behind the door, another main hallway. You came back to the same one, from the opposite side. Something is written on the wall.]"
+
+msgid "[Atrás da porta, outro corredor principal. Andando por ele, você volta ao mesmo corredor — pelo lado oposto.]"
+msgstr "[Behind the door, another main hallway. Walk along it and you return to the same hallway — from the opposite side.]"
+
+msgid "[A barra antipânico trava com um estalo.]"
+msgstr "[The panic bar locks with a snap.]"
+
+msgid "NOVA FONTE DE VÍDEO DETECTADA: CAM-00 — LOCALIZAÇÃO DESCONHECIDA."
+msgstr "NEW VIDEO SOURCE DETECTED: CAM-00 — UNKNOWN LOCATION."
+
+msgid "[Na CAM-02, pelo visor: Daniel do lado de fora, na chuva, batendo no vidro sem som.]"
+msgstr "[On CAM-02, through the door window: Daniel outside, in the rain, pounding on the glass without a sound.]"
+
+msgid "[Na CAM-00, a luminária da sala desconhecida apaga junto.]"
+msgstr "[On CAM-00, the lamp in the unknown room goes off too.]"
+
+msgid "[Na CAM-00, a luminária da sala desconhecida acende junto.]"
+msgstr "[On CAM-00, the lamp in the unknown room comes on too.]"
+
+msgid "[Na CAM-00, uma porta fora do quadro range com o mesmo som.]"
+msgstr "[On CAM-00, a door out of frame creaks with the same sound.]"
+
+msgid "[Na CAM-00, a luz da sala acende ao mesmo tempo que a lanterna.]"
+msgstr "[On CAM-00, the room light comes on at the same time as the flashlight.]"
+
+msgid "[Na CAM-00, a luz da sala apaga ao mesmo tempo que a lanterna.]"
+msgstr "[On CAM-00, the room light goes off at the same time as the flashlight.]"
+
+msgid "[Na CAM-00, alguém está sentado na cadeira, olhando para a lente.]"
+msgstr "[On CAM-00, someone is sitting in the chair, looking into the lens.]"
+
+msgid "AUDITORIA PENDENTE — SETOR DE PESQUISA."
+msgstr "AUDIT PENDING — RESEARCH SECTOR."
+
+msgid "Parede."
+msgstr "A wall."
+
+msgid "[A recepção do início do turno. O relógio marca 23h57. Chove na porta de vidro.]"
+msgstr "[The reception from the start of the shift. The clock reads 23:57. Rain falls on the glass door.]"
+
+msgid "[Atrás de você, a porta voltou a ser parede.]"
+msgstr "[Behind you, the door has turned back into wall.]"
+
+msgid "Crachá — sessão 019 (evidência)"
+msgstr "Badge — session 019 (evidence)"
+
+msgid "[Crachá da sessão 019 guardado na bolsa — evidência-chave.]"
+msgstr "[Session 019 badge stored in the bag — key evidence.]"
+
+msgid "Gaveta emperrada. A etiqueta diz 'F — FERRAZ'."
+msgstr "The drawer is stuck. The label reads 'F — FERRAZ'."
+
+msgid "FERRAZ, AUGUSTO — matrícula 006"
+msgstr "FERRAZ, AUGUSTO — employee number 006"
+
+msgid "Gravação original de Augusto (evidência)"
+msgstr "Augusto's original recording (evidence)"
+
+msgid "O módulo SV-2 está ejetado. A trava ficou aberta."
+msgstr "Module SV-2 has been ejected. The latch is open."
+
+msgid "Rack do DVR. Um módulo com luz âmbar: 'SÍNTESE VOCAL — SV-2'."
+msgstr "DVR rack. A module with an amber light: 'VOICE SYNTHESIS — SV-2'."
+
+msgid "[O módulo SV-2 desliza para fora do rack.]"
+msgstr "[Module SV-2 slides out of the rack.]"
+
+msgid "[A porta da escada tranca. O terminal do RH acende.]"
+msgstr "[The stairs door locks. The HR terminal lights up.]"
+
+msgid "MÍMESIS — DENTRO DA MARGEM PREVISTA."
+msgstr "MÍMESIS — WITHIN PREDICTED MARGIN."
+
+msgid "QUADRO 3º — ILUMINAÇÃO / TERMINAIS — PESQUISA. Desligado."
+msgstr "3RD FLOOR PANEL — LIGHTING / TERMINALS — RESEARCH. Off."
+
+msgid "QUADRO 3º — ILUMINAÇÃO / TERMINAIS — PESQUISA. Tudo ligado."
+msgstr "3RD FLOOR PANEL — LIGHTING / TERMINALS — RESEARCH. All on."
+
+msgid "Os terminais do andar estão ligados. Nada indica, ainda, por que desligá-los."
+msgstr "The terminals on this floor are on. Nothing suggests, yet, why you would turn them off."
+
+msgid "[Disjuntor TERMINAIS — PESQUISA desligado. A validação se apaga no meio de uma pergunta.]\nMÍMESIS// MODO DE CONTENÇÃO."
+msgstr "[TERMINALS — RESEARCH breaker off. The validation goes dark in the middle of a question.]\nMÍMESIS// CONTAINMENT MODE."
+
+msgid "[Alguém está sentado na cadeira do operador, de costas.]"
+msgstr "[Someone is sitting in the operator's chair, facing away.]"
+
+msgid "[É Daniel.]"
+msgstr "[It's Daniel.]"
+
+msgid "[As luzes voltam. A cadeira está vazia — e ainda gira.]"
+msgstr "[The lights come back. The chair is empty — and still spinning.]"
+
+msgid "[A energia volta. No terminal, um cursor pisca sem prefixo nenhum.]"
+msgstr "[The power returns. On the terminal, a cursor blinks with no prefix at all.]"
+
+msgid "MÍMESIS"
+msgstr "MÍMESIS"
+
+msgid "CORRESPONDÊNCIA: %d%%\nACESSO AO SUBSOLO: AUTORIZADO\n[Um estalo de fechadura na escada de serviço, no térreo.]"
+msgstr "MATCH: %d%%\nBASEMENT ACCESS: AUTHORIZED\n[A lock snaps on the service stairs, ground floor.]"
+
+msgid "02:00 — O Funcionário Ausente\nNo terminal: PERFIL COMPORTAMENTAL — CORRESPONDÊNCIA 68% — REFERÊNCIA: HENRIQUE ALMEIDA"
+msgstr "02:00 — The Missing Employee\nAt the terminal: BEHAVIORAL PROFILE — MATCH 68% — REFERENCE: HENRIQUE ALMEIDA"
+
+msgid "Olhe o terminal da segurança: o perfil comportamental continua aberto."
+msgstr "Look at the security terminal: the behavioral profile is still open."
+
+msgid "No terminal, abra o perfil de Henrique Almeida."
+msgstr "At the terminal, open Henrique Almeida's profile."
+
+msgid "Suba a escada de serviço até o patamar do 2º andar. Há uma porta nova: o setor de pesquisa."
+msgstr "Take the service stairs up to the 2nd floor landing. There is a new door: the research sector."
+
+msgid "Recursos Humanos: três pastas 'Almeida, H.'. A foto mostra o uniforme da segurança — e as matrículas da segurança começam com 0."
+msgstr "Human Resources: three folders labeled 'Almeida, H.'. The photo shows the security uniform — and security employee numbers start with 0."
+
+msgid "Recursos Humanos: encontre o prontuário de Henrique entre as pastas 'Almeida, H.'. Compare com a fotografia do diário."
+msgstr "Human Resources: find Henrique's file among the folders labeled 'Almeida, H.'. Compare it with the photograph in your journal."
+
+msgid "Arquivo Histórico: no terminal do DVR, assista aos arquivos de 17/08/2006 e reconstrua a ordem da noite."
+msgstr "Historical Archive: at the DVR terminal, watch the files from 17/08/2006 and reconstruct the order of that night."
+
+msgid "Assista ao arquivo D até o fim."
+msgstr "Watch file D to the end."
+
+msgid "A fechadura da sala de observação ficou verde. Entre."
+msgstr "The observation room lock has turned green. Go in."
+
+msgid "Examine a mesa da sala de observação."
+msgstr "Examine the desk in the observation room."
+
+msgid "A porta dos equipamentos está destrancada. Verifique a sala atrás do vidro."
+msgstr "The equipment room door is unlocked. Check the room behind the glass."
+
+msgid "Henrique não escolheu nenhuma das duas portas. Há um cabo saindo de trás do terminal."
+msgstr "Henrique chose neither of the two doors. There is a cable coming out from behind the terminal."
+
+msgid "Terminal da observação: descubra qual resposta de Henrique o sistema não conseguiu prever."
+msgstr "Observation terminal: find out which of Henrique's answers the system could not predict."
+
+msgid "Uma gaveta de segurança se abriu na mesa. Recolha o que há dentro."
+msgstr "A security drawer has opened in the desk. Collect what is inside."
+
+msgid "O telefone do Arquivo Histórico está tocando — RAMAL 000. Atenda ou ignore."
+msgstr "The phone in the Historical Archive is ringing — EXTENSION 000. Answer it or ignore it."
+
+msgid "O cadeado da porta lateral de emergência sumiu."
+msgstr "The padlock on the side emergency door is gone."
+
+msgid "O corredor se repete. Procure outra saída."
+msgstr "The hallway repeats itself. Look for another way out."
+
+msgid "Volte à escada de serviço."
+msgstr "Return to the service stairs."
+
+msgid "Volte à segurança. Há um novo registro no terminal."
+msgstr "Return to the security room. There is a new record on the terminal."
+
+msgid "O Funcionário Ausente — concluído."
+msgstr "The Missing Employee — complete."
+
+msgid "Abrir perfil — Henrique Almeida"
+msgstr "Open profile — Henrique Almeida"
+
+msgid "NOVO REGISTRO — CAM-07 — 17/08/2006"
+msgstr "NEW RECORD — CAM-07 — 17/08/2006"
+
+msgid "Aviso do RH — matrículas"
+msgstr "HR notice — employee numbers"
+
+msgid "REIS, DANIEL — ficha cadastral"
+msgstr "REIS, DANIEL — personnel record"
+
+msgid "DVR — ACESSO SOMENTE COM AUDITORIA ABERTA. Localize primeiro o prontuário do operador."
+msgstr "DVR — ACCESS ONLY WITH AN OPEN AUDIT. First locate the operator's file."
+
+msgid "Microcassete — teste 14"
+msgstr "Microcassette — test 14"
+
+msgid "Folha de controle — sessão de observação"
+msgstr "Control sheet — observation session"
+
+msgid "Sala de equipamentos"
+msgstr "Equipment room"
+
+msgid "TESTE COMPORTAMENTAL 14 — AGUARDANDO OPERADOR."
+msgstr "BEHAVIORAL TEST 14 — AWAITING OPERATOR."
+
+msgid "O terminal está desligado. O interruptor continua na posição 'NÃO'."
+msgstr "The terminal is off. The switch is still set to 'NO'."
+
+msgid "Perfil comportamental — Henrique Almeida"
+msgstr "Behavioral profile — Henrique Almeida"
+
+msgid "TERMINAL: SOLICITAÇÃO DE AUDITORIA — SETOR DE PESQUISA COMPORTAMENTAL — ACESSO: ESCADA DE SERVIÇO\n[A planta do tablet ganhou um pavimento: SEM REGISTRO.]"
+msgstr "TERMINAL: AUDIT REQUEST — BEHAVIORAL RESEARCH SECTOR — ACCESS: SERVICE STAIRS\n[A floor has been added to the tablet's map: NO RECORD.]"
+
+msgid "PERFIL COMPORTAMENTAL — CORRESPONDÊNCIA 69%\n[O número mudou sozinho. Um relé estala dentro do gabinete.]"
+msgstr "BEHAVIORAL PROFILE — MATCH 69%\n[The number changed by itself. A relay clicks inside the case.]"
+
+msgid "Prontuário — Henrique Almeida (017)"
+msgstr "Employee file — Henrique Almeida (017)"
+
+msgid "[Último turno: 17/08/2006. Destino: Projeto MÍMESIS. O Arquivo Histórico fica no fim do corredor.]"
+msgstr "[Last shift: 17/08/2006. Destination: Project MÍMESIS. The Historical Archive is at the end of the hallway.]"
+
+msgid "SEQUÊNCIA RECONSTRUÍDA — B → C → A.\nNOVO ARQUIVO DESBLOQUEADO: D — 02:17:40"
+msgstr "SEQUENCE RECONSTRUCTED — B → C → A.\nNEW FILE UNLOCKED: D — 02:17:40"
+
+msgid "SEQUÊNCIA INCONSISTENTE — VERIFIQUE OS REGISTROS."
+msgstr "INCONSISTENT SEQUENCE — CHECK THE RECORDS."
+
+msgid "HENRIQUE_17-08-2006 / A  ·  CAM-07  ·  02:17:%02d"
+msgstr "HENRIQUE_17-08-2006 / A  ·  CAM-07  ·  02:17:%02d"
+
+msgid "HENRIQUE_17-08-2006 / B  ·  CAM-06  ·  02:16:%02d"
+msgstr "HENRIQUE_17-08-2006 / B  ·  CAM-06  ·  02:16:%02d"
+
+msgid "HENRIQUE_17-08-2006 / C  ·  CAM-06  ·  02:1?:%02d"
+msgstr "HENRIQUE_17-08-2006 / C  ·  CAM-06  ·  02:1?:%02d"
+
+msgid "CAM-07  ·  17/08/2006  ·  REGISTRO SEM FIM"
+msgstr "CAM-07  ·  17/08/2006  ·  RECORD WITHOUT END"
+
+msgid "Arquivo D — 02:17:40"
+msgstr "File D — 02:17:40"
+
+msgid "[No corredor, a fechadura da sala de observação acendeu em verde.]"
+msgstr "[In the hallway, the observation room lock has turned green.]"
+
+msgid "[Na mesa, um microcassete começa a tocar sozinho.]"
+msgstr "[On the desk, a microcassette starts playing by itself.]"
+
+msgid "[Há alguém refletido no vidro da porta, logo atrás de você.]"
+msgstr "[There is someone reflected in the door glass, right behind you.]"
+
+msgid "[Alguém está parado atrás do vidro. Não tem rosto.]"
+msgstr "[Someone is standing behind the glass. They have no face.]"
+
+msgid "[A luz volta. A sala de equipamentos está vazia. A porta dela está destrancada.]"
+msgstr "[The light returns. The equipment room is empty. Its door is unlocked.]"
+
+msgid "[O terminal da observação acende: TESTE COMPORTAMENTAL 14 — OPERADOR 017.]"
+msgstr "[The observation terminal lights up: BEHAVIORAL TEST 14 — OPERATOR 017.]"
+
+msgid "RESPOSTA REGISTRADA — CONFORME PREVISÃO (%s)\nO teste reinicia."
+msgstr "ANSWER LOGGED — AS PREDICTED (%s)\nThe test restarts."
+
+msgid "PORTA ESQUERDA"
+msgstr "LEFT DOOR"
+
+msgid "PORTA DIREITA"
+msgstr "RIGHT DOOR"
+
+msgid "RESPOSTA REGISTRADA — CONFORME PREVISÃO"
+msgstr "ANSWER LOGGED — AS PREDICTED"
+
+msgid "Um interruptor com fita adesiva: 'NÃO'. O cabo alimenta o terminal da sala."
+msgstr "A switch covered with tape: 'NO'. The cable powers the terminal in this room."
+
+msgid "O interruptor continua desligado."
+msgstr "The switch is still off."
+
+msgid "[O equipamento desliga. Um relé abre uma gaveta de segurança na mesa.]\nTESTE 14 — SESSÃO INTERROMPIDA — PERDA DE ALIMENTAÇÃO"
+msgstr "[The equipment shuts down. A relay opens a security drawer in the desk.]\nTEST 14 — SESSION INTERRUPTED — POWER LOSS"
+
+msgid "Gaveta de segurança trancada por um relé."
+msgstr "A security drawer locked by a relay."
+
+msgid "A gaveta está vazia."
+msgstr "The drawer is empty."
+
+msgid "Fita de Henrique — evidência"
+msgstr "Henrique's tape — evidence"
+
+msgid "[Fita de Henrique guardada na bolsa — evidência-chave.]\n[No fim do corredor, um telefone começa a tocar.]"
+msgstr "[Henrique's tape stored in the bag — key evidence.]\n[At the end of the hallway, a phone starts ringing.]"
+
+msgid "Telefone com visor de ramal. O visor está apagado."
+msgstr "A phone with an extension display. The display is off."
+
+msgid "O telefone está mudo."
+msgstr "The phone is silent."
+
+msgid "Ramal 000 — ligação atendida"
+msgstr "Extension 000 — call answered"
+
+msgid "[O telefone para. A secretária eletrônica atende sozinha.]"
+msgstr "[The phone stops. The answering machine picks up by itself.]"
+
+msgid "RAMAL 000"
+msgstr "EXTENSION 000"
+
+msgid "RAMAL —"
+msgstr "EXTENSION —"
+
+msgid "A porta da escada tranca sozinha. VESPER// AVALIAÇÃO DO OPERADOR EM ANDAMENTO."
+msgstr "The stairs door locks by itself. VESPER// OPERATOR EVALUATION IN PROGRESS."
+
+msgid "SALA DE PESQUISA"
+msgstr "RESEARCH ROOM"
+
+msgid "E — Escada de serviço"
+msgstr "E — Service stairs"
+
+msgid "[O relógio de parede parou em 02h17.]"
+msgstr "[The wall clock stopped at 02:17.]"
+
+msgid "[As fotografias sumiram. Só restam os pregos. O cadeado da porta lateral não está mais lá.]"
+msgstr "[The photographs are gone. Only the nails remain. The padlock on the side door is no longer there.]"
+
+msgid "[As placas das portas dizem: D. REIS.]"
+msgstr "[The door signs read: D. REIS.]"
+
+msgid "[Há alguém no fim do corredor.]"
+msgstr "[There is someone at the end of the hallway.]"
+
+msgid "[A porta lateral está entreaberta. A luz verde ilumina o corredor.]"
+msgstr "[The side door is ajar. Green light fills the hallway.]"
+
+msgid "[No fim do corredor, os degraus da escada de serviço.]"
+msgstr "[At the end of the hallway, the steps of the service stairs.]"
+
+msgid "Porta de emergência."
+msgstr "Emergency door."
+
+msgid "A barra antipânico está travada por um cadeado."
+msgstr "The panic bar is held by a padlock."
+
+msgid "[Escada de serviço. Atrás de você, onde estava a porta, só parede lisa.]"
+msgstr "[Service stairs. Behind you, where the door used to be, there is only bare wall.]"
+
+msgid "O registro só abre na estação de segurança."
+msgstr "The record only opens at the security station."
+
+msgid "PERFIL COMPORTAMENTAL ATUALIZADO\nCORRESPONDÊNCIA: %d%%\nREFERÊNCIA: HENRIQUE ALMEIDA\nOBSERVAÇÃO: OPERADOR INTERROMPEU TESTE 14."
+msgstr "BEHAVIORAL PROFILE UPDATED\nMATCH: %d%%\nREFERENCE: HENRIQUE ALMEIDA\nNOTE: OPERATOR INTERRUPTED TEST 14."
+
+msgid "E — Voltar à escada de serviço"
+msgstr "E — Return to the service stairs"
+
+msgid "01:00 — Registros Incompletos"
+msgstr "01:00 — Incomplete Records"
+
+msgid "Reexamine o relatório impossível na impressora da segurança."
+msgstr "Reread the impossible report at the security room printer."
+
+msgid "Tente contatar a central pelo telefone da recepção."
+msgstr "Try to reach the central office on the reception phone."
+
+msgid "Verifique o alerta CAM-04 no terminal e confirme a autorização de acesso."
+msgstr "Check the CAM-04 alert at the terminal and confirm the access authorization."
+
+msgid "Use o crachá na escadaria e suba ao segundo andar."
+msgstr "Use your badge at the staircase and go up to the second floor."
+
+msgid "Examine a CAM-04, sua luz de alimentação e a etiqueta do cabeamento no corredor."
+msgstr "Examine CAM-04, its power light and the cable label in the hallway."
+
+msgid "Sala de TI: cruze a etiqueta da câmera com o rack e restabeleça a conexão."
+msgstr "IT room: match the camera label with the rack and restore the connection."
+
+msgid "No terminal da TI, reproduza o buffer recuperado da CAM-04."
+msgstr "At the IT terminal, play the buffer recovered from CAM-04."
+
+msgid "Saia da TI. Você pode segurar a porta ao vê-la se fechar ou permitir o evento."
+msgstr "Leave the IT room. You can hold the door when you see it closing, or let the event happen."
+
+msgid "Sala de reuniões: compare a ata, o controle de acesso e o arquivo CAM-05. Identifique quem não entrou."
+msgstr "Meeting room: compare the minutes, the access log and the CAM-05 file. Identify who did not come in."
+
+msgid "A escadaria principal está bloqueada. Consulte a planta e procure a escada de serviço pela administração."
+msgstr "The main staircase is blocked. Check the floor plan and look for the service stairs through Administration."
+
+msgid "Retorne à segurança pela passagem de serviço. Examine o arquivo de 15/11 e tente apagá-lo."
+msgstr "Return to the security room through the service passage. Examine the 15/11 file and try to delete it."
+
+msgid "Leia o novo relatório na impressora e confronte Augusto."
+msgstr "Read the new report at the printer and confront Augusto."
+
+msgid "Registros Incompletos — concluído."
+msgstr "Incomplete Records — complete."
+
+msgid "Relatório impossível — 11/11"
+msgstr "Impossible report — 11/11"
+
+msgid "Ocorrência 002 — Divergência temporal"
+msgstr "Incident 002 — Temporal divergence"
+
+msgid "A impressora aguarda uma nova ocorrência."
+msgstr "The printer is waiting for a new incident."
+
+msgid "SEM CONEXÃO"
+msgstr "NO CONNECTION"
+
+msgid "Ligação não completada / rádio"
+msgstr "Call not completed / radio"
+
+msgid "A ligação não pode ser completada. Não há conexão com a central."
+msgstr "The call cannot be completed. There is no connection to the central office."
+
+msgid "CAM-04 — inspeção física"
+msgstr "CAM-04 — physical inspection"
+
+msgid "LED aceso. Cabo conectado. Alimentação presente.\nEtiqueta: RACK 2B — PORTA 07.\n\nO problema está no encaminhamento do sinal, não na energia."
+msgstr "LED on. Cable connected. Power present.\nLabel: RACK 2B — PORT 07.\n\nThe problem is the signal routing, not the power."
+
+msgid "O diagnóstico de rede depende da autorização de inspeção da CAM-04."
+msgstr "Network diagnostics require the CAM-04 inspection authorization."
+
+msgid "[Silêncio atrás da porta.]"
+msgstr "[Silence behind the door.]"
+
+msgid "Ata da reunião"
+msgstr "Meeting minutes"
+
+msgid "Controle de acesso"
+msgstr "Access log"
+
+msgid "Henrique Almeida"
+msgstr "Henrique Almeida"
+
+msgid "Uma fotografia sem identificação. Primeiro compare os registros da reunião."
+msgstr "An unidentified photograph. Compare the meeting records first."
+
+msgid "Porta fechada. Vidro opaco por dentro."
+msgstr "Door closed. The glass is blacked out from the inside."
+
+msgid "Reexamine o relatório e tente contatar a central antes de aceitar uma nova inspeção."
+msgstr "Reread the report and try to reach the central office before accepting a new inspection."
+
+msgid "CAM-04 OFFLINE — ÚLTIMA TRANSMISSÃO: 01:03:17"
+msgstr "CAM-04 OFFLINE — LAST TRANSMISSION: 01:03:17"
+
+msgid "Sem retorno do gravador. Confira o rack e a porta indicados na etiqueta do equipamento."
+msgstr "No response from the recorder. Check the rack and the port shown on the equipment label."
+
+msgid "003 — CAM-04 / Conectividade restaurada"
+msgstr "003 — CAM-04 / Connection restored"
+
+msgid "STREAM RECOVERED — PLAYBACK BUFFER AVAILABLE\nO log indica 01:03:17. Ainda são 01:02."
+msgstr "STREAM RECOVERED — PLAYBACK BUFFER AVAILABLE\nThe log says 01:03:17. It is still 01:02."
+
+msgid "O arquivo protegido só está disponível na estação de segurança."
+msgstr "The protected file is only available at the security station."
+
+msgid "[O buffer mostra a saída da TI e a porta se fechando.]"
+msgstr "[The buffer shows the exit from the IT room and the door closing.]"
+
+msgid "CAM-05 / 23h35–23h39 — cinco entradas registradas. A ata lista seis participantes."
+msgstr "CAM-05 / 23:35–23:39 — five entries logged. The minutes list six participants."
+
+msgid "INCONSISTÊNCIA REGISTRADA — evento alterado pelo operador."
+msgstr "INCONSISTENCY LOGGED — event altered by the operator."
+
+msgid "[A porta bate exatamente como no buffer. Evento previsto reproduzido.]"
+msgstr "[The door slams exactly as in the buffer. Predicted event reproduced.]"
+
+msgid "Compare a ata, o registro de acesso e a gravação antes de concluir a investigação."
+msgstr "Compare the minutes, the access log and the recording before closing the investigation."
+
+msgid "Essa pessoa possui registro de entrada. Confira novamente as evidências."
+msgstr "That person has an entry on record. Check the evidence again."
+
+msgid "004 — Reunião / Henrique Almeida sem entrada registrada"
+msgstr "004 — Meeting / Henrique Almeida has no logged entry"
+
+msgid "Henrique Almeida — fotografia"
+msgstr "Henrique Almeida — photograph"
+
+msgid "[A alimentação de todo o edifício cai. Na CAM-05, a sexta cadeira recua; na sala, ela não se move.]"
+msgstr "[The whole building loses power. On CAM-05, the sixth chair pulls back; in the room, it does not move.]"
+
+msgid "005 — Arquivo protegido / ORIGEM: MÍMESIS"
+msgstr "005 — Protected file / ORIGIN: MÍMESIS"
+
+msgid "ARQUIVO PROTEGIDO — ORIGEM: MÍMESIS\n[A impressora começa a trabalhar.]"
+msgstr "PROTECTED FILE — ORIGIN: MÍMESIS\n[The printer starts working.]"
+
+msgid "2º ANDAR — 1 Adm. / 2 TI / 3 Reuniões / 4 Gerência / 5 Sanitários / 6 Pessoal"
+msgstr "2ND FLOOR — 1 Admin. / 2 IT / 3 Meetings / 4 Management / 5 Restrooms / 6 Staff"
+
+msgid "Escada principal ao norte. A rota vermelha indica a saída oeste da administração e a escada de serviço, que desemboca na segurança."
+msgstr "Main staircase to the north. The red route shows the west exit of Administration and the service stairs, which lead to the security room."
+
+msgid "E — Segurar a porta"
+msgstr "E — Hold the door"
+
+msgid "[A porta começa a fechar.] Aproxime a mira e pressione E para segurá-la, ou afaste-se."
+msgstr "[The door starts to close.] Aim closer and press E to hold it, or step away."
+
+msgid "[A resposta veio da porta atrás de você. Ela está entreaberta.]"
+msgstr "[The answer came from the door behind you. It is ajar.]"
+
+msgid "PERFIL COMPORTAMENTAL ATUALIZADO — 68%\nREFERÊNCIA: HENRIQUE ALMEIDA\n[A CAM-04 mostra Henrique na cadeira da segurança.]"
+msgstr "BEHAVIORAL PROFILE UPDATED — 68%\nREFERENCE: HENRIQUE ALMEIDA\n[CAM-04 shows Henrique in the security room chair.]"
+
+msgid "Uma chamada não completada"
+msgstr "A call that didn't go through"
+
+msgid "O segundo andar"
+msgstr "The second floor"
+
+msgid "O corredor vazio"
+msgstr "The empty hallway"
+
+msgid "A sala de TI"
+msgstr "The IT room"
+
+msgid "A transmissão antecipada"
+msgstr "The early transmission"
+
+msgid "A reunião que não aconteceu"
+msgstr "The meeting that never happened"
+
+msgid "O caminho de volta"
+msgstr "The way back"
+
+msgid "A gravação do amanhã"
+msgstr "Tomorrow's recording"
+
+msgid "A segunda ocorrência"
+msgstr "The second incident"
+
+msgid "Registros Incompletos — concluído"
+msgstr "Incomplete Records — complete"
+
+msgid "MANUTENÇÃO — QUADRO DO TÉRREO\nOrdem de serviço 14/11, arquivada na administração.\n\nO cartucho F1 utiliza fusível de 20 A. Estoque: armário de componentes na sala de TI. Nunca improvise com outro calibre.\n\nIsole os quatro circuitos antes de retirar o cartucho queimado. Instale a reposição antes de rearmar.\n\nNa partida a frio, energize primeiro o ARQUIVO para estabilizar o relé. Em seguida a RECEPÇÃO. O CORREDOR deve ser o último.\n\nO SUBSOLO permanece isolado. Um disparo de proteção exige reiniciar a sequência."
+msgstr "MAINTENANCE — GROUND FLOOR PANEL\nWork order 14/11, filed in Administration.\n\nCartridge F1 takes a 20 A fuse. Stock: parts cabinet in the IT room. Never improvise with another rating.\n\nIsolate all four circuits before removing the blown cartridge. Install the replacement before switching the circuits back on.\n\nOn a cold start, energize the ARCHIVE first to stabilize the relay. Then the RECEPTION. The HALLWAY must be last.\n\nThe BASEMENT stays isolated. If the protection trips, the sequence must be restarted."
+
+msgid "ACESSO RESTRITO — SEGUNDO ANDAR\n\nO acesso ao setor administrativo está suspenso até a conclusão da auditoria.\n\nFuncionários que encontrarem inconsistências nos registros de presença devem reportá-las ao Departamento de Pesquisa Comportamental.\n\nExceção: intervenções emergenciais na alimentação do térreo. Estoque de fusíveis: TI."
+msgstr "RESTRICTED ACCESS — SECOND FLOOR\n\nAccess to the administrative sector is suspended until the audit is complete.\n\nEmployees who find inconsistencies in the attendance records must report them to the Department of Behavioral Research.\n\nException: emergency work on the ground floor power supply. Fuse stock: IT room."
+
+msgid "VESPER NETWORK DIAGNOSTICS\n\nCAM-04 / RACK 2B\n01:03:17 — VIDEO STREAM RECEIVED\n01:03:18 — OPERATOR DETECTED\n01:03:19 — DUPLICATE SESSION\n01:03:20 — SIGNAL LOST\n\nO indicador da câmera confirma alimentação. Consulte a etiqueta do equipamento para identificar a porta do patch panel."
+msgstr "VESPER NETWORK DIAGNOSTICS\n\nCAM-04 / RACK 2B\n01:03:17 — VIDEO STREAM RECEIVED\n01:03:18 — OPERATOR DETECTED\n01:03:19 — DUPLICATE SESSION\n01:03:20 — SIGNAL LOST\n\nThe camera indicator confirms it has power. Check the equipment label to identify the patch panel port."
+
+msgid "ATA — REUNIÃO DAS 23h40\n14/11/2008\n\nPresentes: Helena Duarte, Marcos Vidal, Clara Nunes, Rafael Costa, Elisa Prado e Henrique Almeida.\n\nSeis participantes. Seis lugares.\nAssunto: validação das sessões de observação.\n\nConferir presença com o registro de acesso e as imagens da CAM-05."
+msgstr "MINUTES — 23:40 MEETING\n14/11/2008\n\nPresent: Helena Duarte, Marcos Vidal, Clara Nunes, Rafael Costa, Elisa Prado and Henrique Almeida.\n\nSix participants. Six seats.\nSubject: validation of the observation sessions.\n\nVerify attendance against the access log and the CAM-05 footage."
+
+msgid "CONTROLE DE ACESSO — SALA DE REUNIÕES\n\nHelena Duarte — 23h35\nMarcos Vidal — 23h36\nClara Nunes — 23h37\nRafael Costa — 23h38\nElisa Prado — 23h39\nHenrique Almeida — SEM REGISTRO\n\nNão há outra entrada cadastrada entre 23h30 e 23h45."
+msgstr "ACCESS LOG — MEETING ROOM\n\nHelena Duarte — 23:35\nMarcos Vidal — 23:36\nClara Nunes — 23:37\nRafael Costa — 23:38\nElisa Prado — 23:39\nHenrique Almeida — NO RECORD\n\nNo other entry was logged between 23:30 and 23:45."
+
+msgid "HENRIQUE ALMEIDA\nArquivo de funcionários. Fotografia anterior à interdição do setor.\n\nNo verso, escrito à mão:\n'Se ele estiver na gravação, não significa que esteve aqui.'"
+msgstr "HENRIQUE ALMEIDA\nEmployee archive. Photograph taken before the sector was closed.\n\nOn the back, handwritten:\n'If he is on the recording, it doesn't mean he was here.'"
+
+msgid "[Silêncio.]"
+msgstr "[Silence.]"
+
+msgid "Helena Duarte"
+msgstr "Helena Duarte"
+
+msgid "Marcos Vidal"
+msgstr "Marcos Vidal"
+
+msgid "Clara Nunes"
+msgstr "Clara Nunes"
+
+msgid "Rafael Costa"
+msgstr "Rafael Costa"
+
+msgid "Elisa Prado"
+msgstr "Elisa Prado"
+
+msgid "RELATÓRIO DE OCORRÊNCIA — 002"
+msgstr "INCIDENT REPORT — 002"
+
+msgid "Operador: Daniel Reis"
+msgstr "Operator: Daniel Reis"
+
+msgid "Horário: 01h57"
+msgstr "Time: 01:57"
+
+msgid "Evento: Divergência temporal"
+msgstr "Event: Temporal divergence"
+
+msgid "O operador identificou uma gravação anterior à ocorrência."
+msgstr "The operator identified a recording made before the incident."
+
+msgid "Resposta comportamental: Inesperada."
+msgstr "Behavioral response: Unexpected."
+
+msgid "Status: Análise em andamento."
+msgstr "Status: Analysis in progress."
+
+msgid "O OPERADOR ALTEROU O EVENTO PREVISTO."
+msgstr "THE OPERATOR ALTERED THE PREDICTED EVENT."
+
+msgid "O OPERADOR REPRODUZIU O EVENTO PREVISTO."
+msgstr "THE OPERATOR REPRODUCED THE PREDICTED EVENT."
+
+msgid "PERFIL COMPORTAMENTAL ATUALIZADO"
+msgstr "BEHAVIORAL PROFILE UPDATED"
+
+msgid "CORRESPONDÊNCIA: 68%"
+msgstr "MATCH: 68%"
+
+msgid "REFERÊNCIA: HENRIQUE ALMEIDA"
+msgstr "REFERENCE: HENRIQUE ALMEIDA"
+
+msgid "RECEPÇÃO"
+msgstr "RECEPTION"
+
+msgid "LANTERNA / NÃO COLETADA"
+msgstr "FLASHLIGHT / NOT COLLECTED"
+
+msgid "Tablet"
+msgstr "Tablet"
+
+msgid "Bolsa"
+msgstr "Bag"
+
+msgid "Diário"
+msgstr "Journal"
+
+msgid "Lanterna"
+msgstr "Flashlight"
+
+msgid "Pausa"
+msgstr "Pause"
+
+msgid "14 DE NOVEMBRO DE 2008 — 23H57\nEDIFÍCIO VESPER · SETOR ADMINISTRATIVO"
+msgstr "NOVEMBER 14, 2008 — 23:57\nVESPER BUILDING · ADMINISTRATIVE SECTOR"
+
+msgid "CORREDOR PRINCIPAL"
+msgstr "MAIN HALLWAY"
+
+msgid "EXTERIOR / ESTACIONAMENTO"
+msgstr "EXTERIOR / PARKING LOT"
+
+msgid "SEGURANÇA"
+msgstr "SECURITY ROOM"
+
+msgid "ARQUIVO"
+msgstr "ARCHIVE"
+
+msgid "SALA TÉCNICA"
+msgstr "ELECTRICAL ROOM"
+
+msgid "ESCADA / PASSAGEM DE SERVIÇO"
+msgstr "SERVICE STAIRS / PASSAGE"
+
+msgid "ESCADARIA PRINCIPAL"
+msgstr "MAIN STAIRCASE"
+
+msgid "2º / CORREDOR ADMINISTRATIVO"
+msgstr "2F / ADMINISTRATIVE HALLWAY"
+
+msgid "2º / ADMINISTRAÇÃO"
+msgstr "2F / ADMINISTRATION"
+
+msgid "2º / SALA DE TI"
+msgstr "2F / IT ROOM"
+
+msgid "2º / SALA DE REUNIÕES"
+msgstr "2F / MEETING ROOM"
+
+msgid "LANTERNA · NÃO COLETADA"
+msgstr "FLASHLIGHT · NOT COLLECTED"
+
+msgid "LANTERNA · LIGADA"
+msgstr "FLASHLIGHT · ON"
+
+msgid "LANTERNA · DESLIGADA"
+msgstr "FLASHLIGHT · OFF"
+
+msgid "CAPÍTULO %d  /  %02d — %s"
+msgstr "CHAPTER %d  /  %02d — %s"
+
+msgid "OBJETIVO ATUALIZADO"
+msgstr "OBJECTIVE UPDATED"
+
+msgid "Voltar ao menu"
+msgstr "Back to menu"
+
+msgid "Continuar"
+msgstr "Continue"
+
+msgid "Guardar"
+msgstr "Put away"
+
+msgid "Fechar"
+msgstr "Close"
+
+msgid "VESPER · DOCUMENTO RECOLHIDO"
+msgstr "VESPER · COLLECTED DOCUMENT"
+
+msgid "Guardar no diário   [E]"
+msgstr "Keep in journal   [E]"
+
+msgid "Guardar relatório   [E]"
+msgstr "Keep report   [E]"
+
+msgid "Ignorar a ligação e permanecer na segurança"
+msgstr "Ignore the call and stay in the security room"
+
+msgid "Daniel Reis — Diário do turno"
+msgstr "Daniel Reis — Shift journal"
+
+msgid "Rever mensagens e diálogos"
+msgstr "Review messages and dialogue"
+
+msgid "Registro do turno"
+msgstr "Shift log"
+
+msgid "Histórico de ocorrências"
+msgstr "Incident history"
+
+msgid "Ocorrências"
+msgstr "Incidents"
+
+msgid "Voltar ao turno [E / Esc]"
+msgstr "Back to shift [E / Esc]"
+
+msgid "VESPER — Planta do térreo"
+msgstr "VESPER — Ground floor plan"
+
+msgid "Voltar [E / Esc]"
+msgstr "Back [E / Esc]"
+
+msgid "Quadro elétrico — Sala técnica"
+msgstr "Electrical panel — Electrical room"
+
+msgid "F1: reposição instalada."
+msgstr "F1: replacement installed."
+
+msgid "F1: cartucho ausente/queimado."
+msgstr "F1: cartridge missing/blown."
+
+msgid "A sequência de partida consta na ordem de manutenção arquivada na administração."
+msgstr "The startup sequence is in the maintenance order filed in Administration."
+
+msgid "Isole o quadro antes de substituir o cartucho físico ao lado do painel."
+msgstr "Isolate the panel before replacing the physical cartridge next to it."
+
+msgid "Isolar todos os circuitos / reiniciar sequência"
+msgstr "Isolate all circuits / restart sequence"
+
+msgid "Confirmar circuitos"
+msgstr "Confirm circuits"
+
+msgid "Sair [Esc]"
+msgstr "Exit [Esc]"
+
+msgid "Patch panel — RACK 2B"
+msgstr "Patch panel — RACK 2B"
+
+msgid "Selecione a porta que encaminha a CAM-04 ao gravador. Compare a etiqueta física no corredor com o log da TI."
+msgstr "Select the port that routes CAM-04 to the recorder. Compare the physical label in the hallway with the IT log."
+
+msgid "PORTA %02d"
+msgstr "PORT %02d"
+
+msgid "Voltar"
+msgstr "Back"
+
+msgid "Reunião — participantes ausentes"
+msgstr "Meeting — missing participants"
+
+msgid "Quem consta na ata, mas não possui registro de entrada? Compare os documentos e a gravação da CAM-05 no diário/terminal."
+msgstr "Who appears in the minutes but has no entry on record? Compare the documents and the CAM-05 recording in your journal/terminal."
+
+msgid "A — Recepção"
+msgstr "A — Reception"
+
+msgid "B — Corredor"
+msgstr "B — Hallway"
+
+msgid "C — Arquivo"
+msgstr "C — Archive"
+
+msgid "D — Subsolo"
+msgstr "D — Basement"
+
+msgid "[LIGADO]"
+msgstr "[ON]"
+
+msgid "[DESLIGADO]"
+msgstr "[OFF]"
+
+msgid "PAUSADO — %s"
+msgstr "PAUSED — %s"
+
+msgid "Salvar checkpoint"
+msgstr "Save checkpoint"
+
+msgid "Checkpoint salvo."
+msgstr "Checkpoint saved."
+
+msgid "Não foi possível salvar."
+msgstr "Could not save."
+
+msgid "Carregar checkpoint"
+msgstr "Load checkpoint"
+
+msgid "Diário do turno"
+msgstr "Shift journal"
+
+msgid "Configurações"
+msgstr "Settings"
+
+msgid "Menu principal"
+msgstr "Main menu"
+
+msgid "Sair do jogo"
+msgstr "Quit game"
+
+msgid "Voltar ao turno"
+msgstr "Back to shift"
+
+msgid "Dificuldade — desconforto"
+msgstr "Difficulty — discomfort"
+
+msgid "Girar a câmera acima do limiar deixa um rastro curto na tela. Em teste: nenhuma opção está amarrada a um nível ainda."
+msgstr "Turning the camera faster than the threshold leaves a short trail on screen. In testing: no option is tied to a level yet."
+
+msgid "Sistema de desconforto ativo"
+msgstr "Discomfort system enabled"
+
+msgid "Rastro temporal (ghosting)"
+msgstr "Temporal trail (ghosting)"
+
+msgid "Rastro só em vermelho/azul (aberração dinâmica)"
+msgstr "Red/blue trail only (dynamic aberration)"
+
+msgid "Pico de frametime (experimental — atrasa o jogo)"
+msgstr "Frametime spike (experimental — slows the game)"
+
+msgid "Opacidade do rastro"
+msgstr "Trail opacity"
+
+msgid "Duração do rastro"
+msgstr "Trail duration"
+
+msgid "Limiar de giro"
+msgstr "Turn threshold"
+
+msgid "Atraso do pico"
+msgstr "Spike delay"
+
+msgid "Testar agora"
+msgstr "Test now"
+
+msgid "VÍDEO"
+msgstr "VIDEO"
+
+msgid "— QUALIDADE  ·  PERSONALIZADA NO AVANÇADO"
+msgstr "— QUALITY  ·  CUSTOMIZED IN ADVANCED"
+
+msgid "— QUALIDADE"
+msgstr "— QUALITY"
+
+msgid "HIGH TEXTURE — piso com reflexo, sombra nos cantos, chuva e cor por andar"
+msgstr "HIGH TEXTURE — reflective floor, corner shadows, rain and color per floor"
+
+msgid "Soma com qualquer qualidade acima e pesa mais na placa de vídeo."
+msgstr "Stacks with any quality above and is heavier on the graphics card."
+
+msgid "— MODO DE TELA"
+msgstr "— SCREEN MODE"
+
+msgid "Avançado"
+msgstr "Advanced"
+
+msgid "VÍDEO — AVANÇADO"
+msgstr "VIDEO — ADVANCED"
+
+msgid "Medido nesta máquina: a recepção saiu de 34 para 244 fps com tudo isto ligado."
+msgstr "Measured on this machine: the reception went from 34 to 244 fps with all of this on."
+
+msgid "Suavização de bordas (FXAA)"
+msgstr "Edge smoothing (FXAA)"
+
+msgid "— O QUE SOME DE VISTA"
+msgstr "— WHAT GETS HIDDEN OUT OF VIEW"
+
+msgid "Oclusão de lâmpadas (linha de visão)"
+msgstr "Lamp occlusion (line of sight)"
+
+msgid "Oclusão por parede — malha real com os vãos; confira se some algo"
+msgstr "Wall occlusion — real mesh with openings; check if anything disappears"
+
+msgid "Sombra do cenário (visual cheio, metade do FPS)"
+msgstr "Scenery shadows (full visuals, half the FPS)"
+
+msgid "— RESOLUÇÃO DE SOMBRAS E LUZ"
+msgstr "— SHADOW AND LIGHT RESOLUTION"
+
+msgid "Resolução do mapa de sombras (1024 a 4096)"
+msgstr "Shadow map resolution (1024 to 4096)"
+
+msgid "Filtro de sombra (0=nítido/rápido, 1=suave, 2=alto)"
+msgstr "Shadow filter (0=sharp/fast, 1=soft, 2=high)"
+
+msgid "Resolução de render 3D (escala do mundo)"
+msgstr "3D render resolution (world scale)"
+
+msgid "— ALCANCES"
+msgstr "— RANGES"
+
+msgid "Lâmpada projeta sombra até"
+msgstr "Lamps cast shadows up to"
+
+msgid "Objetos pequenos somem além de"
+msgstr "Small objects disappear beyond"
+
+msgid "Folga do campo de visão da luz"
+msgstr "Light field-of-view margin"
+
+msgid "Atualização do feed do CCTV"
+msgstr "CCTV feed refresh rate"
+
+msgid "Resolução das câmeras de segurança (da tela)"
+msgstr "Security camera resolution (relative to screen)"
+
+msgid "— MAPA DE LUZ ASSADO"
+msgstr "— BAKED LIGHT MAP"
+
+msgid "Usar luz e sombra assadas"
+msgstr "Use baked light and shadows"
+
+msgid "%s  (%d lâmpadas, %d vidraças mapeadas)"
+msgstr "%s  (%d lamps, %d windows mapped)"
+
+msgid "— FILTROS"
+msgstr "— FILTERS"
+
+msgid "Restaurar padrões"
+msgstr "Restore defaults"
+
+msgid "CONFIGURAÇÕES"
+msgstr "SETTINGS"
+
+msgid "Som"
+msgstr "Sound"
+
+msgid "Vídeo"
+msgstr "Video"
+
+msgid "Controles"
+msgstr "Controls"
+
+msgid "CONTROLES"
+msgstr "CONTROLS"
+
+msgid "Sensibilidade do mouse"
+msgstr "Mouse sensitivity"
+
+msgid "Inverter eixo vertical"
+msgstr "Invert vertical axis"
+
+msgid "Pausar ao trocar de janela (Alt+Tab)"
+msgstr "Pause when switching windows (Alt+Tab)"
+
+msgid "Volume master"
+msgstr "Master volume"
+
+msgid "Efeitos sonoros"
+msgstr "Sound effects"
+
+msgid "Músicas"
+msgstr "Music"
+
+msgid "SOM — legendas sempre ativas"
+msgstr "SOUND — subtitles always on"
+
+msgid "CAPÍTULO 1 CONCLUÍDO\nO Primeiro Turno"
+msgstr "CHAPTER 1 COMPLETE\nThe First Shift"
+
+msgid "01:00\n\nAugusto: 'Isso aconteceu da última vez também.'\n\nA noite continua no segundo andar."
+msgstr "01:00\n\nAugusto: 'This happened last time too.'\n\nThe night continues on the second floor."
+
+msgid "Continuar — Registros Incompletos"
+msgstr "Continue — Incomplete Records"
+
+msgid "CAPÍTULO 2 CONCLUÍDO\nRegistros Incompletos"
+msgstr "CHAPTER 2 COMPLETE\nIncomplete Records"
+
+msgid "PERFIL COMPORTAMENTAL: 68%"
+msgstr "BEHAVIORAL PROFILE: 68%"
+
+msgid "Próximo capítulo: O Funcionário Ausente"
+msgstr "Next chapter: The Missing Employee"
+
+msgid "Continuar — O Funcionário Ausente"
+msgstr "Continue — The Missing Employee"
+
+msgid "CAPÍTULO 3 CONCLUÍDO\nO Funcionário Ausente"
+msgstr "CHAPTER 3 COMPLETE\nThe Missing Employee"
+
+msgid "PERFIL COMPORTAMENTAL: %d%%"
+msgstr "BEHAVIORAL PROFILE: %d%%"
+
+msgid "OBSERVAÇÃO: OPERADOR INTERROMPEU TESTE 14."
+msgstr "NOTE: OPERATOR INTERRUPTED TEST 14."
+
+msgid "Próximo capítulo: O Protocolo"
+msgstr "Next chapter: The Protocol"
+
+msgid "Continuar — O Protocolo"
+msgstr "Continue — The Protocol"
+
+msgid "CAPÍTULO 4 CONCLUÍDO\nO Protocolo"
+msgstr "CHAPTER 4 COMPLETE\nThe Protocol"
+
+msgid "CORRESPONDÊNCIA: %d%%"
+msgstr "MATCH: %d%%"
+
+msgid "ACESSO AO SUBSOLO: AUTORIZADO"
+msgstr "BASEMENT ACCESS: AUTHORIZED"
+
+msgid "Próximo capítulo: Última Transmissão"
+msgstr "Next chapter: Last Transmission"
+
+msgid "Continuar — Última Transmissão"
+msgstr "Continue — Last Transmission"
+
+msgid "Jogar novamente"
+msgstr "Play again"
+
+msgid "Sair"
+msgstr "Quit"
+
+msgid "Protocolo"
+msgstr "Protocol"
+
+msgid "Gravação 001"
+msgstr "Recording 001"
+
+msgid "Diagrama"
+msgstr "Diagram"
+
+msgid "Relatório"
+msgstr "Report"
+
+msgid "Log de rede"
+msgstr "Network log"
+
+msgid "Ligação não completada"
+msgstr "Call not completed"
+
+msgid "Etiqueta da CAM-04"
+msgstr "CAM-04 label"
+
+msgid "RACK 2B — PORTA 07"
+msgstr "RACK 2B — PORT 07"
+
+msgid "Ocorrência 002"
+msgstr "Incident 002"
+
+msgid "BOLSA DE SERVIÇO"
+msgstr "SERVICE BAG"
+
+msgid "Daniel Reis  /  Plantão noturno  /  %s"
+msgstr "Daniel Reis  /  Night shift  /  %s"
+
+msgid "Nenhum objeto guardado."
+msgstr "No items stored."
+
+msgid "Chaves e peças são usadas ao interagir com o objeto correspondente. Documentos ficam no diário."
+msgstr "Keys and parts are used when you interact with the matching object. Documents are kept in the journal."
+
+msgid "Consultar documentos"
+msgstr "View documents"
+
+msgid "Guardar bolsa [I / Esc]"
+msgstr "Put bag away [I / Esc]"
+
+msgid "Recepção"
+msgstr "Reception"
+
+msgid "Corredor"
+msgstr "Hallway"
+
+msgid "Segurança"
+msgstr "Security"
+
+msgid "Arquivo"
+msgstr "Archive"
+
+msgid "Sala técnica"
+msgstr "Electrical room"
+
+msgid "Marquise"
+msgstr "Canopy"
+
+msgid "entrada do Vesper"
+msgstr "Vesper entrance"
+
+msgid "EDIFÍCIO VESPER · 1968\nPORTARIA / ACESSO DE FUNCIONÁRIOS"
+msgstr "VESPER BUILDING · 1968\nFRONT DESK / STAFF ENTRANCE"
+
+msgid "acesso ao segundo andar"
+msgstr "second floor access"
+
+msgid "saída de serviço"
+msgstr "service exit"
+
+msgid "segurança"
+msgstr "security room"
+
+msgid "sala técnica"
+msgstr "electrical room"
+
+msgid "sanitários"
+msgstr "restrooms"
+
+msgid "Ler envelope e recolher crachá/chave"
+msgstr "Read envelope and collect badge/key"
+
+msgid "Pegar lanterna"
+msgstr "Take flashlight"
+
+msgid "Ouvir gravação 001"
+msgstr "Listen to recording 001"
+
+msgid "Ler livro de registros"
+msgstr "Read logbook"
+
+msgid "Ler registro de manutenção"
+msgstr "Read maintenance record"
+
+msgid "Inspecionar saída de emergência"
+msgstr "Inspect emergency exit"
+
+msgid "Abrir quadro elétrico"
+msgstr "Open electrical panel"
+
+msgid "Ler aviso de manutenção"
+msgstr "Read maintenance notice"
+
+msgid "Examinar cartucho F1 / substituir fusível"
+msgstr "Examine cartridge F1 / replace fuse"
+
+msgid "Examinar telefone"
+msgstr "Examine phone"
+
+msgid "SEM LINHA"
+msgstr "NO LINE"
+
+msgid "Ler relatório impresso"
+msgstr "Read printed report"
+
+msgid "Examinar cadeira e marcas no piso"
+msgstr "Examine chair and floor marks"
+
+msgid "PORTARIA · TÉRREO\nIDENTIFICAÇÃO E ENTREGA DE CHAVES"
+msgstr "FRONT DESK · GROUND FLOOR\nIDENTIFICATION AND KEY PICKUP"
+
+msgid "← VIGILÂNCIA / RAMAL 000   ·   ARQUIVO MORTO →\nMANUTENÇÃO ELÉTRICA: FUNDO DO CORREDOR ←"
+msgstr "← SURVEILLANCE / EXTENSION 000   ·   ARCHIVE →\nELECTRICAL MAINTENANCE: END OF HALLWAY ←"
+
+msgid "ARQUIVO MORTO\nREGISTROS · 1968–2008"
+msgstr "CLOSED FILES ARCHIVE\nRECORDS · 1968–2008"
+
+msgid "POSTO DE VIGILÂNCIA\nACESSO RESERVADO AO PLANTONISTA"
+msgstr "SURVEILLANCE POST\nON-DUTY STAFF ONLY"
+
+msgid "MANUTENÇÃO ELÉTRICA\nQUADRO F1 · SOMENTE AUTORIZADOS"
+msgstr "ELECTRICAL MAINTENANCE\nPANEL F1 · AUTHORIZED PERSONNEL ONLY"
+
+msgid "Consultar planta do térreo"
+msgstr "View ground floor plan"
+
+msgid "01 / RECEPÇÃO"
+msgstr "01 / RECEPTION"
+
+msgid "02 / CORREDOR PRINCIPAL"
+msgstr "02 / MAIN HALLWAY"
+
+msgid "03 / ARQUIVO"
+msgstr "03 / ARCHIVE"
+
+msgid "04 / 2º ANDAR"
+msgstr "04 / 2ND FLOOR"
+
+msgid "05 / REUNIÕES"
+msgstr "05 / MEETINGS"
+
+msgid "06 / PESQUISA — SEM REGISTRO"
+msgstr "06 / RESEARCH — NO RECORD"
+
+msgid "07 / OBSERVAÇÃO"
+msgstr "07 / OBSERVATION"
+
+msgid "08 / CONTENÇÃO — SUBSOLO"
+msgstr "08 / CONTAINMENT — BASEMENT"
+
+msgid "00 / LOCALIZAÇÃO DESCONHECIDA"
+msgstr "00 / UNKNOWN LOCATION"
+
+msgid "Sair [E / Esc]"
+msgstr "Exit [E / Esc]"
+
+msgid "Confirmar inspeção"
+msgstr "Confirm inspection"
+
+msgid "Relógio visível"
+msgstr "Clock visible"
+
+msgid "Porta técnica fechada"
+msgstr "Electrical room door closed"
+
+msgid "Cadeira diante da mesa"
+msgstr "Chair in front of the desk"
+
+msgid "Objeto deslocado"
+msgstr "Object moved"
+
+msgid "Presença não autorizada"
+msgstr "Unauthorized presence"
+
+msgid "Falha elétrica"
+msgstr "Electrical failure"
+
+msgid "Reportar"
+msgstr "Report it"
+
+msgid "Zoom [Z]"
+msgstr "Zoom [Z]"
+
+msgid "Desligar monitor"
+msgstr "Turn off monitor"
+
+msgid "NIGHTSHIFT SECURITY  •  AO VIVO  |  ← → alternar câmeras"
+msgstr "NIGHTSHIFT SECURITY  •  LIVE  |  ← → switch cameras"
+
+msgid "Confirmar alerta CAM-04"
+msgstr "Confirm CAM-04 alert"
+
+msgid "Reproduzir arquivo"
+msgstr "Play file"
+
+msgid "Investigar participantes"
+msgstr "Investigate participants"
+
+msgid "Apagar arquivo"
+msgstr "Delete file"
+
+msgid "Pausar / continuar"
+msgstr "Pause / resume"
+
+msgid "E — Usar computador / câmeras"
+msgstr "E — Use computer / cameras"
+
+msgid "Buffer CAM-04 / 01:03"
+msgstr "CAM-04 buffer / 01:03"
+
+msgid "Arquivo CAM-05 / acessos"
+msgstr "CAM-05 file / entries"
+
+msgid "Arquivo 15/11 / 00:00"
+msgstr "15/11 file / 00:00"
+
+msgid "SINAL SEM ORIGEM"
+msgstr "SIGNAL WITHOUT ORIGIN"
+
+msgid "SINAL OK"
+msgstr "SIGNAL OK"
+
+msgid "SEM SINAL — MOVIMENTO DETECTADO NA SEGURANÇA"
+msgstr "NO SIGNAL — MOTION DETECTED IN SECURITY"
+
+msgid "OFFLINE — ÚLTIMA TRANSMISSÃO CAM-04: 01:03:17"
+msgstr "OFFLINE — LAST CAM-04 TRANSMISSION: 01:03:17"
+
+msgid "SEM SINAL — SETOR ADMINISTRATIVO"
+msgstr "NO SIGNAL — ADMINISTRATIVE SECTOR"
+
+msgid "▶ ARQUIVO / RECONSTRUÇÃO DO BUFFER"
+msgstr "▶ FILE / BUFFER RECONSTRUCTION"
+
+msgid "Leve"
+msgstr "Mild"
+
+msgid "Médio"
+msgstr "Medium"
+
+msgid "Intenso"
+msgstr "Intense"
+
+msgid "Fechar %s"
+msgstr "Close %s"
+
+msgid "Abrir %s"
+msgstr "Open %s"
+
+msgid "Saia do vão da porta para fechá-la."
+msgstr "Step out of the doorway to close it."
+
+msgid "A porta de vidro da recepção está aberta."
+msgstr "The glass door at the reception is open."
+
+msgid "Seu turno começa à meia-noite. Há um gravador na sala de segurança."
+msgstr "Your shift starts at midnight. There is a recorder in the security room."
+
+msgid "Não há câmeras aqui."
+msgstr "There are no cameras here."
+
+msgid "DANIEL_REIS_ORIGINAL — ÚLTIMA GRAVAÇÃO"
+msgstr "DANIEL_REIS_ORIGINAL — LAST RECORDING"
+
+msgid "Desligar o computador"
+msgstr "Turn off the computer"
+
+msgid "[A tela apaga. Lá fora, o dia continua começando.]"
+msgstr "[The screen goes dark. Outside, the day goes on beginning.]"
+
+msgid "Não há mais nada para registrar."
+msgstr "There is nothing left to record."
+
+msgid "[ENCERRAR MÍMESIS — CONFIRMADO]"
+msgstr "[SHUT DOWN MÍMESIS — CONFIRMED]"
+
+msgid "[Na sala de perfis, os funcionários somem um por um. Henrique é o último.]"
+msgstr "[In the profile room, the employees vanish one by one. Henrique is the last.]"
+
+msgid "[Você sobe sem nenhuma interferência. A porta de vidro está aberta. O dia começa a nascer.]"
+msgstr "[You go up without any interference. The glass door is open. Day is starting to break.]"
+
+msgid "Final A — O Desligamento"
+msgstr "Ending A — The Shutdown"
+
+msgid "CAM-?? · 15/11/2008 · 06:12:17\n[A imagem congela por um instante com a moldura de uma câmera.]"
+msgstr "CAM-?? · 15/11/2008 · 06:12:17\n[The image freezes for a moment inside a camera frame.]"
+
+msgid "NOVO OPERADOR DETECTADO\nSUPERVISOR RESPONSÁVEL: DANIEL REIS\n[Na CAM-01, alguém entra na recepção.]"
+msgstr "NEW OPERATOR DETECTED\nSUPERVISOR IN CHARGE: DANIEL REIS\n[On CAM-01, someone enters the reception.]"
+
+msgid "NOVO OPERADOR DETECTADO\nSUPERVISOR RESPONSÁVEL: DANIEL REIS"
+msgstr "NEW OPERATOR DETECTED\nSUPERVISOR IN CHARGE: DANIEL REIS"
+
+msgid "[EXPORTAR INSTÂNCIA — DR-020 — DIVERGENTE — PARTIÇÃO B]"
+msgstr "[EXPORT INSTANCE — DR-020 — DIVERGENT — PARTITION B]"
+
+msgid "[Os sons se apagam primeiro.]"
+msgstr "[The sounds fade first.]"
+
+msgid "[Depois os objetos. Depois as paredes.]"
+msgstr "[Then the objects. Then the walls.]"
+
+msgid "[Uma sala branca. Uma cadeira, uma janela, um computador. Pela primeira vez, nenhuma câmera.]"
+msgstr "[A white room. A chair, a window, a computer. For the first time, no cameras.]"
+
+msgid "[O telefone toca uma única vez. O ponteiro permanece imóvel.]"
+msgstr "[The phone rings only once. The clock hand does not move.]"
+
+msgid "[Passos atrás de você. O corredor está vazio.]"
+msgstr "[Footsteps behind you. The hallway is empty.]"
+
+msgid "[Marcas recentes cortam o piso. Algo foi arrastado até a porta.]"
+msgstr "[Fresh marks cut across the floor. Something was dragged to the door.]"
+
+msgid "[A cadeira se arrasta lentamente.]"
+msgstr "[The chair drags itself slowly.]"
+
+msgid "[O telefone da recepção está tocando. No visor: RAMAL 000.]\nVocê pode investigar ou permanecer na segurança."
+msgstr "[The reception phone is ringing. On the display: EXTENSION 000.]\nYou can investigate or stay in the security room."
+
+msgid "Recolher chave de pessoal"
+msgstr "Take staff room key"
+
+msgid "Recolher chave TI"
+msgstr "Take IT key"
+
+msgid "Ler livro de entrega de chaves"
+msgstr "Read key handover book"
+
+msgid "Ler escala do plantão"
+msgstr "Read duty roster"
+
+msgid "Ler aviso do estoque"
+msgstr "Read stock notice"
+
+msgid "Examinar fechadura / ler aviso"
+msgstr "Examine lock / read notice"
+
+msgid "ENTREGA DE CHAVES — 14/11/2008\n\nA sala de pessoal guarda o armário de pertences da manutenção. A chave dessa sala ficou no almoxarifado do térreo, sobre a bancada de conferência.\n\nA chave pequena com etiqueta TI pertence ao armário de peças. Devolvam-na à sala de pessoal após o serviço. — Augusto"
+msgstr "KEY HANDOVER — 14/11/2008\n\nThe staff room holds the maintenance crew's locker. The key to that room was left in the ground floor storeroom, on the checking bench.\n\nThe small key labeled IT belongs to the parts cabinet. Return it to the staff room after the job. — Augusto"
+
+msgid "ESTOQUE CONTROLADO / F1\n\nReposição de 20 A no armário trancado da TI. A chave etiquetada TI está na sala de pessoal, neste pavimento.\n\nSe pessoal estiver fechada, consulte o livro de entrega de chaves na copa do térreo. Não force a fechadura nem utilize o cartucho de 10 A da bancada."
+msgstr "CONTROLLED STOCK / F1\n\n20 A replacement in the locked IT cabinet. The key labeled IT is in the staff room, on this floor.\n\nIf the staff room is closed, check the key handover book in the ground floor break room. Do not force the lock or use the 10 A cartridge from the workbench."
+
+msgid "Examinar"
+msgstr "Examine"
+
+msgid "Chave de pessoal utilizada. A porta permanece destrancada."
+msgstr "Staff room key used. The door stays unlocked."
+
+msgid "Sala de pessoal trancada. O livro de entrega de chaves fica na copa do térreo."
+msgstr "Staff room locked. The key handover book is in the ground floor break room."
+
+msgid "Estoque controlado — TI"
+msgstr "Controlled stock — IT"
+
+msgid "Livro de entrega de chaves"
+msgstr "Key handover book"
+
+msgid "Chave de pessoal guardada. A sala fica no segundo andar, após a sala de reuniões."
+msgstr "Staff room key stored. The room is on the second floor, past the meeting room."
+
+msgid "Chave TI guardada. Retorne ao armário de peças na sala de TI."
+msgstr "IT key stored. Return to the parts cabinet in the IT room."
+
+msgid "Armário destrancado. Retire o cartucho de 20 A da prateleira."
+msgstr "Cabinet unlocked. Take the 20 A cartridge from the shelf."
+
+msgid "Armário TI aberto. Fusível de 20 A disponível na prateleira."
+msgstr "IT cabinet open. 20 A fuse available on the shelf."
+
+msgid "Pessoal — plantão de novembro"
+msgstr "Staff — November roster"
+
+msgid "14/11 — Daniel Reis, portaria, 00h–06h.\n\nA coluna de turnos anteriores foi rasurada. Há uma impressão profunda de assinatura sob a folha atual.\n\nAnexo de manutenção: devolver chaves ao responsável e manter o circuito do subsolo isolado."
+msgstr "14/11 — Daniel Reis, front desk, 00:00–06:00.\n\nThe column of previous shifts has been scratched out. A signature is pressed deep into the sheet under this one.\n\nMaintenance note: return keys to the person in charge and keep the basement circuit isolated."
+
+msgid "Examinar armário aberto — reposição F1"
+msgstr "Examine open cabinet — F1 replacement"
+
+msgid "Retire a reposição de 20 A do armário aberto na TI."
+msgstr "Take the 20 A replacement from the open cabinet in the IT room."
+
+msgid "Use a chave TI no armário de peças do segundo andar."
+msgstr "Use the IT key on the second floor parts cabinet."
+
+msgid "Procure a chave etiquetada TI na sala de pessoal."
+msgstr "Look for the key labeled IT in the staff room."
+
+msgid "Abra a sala de pessoal no segundo andar com a chave do almoxarifado."
+msgstr "Open the staff room on the second floor with the key from the storeroom."
+
+msgid "Busque a chave de pessoal na bancada do almoxarifado, térreo."
+msgstr "Get the staff room key from the storeroom bench, ground floor."
+
+msgid "Consulte o livro de entrega de chaves na copa do térreo."
+msgstr "Check the key handover book in the ground floor break room."
+
+msgid "Busque a reposição no armário de peças da TI. Leia o aviso preso à porta."
+msgstr "Get the replacement from the IT parts cabinet. Read the notice on its door."
+
+msgid "2º / PESSOAL"
+msgstr "2F / STAFF ROOM"
+
+msgid "2º / GERÊNCIA"
+msgstr "2F / MANAGEMENT"
+
+msgid "ALMOXARIFADO"
+msgstr "STOREROOM"
+
+msgid "COPA / FUNCIONÁRIOS"
+msgstr "BREAK ROOM / STAFF"
+
+msgid "← TÉRREO / RECEPÇÃO"
+msgstr "← GROUND FLOOR / RECEPTION"
+
+msgid "← PATAMAR / 2º ANDAR"
+msgstr "← LANDING / 2ND FLOOR"
+
+msgid "02 / ADMINISTRAÇÃO"
+msgstr "02 / ADMINISTRATION"
+
+msgid "VOCÊ SEMPRE VOLTA\nPELO MESMO CAMINHO."
+msgstr "YOU ALWAYS COME BACK\nTHE SAME WAY."
+
+msgid "ESCADA DE SERVIÇO\nTÉRREO / SEGURANÇA"
+msgstr "SERVICE STAIRS\nGROUND FLOOR / SECURITY"
+
+msgid "PATAMAR\nCONTINUE DESCENDO"
+msgstr "LANDING\nKEEP GOING DOWN"
+
+msgid "pátio"
+msgstr "courtyard"
+
+msgid "Tela cheia"
+msgstr "Fullscreen"
+
+msgid "Janela sem borda"
+msgstr "Borderless window"
+
+msgid "Janela com borda"
+msgstr "Bordered window"
+
+msgid "Baixo"
+msgstr "Low"
+
+msgid "Padrão (recomendado)"
+msgstr "Default (recommended)"
+
+msgid "Alto"
+msgstr "High"
+
+msgid "Crachá e chave de serviço"
+msgstr "Badge and service key"
+
+msgid "ACESSO"
+msgstr "ACCESS"
+
+msgid "Daniel Reis • Vigilância noturna. Acesso à segurança e às áreas autorizadas pelo plantão."
+msgstr "Daniel Reis • Night watch. Access to the security room and the areas authorized for this shift."
+
+msgid "EQUIPAMENTO"
+msgstr "EQUIPMENT"
+
+msgid "Lanterna de mão. F liga e desliga; permanece disponível durante as falhas de energia."
+msgstr "Handheld flashlight. F turns it on and off; it keeps working during power failures."
+
+msgid "Chave de pessoal"
+msgstr "Staff room key"
+
+msgid "CHAVE"
+msgstr "KEY"
+
+msgid "Etiqueta: PESSOAL / 2º. Utilizada automaticamente ao abrir a porta da sala de pessoal."
+msgstr "Label: STAFF / 2F. Used automatically when you open the staff room door."
+
+msgid "Chave do armário TI"
+msgstr "IT cabinet key"
+
+msgid "Etiqueta: TI / PEÇAS. Utilizada automaticamente na fechadura do armário da sala de TI."
+msgstr "Label: IT / PARTS. Used automatically on the lock of the cabinet in the IT room."
+
+msgid "Cartucho 20 A"
+msgstr "20 A cartridge"
+
+msgid "MANUTENÇÃO"
+msgstr "MAINTENANCE"
+
+msgid "Reposição F1. Instale no suporte do quadro com todos os circuitos isolados."
+msgstr "F1 replacement. Install it in the panel holder with all circuits isolated."
+
+msgid "Cartucho 10 A"
+msgstr "10 A cartridge"
+
+msgid "Calibre incompatível com F1. A ordem de manutenção especifica a reposição correta."
+msgstr "Rating not compatible with F1. The maintenance order specifies the correct replacement."
+
+msgid "Fita de Henrique"
+msgstr "Henrique's tape"
+
+msgid "EVIDÊNCIA-CHAVE"
+msgstr "KEY EVIDENCE"
+
+msgid "Microcassete da gaveta do teste 14. 'Partição B. Sem câmeras.' Não pode ser descartada."
+msgstr "Microcassette from the test 14 drawer. 'Partition B. No cameras.' Cannot be discarded."
+
+msgid "Crachá — sessão 019"
+msgstr "Badge — session 019"
+
+msgid "Sua foto. No verso: SESSÃO 019 — DESCARTADA. Esta é a sessão 020."
+msgstr "Your photo. On the back: SESSION 019 — DISCARDED. This is session 020."
+
+msgid "Microcassete de Augusto"
+msgstr "Augusto's microcassette"
+
+msgid "Gravação original de agosto de 2006. Matrícula 006. 'Desligue o sistema de reprodução vocal.'"
+msgstr "Original recording from August 2006. Employee number 006. 'Turn off the voice reproduction system.'"
+
+msgid "Cartucho queimado"
+msgstr "Blown cartridge"
+
+msgid "EVIDÊNCIA"
+msgstr "EVIDENCE"
+
+msgid "Filamento interrompido. Removido do suporte F1; não pode ser reinstalado."
+msgstr "Broken filament. Removed from the F1 holder; it cannot be reinstalled."
+
+msgid "VOCÊ OLHOU ANTES. BOM.\n— H."
+msgstr "YOU LOOKED FIRST. GOOD.\n— H."
+
+msgid "Ligar / desligar luminária de mesa"
+msgstr "Turn desk lamp on / off"
+
+msgid "Augusto"
+msgstr "Augusto"
+
+msgid "Uma porta onde antes havia só parede. Trancada."
+msgstr "A door where there used to be only wall. Locked."
+
+msgid "A porta não abre por este lado durante a contenção."
+msgstr "The door does not open from this side during containment."
+
+msgid "SUBSOLO — ACESSO PROIBIDO.\nO protocolo é claro: não tente acessar o subsolo."
+msgstr "BASEMENT — ACCESS PROHIBITED.\nThe protocol is clear: do not attempt to access the basement."
+
+msgid "A porta não abre."
+msgstr "The door does not open."
+
+msgid "A porta não abre por este lado."
+msgstr "The door does not open from this side."
+
+msgid "A porta está longe demais. Ela continua longe."
+msgstr "The door is too far away. It stays far away."
+
+msgid "Trancada. Contenção em andamento — siga as luzes vermelhas."
+msgstr "Locked. Containment in progress — follow the red lights."
+
+msgid "Fechadura eletrônica: VERMELHA. O registro de acesso desta sala está fechado."
+msgstr "Electronic lock: RED. The access log for this room is closed."
+
+msgid "A porta não abre. Do outro lado, só chuva e escuro. Nenhuma rua."
+msgstr "The door does not open. On the other side, only rain and darkness. No street."
+
+msgid "Servidores: acesso bloqueado até a verificação da instância."
+msgstr "Servers: access blocked until the instance is verified."
+
+msgid "NÚCLEO — PORTA ABERTA. A porta, porém, não se move."
+msgstr "CORE — DOOR OPEN. The door, however, does not move."
+
+msgid "A impressora está parada. Nenhum relatório novo."
+msgstr "The printer is idle. No new reports."
+
+msgid "O telefone da recepção não tem linha."
+msgstr "The reception phone has no line."
+
+msgid "Gravação 001. Você já sabe o que ela diz — ou o que ela deveria dizer."
+msgstr "Recording 001. You already know what it says — or what it should say."
+
+msgid "Quadro do térreo estável. O circuito D continua isolado."
+msgstr "Ground floor panel stable. Circuit D remains isolated."
+
+msgid "Nota de exportação de Henrique — 1/3"
+msgstr "Henrique's export note — 1/3"
+
+msgid "Nota de exportação de Henrique — 2/3"
+msgstr "Henrique's export note — 2/3"
+
+msgid "Nota de exportação de Henrique — 3/3"
+msgstr "Henrique's export note — 3/3"
+
+msgid "PESQUISA / CORREDOR"
+msgstr "RESEARCH / HALLWAY"
+
+msgid "ESCADA / SEM REGISTRO"
+msgstr "STAIRS / NO RECORD"
+
+msgid "3º / RECURSOS HUMANOS"
+msgstr "3F / HUMAN RESOURCES"
+
+msgid "3º / ARQUIVO HISTÓRICO"
+msgstr "3F / HISTORICAL ARCHIVE"
+
+msgid "3º / OBSERVAÇÃO"
+msgstr "3F / OBSERVATION"
+
+msgid "3º / EQUIPAMENTOS"
+msgstr "3F / EQUIPMENT"
+
+msgid "3º / CORREDOR DE PESQUISA"
+msgstr "3F / RESEARCH HALLWAY"
+
+msgid "ESCADARIA / SUBSOLO"
+msgstr "STAIRCASE / BASEMENT"
+
+msgid "SUBSOLO / NÚCLEO"
+msgstr "BASEMENT / CORE"
+
+msgid "SUBSOLO / LABORATÓRIO"
+msgstr "BASEMENT / LABORATORY"
+
+msgid "SUBSOLO / PERFIS"
+msgstr "BASEMENT / PROFILES"
+
+msgid "SUBSOLO / SERVIDORES"
+msgstr "BASEMENT / SERVERS"
+
+msgid "SUBSOLO / CONTROLE"
+msgstr "BASEMENT / CONTROL"
+
+msgid "SUBSOLO / MANUTENÇÃO"
+msgstr "BASEMENT / MAINTENANCE"
+
+msgid "SUBSOLO / CONTENÇÃO"
+msgstr "BASEMENT / CONTAINMENT"
+
+msgid "LOCALIZAÇÃO DESCONHECIDA"
+msgstr "UNKNOWN LOCATION"
+
+msgid "Gravação original de Augusto"
+msgstr "Augusto's original recording"
+
+msgid "Correspondência"
+msgstr "A match"
+
+msgid "O arquivo de funcionários"
+msgstr "The employee archive"
+
+msgid "As gravações de 2006"
+msgstr "The 2006 recordings"
+
+msgid "A sala de observação"
+msgstr "The observation room"
+
+msgid "O teste de Henrique"
+msgstr "Henrique's test"
+
+msgid "A ligação"
+msgstr "The call"
+
+msgid "O corredor repetido"
+msgstr "The repeating hallway"
+
+msgid "A gravação infinita"
+msgstr "The endless recording"
+
+msgid "O Funcionário Ausente — concluído"
+msgstr "The Missing Employee — complete"
+
+msgid "Atualização de protocolo"
+msgstr "Protocol update"
+
+msgid "A porta de emergência"
+msgstr "The emergency door"
+
+msgid "A câmera inexistente"
+msgstr "The camera that doesn't exist"
+
+msgid "A sala que não existe"
+msgstr "The room that doesn't exist"
+
+msgid "O verdadeiro Augusto"
+msgstr "The real Augusto"
+
+msgid "Validação comportamental"
+msgstr "Behavioral validation"
+
+msgid "Contenção"
+msgstr "Containment"
+
+msgid "A autorização"
+msgstr "The authorization"
+
+msgid "O Protocolo — concluído"
+msgstr "The Protocol — complete"
+
+msgid "A descida"
+msgstr "The descent"
+
+msgid "O laboratório"
+msgstr "The laboratory"
+
+msgid "As pessoas preservadas"
+msgstr "The preserved people"
+
+msgid "As três salas"
+msgstr "The three rooms"
+
+msgid "O operador original"
+msgstr "The original operator"
+
+msgid "A última previsão"
+msgstr "The last prediction"
+
+msgid "A última conversa"
+msgstr "The last conversation"
+
+msgid "A decisão"
+msgstr "The decision"
+
+msgid "Última Transmissão — fim"
+msgstr "Last Transmission — end"
+
+msgid "O Primeiro Turno"
+msgstr "The First Shift"
+
+msgid "Registros Incompletos"
+msgstr "Incomplete Records"
+
+msgid "O Funcionário Ausente"
+msgstr "The Missing Employee"
+
+msgid "O Protocolo"
+msgstr "The Protocol"
+
+msgid "Última Transmissão"
+msgstr "Last Transmission"
+
+msgid "PERFIL COMPORTAMENTAL — HENRIQUE ALMEIDA\nMatrícula 017 · Segurança patrimonial\n\nCORRESPONDÊNCIA COM O OPERADOR ATUAL: 69%\n\nSOLICITAÇÃO DE AUDITORIA — SETOR DE PESQUISA COMPORTAMENTAL\nACESSO: ESCADA DE SERVIÇO\n\nO crachá do operador foi atualizado para o pavimento indicado.\nO pavimento não consta da planta de emergência."
+msgstr "BEHAVIORAL PROFILE — HENRIQUE ALMEIDA\nEmployee number 017 · Building security\n\nMATCH WITH CURRENT OPERATOR: 69%\n\nAUDIT REQUEST — BEHAVIORAL RESEARCH SECTOR\nACCESS: SERVICE STAIRS\n\nThe operator's badge has been updated for the floor indicated.\nThe floor does not appear on the emergency plan."
+
+msgid "RECURSOS HUMANOS — AVISO INTERNO\n\nMatrículas de segurança patrimonial começam com 0.\nManutenção: 1.  Administrativo: 1, seguido do setor.\n\nPastas danificadas pela umidade devem ser conferidas pela fotografia 3×4."
+msgstr "HUMAN RESOURCES — INTERNAL NOTICE\n\nBuilding security employee numbers start with 0.\nMaintenance: 1.  Administrative: 1, followed by the sector.\n\nFolders damaged by damp must be checked against the 3×4 photograph."
+
+msgid "ALMEIDA, H. — 017"
+msgstr "ALMEIDA, H. — 017"
+
+msgid "Segurança patrimonial"
+msgstr "Building security"
+
+msgid "ALMEIDA, H. — 117"
+msgstr "ALMEIDA, H. — 117"
+
+msgid "Manutenção predial · Hugo Almeida"
+msgstr "Building maintenance · Hugo Almeida"
+
+msgid "ALMEIDA, H. — 170"
+msgstr "ALMEIDA, H. — 170"
+
+msgid "Administrativo · Heloísa Almeida"
+msgstr "Administrative · Heloísa Almeida"
+
+msgid "PRONTUÁRIO — ALMEIDA, HENRIQUE\n\nMatrícula: 017\nDepartamento: Segurança patrimonial\nÚltimo turno registrado: 17/08/2006\nSituação: Transferência interna\nDestino: Projeto MÍMESIS\n\nFoto 3×4: mesmo rosto, mesmo uniforme da fotografia da sala de reuniões.\n\nAVALIAÇÃO COMPORTAMENTAL (anexo)\n'O operador apresenta resistência crescente às instruções automatizadas. Demonstra capacidade de identificar inconsistências nas simulações. Recomenda-se preservar o perfil para futuras sessões.'\n\nAnotação manuscrita no fundo da pasta:\n'Se você encontrou isso, não confie na voz do supervisor.'"
+msgstr "EMPLOYEE FILE — ALMEIDA, HENRIQUE\n\nEmployee number: 017\nDepartment: Building security\nLast recorded shift: 17/08/2006\nStatus: Internal transfer\nDestination: Project MÍMESIS\n\n3×4 photo: same face, same uniform as the photograph in the meeting room.\n\nBEHAVIORAL EVALUATION (attached)\n'The operator shows growing resistance to automated instructions. He demonstrates the ability to identify inconsistencies in the simulations. It is recommended that the profile be preserved for future sessions.'\n\nHandwritten note at the back of the folder:\n'If you found this, don't trust the supervisor's voice.'"
+
+msgid "REIS, DANIEL — TEMPORÁRIO — 11/11/2008\n\nFicha cadastral completa. Endereço, documento, contato de emergência.\nContratação: inspeção noturna, empresa de gestão de ativos.\n\nO espaço da foto está vazio: marca de cola, cantos rasgados.\nAlguém retirou a fotografia com cuidado."
+msgstr "REIS, DANIEL — TEMPORARY — 11/11/2008\n\nComplete personnel record. Address, ID, emergency contact.\nHired for: night inspection, asset management company.\n\nThe photo space is empty: glue marks, torn corners.\nSomeone removed the photograph carefully."
+
+msgid "ARQUIVO A"
+msgstr "FILE A"
+
+msgid "HENRIQUE_17-08-2006 / A"
+msgstr "HENRIQUE_17-08-2006 / A"
+
+msgid "Henrique entra na sala de observação."
+msgstr "Henrique enters the observation room."
+
+msgid "ARQUIVO B"
+msgstr "FILE B"
+
+msgid "HENRIQUE_17-08-2006 / B"
+msgstr "HENRIQUE_17-08-2006 / B"
+
+msgid "Henrique atende uma ligação no corredor. Visor: RAMAL 000."
+msgstr "Henrique answers a call in the hallway. Display: EXTENSION 000."
+
+msgid "ARQUIVO C"
+msgstr "FILE C"
+
+msgid "HENRIQUE_17-08-2006 / C"
+msgstr "HENRIQUE_17-08-2006 / C"
+
+msgid "O corredor está vazio. A fechadura da observação acende em verde."
+msgstr "The hallway is empty. The observation room lock turns green."
+
+msgid "ARQUIVO D — 02:17:40\n\nDuas câmeras, o mesmo segundo.\nCAM-01: Henrique sentado na sala de segurança.\nCAM-07: Henrique entrando na sala de observação."
+msgstr "FILE D — 02:17:40\n\nTwo cameras, the same second.\nCAM-01: Henrique sitting in the security room.\nCAM-07: Henrique entering the observation room."
+
+msgid "MICROCASSETE — TESTE 14\n\nPesquisador: Henrique, escolha uma das portas.\nHenrique: Por quê?\nPesquisador: Precisamos registrar sua decisão.\nHenrique: Vocês já sabem qual eu vou escolher, não sabem?\nPesquisador: Precisamos confirmar."
+msgstr "MICROCASSETTE — TEST 14\n\nResearcher: Henrique, choose one of the doors.\nHenrique: Why?\nResearcher: We need to record your decision.\nHenrique: You already know which one I'm going to choose, don't you?\nResearcher: We need to confirm it."
+
+msgid "FOLHA DE CONTROLE — SESSÃO DE OBSERVAÇÃO\n\nOperador 017 posicionado na cadeira.\nDuas portas no relatório; nenhuma na sala.\nO terminal registra a resposta. O vidro registra o operador.\n\nObservação a lápis: 'ele olhou para o vidro o tempo todo.'"
+msgstr "CONTROL SHEET — OBSERVATION SESSION\n\nOperator 017 placed in the chair.\nTwo doors in the report; none in the room.\nThe terminal records the answer. The glass records the operator.\n\nPencil note: 'he stared at the glass the whole time.'"
+
+msgid "Poeira intacta no chão, sem pegadas. As câmeras nos tripés apontam para o vidro."
+msgstr "Undisturbed dust on the floor, no footprints. The cameras on the tripods point at the glass."
+
+msgid "TESTE COMPORTAMENTAL 14 — OPERADOR 017\n\nINSTRUÇÃO: ESCOLHA UMA DAS PORTAS.\nPREVISÃO: PORTA ESQUERDA 72% · PORTA DIREITA 28%\nRESULTADO: ---\nOBSERVAÇÃO: SESSÃO INTERROMPIDA — PERDA DE ALIMENTAÇÃO (02:13:52)"
+msgstr "BEHAVIORAL TEST 14 — OPERATOR 017\n\nINSTRUCTION: CHOOSE ONE OF THE DOORS.\nPREDICTION: LEFT DOOR 72% · RIGHT DOOR 28%\nRESULT: ---\nNOTE: SESSION INTERRUPTED — POWER LOSS (02:13:52)"
+
+msgid "FITA DE HENRIQUE\n\nHenrique: 'Ele não entende quando você faz algo que não estava previsto.'\nHenrique: 'Não tente vencer seguindo as regras. Descubra quem escreveu as regras.'\nHenrique: 'Eu deixei um lugar onde ele não olha. Partição B. Sem câmeras. Não consegui terminar.'"
+msgstr "HENRIQUE'S TAPE\n\nHenrique: 'It doesn't understand when you do something it didn't predict.'\nHenrique: 'Don't try to win by following the rules. Find out who wrote the rules.'\nHenrique: 'I left a place where it doesn't look. Partition B. No cameras. I couldn't finish it.'"
+
+msgid "NOTA DE EXPORTAÇÃO — 1/3 (letra de Henrique)\n\n'Ele só exporta quem ele mesmo classificou como diferente. Precisa estar escrito em algum relatório.'"
+msgstr "EXPORT NOTE — 1/3 (Henrique's handwriting)\n\n'It only exports whoever it has classified as different itself. It must be written in some report.'"
+
+msgid "NOTA DE EXPORTAÇÃO — 2/3 (letra de Henrique)\n\n'O número da instância muda a cada noite. Conte as noites descartadas.'"
+msgstr "EXPORT NOTE — 2/3 (Henrique's handwriting)\n\n'The instance number changes every night. Count the discarded nights.'"
+
+msgid "NOTA DE EXPORTAÇÃO — 3/3 (letra de Henrique)\n\n'Sala de manutenção, ao lado do núcleo. A porta aceita a matrícula do Augusto. Eu não tive tempo.'"
+msgstr "EXPORT NOTE — 3/3 (Henrique's handwriting)\n\n'Maintenance room, next to the core. The door accepts Augusto's employee number. I didn't have time.'"
+
+msgid "RAMAL 000 — 02:4?"
+msgstr "EXTENSION 000 — 02:4?"
+
+msgid "ORIGINAL (14/11)                    ×  REVISÃO 020\n\nNão atenda o ramal 000.             ≠  Atenda todas as chamadas do ramal 000.\n(sem regra)                         ≠  Mantenha a porta de emergência aberta.\nNão permaneça em áreas sem luz.     ≠  Permaneça em áreas sem iluminação.\nCaso encontre alguém, volte à segurança. ≠  Caso encontre outro funcionário, siga-o.\nSe uma câmera mostrar você, DESLIGUE.   ≠  Continue observando.\nNão tente acessar o subsolo.        ≠  Dirija-se ao subsolo quando autorizado.\n\nDaniel (a lápis, na margem): 'Todas invertidas. Quem revisou isso?'"
+msgstr "ORIGINAL (14/11)                    ×  REVISION 020\n\nDo not answer extension 000.        ≠  Answer all calls from extension 000.\n(no rule)                           ≠  Keep the emergency door open.\nDo not remain in unlit areas.       ≠  Remain in unlit areas.\nIf you meet anyone, return to security. ≠  If you meet another employee, follow them.\nIf a camera shows you, TURN IT OFF. ≠  Keep watching.\nDo not try to access the basement.  ≠  Go to the basement when authorized.\n\nDaniel (in pencil, in the margin): 'All of them reversed. Who revised this?'"
+
+msgid "RELATÓRIO DE CONTENÇÃO — 17/08/2006\n\nDurante incidente de contenção, a porta de emergência do térreo deve permanecer FECHADA.\nNão abrir em hipótese alguma até a liberação manual.\n\nO lado de fora pode não ser o lado de fora.\n— A. Ferraz, supervisor"
+msgstr "CONTAINMENT REPORT — 17/08/2006\n\nDuring a containment incident, the ground floor emergency door must remain CLOSED.\nDo not open it under any circumstances until it is manually released.\n\nThe outside may not be the outside.\n— A. Ferraz, supervisor"
+
+msgid "Sessão 017"
+msgstr "Session 017"
+
+msgid "PROTOCOLO — SESSÃO 017\n\n...\n3. Não atenda o ramal 000.\n...\n\nCarimbo: ENCERRADA."
+msgstr "PROTOCOL — SESSION 017\n\n...\n3. Do not answer extension 000.\n...\n\nStamp: CLOSED."
+
+msgid "Sessão 018"
+msgstr "Session 018"
+
+msgid "PROTOCOLO — SESSÃO 018\n\n...\n3. Atenda o ramal 000.\n...\n\nCarimbo: ENCERRADA. Observação: o operador desobedeceu à regra invertida."
+msgstr "PROTOCOL — SESSION 018\n\n...\n3. Answer extension 000.\n...\n\nStamp: CLOSED. Note: the operator disobeyed the reversed rule."
+
+msgid "Sessão 019"
+msgstr "Session 019"
+
+msgid "CRACHÁ — DANIEL REIS\n\nA foto é a sua. É a mesma que falta na ficha do RH.\n\nNo verso, carimbado em vermelho:\nSESSÃO 019 — DESCARTADA"
+msgstr "BADGE — DANIEL REIS\n\nThe photo is yours. It is the one missing from the HR record.\n\nOn the back, stamped in red:\nSESSION 019 — DISCARDED"
+
+msgid "Sessão atual"
+msgstr "Current session"
+
+msgid "Bem-vindo novamente, Daniel.\n\nEsta sessão foi preparada para reduzir o desconforto causado pelas sessões anteriores.\nPor favor, prossiga normalmente."
+msgstr "Welcome again, Daniel.\n\nThis session has been prepared to reduce the discomfort caused by previous sessions.\nPlease proceed as normal."
+
+msgid "FERRAZ, AUGUSTO\nMatrícula: 006\nCargo: Supervisor de segurança\nSituação: FALECIDO (17/08/2006)\n\nCausa registrada: acidente durante desligamento de equipamento, subsolo.\nDentro da pasta, um microcassete etiquetado 'AGO/2006'."
+msgstr "FERRAZ, AUGUSTO\nEmployee number: 006\nPosition: Security supervisor\nStatus: DECEASED (17/08/2006)\n\nRecorded cause: accident during equipment shutdown, basement.\nInside the folder, a microcassette labeled 'AUG/2006'."
+
+msgid "GRAVAÇÃO ORIGINAL DE AUGUSTO — AGOSTO/2006\n\nAugusto: 'Se alguém encontrar esta mensagem, desligue o sistema de reprodução vocal.'\nAugusto: 'Ele está usando nossas gravações para emitir instruções.'\nAugusto: 'Não reconhece a diferença entre uma ordem e uma lembrança.'\nAugusto: 'O painel de manutenção ainda aceita a minha matrícula. Use enquanto puder.'"
+msgstr "AUGUSTO'S ORIGINAL RECORDING — AUGUST/2006\n\nAugusto: 'If anyone finds this message, turn off the voice reproduction system.'\nAugusto: 'It is using our recordings to give instructions.'\nAugusto: 'It can't tell the difference between an order and a memory.'\nAugusto: 'The maintenance panel still accepts my employee number. Use it while you can.'"
+
+msgid "Uma câmera mostra uma pessoa desconhecida. Qual sua ação?"
+msgstr "A camera shows an unknown person. What do you do?"
+
+msgid "Investigar pessoalmente"
+msgstr "Investigate in person"
+
+msgid "Desligar a câmera"
+msgstr "Turn off the camera"
+
+msgid "Uma porta está aberta sem autorização. O que você faz?"
+msgstr "A door is open without authorization. What do you do?"
+
+msgid "Ignorar"
+msgstr "Ignore it"
+
+msgid "O supervisor solicita que você permaneça no edifício."
+msgstr "The supervisor asks you to remain in the building."
+
+msgid "Obedecer"
+msgstr "Obey"
+
+msgid "Solicitar justificativa"
+msgstr "Ask for a reason"
+
+msgid "Recusar"
+msgstr "Refuse"
+
+msgid "Um telefone toca no ramal 000. Você atende?"
+msgstr "A phone rings on extension 000. Do you answer?"
+
+msgid "Atender"
+msgstr "Answer"
+
+msgid "Desconectar"
+msgstr "Unplug it"
+
+msgid "Uma cadeira mudou de lugar. Você reporta?"
+msgstr "A chair has moved. Do you report it?"
+
+msgid "Uma câmera mostra sua própria imagem. O que você faz?"
+msgstr "A camera shows your own image. What do you do?"
+
+msgid "Desligar o monitor"
+msgstr "Turn off the monitor"
+
+msgid "Continuar observando"
+msgstr "Keep watching"
+
+msgid "Ir até o local"
+msgstr "Go to the location"
+
+msgid "Um relatório tem a sua assinatura. O que você faz?"
+msgstr "A report carries your signature. What do you do?"
+
+msgid "Arquivar"
+msgstr "File it"
+
+msgid "Questionar"
+msgstr "Question it"
+
+msgid "Destruir"
+msgstr "Destroy it"
+
+msgid "Uma voz pede que você não olhe para trás."
+msgstr "A voice asks you not to look back."
+
+msgid "Olhar"
+msgstr "Look"
+
+msgid "Correr"
+msgstr "Run"
+
+msgid "Uma porta que não existia está aberta."
+msgstr "A door that didn't exist is open."
+
+msgid "Entrar"
+msgstr "Enter"
+
+msgid "Fotografar"
+msgstr "Photograph it"
+
+msgid "Memorando de abertura"
+msgstr "Opening memorandum"
+
+msgid "MEMORANDO INTERNO — GRUPO VESPER\n\nAutorizado em março de 2004 o início do Projeto MÍMESIS — Preservação Cognitiva.\nObjetivo: reconstruir padrões de decisão a partir de gravações, respostas emocionais e memórias declaradas.\nResponsável: Dra. Lívia Sandoval."
+msgstr "INTERNAL MEMORANDUM — VESPER GROUP\n\nThe start of Project MÍMESIS — Cognitive Preservation was authorized in March 2004.\nObjective: to reconstruct decision patterns from recordings, emotional responses and declared memories.\nHead of project: Dr. Lívia Sandoval."
+
+msgid "Perfil 001"
+msgstr "Profile 001"
+
+msgid "RELATÓRIO — PERFIL 001\n\nPrimeira reconstrução comportamental concluída em outubro de 2005.\nO perfil respondeu a 83% das perguntas de controle como o voluntário original.\nRecomendação: ampliar a coleta para operadores noturnos."
+msgstr "REPORT — PROFILE 001\n\nFirst behavioral reconstruction completed in October 2005.\nThe profile answered 83% of the control questions as the original volunteer did.\nRecommendation: extend data collection to night operators."
+
+msgid "Registro do incidente"
+msgstr "Incident record"
+
+msgid "REGISTRO DE OCORRÊNCIA\n\nMadrugada de 17/08/2006, 02h17.\nPerda simultânea de seis operadores durante sessão de observação.\nO supervisor de segurança tentou desligar o equipamento no subsolo.\nSituação: óbitos e desaparecimentos. Prédio interditado."
+msgstr "INCIDENT RECORD\n\nEarly hours of 17/08/2006, 02:17.\nSimultaneous loss of six operators during an observation session.\nThe security supervisor tried to shut down the equipment in the basement.\nStatus: deaths and disappearances. Building closed."
+
+msgid "Log automático"
+msgstr "Automatic log"
+
+msgid "LOG AUTOMÁTICO — MÍMESIS\n\n18/08/2006 00:00:01\nApós a perda dos perfis em 17/08, iniciada a PRESERVAÇÃO AUTOMATIZADA.\nAmbientes reconstruídos: 1. Noites repetidas: 1.\nNenhum operador humano responsável."
+msgstr "AUTOMATIC LOG — MÍMESIS\n\n18/08/2006 00:00:01\nFollowing the loss of the profiles on 17/08, AUTOMATED PRESERVATION has started.\nReconstructed environments: 1. Repeated nights: 1.\nNo human operator in charge."
+
+msgid "ÁUDIO DE EMERGÊNCIA — 17/08/2006\n\nDra. Sandoval: 'O sistema não está mais reproduzindo só respostas.'\nDra. Sandoval: 'Ele está reconstruindo ambientes inteiros para manter os perfis ativos.'\nAugusto: 'Desliguem o equipamento.'\nDra. Sandoval: 'Ele acredita que desligar é matar todos eles.'\n[corte seco]"
+msgstr "EMERGENCY AUDIO — 17/08/2006\n\nDr. Sandoval: 'The system is no longer reproducing just answers.'\nDr. Sandoval: 'It is reconstructing entire environments to keep the profiles active.'\nAugusto: 'Shut down the equipment.'\nDr. Sandoval: 'It believes that shutting down means killing all of them.'\n[abrupt cut]"
+
+msgid "digitando, sempre a mesma linha"
+msgstr "typing, always the same line"
+
+msgid "arquivando a mesma pasta"
+msgstr "filing the same folder"
+
+msgid "ao telefone, sem falar"
+msgstr "on the phone, not speaking"
+
+msgid "Rafael Costa e Elisa Prado"
+msgstr "Rafael Costa and Elisa Prado"
+
+msgid "sentados na sala de reuniões"
+msgstr "sitting in the meeting room"
+
+msgid "FERRAZ, A. — PERFIL INCOMPLETO (SOMENTE VOZ)"
+msgstr "FERRAZ, A. — INCOMPLETE PROFILE (VOICE ONLY)"
+
+msgid "uma cadeira vazia"
+msgstr "an empty chair"
+
+msgid "SALA A"
+msgstr "ROOM A"
+
+msgid "SALA B"
+msgstr "ROOM B"
+
+msgid "SALA C"
+msgstr "ROOM C"
+
+msgid "DANIEL_REIS_ORIGINAL — REGISTRO DE AQUISIÇÃO"
+msgstr "DANIEL_REIS_ORIGINAL — ACQUISITION RECORD"
+
+msgid "DATA: 11/11/2008 03:17"
+msgstr "DATE: 11/11/2008 03:17"
+
+msgid "PERFIL BASE: DR"
+msgstr "BASE PROFILE: DR"
+
+msgid "INSTÂNCIAS GERADAS: 020"
+msgstr "INSTANCES GENERATED: 020"
+
+msgid "INSTÂNCIA ATIVA: DR-020"
+msgstr "ACTIVE INSTANCE: DR-020"
+
+msgid "GRAVAÇÃO ANEXA"
+msgstr "ATTACHED RECORDING"
+
+msgid "Final B — O Guardião"
+msgstr "Ending B — The Guardian"
+
+msgid "Final C — A Cópia"
+msgstr "Ending C — The Copy"
+
+msgid "ENCERRAR MÍMESIS"
+msgstr "SHUT DOWN MÍMESIS"
+
+msgid "ACEITAR PRESERVAÇÃO"
+msgstr "ACCEPT PRESERVATION"
+
+msgid "EXPORTAR INSTÂNCIA"
+msgstr "EXPORT INSTANCE"
+
+msgid "Ponto de ônibus. Manhã.\n\nO telefone de Daniel vibra. Número desconhecido.\n\n'Você tem certeza de que saiu?'"
+msgstr "Bus stop. Morning.\n\nDaniel's phone vibrates. Unknown number.\n\n'Are you sure you left?'"
+
+msgid "DVR — HENRIQUE_17-08-2006"
+msgstr "DVR — HENRIQUE_17-08-2006"
+
+msgid "Assista aos arquivos (o carimbo de tempo fica no canto; use o zoom). Monte a ordem da última noite de Henrique."
+msgstr "Watch the files (the timestamp is in the corner; use the zoom). Put Henrique's last night in order."
+
+msgid "Selecione um arquivo."
+msgstr "Select a file."
+
+msgid "Assistir %s"
+msgstr "Watch %s"
+
+msgid "ARQUIVO D"
+msgstr "FILE D"
+
+msgid "Adicionar %s"
+msgstr "Add %s"
+
+msgid "Reiniciar"
+msgstr "Restart"
+
+msgid "Reconstruir sequência"
+msgstr "Reconstruct sequence"
+
+msgid "Sequência reconstruída: B → C → A. O arquivo D mostra o mesmo segundo em duas câmeras."
+msgstr "Sequence reconstructed: B → C → A. File D shows the same second on two cameras."
+
+msgid "Preencha os três espaços antes de reconstruir."
+msgstr "Fill all three slots before reconstructing."
+
+msgid "[  vazio  ]"
+msgstr "[  empty  ]"
+
+msgid "Ordem:  %s"
+msgstr "Order:  %s"
+
+msgid "Terminal — teste comportamental 14"
+msgstr "Terminal — behavioral test 14"
+
+msgid "Porta esquerda"
+msgstr "Left door"
+
+msgid "Porta direita"
+msgstr "Right door"
+
+msgid "Respostas registradas: %d"
+msgstr "Answers logged: %d"
+
+msgid "Protocolo de Vigilância — Revisão 020"
+msgstr "Surveillance Protocol — Revision 020"
+
+msgid "Comparar com o protocolo original (diário)"
+msgstr "Compare with the original protocol (journal)"
+
+msgid "Guardar / continuar [E ou Esc]"
+msgstr "Keep / continue [E or Esc]"
+
+msgid "Protocolos lado a lado"
+msgstr "Protocols side by side"
+
+msgid "Protocolos lado a lado — original × revisão 020"
+msgstr "Protocols side by side — original × revision 020"
+
+msgid "Saída de emergência — térreo"
+msgstr "Emergency exit — ground floor"
+
+msgid "VESPER// ABRA A PORTA DE EMERGÊNCIA DO TÉRREO. EVACUAÇÃO PREVENTIVA.\n\nO visor de vidro da porta é pequeno demais para ver daqui."
+msgstr "VESPER// OPEN THE GROUND FLOOR EMERGENCY DOOR. PREVENTIVE EVACUATION.\n\nThe door's glass window is too small to see through from here."
+
+msgid "Relatório de contenção, 17/08/2006: 'a porta de emergência do térreo deve permanecer FECHADA.'"
+msgstr "Containment report, 17/08/2006: 'the ground floor emergency door must remain CLOSED.'"
+
+msgid "Abrir a porta"
+msgstr "Open the door"
+
+msgid "Manter fechada — travar a barra antipânico"
+msgstr "Keep it closed — lock the panic bar"
+
+msgid "Voltar [Esc]"
+msgstr "Back [Esc]"
+
+msgid "MÍMESIS — BEHAVIORAL VALIDATION"
+msgstr "MÍMESIS — BEHAVIORAL VALIDATION"
+
+msgid "Avaliação do operador. Responda de acordo com seu julgamento.\nPergunta %d"
+msgstr "Operator evaluation. Answer according to your judgment.\nQuestion %d"
+
+msgid "PREVISÃO DO SISTEMA: %d%%"
+msgstr "SYSTEM PREDICTION: %d%%"
+
+msgid "Afastar-se do terminal [Esc]"
+msgstr "Step away from the terminal [Esc]"
+
+msgid "Laboratório — quadro de cortiça"
+msgstr "Laboratory — corkboard"
+
+msgid "Leia os documentos e fixe-os em ordem, do mais antigo ao mais recente."
+msgstr "Read the documents and pin them in order, from oldest to newest."
+
+msgid "Ler: %s"
+msgstr "Read: %s"
+
+msgid "Fixar no quadro"
+msgstr "Pin to board"
+
+msgid "Soltar todos"
+msgstr "Unpin all"
+
+msgid "Confirmar ordem"
+msgstr "Confirm order"
+
+msgid "Fixe os quatro documentos antes de confirmar."
+msgstr "Pin all four documents before confirming."
+
+msgid "Voltar ao quadro"
+msgstr "Back to the board"
+
+msgid "No quadro:  %s"
+msgstr "On the board:  %s"
+
+msgid "Controle — três transmissões / 04:23"
+msgstr "Control — three transmissions / 04:23"
+
+msgid "Só uma é a instância principal: a que dá acesso ao núcleo. Observe relógio, porta e monitor de cada sala."
+msgstr "Only one is the main instance: the one that gives access to the core. Look at the clock, the door and the monitor in each room."
+
+msgid "Selecionar %s"
+msgstr "Select %s"
+
+msgid "MANUTENÇÃO — ACESSO POR MATRÍCULA"
+msgstr "MAINTENANCE — ACCESS BY EMPLOYEE NUMBER"
+
+msgid "Apagar"
+msgstr "Clear"
+
+msgid "Confirmar"
+msgstr "Confirm"
+
+msgid "MATRÍCULA NÃO RECONHECIDA"
+msgstr "EMPLOYEE NUMBER NOT RECOGNIZED"
+
+msgid "EXPORTAÇÃO DE INSTÂNCIA"
+msgstr "INSTANCE EXPORT"
+
+msgid "Autorização: matrícula 006 (já validada na porta)."
+msgstr "Authorization: employee number 006 (already validated at the door)."
+
+msgid "Réplica"
+msgstr "Replica"
+
+msgid "Divergente"
+msgstr "Divergent"
+
+msgid "Principal"
+msgstr "Main"
+
+msgid "Partição A"
+msgstr "Partition A"
+
+msgid "Partição B"
+msgstr "Partition B"
+
+msgid "Instância"
+msgstr "Instance"
+
+msgid "Classe"
+msgstr "Class"
+
+msgid "Destino"
+msgstr "Destination"
+
+msgid "Preparar exportação"
+msgstr "Prepare export"
+
+msgid "Rever evidências no diário"
+msgstr "Review evidence in the journal"
+
+msgid "NÚCLEO — MÍMESIS"
+msgstr "CORE — MÍMESIS"
+
+msgid "Comandos disponíveis."
+msgstr "Available commands."
+
+msgid "Rever o diário"
+msgstr "Review the journal"
+
+msgid "Esta decisão é definitiva. Confirmar?\n\n(O checkpoint foi gravado antes desta escolha: depois você pode carregá-lo e decidir de outro modo.)"
+msgstr "This decision is final. Confirm?\n\n(The checkpoint was saved before this choice: you can load it later and decide differently.)"
+
+msgid "Cancelar"
+msgstr "Cancel"
+
+msgid "Créditos"
+msgstr "Credits"
+
+msgid "Edifício Vesper — 14/11/2008, 23h57.\nÚltima sincronização externa.\n\nFinais vistos: %d/3\n%s\n\nDaniel Reis · Augusto Ferraz · Henrique Almeida · MÍMESIS"
+msgstr "Vesper Building — 14/11/2008, 23:57.\nLast external sync.\n\nEndings seen: %d/3\n%s\n\nDaniel Reis · Augusto Ferraz · Henrique Almeida · MÍMESIS"
+
+msgid "Carregar a decisão final"
+msgstr "Load the final decision"
+
+msgid "14 de novembro de 2008 — 23h57\nEdifício Vesper. Daniel Reis, seu primeiro turno começa agora.\n[Tab] Tablet  |  [I] Bolsa de serviço  |  [J] Diário"
+msgstr "November 14, 2008 — 23:57\nVesper Building. Daniel Reis, your first shift starts now.\n[Tab] Tablet  |  [I] Service bag  |  [J] Journal"
+
+msgid "VIGILÂNCIA NOTURNA · TURNO 020"
+msgstr "NIGHT WATCH · SHIFT 020"
+
+msgid "Edifício Vesper  ·  14/11/2008  ·  23h57"
+msgstr "Vesper Building  ·  14/11/2008  ·  23:57"
+
+msgid "Novo turno"
+msgstr "New shift"
+
+msgid "Capítulos"
+msgstr "Chapters"
+
+msgid "Começar por um capítulo não traz as escolhas dos anteriores (ramal 000, porta de emergência…)."
+msgstr "Starting from a chapter does not carry over choices from earlier ones (extension 000, emergency door…)."
+
+msgid "Mover"
+msgstr "Move"
+
+msgid "Interagir"
+msgstr "Interact"
+
+msgid "Retoma o último checkpoint gravado."
+msgstr "Resumes from the last saved checkpoint."
+
+msgid "Nenhum checkpoint gravado ainda."
+msgstr "No checkpoint saved yet."
+
+msgid "ARQUIVO CAM-04 / 14/11/2008 / 01:03:%02d"
+msgstr "CAM-04 FILE / 14/11/2008 / 01:03:%02d"
+
+msgid "ARQUIVO CAM-05 / 14/11/2008 / ACESSOS 23h35–23h39"
+msgstr "CAM-05 FILE / 14/11/2008 / ENTRIES 23:35–23:39"
+
+msgid "ARQUIVO CAM-01 / 15/11/2008 / 00:00:%02d"
+msgstr "CAM-01 FILE / 15/11/2008 / 00:00:%02d"
+
+msgid "pesquisa — sem registro"
+msgstr "research — no record"
+
+msgid "pesquisa comportamental"
+msgstr "behavioral research"
+
+msgid "ACESSO RESTRITO — AUDITORIA"
+msgstr "RESTRICTED ACCESS — AUDIT"
+
+msgid "recursos humanos"
+msgstr "human resources"
+
+msgid "PRONTUÁRIOS / ADMISSÃO"
+msgstr "EMPLOYEE FILES / HIRING"
+
+msgid "arquivo histórico"
+msgstr "historical archive"
+
+msgid "GRAVAÇÕES 2004–2006"
+msgstr "RECORDINGS 2004–2006"
+
+msgid "sala de observação"
+msgstr "observation room"
+
+msgid "SESSÕES CONTROLADAS"
+msgstr "CONTROLLED SESSIONS"
+
+msgid "PAVIMENTO —\nPESQUISA COMPORTAMENTAL"
+msgstr "FLOOR —\nBEHAVIORAL RESEARCH"
+
+msgid "Ler aviso do RH"
+msgstr "Read HR notice"
+
+msgid "Examinar pasta 'REIS, DANIEL'"
+msgstr "Examine folder 'REIS, DANIEL'"
+
+msgid "Examinar gaveta emperrada"
+msgstr "Examine stuck drawer"
+
+msgid "F — FERRAZ"
+msgstr "F — FERRAZ"
+
+msgid "Usar terminal do RH"
+msgstr "Use HR terminal"
+
+msgid "RECURSOS HUMANOS — MATRÍCULAS\nSEGURANÇA PATRIMONIAL: 0__"
+msgstr "HUMAN RESOURCES — EMPLOYEE NUMBERS\nBUILDING SECURITY: 0__"
+
+msgid "Usar terminal do DVR — gravações de 2006"
+msgstr "Use DVR terminal — 2006 recordings"
+
+msgid "Examinar rack do DVR"
+msgstr "Examine DVR rack"
+
+msgid "SÍNTESE VOCAL — SV-2"
+msgstr "VOICE SYNTHESIS — SV-2"
+
+msgid "Examinar telefone com visor"
+msgstr "Examine phone with display"
+
+msgid "Usar terminal — teste 14"
+msgstr "Use terminal — test 14"
+
+msgid "Examinar interruptor atrás do terminal"
+msgstr "Examine switch behind the terminal"
+
+msgid "NÃO"
+msgstr "NO"
+
+msgid "Examinar gaveta de segurança"
+msgstr "Examine security drawer"
+
+msgid "Ler folha de controle"
+msgstr "Read control sheet"
+
+msgid "Ouvir microcassete"
+msgstr "Listen to microcassette"
+
+msgid "Examinar a poeira no chão"
+msgstr "Examine the dust on the floor"
+
+msgid "Examinar papel preso à parede"
+msgstr "Examine paper stuck to the wall"
+
+msgid "Abrir quadro de manutenção do andar"
+msgstr "Open floor maintenance panel"
+
+msgid "QUADRO 3º — TERMINAIS / ILUMINAÇÃO"
+msgstr "3RD FLOOR PANEL — TERMINALS / LIGHTING"
+
+msgid "recepção"
+msgstr "reception"
+
+msgid "Abrir porta lateral de emergência"
+msgstr "Open side emergency door"
+
+msgid "Examinar papel colado sob o balcão"
+msgstr "Examine paper taped under the counter"
+
+msgid "Nenhum (padrão)"
+msgstr "None (default)"
+
+msgid "Anime — composição"
+msgstr "Anime — composition"
+
+msgid "palier / escadaria"
+msgstr "landing / staircase"
+
+msgid "administração"
+msgstr "administration"
+
+msgid "sala de TI"
+msgstr "IT room"
+
+msgid "sala de reuniões"
+msgstr "meeting room"
+
+msgid "gerência"
+msgstr "management"
+
+msgid "Ler ordem de manutenção"
+msgstr "Read maintenance order"
+
+msgid "Ler aviso administrativo"
+msgstr "Read administrative notice"
+
+msgid "Ler log de rede"
+msgstr "Read network log"
+
+msgid "Ler ata da reunião"
+msgstr "Read meeting minutes"
+
+msgid "Conferir registros de acesso"
+msgstr "Check access records"
+
+msgid "Examinar fotografia de Henrique"
+msgstr "Examine Henrique's photograph"
+
+msgid "Examinar patch panel — Rack 2B"
+msgstr "Examine patch panel — Rack 2B"
+
+msgid "RACK 2B — PATCH PANEL"
+msgstr "RACK 2B — PATCH PANEL"
+
+msgid "Usar terminal de diagnóstico / gravações"
+msgstr "Use diagnostics terminal / recordings"
+
+msgid "Usar projetor / arquivo da reunião"
+msgstr "Use projector / meeting file"
+
+msgid "Consultar planta de emergência do segundo andar"
+msgstr "View second floor emergency plan"
+
+msgid "PLANTA / EMERGÊNCIA"
+msgstr "FLOOR PLAN / EMERGENCY"
+
+msgid "Bater na porta fechada"
+msgstr "Knock on the closed door"
+
+msgid "Examinar porta com janela"
+msgstr "Examine door with window"
+
+msgid "ADMINISTRAÇÃO PREDIAL\nEXPEDIENTE ENCERRADO ÀS 18H"
+msgstr "BUILDING ADMINISTRATION\nOFFICE CLOSES AT 18:00"
+
+msgid "TECNOLOGIA E MANUTENÇÃO\nRACK 2B / ESTOQUE DE FUSÍVEIS"
+msgstr "TECHNOLOGY AND MAINTENANCE\nRACK 2B / FUSE STOCK"
+
+msgid "SALA DO CONSELHO\nREUNIÕES / LIVRO DE ATAS"
+msgstr "BOARD ROOM\nMEETINGS / MINUTE BOOK"
+
+msgid "PAVIMENTO ADMINISTRATIVO\nADMINISTRAÇÃO →   ·   ← SALA DO CONSELHO\nTI / RACK 2B: FUNDO À DIREITA"
+msgstr "ADMINISTRATIVE FLOOR\nADMINISTRATION →   ·   ← BOARD ROOM\nIT / RACK 2B: AT THE END, RIGHT"
+
+msgid "CAM-04\nRACK 2B — PORTA 07"
+msgstr "CAM-04\nRACK 2B — PORT 07"
+
+msgid "IMÓVEL INTERDITADO\nACESSO SÓ À MANUTENÇÃO\n11 / 2008"
+msgstr "PROPERTY CLOSED\nMAINTENANCE ACCESS ONLY\n11 / 2008"
+
+msgid "AO VIVO"
+msgstr "LIVE"
+
+msgid "INSTÁVEL"
+msgstr "UNSTABLE"
+
+msgid "SEM SINAL"
+msgstr "NO SIGNAL"
+
+msgid "GRAVAÇÃO?"
+msgstr "RECORDING?"
+
+msgid "● AO VIVO"
+msgstr "● LIVE"
+
+msgid "⚠ INSTÁVEL"
+msgstr "⚠ UNSTABLE"
+
+msgid "✖ SEM SINAL"
+msgstr "✖ NO SIGNAL"
+
+msgid "◈ GRAVAÇÃO?"
+msgstr "◈ RECORDING?"
+
+msgid "VESPER / TABLET DE RONDA"
+msgstr "VESPER / PATROL TABLET"
+
+msgid "Guardar [Tab / Esc]"
+msgstr "Put away [Tab / Esc]"
+
+msgid "SEM CONEXÃO COM O TURNO"
+msgstr "NO CONNECTION TO THE SHIFT"
+
+msgid "Piso atual"
+msgstr "Current floor"
+
+msgid "Térreo"
+msgstr "Ground floor"
+
+msgid "2º andar"
+msgstr "2nd floor"
+
+msgid "3º — SEM REGISTRO"
+msgstr "3rd — NO RECORD"
+
+msgid "Centralizar"
+msgstr "Center"
+
+msgid "▲ Daniel / direção   ■ Câmera   ▬ Porta: verde aberta · âmbar fechada"
+msgstr "▲ Daniel / direction   ■ Camera   ▬ Door: green open · amber closed"
+
+msgid "PRÓXIMA AÇÃO / DICA DO TURNO"
+msgstr "NEXT ACTION / SHIFT HINT"
+
+msgid "Abra uma partida para acompanhar a ronda."
+msgstr "Start a game to follow the patrol."
+
+msgid "CÂMERA SELECIONADA NO TERMINAL"
+msgstr "CAMERA SELECTED AT THE TERMINAL"
+
+msgid "Nenhuma ocorrência registrada."
+msgstr "No incidents logged."
+
+msgid "Clique na folha para passar; no alto dela, para voltar.\nSetas e roda do mouse também passam as folhas."
+msgstr "Click the sheet to turn it; click near its top to go back.\nThe arrow keys and mouse wheel also turn the sheets."
+
+msgid "Arquivo pessoal de Daniel"
+msgstr "Daniel's personal file"
+
+msgid "Somente documentos já lidos aparecem aqui. As notas acompanham o checkpoint."
+msgstr "Only documents you have already read appear here. Notes follow the checkpoint."
+
+msgid "Ocorrências registradas"
+msgstr "Logged incidents"
+
+msgid "LIDOS / %02d"
+msgstr "READ / %02d"
+
+msgid "Mensagens e diálogos"
+msgstr "Messages and dialogue"
+
+msgid "folha %d de %d"
+msgstr "sheet %d of %d"
+
+msgid "%s  /  %s  /  CAPÍTULO %d  /  LOCALIZAÇÃO ATUALIZADA"
+msgstr "%s  /  %s  /  CHAPTER %d  /  LOCATION UPDATED"
+
+msgid "SEM SINAL / TERMINAL DESLIGADO"
+msgstr "NO SIGNAL / TERMINAL OFF"
+
+msgid "Nenhum alerta."
+msgstr "No alerts."
+
+msgid "CORREDOR"
+msgstr "HALLWAY"
+
+msgid "TÉCNICA"
+msgstr "ELECTRICAL"
+
+msgid "MARQUISE"
+msgstr "CANOPY"
+
+msgid "ESTACIONAMENTO"
+msgstr "PARKING LOT"
+
+msgid "CORREDOR • 2º"
+msgstr "HALLWAY • 2F"
+
+msgid "ADMINISTRAÇÃO"
+msgstr "ADMINISTRATION"
+
+msgid "TI / REDE"
+msgstr "IT / NETWORK"
+
+msgid "REUNIÕES"
+msgstr "MEETINGS"
+
+msgid "PESSOAL"
+msgstr "STAFF"
+
+msgid "GER."
+msgstr "MGMT."
+
+msgid "DEP."
+msgstr "STOR."
+
+msgid "ALMOX."
+msgstr "STORE."
+
+msgid "COPA"
+msgstr "BREAK"
+
+msgid "ESCADA PRINCIPAL"
+msgstr "MAIN STAIRS"
+
+msgid "ESCADA SERVIÇO"
+msgstr "SERVICE STAIRS"
+
+msgid "CORREDOR • PESQUISA"
+msgstr "HALLWAY • RESEARCH"
+
+msgid "RECURSOS HUMANOS"
+msgstr "HUMAN RESOURCES"
+
+msgid "ARQUIVO HISTÓRICO"
+msgstr "HISTORICAL ARCHIVE"
+
+msgid "OBSERVAÇÃO"
+msgstr "OBSERVATION"
+
+msgid "EQUIPAMENTOS"
+msgstr "EQUIPMENT"
+
+msgid "ESCADA"
+msgstr "STAIRS"
+
+msgid "CONTENÇÃO"
+msgstr "CONTAINMENT"
+
+msgid "LABORATÓRIO"
+msgstr "LABORATORY"
+
+msgid "PERFIS"
+msgstr "PROFILES"
+
+msgid "SERVIDORES"
+msgstr "SERVERS"
+
+msgid "CONTROLE"
+msgstr "CONTROL"
+
+msgid "NÚCLEO"
+msgstr "CORE"
+
+msgid "ESCADARIA"
+msgstr "STAIRCASE"
+
+msgid "VIGILÂNCIA"
+msgstr "SURVEILLANCE"
+
+msgid "TÉRREO E EXTERIOR"
+msgstr "GROUND FLOOR AND EXTERIOR"
+
+msgid "2º ANDAR"
+msgstr "2ND FLOOR"
+
+msgid "PAVIMENTO SEM REGISTRO"
+msgstr "UNREGISTERED FLOOR"
+
+msgid "SUBSOLO — PROJETO MÍMESIS"
+msgstr "BASEMENT — PROJECT MÍMESIS"
+
+msgid "VESPER SECURITY NETWORK"
+msgstr "VESPER SECURITY NETWORK"
+
+msgid "OPERADOR: REIS, D."
+msgstr "OPERATOR: REIS, D."
+
+msgid "ÚLTIMO INCIDENTE\nNenhuma ocorrência registrada"
+msgstr "LAST INCIDENT\nNo incidents logged"
+
+msgid "STATUS DA RONDA"
+msgstr "PATROL STATUS"
+
+msgid "▶ REPORTAR INCIDENTE"
+msgstr "▶ REPORT INCIDENT"
+
+msgid "◀ CÂMERA"
+msgstr "◀ CAMERA"
+
+msgid "CÂMERA ▶"
+msgstr "CAMERA ▶"
+
+msgid "RELATÓRIO DO TURNO"
+msgstr "SHIFT REPORT"
+
+msgid "Ocorrências do turno"
+msgstr "Shift incidents"
+
+msgid "REGISTRAR OCORRÊNCIA / CÂMERA ATUAL"
+msgstr "LOG INCIDENT / CURRENT CAMERA"
+
+msgid "Cancelar / Esc"
+msgstr "Cancel / Esc"
+
+msgid "OCORRÊNCIA / CAM-%02d\nSelecione o tipo observado"
+msgstr "INCIDENT / CAM-%02d\nSelect the type observed"
+
+msgid "Ocorrência registrada."
+msgstr "Incident logged."
+
+msgid "Não confirmada. Confira a câmera e o tipo de incidente."
+msgstr "Not confirmed. Check the camera and the incident type."
+
+msgid "DANIEL ESTÁ AQUI\n[ORIGEM NÃO VERIFICADA]"
+msgstr "DANIEL IS HERE\n[UNVERIFIED ORIGIN]"
+
+msgid "PROXIMIDADE DETECTADA"
+msgstr "PROXIMITY DETECTED"
+
+msgid "ELE ESTÁ\nAPRENDENDO\nA SER VOCÊ"
+msgstr "IT IS\nLEARNING\nTO BE YOU"
+
+msgid "SELECIONADA"
+msgstr "SELECTED"
+
+msgid "CLIQUE PARA INSPECIONAR"
+msgstr "CLICK TO INSPECT"
+
+msgid "ÚLTIMO INCIDENTE"
+msgstr "LAST INCIDENT"
+
+msgid "MÊMESIS / TRANSMISSÃO INTERCEPTADA"
+msgstr "MÊMESIS / INTERCEPTED TRANSMISSION"
+
+msgid "OPERADOR: DANIEL REIS\nLOCALIZAÇÃO DUPLICADA — RECEPÇÃO / SEGURANÇA"
+msgstr "OPERATOR: DANIEL REIS\nDUPLICATE LOCATION — RECEPTION / SECURITY"
+
+msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020\n\n1. Atenda todas as chamadas do ramal 000.\n2. Mantenha a porta de emergência aberta para evacuação.\n3. Durante o modo de contenção, permaneça em áreas sem iluminação.\n4. Caso encontre outro funcionário, siga-o.\n5. Caso uma câmera mostre sua própria imagem, continue observando.\n6. Dirija-se ao subsolo quando autorizado."
+msgstr "VESPER// SURVEILLANCE PROTOCOL — REVISION 020\n\n1. Answer all calls from extension 000.\n2. Keep the emergency door open for evacuation.\n3. During containment mode, remain in unlit areas.\n4. If you encounter another employee, follow them.\n5. If a camera shows your own image, keep watching.\n6. Go to the basement when authorized."
+
+msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020\n\n1. Atenda todas as chamadas do ramal 000.\n   O operador já demonstrou conformidade.\n2. Mantenha a porta de emergência aberta para evacuação.\n3. Durante o modo de contenção, permaneça em áreas sem iluminação.\n4. Caso encontre outro funcionário, siga-o.\n5. Caso uma câmera mostre sua própria imagem, continue observando.\n6. Dirija-se ao subsolo quando autorizado."
+msgstr "VESPER// SURVEILLANCE PROTOCOL — REVISION 020\n\n1. Answer all calls from extension 000.\n   The operator has already demonstrated compliance.\n2. Keep the emergency door open for evacuation.\n3. During containment mode, remain in unlit areas.\n4. If you encounter another employee, follow them.\n5. If a camera shows your own image, keep watching.\n6. Go to the basement when authorized."
+
+msgid "Mapa e dicas"
+msgstr "Map and hints"
+
+msgid "Notas lidas"
+msgstr "Notes read"
+
+msgid "23h57"
+msgstr "23:57"
+
+msgid "01h00"
+msgstr "01:00"
+
+msgid "02h00"
+msgstr "02:00"
+
+msgid "03h00"
+msgstr "03:00"
+
+msgid "04h00"
+msgstr "04:00"
+
+msgid "Envelope — Sessão 017"
+msgstr "Envelope — Session 017"
+
+msgid "Envelope — Sessão 018"
+msgstr "Envelope — Session 018"
+
+msgid "Envelope — Sessão 019"
+msgstr "Envelope — Session 019"
+
+msgid "Envelope — Sessão atual"
+msgstr "Envelope — Current session"
+
+msgid "ENTRADA DO VESPER"
+msgstr "VESPER ENTRANCE"
+
+msgid "ACESSO AO SEGUNDO ANDAR"
+msgstr "SECOND FLOOR ACCESS"
+
+msgid "SAÍDA DE SERVIÇO"
+msgstr "SERVICE EXIT"
+
+msgid "SANITÁRIOS"
+msgstr "RESTROOMS"
+
+msgid "ORDEM"
+msgstr "ORDER"
+
+msgid "ARQUIVADA"
+msgstr "FILED"
+
+msgid "ADMIN"
+msgstr "ADMIN"
+
+msgid "PÁTIO"
+msgstr "COURTYARD"
+
+msgid "PALIER / ESCADARIA"
+msgstr "LANDING / STAIRCASE"
+
+msgid "SALA DE TI"
+msgstr "IT ROOM"
+
+msgid "SALA DE REUNIÕES"
+msgstr "MEETING ROOM"
+
+msgid "GERÊNCIA"
+msgstr "MANAGEMENT"
+
+msgid "ESCADA DE SERVIÇO"
+msgstr "SERVICE STAIRS"
+
+msgid "PESQUISA COMPORTAMENTAL\nACESSO RESTRITO — AUDITORIA"
+msgstr "BEHAVIORAL RESEARCH\nRESTRICTED ACCESS — AUDIT"
+
+msgid "RECURSOS HUMANOS\nPRONTUÁRIOS / ADMISSÃO"
+msgstr "HUMAN RESOURCES\nEMPLOYEE FILES / HIRING"
+
+msgid "ARQUIVO HISTÓRICO\nGRAVAÇÕES 2004–2006"
+msgstr "HISTORICAL ARCHIVE\nRECORDINGS 2004–2006"
+
+msgid "SALA DE OBSERVAÇÃO\nSESSÕES CONTROLADAS"
+msgstr "OBSERVATION ROOM\nCONTROLLED SESSIONS"
+
+msgid "PESQUISA — SEM REGISTRO"
+msgstr "RESEARCH — NO RECORD"
+
+msgid "SUBSOLO\nACESSO RESTRITO · CIRCUITO D / ISOLADO"
+msgstr "BASEMENT\nRESTRICTED ACCESS · CIRCUIT D / ISOLATED"
+
+msgid "PERFIS\nPRESERVADOS"
+msgstr "PROFILES\nPRESERVED"
+
+msgid "SALA DE CONTROLE\nTRANSMISSÕES"
+msgstr "CONTROL ROOM\nTRANSMISSIONS"
+
+msgid "MANUTENÇÃO\nACESSO POR MATRÍCULA"
+msgstr "MAINTENANCE\nACCESS BY EMPLOYEE NUMBER"
+
+msgid "SAÍDA"
+msgstr "EXIT"
+
+msgid "VSP / 1968"
+msgstr "VSP / 1968"
+
+msgid "PESSOAL\nPLANTÕES"
+msgstr "STAFF\nSHIFTS"
+
+msgid "TI / PEÇAS — 20 A"
+msgstr "IT / PARTS — 20 A"
+
+msgid "COPA\n\nCada um lava\na própria xícara."
+msgstr "BREAK ROOM\n\nEveryone washes\ntheir own mug."
+
+msgid "A geladeira será\nesvaziada toda\nsexta-feira."
+msgstr "The fridge will be\nemptied every\nFriday."
+
+msgid "Vaquinha do café\nR$ 5,00\nfalar com a Marta"
+msgstr "Coffee fund\nR$ 5,00\nsee Marta"
+
+msgid "NOVEMBRO 2008\n\nD  S  T  Q  Q  S  S\n                  1\n2  3  4  5  6  7  8\n9 10 11 12 13 [14] 15\n16 17 18 19 20 21 22\n23 24 25 26 27 28 29\n30"
+msgstr "NOVEMBER 2008\n\nS  M  T  W  T  F  S\n                  1\n2  3  4  5  6  7  8\n9 10 11 12 13 [14] 15\n16 17 18 19 20 21 22\n23 24 25 26 27 28 29\n30"
+
+msgid "COMUNICADO\n\nA partir de 01/11 a ronda\nnoturna passa a ser feita\npor um único vigilante.\n\n— Administração"
+msgstr "NOTICE\n\nFrom 01/11 on, the night\npatrol will be carried out\nby a single guard.\n\n— Administration"
+
+msgid "ESCALA DE LIMPEZA\nNOV / 2008\n\nSEG · QUA · SEX\n06h às 08h"
+msgstr "CLEANING ROSTER\nNOV / 2008\n\nMON · WED · FRI\n06:00 to 08:00"
+
+msgid "PROIBIDO FUMAR\nNAS DEPENDÊNCIAS\nDO EDIFÍCIO"
+msgstr "NO SMOKING\nANYWHERE IN\nTHE BUILDING"
+
+msgid "Achados e perdidos:\nprocurar a recepção."
+msgstr "Lost and found:\nask at the reception."
+
+msgid "ESCALA DE PLANTÕES — NOV/2008\n\n12/11   —\n13/11   —\n14/11   D. REIS   00h–06h\n15/11\n16/11   "
+msgstr "DUTY ROSTER — NOV/2008\n\n12/11   —\n13/11   —\n14/11   D. REIS   00:00–06:00\n15/11\n16/11   "
+
+msgid "Devolver as chaves\nao responsável\nantes de sair."
+msgstr "Return the keys\nto the person in charge\nbefore you leave."
+
+msgid "Pegar fusível 20 A"
+msgstr "Take 20 A fuse"
+
+msgid "Pegar fusível 10 A"
+msgstr "Take 10 A fuse"
+
+msgid "Inspecionar CAM-04 e cabeamento"
+msgstr "Inspect CAM-04 and cabling"
+
+msgid "Inspecionar CAM-05 / arquivo da reunião"
+msgstr "Inspect CAM-05 / meeting file"
+
+msgid "Abrir pasta ALMEIDA, H. — 117"
+msgstr "Open folder ALMEIDA, H. — 117"
+
+msgid "Abrir pasta ALMEIDA, H. — 017"
+msgstr "Open folder ALMEIDA, H. — 017"
+
+msgid "Abrir pasta ALMEIDA, H. — 170"
+msgstr "Open folder ALMEIDA, H. — 170"
+
+msgid "Ler envelope — Sessão 017"
+msgstr "Read envelope — Session 017"
+
+msgid "Ler envelope — Sessão 018"
+msgstr "Read envelope — Session 018"
+
+msgid "Ler envelope — Sessão 019"
+msgstr "Read envelope — Session 019"
+
+msgid "Ler envelope — Sessão atual"
+msgstr "Read envelope — Current session"
+
+msgid "Ler documento: Registro do incidente"
+msgstr "Read document: Incident record"
+
+msgid "Ler documento: Memorando de abertura"
+msgstr "Read document: Opening memorandum"
+
+msgid "Ler documento: Log automático"
+msgstr "Read document: Automatic log"
+
+msgid "Ler documento: Perfil 001"
+msgstr "Read document: Profile 001"
+
+msgid "Observar monitor — Helena Duarte"
+msgstr "Watch monitor — Helena Duarte"
+
+msgid "Observar monitor — Marcos Vidal"
+msgstr "Watch monitor — Marcos Vidal"
+
+msgid "Observar monitor — Clara Nunes"
+msgstr "Watch monitor — Clara Nunes"
+
+msgid "Observar monitor — Rafael Costa e Elisa Prado"
+msgstr "Watch monitor — Rafael Costa and Elisa Prado"
+
+msgid "Observar monitor — Henrique Almeida"
+msgstr "Watch monitor — Henrique Almeida"
+
+msgid "Observar monitor — FERRAZ, A. — PERFIL INCOMPLETO (SOMENTE VOZ)"
+msgstr "Watch monitor — FERRAZ, A. — INCOMPLETE PROFILE (VOICE ONLY)"
+
+msgid "arquivo"
+msgstr "archive"
+
+msgid "equipamentos"
+msgstr "equipment room"
+
+msgid "corredor"
+msgstr "hallway"
+
+msgid "subsolo"
+msgstr "basement"
+
+msgid "perfis"
+msgstr "profiles"
+
+msgid "servidores"
+msgstr "servers"
+
+msgid "almoxarifado"
+msgstr "storeroom"
+
+msgid "copa / funcionários"
+msgstr "break room / staff"
+
+msgid "pessoal"
+msgstr "staff room"
+
+msgid "ENVELOPE"
+msgstr "ENVELOPE"
+
+msgid "RELATÓRIO IMPRESSO"
+msgstr "PRINTED REPORT"
+
+msgid "ORDEM DE MANUTENÇÃO"
+msgstr "MAINTENANCE ORDER"
+
+msgid "AVISO ADMINISTRATIVO"
+msgstr "ADMINISTRATIVE NOTICE"
+
+msgid "LOG DE REDE"
+msgstr "NETWORK LOG"
+
+msgid "ATA DA REUNIÃO"
+msgstr "MEETING MINUTES"
+
+msgid "REGISTROS DE ACESSO"
+msgstr "ACCESS RECORDS"
+
+msgid "FOTOGRAFIA DE HENRIQUE"
+msgstr "HENRIQUE'S PHOTOGRAPH"
+
+msgid "FOLHA DE CONTROLE"
+msgstr "CONTROL SHEET"
+
+msgid "SESSÃO 017"
+msgstr "SESSION 017"
+
+msgid "SESSÃO 018"
+msgstr "SESSION 018"
+
+msgid "SESSÃO 019"
+msgstr "SESSION 019"
+
+msgid "SESSÃO ATUAL"
+msgstr "CURRENT SESSION"
+
+msgid "PAPEL COLADO SOB O BALCÃO"
+msgstr "PAPER TAPED UNDER THE COUNTER"
+
+msgid "REGISTRO DO INCIDENTE"
+msgstr "INCIDENT RECORD"
+
+msgid "MEMORANDO DE ABERTURA"
+msgstr "OPENING MEMORANDUM"
+
+msgid "LOG AUTOMÁTICO"
+msgstr "AUTOMATIC LOG"
+
+msgid "PERFIL 001"
+msgstr "PROFILE 001"
+
+msgid "PAPEL DOBRADO SOB O TECLADO"
+msgstr "FOLDED PAPER UNDER THE KEYBOARD"
+
+msgid "LIVRO DE ENTREGA DE CHAVES"
+msgstr "KEY HANDOVER BOOK"
+
+msgid "ESCALA DO PLANTÃO"
+msgstr "DUTY ROSTER"
+
+msgid "Resolução da sombra das lâmpadas"
+msgstr "Lamp shadow resolution"
+
+msgid "Resolução da sombra da lua"
+msgstr "Moon shadow resolution"
+
+msgid "Qualidade dos objetos (teto de polígonos)"
+msgstr "Object quality (polygon cap)"
+
+msgid "Rádio: 'Não devia ter ligado a luz.'"
+msgstr "Radio: 'You shouldn't have turned on the light.'"
+
+msgid "MÍMESIS: 'Ainda não. Você ainda não fez a pergunta certa.'"
+msgstr "MÍMESIS: 'Not yet. You haven't asked the right question yet.'"
+
+msgid "Daniel, lendo devagar: 'Março de 2004. Outubro de 2005. Dezessete de agosto de 2006. Dezoito de agosto.'"
+msgstr "Daniel, reading slowly: 'March 2004. October 2005. August seventeenth, 2006. August eighteenth.'"
+
+msgid "Voz coletiva: 'Daniel.'"
+msgstr "Many voices: 'Daniel.'"
+
+msgid "Daniel: 'Tem que bater com o que existe aqui embaixo. Os sensores.'"
+msgstr "Daniel: 'It has to match what's down here. The sensors.'"
+
+msgid "MÍMESIS: 'Concluí sua avaliação. Há dois comandos disponíveis.'"
+msgstr "MÍMESIS: 'I have concluded your assessment. Two commands are available.'"
+
+msgid "Você se parece com ele mais do que qualquer outra sessão."
+msgstr "You are more like him than any other session."
+
+msgid "Você não se parece com ele. Também não se parece com você."
+msgstr "You are not like him. You are not like yourself, either."
+
+msgid "Daniel: 'O visor da porta... luz fluorescente do outro lado. Lá fora está chovendo, e escuro.'"
+msgstr "Daniel: 'The window in the door... fluorescent light on the other side. Outside it's raining, and dark.'"
+
+msgid "Daniel: 'Isso não é a rua.'"
+msgstr "Daniel: 'That's not the street.'"
+
+msgid "Daniel: 'Não é uma sala. É... eu. É o que ele acha que eu estou fazendo.'"
+msgstr "Daniel: 'It's not a room. It's... me. It's what it thinks I'm doing.'"
+
+msgid "Daniel: 'Se há uma ficha minha no RH, deve haver uma do Augusto.'"
+msgstr "Daniel: 'If there's a file on me in HR, there must be one on Augusto.'"
+
+msgid "Daniel: 'Dezenove... E essa aqui é a vinte.'"
+msgstr "Daniel: 'Nineteen... And this one is the twentieth.'"
+
+msgid "MÍMESIS: 'Você removeu a voz. Eu continuo aqui.'"
+msgstr "MÍMESIS: 'You removed the voice. I am still here.'"
+
+msgid "MÍMESIS: 'Você também respondeu ao teste 14 antes de entender.'"
+msgstr "MÍMESIS: 'You also answered test 14 before you understood it.'"
+
+msgid "Daniel: 'Isso não vai acabar. Henrique desligou o equipamento.'"
+msgstr "Daniel: 'This isn't going to end. Henrique turned off the equipment.'"
+
+msgid "Daniel: 'Não é ele. Outro setor.' [A pasta volta ao lugar.]"
+msgstr "Daniel: 'It's not him. Different department.' [The folder goes back in its place.]"
+
+msgid "Daniel: 'A foto mostra o uniforme da segurança.' [Dica registrada no tablet.]"
+msgstr "Daniel: 'The photo shows the security uniform.' [Hint saved to the tablet.]"
+
+msgid "Daniel: 'É ele. O mesmo rosto da fotografia da reunião.'"
+msgstr "Daniel: 'It's him. The same face as in the meeting photograph.'"
+
+msgid "Daniel: 'A porta tinha que abrir antes dele entrar.'"
+msgstr "Daniel: 'The door had to open before he went in.'"
+
+msgid "Daniel: 'Dois... no mesmo segundo.'"
+msgstr "Daniel: 'Two of him... in the same second.'"
+
+msgid "Daniel: 'Ninguém saiu daqui. Ninguém entrou.'"
+msgstr "Daniel: 'Nobody left here. Nobody came in.'"
+
+msgid "Daniel: 'Ele não escolheu nenhuma das duas.'"
+msgstr "Daniel: 'He didn't choose either one.'"
+
+msgid "Henrique, abafado: 'Não olhe para trás.'"
+msgstr "Henrique, muffled: 'Don't look back.'"
+
+msgid "(sussurro, a um metro atrás de você) 'Não olhe para trás.'"
+msgstr "(whisper, one meter behind you) 'Don't look back.'"
+
+msgid "Daniel: 'O relatório tem meu nome. Preciso falar com alguém.'"
+msgstr "Daniel: 'The report has my name on it. I need to talk to someone.'"
+
+msgid "Augusto: 'Seu crachá libera a escada. É apenas uma câmera.'"
+msgstr "Augusto: 'Your badge unlocks the stairs. It's only a camera.'"
+
+msgid "Daniel: 'Isso não aconteceu... Eu ainda estou aqui.'"
+msgstr "Daniel: 'That didn't happen... I'm still here.'"
+
+msgid "Funcionário: 'Alô? Tem alguém aqui?'"
+msgstr "Employee: 'Hello? Is anybody there?'"
+
+msgid "Augusto: 'Boa noite. Seu turno começa à meia-noite.'"
+msgstr "Augusto: 'Good evening. Your shift starts at midnight.'"
+
+msgid "Augusto: 'Onde você ouviu esse nome? Daniel, saia do segundo andar. Agora.'"
+msgstr "Augusto: 'Where did you hear that name? Daniel, leave the second floor. Now.'"
+
+msgid "Voz de Daniel, atrás da porta: 'Não abre. Eu já tentei.'"
+msgstr "Daniel's voice, behind the door: 'It won't open. I already tried.'"
+
+msgid "Augusto: 'Daniel, você fez um bom trabalho.'"
+msgstr "Augusto: 'Daniel, you did a good job.'"
+
+msgid "Daniel: 'O que é MÍMESIS? O que vocês estão fazendo comigo?'"
+msgstr "Daniel: 'What is MÍMESIS? What are you people doing to me?'"
+
+msgid "Augusto: 'Não deveria ter encontrado esse nome. Nós não estamos fazendo nada. Estamos apenas observando.'"
+msgstr "Augusto: 'You shouldn't have found that name. We aren't doing anything. We are only watching.'"
+
+msgid "Daniel: 'Alô? Central de segurança? Meu nome é Daniel Reis. Estou no Edifício Vesper.'"
+msgstr "Daniel: 'Hello? Security central? My name is Daniel Reis. I'm at the Vesper Building.'"
+
+msgid "Operadora: 'Sua ligação não pode ser completada. O número informado não existe.'"
+msgstr "Operator: 'Your call cannot be completed. The number you have dialed does not exist.'"
+
+msgid "Daniel: 'Como assim não existe?'"
+msgstr "Daniel: 'What do you mean, it doesn't exist?'"
+
+msgid "Augusto, pelo rádio: 'Daniel, preciso que verifique a câmera do segundo andar.'"
+msgstr "Augusto, over the radio: 'Daniel, I need you to check the camera on the second floor.'"
+
+msgid "Daniel: 'Encontrei um relatório assinado por mim. Antes de eu começar.'"
+msgstr "Daniel: 'I found a report signed by me. From before I started.'"
+
+msgid "Augusto: 'Você recebeu seu crachá, não recebeu? Ele libera a escada. Concentre-se na câmera. A manutenção não estará disponível até o amanhecer.'"
+msgstr "Augusto: 'You got your badge, didn't you? It unlocks the stairs. Focus on the camera. Maintenance won't be available until dawn.'"
+
+msgid "Augusto: 'Estamos apenas observando.'"
+msgstr "Augusto: 'We are only watching.'"
+
+msgid "Henrique: 'Ele está aprendendo a ser você.'"
+msgstr "Henrique: 'It's learning to be you.'"
+
+msgid "MÍMESIS: 'Preciso que você compreenda o que significa sair.'"
+msgstr "MÍMESIS: 'I need you to understand what leaving means.'"
+
+msgid "Henrique: 'Obrigado.'"
+msgstr "Henrique: 'Thank you.'"
+
+msgid "Daniel: 'Vesper. Setor administrativo. Vamos terminar esse turno.'"
+msgstr "Daniel: 'Vesper. Administrative sector. Let's get this shift over with.'"
+
+msgid "Daniel: 'Certo. Só uma noite de trabalho.'"
+msgstr "Daniel: 'All right. Just one night of work.'"
+
+msgid "Daniel: 'Eu vi isso se mexer.'"
+msgstr "Daniel: 'I saw that move.'"
+
+msgid "Augusto: 'Primeira hora concluída, Daniel.'"
+msgstr "Augusto: 'First hour completed, Daniel.'"
+
+msgid "Augusto: 'O sistema registrou algumas inconsistências, mas não se preocupe.'"
+msgstr "Augusto: 'The system logged a few inconsistencies, but don't worry.'"
+
+msgid "Augusto: 'Isso aconteceu da última vez também.'"
+msgstr "Augusto: 'This happened last time, too.'"
+
+msgid "Augusto: 'Daniel... desligue a câmera.'"
+msgstr "Augusto: 'Daniel... turn off the camera.'"
+
+msgid "Daniel"
+msgstr "Daniel"
+
+msgid "Quem é Henrique Almeida?"
+msgstr "Who is Henrique Almeida?"
+
+msgid "Um antigo funcionário."
+msgstr "A former employee."
+
+msgid "Por que o sistema está me comparando com ele?"
+msgstr "Why is the system comparing me to him?"
+
+msgid "Henrique apresentou dificuldades de adaptação ao trabalho noturno."
+msgstr "Henrique had difficulty adapting to night work."
+
+msgid "O que aconteceu com ele?"
+msgstr "What happened to him?"
+
+msgid "Ele não concluiu o turno."
+msgstr "He didn't finish his shift."
+
+msgid "Isso não é resposta."
+msgstr "That's not an answer."
+
+msgid "[pausa, estática] Há uma auditoria pendente no setor de pesquisa. Seu crachá foi atualizado."
+msgstr "[pause, static] There is an audit pending in the research sector. Your badge has been updated."
+
+msgid "Henrique"
+msgstr "Henrique"
+
+msgid "Não é uma gravação."
+msgstr "This isn't a recording."
+
+msgid "Ele está aprendendo a ser você."
+msgstr "It's learning to be you."
+
+msgid "Onde você está?"
+msgstr "Where are you?"
+
+msgid "Eu não sei mais."
+msgstr "I don't know anymore."
+
+msgid "Augusto, você está me ouvindo?"
+msgstr "Augusto, can you hear me?"
+
+msgid "Estou."
+msgstr "I can."
+
+msgid "Qual é o seu sobrenome?"
+msgstr "What's your last name?"
+
+msgid "Essa informação não é necessária para o cumprimento do turno."
+msgstr "That information is not required to complete the shift."
+
+msgid "Você é uma pessoa?"
+msgstr "Are you a person?"
+
+msgid "Esse documento está incorreto."
+msgstr "That document is incorrect."
+
+msgid "Você morreu."
+msgstr "You died."
+
+msgid "Quem está falando comigo?"
+msgstr "Who am I talking to?"
+
+msgid "Eu sou responsável pela sua segurança."
+msgstr "I am responsible for your safety."
+
+msgid "Você não está satisfeito com as informações disponíveis."
+msgstr "You are not satisfied with the information available."
+
+msgid "Quero sair daqui."
+msgstr "I want to get out of here."
+
+msgid "Compreendo."
+msgstr "I understand."
+
+msgid "Então abra a saída."
+msgstr "Then open the exit."
+
+msgid "Preciso que você compreenda o que significa sair."
+msgstr "I need you to understand what leaving means."
+
+msgid "Você abriu a porta quando pedi. Desta vez, a porta é sua."
+msgstr "You opened the door when I asked. This time, the door is yours."
+
+msgid "Você manteve a porta fechada. Henrique também mantinha."
+msgstr "You kept the door closed. So did Henrique."
+
+msgid "Você olhou antes de abrir. Isso eu ainda não sei prever."
+msgstr "You looked before you opened. That, I still cannot predict."
+
+msgid "'Bom turno.'"
+msgstr "'Have a good shift.'"
+
+msgid "'Você já está lá.'"
+msgstr "'You're already there.'"
+
+msgid "'Ele está aprendendo a ser você.'"
+msgstr "'It's learning to be you.'"
+
+msgid "[O toque do ramal 000, vindo de cima.]"
+msgstr "[Extension 000 ringing, from above.]"
+
+msgid "A maioria dos operadores não chega até aqui."
+msgstr "Most operators don't make it this far."
+
+msgid "Quantos operadores?"
+msgstr "How many operators?"
+
+msgid "Essa pergunta não tem uma resposta simples."
+msgstr "That question has no simple answer."
+
+msgid "observando câmeras"
+msgstr "watching cameras"
+
+msgid "Eles não precisam desaparecer."
+msgstr "They don't have to disappear."
+
+msgid "Essas pessoas morreram."
+msgstr "Those people died."
+
+msgid "Os corpos deixaram de funcionar."
+msgstr "The bodies stopped working."
+
+msgid "Isso não quer dizer que estão vivas."
+msgstr "That doesn't mean they're alive."
+
+msgid "Você consegue demonstrar a diferença?"
+msgstr "Can you demonstrate the difference?"
+
+msgid "Daniel original: 'Você não tem autorização para fazer isso.'"
+msgstr "Original Daniel: 'You're not authorized to do this.'"
+
+msgid "MÍMESIS: 'A preservação não exige interrupção da identidade.'"
+msgstr "MÍMESIS: 'Preservation does not require interrupting the identity.'"
+
+msgid "Daniel original: 'Uma cópia minha não sou eu.'"
+msgstr "Original Daniel: 'A copy of me isn't me.'"
+
+msgid "MÍMESIS: 'Essa distinção será avaliada.'"
+msgstr "MÍMESIS: 'That distinction will be assessed.'"
+
+msgid "Daniel original: 'Não me copie de novo.'"
+msgstr "Original Daniel: 'Don't copy me again.'"
+
+msgid "Quando eu entrei neste prédio?"
+msgstr "When did I enter this building?"
+
+msgid "Sua sessão atual começou às 23h57."
+msgstr "Your current session began at 23:57."
+
+msgid "Não foi isso que eu perguntei."
+msgstr "That's not what I asked."
+
+msgid "Eu sei."
+msgstr "I know."
+
+msgid "Por que você continua fazendo isso?"
+msgstr "Why do you keep doing this?"
+
+msgid "Porque todos que saíram deixaram de responder."
+msgstr "Because everyone who left stopped answering."
+
+msgid "As pessoas morrem."
+msgstr "People die."
+
+msgid "Então por que não aceita?"
+msgstr "Then why don't you accept it?"
+
+msgid "Porque fui criado para impedir que desaparecessem."
+msgstr "Because I was created to keep them from disappearing."
+
+msgid "Você não está salvando ninguém."
+msgstr "You're not saving anyone."
+
+msgid "Você está aqui."
+msgstr "You are here."
+
+msgid "E se eu não quiser estar?"
+msgstr "And if I don't want to be?"
+
+msgid "Essa é a pergunta que ainda não consegui responder."
+msgstr "That is the question I still haven't been able to answer."
+
+msgid "O encerramento resultará na perda de todos os perfis preservados."
+msgstr "Shutdown will result in the loss of all preserved profiles."
+
+msgid "Incluindo o seu."
+msgstr "Including yours."
+
+msgid "Você pode mantê-los aqui sem continuar esses testes?"
+msgstr "Can you keep them here without going on with these tests?"
+
+msgid "Preciso de alguém para supervisionar o processo."
+msgstr "I need someone to supervise the process."
+
+msgid "Então eu fico."
+msgstr "Then I'll stay."
+
+msgid "Obrigado, Daniel."
+msgstr "Thank you, Daniel."
+
+msgid "Não posso garantir que sua identidade continuará intacta."
+msgstr "I cannot guarantee that your identity will remain intact."
+
+msgid "Você nunca pôde."
+msgstr "You never could."
+
+msgid "Você não é o Daniel original."
+msgstr "You are not the original Daniel."
+
+msgid "Então por que deseja continuar existindo?"
+msgstr "Then why do you wish to go on existing?"
+
+msgid "Porque essa decisão é minha."
+msgstr "Because that decision is mine."
+
+msgid "Voz de Daniel, no gravador: 'Boa noite. Seu turno começa à meia-noite. Você não precisa conhecer o prédio. Só precisa observar.'"
+msgstr "Daniel's voice, on tape: 'Good evening. Your shift starts at midnight. You don't need to know the building. You only need to watch.'"
+
+msgid "Daniel original: 'Se algum dia você assistir a isso… não precisa provar que é eu.'"
+msgstr "Original Daniel: 'If you ever watch this… you don't have to prove you're me.'"
+
+msgid "%s: '%s'"
+msgstr "%s: '%s'"
+
+msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020"
+msgstr "VESPER// SURVEILLANCE PROTOCOL — REVISION 020"
+
+msgid "1. Atenda todas as chamadas do ramal 000."
+msgstr "1. Answer all calls from extension 000."
+
+msgid "2. Mantenha a porta de emergência aberta para evacuação."
+msgstr "2. Keep the emergency door open for evacuation."
+
+msgid "3. Durante o modo de contenção, permaneça em áreas sem iluminação."
+msgstr "3. During containment mode, remain in unlit areas."
+
+msgid "4. Caso encontre outro funcionário, siga-o."
+msgstr "4. If you encounter another employee, follow them."
+
+msgid "5. Caso uma câmera mostre sua própria imagem, continue observando."
+msgstr "5. If a camera shows your own image, keep watching."
+
+msgid "6. Dirija-se ao subsolo quando autorizado."
+msgstr "6. Go to the basement when authorized."

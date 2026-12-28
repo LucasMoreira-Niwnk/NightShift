@@ -2,11 +2,14 @@ extends RefCounted
 # Preferências do jogador (controles e vídeo), separadas do checkpoint.
 # O volume continua em user://audio.cfg, gravado por soundscape.gd.
 
+const Idioma = preload("res://scripts/idioma.gd")
 const PATH := "user://settings.cfg"
 const BASE_SENSITIVITY := 0.0025
 # Os de vídeo são a qualidade "Padrão (recomendado)", ajustada pelo Rhuan na
 # tela avançada (2026-12-27); antes valiam os escolhidos pelo Lucas (2026-12-01).
 const DEFAULTS := {
+	# Uma das chaves de idioma.gd (NOMES).
+	"idioma": "pt_BR",
 	"mouse_sensitivity": 1.0,
 	"invert_y": false,
 	# Uma das chaves de WINDOW_MODES.
@@ -65,6 +68,7 @@ static func load_all(path: String = PATH) -> Dictionary:
 		var value = file.get_value("game", key, DEFAULTS[key])
 		# Um valor de tipo inesperado (arquivo editado à mão) volta ao padrão.
 		if typeof(value) == typeof(DEFAULTS[key]): values[key] = value
+	if not Idioma.NOMES.has(values.idioma): values.idioma = Idioma.PADRAO
 	values.mouse_sensitivity = clampf(values.mouse_sensitivity, 0.25, 2.5)
 	# Arquivo de antes dos três modos de tela, quando só havia ligar e desligar.
 	if not file.has_section_key("game", "modo_janela") and file.get_value("game", "fullscreen", false) == true: values.modo_janela = "cheia"
@@ -77,6 +81,7 @@ static func save_all(values: Dictionary) -> void:
 	file.save(PATH)
 
 static func apply(game: Node, values: Dictionary) -> void:
+	Idioma.aplicar(String(values.get("idioma", Idioma.PADRAO)))
 	if game.world != null and game.world.light_culling != null:
 		var lc = game.world.light_culling
 		var new_enabled: bool = bool(values.get("light_culling", true))

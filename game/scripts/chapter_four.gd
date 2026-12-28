@@ -4,6 +4,7 @@ extends RefCounted
 # continua sendo o caderno de Daniel e nunca manda obedecer.
 const Data = preload("res://scripts/late_data.gd")
 const Research = preload("res://scripts/research_floor.gd")
+const Idioma = preload("res://scripts/idioma.gd")
 const DESK_ENERGY := 0.55
 var game: Node
 var late: RefCounted
@@ -46,7 +47,7 @@ func objective() -> String:
 			return text
 		30:
 			var done := int(late.flag("c4_test_light")) + int(late.flag("c4_test_door")) + int(late.flag("c4_test_lamp"))
-			return "CAM-00 — a sala reage a mim? Com a CAM-00 no monitor, teste: lanterna, porta da segurança, luminária de mesa (%d/3)." % done
+			return tr("CAM-00 — a sala reage a mim? Com a CAM-00 no monitor, teste: lanterna, porta da segurança, luminária de mesa (%d/3).") % done
 		31:
 			if late.flag("C4_S4_SESSION_FOUND"): return "Saia da recepção reproduzida pela porta do corredor."
 			return "Setor de pesquisa: há uma porta nova no fim do corredor, com a placa RECEPÇÃO."
@@ -135,7 +136,7 @@ func decide(action: String) -> void:
 	var choice := "investigate" if investigated else ("obey" if action == "open" else "resist")
 	late.mark("exit_door_choice", choice)
 	late.mark("C4_S2_EXIT_DECISION")
-	game.chapter.history.append("006 — Porta de emergência / " + {"obey": "obediência", "resist": "resistência", "investigate": "investigação"}[choice])
+	game.chapter.history.append({"obey": "006 — Porta de emergência / obediência", "resist": "006 — Porta de emergência / resistência", "investigate": "006 — Porta de emergência / investigação"}[choice])
 	game.ui.close_modal()
 	match choice:
 		"obey": late.vesper("OBEDIÊNCIA REGISTRADA.")
@@ -149,7 +150,7 @@ func decide(action: String) -> void:
 		else: late.say("[Atrás da porta, outro corredor principal. Andando por ele, você volta ao mesmo corredor — pelo lado oposto.]")
 	else:
 		if choice == "resist": late.mark("c4_outside_visible")
-		late.say(("Daniel: 'Isso não é a rua.' " if choice == "investigate" else "") + "[A barra antipânico trava com um estalo.]")
+		late.say((tr("Daniel: 'Isso não é a rua.'") + " " if choice == "investigate" else "") + tr("[A barra antipânico trava com um estalo.]"))
 		late.advance(30)
 	late.vesper("NOVA FONTE DE VÍDEO DETECTADA: CAM-00 — LOCALIZAÇÃO DESCONHECIDA.")
 
@@ -173,7 +174,7 @@ func toggle_desk_lamp() -> bool:
 	if late.stage() == 30 and game.computer.selected == late.CAM00:
 		late.basement.sim_lamp.visible = not off
 		late.basement.sim_lamp_glow.visible = not off
-		test_done("c4_test_lamp", "[Na CAM-00, a luminária da sala desconhecida %s junto.]" % ("apaga" if off else "acende"))
+		test_done("c4_test_lamp", "[Na CAM-00, a luminária da sala desconhecida apaga junto.]" if off else "[Na CAM-00, a luminária da sala desconhecida acende junto.]")
 	return true
 
 func apply_desk_lamp() -> void:
@@ -201,7 +202,7 @@ func cam00_tick(delta: float) -> void:
 		last_flashlight = flashlight
 		if game.computer.selected == late.CAM00 and game.player.has_flashlight:
 			late.basement.sim_light.visible = flashlight
-			test_done("c4_test_light", "[Na CAM-00, a luz da sala %s ao mesmo tempo que a lanterna.]" % ("acende" if flashlight else "apaga"))
+			test_done("c4_test_light", "[Na CAM-00, a luz da sala acende ao mesmo tempo que a lanterna.]" if flashlight else "[Na CAM-00, a luz da sala apaga ao mesmo tempo que a lanterna.]")
 	if not late.flag("c4_tests_complete") or late.flag("scare_c4_cam00_done"): return
 	var figure: Node3D = late.basement.sim_figure
 	var toward: Vector3 = game.computer.global_position + Vector3.UP * 0.45 - game.player.camera.global_position
@@ -345,7 +346,7 @@ func answer_validation(choice: int) -> void:
 func breakers() -> void:
 	var s: int = late.stage()
 	if s != 33:
-		late.say("QUADRO 3º — ILUMINAÇÃO / TERMINAIS — PESQUISA." + (" Desligado." if s > 33 and s < late.C5 else " Tudo ligado."))
+		late.say("QUADRO 3º — ILUMINAÇÃO / TERMINAIS — PESQUISA. Desligado." if s > 33 and s < late.C5 else "QUADRO 3º — ILUMINAÇÃO / TERMINAIS — PESQUISA. Tudo ligado.")
 		return
 	if late.count("c4_validation_questions_seen") < 1:
 		late.say("Os terminais do andar estão ligados. Nada indica, ainda, por que desligá-los.")
@@ -470,7 +471,7 @@ func authorization() -> void:
 		final_running = false
 		return
 	var choice := str(game.chapter.flags.get("exit_door_choice", "resist"))
-	late.say("MÍMESIS: '%s'" % Data.DOOR_LINES.get(choice, Data.DOOR_LINES.resist))
+	late.say(late.line(["MÍMESIS", Data.DOOR_LINES.get(choice, Data.DOOR_LINES.resist)]))
 	await late.timer(0.1 if OS.get_cmdline_user_args().has("--smoke-test") else 4.5)
 	if token != game.chapter.event_generation:
 		final_running = false
@@ -478,7 +479,7 @@ func authorization() -> void:
 	late.mark("subsolo_unlocked")
 	late.mark("C4_S8_CORE_ACCESS")
 	game.sound.play("switch", Vector3(-8.2, 1.2, -4), -8)
-	late.say("CORRESPONDÊNCIA: %d%%\nACESSO AO SUBSOLO: AUTORIZADO\n[Um estalo de fechadura na escada de serviço, no térreo.]" % late.correspondence())
+	late.say(Idioma.t("CORRESPONDÊNCIA: %d%%\nACESSO AO SUBSOLO: AUTORIZADO\n[Um estalo de fechadura na escada de serviço, no térreo.]") % late.correspondence())
 	game.world.set_time("04:00")
 	await late.timer(0.1 if OS.get_cmdline_user_args().has("--smoke-test") else 4.0)
 	final_running = false

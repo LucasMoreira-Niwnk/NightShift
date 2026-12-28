@@ -9,6 +9,7 @@ var active := false
 var root: Control
 var main_list: VBoxContainer
 var chapter_list: VBoxContainer
+var chapter_buttons: Array = []
 var continue_button: Button
 var continue_note: Label
 var drift := 0.0
@@ -78,9 +79,8 @@ func _ready() -> void:
 	chapter_list.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	chapter_list.hide()
 	column.add_child(chapter_list)
-	var times := ["23h57", "01h00", "02h00", "03h00", "04h00"]
 	for index in range(5):
-		item(chapter_list, "%d   %s   ·   %s" % [index + 1, Data.CHAPTER_NAMES[index], times[index]], pick_chapter.bind(index + 1))
+		chapter_buttons.append(item(chapter_list, "", pick_chapter.bind(index + 1)))
 	var note := text(chapter_list, "Começar por um capítulo não traz as escolhas dos anteriores (ramal 000, porta de emergência…).", 14, Style.MUTED)
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	item(chapter_list, "Voltar", show_main)
@@ -93,7 +93,10 @@ func _ready() -> void:
 	footer.offset_bottom = -22
 	for entry in [["W A S D", "Mover"], ["E", "Interagir"], ["F", "Lanterna"], ["TAB", "Tablet"], ["J", "Diário"], ["ESC", "Pausa"]]:
 		footer.add_child(game.ui.keycap(entry[0], true))
-		text(footer, entry[1] + "    ", 15, Style.MUTED)
+		text(footer, entry[1], 15, Style.MUTED)
+		var space := Control.new()
+		space.custom_minimum_size.x = 6
+		footer.add_child(space)
 	fade = ColorRect.new()
 	fade.color = Color(0, 0, 0, 0)
 	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -147,6 +150,9 @@ func show_main() -> void:
 	main_list.get_child(0).grab_focus()
 
 func show_chapters() -> void:
+	var times := ["23h57", "01h00", "02h00", "03h00", "04h00"]
+	for index in range(5):
+		chapter_buttons[index].text = "%d   %s   ·   %s" % [index + 1, tr(Data.CHAPTER_NAMES[index]), tr(times[index])]
 	main_list.hide()
 	chapter_list.show()
 	chapter_list.get_child(0).grab_focus()

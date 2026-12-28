@@ -19,7 +19,7 @@ var custom_prompt := ""
 
 func interaction_prompt() -> String:
 	if not custom_prompt.is_empty(): return custom_prompt
-	return "E — Fechar " + display_name if is_open else "E — Abrir " + display_name
+	return "E — " + tr("Fechar %s" if is_open else "Abrir %s") % tr(display_name)
 
 func _ready() -> void:
 	name = "InteractiveDoor"

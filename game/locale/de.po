@@ -1,0 +1,4145 @@
+# Tradução feita por IA a partir do português; precisa de revisão de um falante nativo.
+# A chave (msgid) é a frase exata que está no código, em português.
+msgid ""
+msgstr ""
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Nenhum bake em disco. Gere com tools/godot.ps1 -Mode export e asse cada parte no editor."
+msgstr "Kein vorberechnetes Licht auf der Festplatte. Mit tools/godot.ps1 -Mode export erzeugen und jeden Teil im Editor backen."
+
+msgid "ainda não montado"
+msgstr "noch nicht aufgebaut"
+
+msgid "Bake em disco, desligado (%s)."
+msgstr "Vorberechnetes Licht vorhanden, ausgeschaltet (%s)."
+
+msgid "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas apagadas."
+msgstr "Vorberechnetes Licht aktiv auf %d von %d Meshes (%s); %d Lampen aus."
+
+msgid "%s: sem bake"
+msgstr "%s: nicht vorberechnet"
+
+msgid "%s: bake velho"
+msgstr "%s: Vorberechnung veraltet"
+
+msgid "ACESSO RESTRITO · CIRCUITO D / ISOLADO"
+msgstr "ZUTRITT BESCHRÄNKT · STROMKREIS D / ISOLIERT"
+
+msgid "escada de serviço"
+msgstr "Personaltreppe"
+
+msgid "SUBSOLO 1"
+msgstr "UG 1"
+
+msgid "SUBSOLO 2"
+msgstr "UG 2"
+
+msgid "SUBSOLO 3"
+msgstr "UG 3"
+
+msgid "SUBSOLO 7\nPROJETO MÍMESIS"
+msgstr "UNTERGESCHOSS 7\nPROJEKT MÍMESIS"
+
+msgid "PROJETO MÍMESIS — PRESERVAÇÃO COGNITIVA"
+msgstr "PROJEKT MÍMESIS — KOGNITIVE BEWAHRUNG"
+
+msgid "Ler painel de portas"
+msgstr "Türanzeige lesen"
+
+msgid "PAINEL DE PORTAS\nNÚCLEO — PORTA ABERTA\nSERVIDORES — LIVRE\nMANUTENÇÃO — TECLADO"
+msgstr "TÜRANZEIGE\nKERN — TÜR OFFEN\nSERVER — FREI\nWARTUNG — TASTENFELD"
+
+msgid "laboratório"
+msgstr "Labor"
+
+msgid "PRESERVADOS"
+msgstr "BEWAHRTE"
+
+msgid "sala de controle"
+msgstr "Kontrollraum"
+
+msgid "TRANSMISSÕES"
+msgstr "ÜBERTRAGUNGEN"
+
+msgid "manutenção"
+msgstr "Wartung"
+
+msgid "ACESSO POR MATRÍCULA"
+msgstr "ZUTRITT MIT PERSONALNUMMER"
+
+msgid "núcleo"
+msgstr "Kern"
+
+msgid "Organizar documentos no quadro de cortiça"
+msgstr "Dokumente an der Korkwand ordnen"
+
+msgid "Usar terminal de monitoramento — CAM-08"
+msgstr "Überwachungsterminal benutzen — CAM-08"
+
+msgid "Examinar vidro do rack"
+msgstr "Glas des Racks untersuchen"
+
+msgid "Abrir arquivo protegido — DANIEL_REIS_ORIGINAL"
+msgstr "Geschützte Datei öffnen — DANIEL_REIS_ORIGINAL"
+
+msgid "Ler medidor de consumo"
+msgstr "Stromzähler ablesen"
+
+msgid "MEDIDOR DE CONSUMO\nMONITOR CTRL — 38 W — ATIVO\nSALAS A/C — SEM CARGA"
+msgstr "STROMZÄHLER\nMONITOR CTRL — 38 W — AKTIV\nRÄUME A/C — KEINE LAST"
+
+msgid "Examinar papel dobrado sob o teclado"
+msgstr "Gefaltetes Papier unter der Tastatur untersuchen"
+
+msgid "Usar console — três transmissões"
+msgstr "Konsole benutzen — drei Übertragungen"
+
+msgid "Usar painel de exportação de instância"
+msgstr "Exportpanel für Instanzen benutzen"
+
+msgid "EXPORTAÇÃO DE INSTÂNCIA\nMANUTENÇÃO — USO RESTRITO"
+msgstr "INSTANZ-EXPORT\nWARTUNG — NUR BEFUGTE"
+
+msgid "Usar terminal do núcleo"
+msgstr "Terminal des Kerns benutzen"
+
+msgid "saída"
+msgstr "Ausgang"
+
+msgid "Usar computador"
+msgstr "Computer benutzen"
+
+msgid "EDIFÍCIO VESPER"
+msgstr "VESPER-GEBÄUDE"
+
+msgid "ADMINISTRAÇÃO PREDIAL · DESDE 1968"
+msgstr "HAUSVERWALTUNG · SEIT 1968"
+
+msgid "SAÍDA DE EMERGÊNCIA\nMANTER LIVRE"
+msgstr "NOTAUSGANG\nFREIHALTEN"
+
+msgid "EDIFÍCIO VESPER\nPÁTIO EXCLUSIVO DE FUNCIONÁRIOS\nVISITANTES: APRESENTAR-SE À PORTARIA"
+msgstr "VESPER-GEBÄUDE\nINNENHOF NUR FÜR PERSONAL\nBESUCHER: BITTE AN DER PFORTE MELDEN"
+
+msgid "Entre no Edifício Vesper pela porta à sua frente."
+msgstr "Betritt das Vesper-Gebäude durch die Tür vor dir."
+
+msgid "Recepção: encontre o envelope sobre o balcão e recolha seu crachá/chave."
+msgstr "Empfang: Finde den Umschlag auf dem Tresen und nimm Ausweis und Schlüssel."
+
+msgid "Entre na sala de segurança — primeira porta à esquerda no corredor."
+msgstr "Betritt den Sicherheitsraum — erste Tür links im Flur."
+
+msgid "Pegue a lanterna sobre a mesa da segurança."
+msgstr "Nimm die Taschenlampe vom Schreibtisch im Sicherheitsraum."
+
+msgid "Reproduza a gravação 001 sobre a mesa da segurança."
+msgstr "Spiel die Aufnahme 001 am Schreibtisch im Sicherheitsraum ab."
+
+msgid "No computador: confira relógio, porta e cadeira. Confirme cada câmera (%d/3)."
+msgstr "Am Computer: Prüfe Uhr, Tür und Stuhl. Bestätige jede Kamera (%d/3)."
+
+msgid "Ronda: inspecione a saída de emergência e leia o livro no arquivo. Depois retorne ao terminal."
+msgstr "Rundgang: Prüfe den Notausgang und lies das Buch im Archiv. Kehr dann zum Terminal zurück."
+
+msgid "Investigue a alteração na CAM-03 e registre a ocorrência no terminal."
+msgstr "Untersuche die Veränderung auf CAM-03 und melde den Vorfall am Terminal."
+
+msgid "Vá ao arquivo e examine a cadeira deslocada junto à porta."
+msgstr "Geh ins Archiv und untersuche den Stuhl, der zur Tür verschoben wurde."
+
+msgid "Examine as marcas e observe o arquivo."
+msgstr "Untersuche die Spuren und beobachte das Archiv."
+
+msgid "Retorne ao terminal para conferir a cadeira."
+msgstr "Kehr zum Terminal zurück und prüfe den Stuhl."
+
+msgid "Sala técnica: inspecione o quadro e identifique a falha."
+msgstr "Technikraum: Prüfe den Schaltkasten und finde den Fehler."
+
+msgid "A ordem de manutenção foi arquivada na administração do segundo andar. Use o crachá na escada."
+msgstr "Der Wartungsauftrag liegt in der Verwaltung auf Ebene 2. Benutze den Ausweis an der Treppe."
+
+msgid "Busque na TI a reposição de F1."
+msgstr "Suche im IT-Raum nach dem Ersatz für F1."
+
+msgid "Retorne ao quadro, isole os circuitos, retire o cartucho queimado e instale a reposição."
+msgstr "Geh zurück zum Schaltkasten, trenne die Stromkreise, nimm die durchgebrannte Patrone heraus und setz den Ersatz ein."
+
+msgid "Rearme os circuitos na ordem descrita na nota de manutenção."
+msgstr "Schalte die Stromkreise in der Reihenfolge ein, die in der Wartungsnotiz steht."
+
+msgid "Volte à segurança e confira a CAM-02 no terminal."
+msgstr "Geh zurück in den Sicherheitsraum und prüfe CAM-02 am Terminal."
+
+msgid "Há alguém na CAM-02. Investigue e registre a ocorrência sem sair da segurança."
+msgstr "Auf CAM-02 ist jemand. Untersuche und melde den Vorfall, ohne den Sicherheitsraum zu verlassen."
+
+msgid "Observe a CAM-02 e alterne com outras câmeras. Permaneça na segurança."
+msgstr "Beobachte CAM-02 und schalte zu anderen Kameras um. Bleib im Sicherheitsraum."
+
+msgid "CAM-01 mostra você na recepção. Siga o protocolo: DESLIGUE O MONITOR."
+msgstr "CAM-01 zeigt dich am Empfang. Befolge das Protokoll: SCHALTE DEN MONITOR AUS."
+
+msgid "Leia o relatório impresso ao lado do computador."
+msgstr "Lies den ausgedruckten Bericht neben dem Computer."
+
+msgid "O ramal 000 está tocando. Investigue a recepção ou permaneça na segurança."
+msgstr "Nebenstelle 000 klingelt. Sieh am Empfang nach oder bleib im Sicherheitsraum."
+
+msgid "O Primeiro Turno — concluído."
+msgstr "Die erste Schicht — abgeschlossen."
+
+msgid "Protocolo de Vigilância"
+msgstr "Überwachungsprotokoll"
+
+msgid "Lanterna equipada. Pressione F para ligar ou desligar."
+msgstr "Taschenlampe ausgerüstet. Mit F ein- und ausschalten."
+
+msgid "Gravação 001 — transcrição"
+msgstr "Aufnahme 001 — Abschrift"
+
+msgid "Livro de registros"
+msgstr "Dienstbuch"
+
+msgid "Manutenção"
+msgstr "Wartung"
+
+msgid "Saída de emergência: fechada. Barra de segurança intacta. Inspeção registrada."
+msgstr "Notausgang: geschlossen. Panikstange unversehrt. Prüfung eingetragen."
+
+msgid "Quadro do térreo — aviso"
+msgstr "Schaltkasten Erdgeschoss — Hinweis"
+
+msgid "DIAGRAMA RETIRADO PARA AUDITORIA\n\nConsulte a ordem de manutenção arquivada na administração, segundo andar.\nEstoque de cartuchos: sala de TI. Não energize o subsolo."
+msgstr "SCHALTPLAN WEGEN PRÜFUNG ENTFERNT\n\nSiehe Wartungsauftrag in der Verwaltung, Ebene 2.\nErsatzpatronen: IT-Raum. Untergeschoss nicht unter Strom setzen."
+
+msgid "Ordem de manutenção"
+msgstr "Wartungsauftrag"
+
+msgid "Aviso administrativo"
+msgstr "Hinweis der Verwaltung"
+
+msgid "Diagnóstico de rede"
+msgstr "Netzwerkdiagnose"
+
+msgid "A reposição está trancada. Leia o aviso no armário da TI."
+msgstr "Der Ersatz ist eingeschlossen. Lies den Hinweis am IT-Schrank."
+
+msgid "Fusível 20 A guardado. Compare o calibre com a ordem de manutenção antes da troca."
+msgstr "20-A-Sicherung eingesteckt. Vergleiche vor dem Tausch den Nennwert mit dem Wartungsauftrag."
+
+msgid "Fusível 10 A guardado. A etiqueta adverte: utilize somente o calibre especificado para F1."
+msgstr "10-A-Sicherung eingesteckt. Das Etikett warnt: Nur den für F1 angegebenen Nennwert verwenden."
+
+msgid "Inspecione primeiro o quadro elétrico."
+msgstr "Prüfe zuerst den Schaltkasten."
+
+msgid "Cartucho novo instalado. Agora é necessário rearmar na sequência correta."
+msgstr "Neue Patrone eingesetzt. Jetzt müssen die Stromkreise in der richtigen Reihenfolge eingeschaltet werden."
+
+msgid "Isole todos os circuitos antes de tocar no cartucho."
+msgstr "Trenne alle Stromkreise, bevor du die Patrone anfasst."
+
+msgid "Cartucho queimado retirado. O suporte F1 está vazio; instale uma reposição compatível."
+msgstr "Durchgebrannte Patrone entfernt. Der Halter F1 ist leer; setz einen passenden Ersatz ein."
+
+msgid "O fusível de 10 A é incompatível. Procure o calibre indicado na ordem de manutenção."
+msgstr "Die 10-A-Sicherung passt nicht. Such den Nennwert im Wartungsauftrag."
+
+msgid "Você ainda não tem uma reposição para F1. Estoque na TI, segundo andar."
+msgstr "Du hast noch keinen Ersatz für F1. Im IT-Raum auf Ebene 2 gibt es Vorrat."
+
+msgid "Fusível de 20 A instalado. Retorne ao painel e execute a partida a frio."
+msgstr "20-A-Sicherung eingesetzt. Geh zurück zum Schaltkasten und führe den Kaltstart durch."
+
+msgid "Quadro sob controle da manutenção. Nenhuma falha detectada."
+msgstr "Schaltkasten unter Kontrolle der Wartung. Keine Störung erkannt."
+
+msgid "F1 queimado. Circuitos desarmados. Crachá autorizado para manutenção no segundo andar."
+msgstr "F1 durchgebrannt. Stromkreise abgeschaltet. Ausweis für Wartung auf Ebene 2 freigegeben."
+
+msgid "Cadeira do arquivo. Há riscos antigos no piso."
+msgstr "Der Stuhl aus dem Archiv. Auf dem Boden sind alte Kratzer."
+
+msgid "RAMAL 000. [A ligação termina antes de ser atendida.]"
+msgstr "NEBENSTELLE 000. [Der Anruf bricht ab, bevor jemand abnimmt.]"
+
+msgid "Telefone sem linha. O visor está apagado."
+msgstr "Telefon ohne Leitung. Das Display ist dunkel."
+
+msgid "Relatório impossível"
+msgstr "Unmöglicher Bericht"
+
+msgid "CAM-04 — etiqueta"
+msgstr "CAM-04 — Etikett"
+
+msgid "Alimentação presente.\nRACK 2B — PORTA 07.\nO diagnóstico do sinal depende da autorização da central."
+msgstr "Strom vorhanden.\nRACK 2B — PORT 07.\nFür die Signaldiagnose ist eine Freigabe der Zentrale nötig."
+
+msgid "Diagnóstico de rede reservado à inspeção da CAM-04. O cartucho de 10 A fica na bancada. A reposição F1 está no armário trancado."
+msgstr "Netzwerkdiagnose nur für die Prüfung von CAM-04. Die 10-A-Patrone liegt auf der Werkbank. Der Ersatz für F1 ist im verschlossenen Schrank."
+
+msgid "Leitor sem alimentação. Procure uma rota alternativa pela administração."
+msgstr "Kartenleser ohne Strom. Such einen anderen Weg durch die Verwaltung."
+
+msgid "Acesso restrito. O crachá só libera a escada mediante ordem de manutenção ou inspeção."
+msgstr "Zutritt beschränkt. Der Ausweis öffnet die Treppe nur mit einem Wartungs- oder Prüfauftrag."
+
+msgid "Sala de reuniões lacrada pela auditoria."
+msgstr "Besprechungsraum von der Prüfung gesperrt."
+
+msgid "Escada de serviço sob controle da auditoria. Utilize a escadaria principal."
+msgstr "Personaltreppe unter Kontrolle der Prüfung. Benutze die Haupttreppe."
+
+msgid "Porta de serviço bloqueada pelo setor administrativo."
+msgstr "Personaltür von der Verwaltung verriegelt."
+
+msgid "A segurança está trancada. A chave e o crachá estão no envelope da recepção."
+msgstr "Der Sicherheitsraum ist abgeschlossen. Schlüssel und Ausweis sind im Umschlag am Empfang."
+
+msgid "Sala técnica trancada. A manutenção controla o acesso."
+msgstr "Technikraum abgeschlossen. Die Wartung kontrolliert den Zutritt."
+
+msgid "Sanitários interditados. A água deste lado do prédio está cortada."
+msgstr "Toiletten gesperrt. Auf dieser Seite des Gebäudes ist das Wasser abgestellt."
+
+msgid "Corrente e cadeado nos puxadores. Por aqui ninguém sai para o pátio."
+msgstr "Kette und Vorhängeschloss an den Griffen. Hier kommt niemand in den Innenhof."
+
+msgid "Encontre o envelope e entre pela porta da segurança."
+msgstr "Finde den Umschlag und geh durch die Tür des Sicherheitsraums."
+
+msgid "A verificação de inicialização já foi concluída."
+msgstr "Die Anfangsprüfung ist bereits abgeschlossen."
+
+msgid "Antes da inspeção, ouça a gravação e pegue a lanterna na mesa."
+msgstr "Hör vor der Prüfung die Aufnahme an und nimm die Taschenlampe vom Schreibtisch."
+
+msgid "Compare a imagem com o elemento solicitado. Sem penalidade; tente novamente."
+msgstr "Vergleiche das Bild mit dem gesuchten Element. Keine Strafe; versuch es noch einmal."
+
+msgid "CAM-01: relógio visível — confirmado."
+msgstr "CAM-01: Uhr sichtbar — bestätigt."
+
+msgid "CAM-02: porta técnica fechada — confirmado."
+msgstr "CAM-02: Techniktür geschlossen — bestätigt."
+
+msgid "CAM-03: cadeira diante da mesa — confirmado."
+msgstr "CAM-03: Stuhl vor dem Schreibtisch — bestätigt."
+
+msgid "001 — CAM-03 / Objeto deslocado"
+msgstr "001 — CAM-03 / Verschobenes Objekt"
+
+msgid "OCORRÊNCIA 001 REGISTRADA. Verificação presencial recomendada no arquivo."
+msgstr "VORFALL 001 GEMELDET. Prüfung vor Ort im Archiv empfohlen."
+
+msgid "002 — CAM-02 / Presença não autorizada"
+msgstr "002 — CAM-02 / Unbefugte Person"
+
+msgid "PRESENÇA CONFIRMADA. Permaneça na sala de segurança. Compare as transmissões."
+msgstr "ANWESENHEIT BESTÄTIGT. Bleiben Sie im Sicherheitsraum. Vergleichen Sie die Übertragungen."
+
+msgid "Ocorrência não confirmada. Confira a câmera e a categoria. Você pode tentar novamente."
+msgstr "Vorfall nicht bestätigt. Prüfe Kamera und Kategorie. Du kannst es noch einmal versuchen."
+
+msgid "OPERADOR: DANIEL REIS\nLOCALIZAÇÃO: RECEPÇÃO / SALA DE SEGURANÇA — ERRO DE SINCRONIZAÇÃO"
+msgstr "OPERATOR: DANIEL REIS\nSTANDORT: EMPFANG / SICHERHEITSRAUM — SYNCHRONISIERUNGSFEHLER"
+
+msgid "Monitor desligado. Pressione E no computador para religar."
+msgstr "Monitor aus. Drück E am Computer, um ihn einzuschalten."
+
+msgid "AVISO: circuito D proibido. Proteção desarmou o subsolo. Tente novamente."
+msgstr "WARNUNG: Stromkreis D verboten. Die Schutzschaltung hat das Untergeschoss getrennt. Versuch es noch einmal."
+
+msgid "A alimentação não estabiliza. Confira a ordem de manutenção e substitua o cartucho F1."
+msgstr "Die Stromversorgung wird nicht stabil. Sieh im Wartungsauftrag nach und tausche die Patrone F1."
+
+msgid "Sequência de partida inválida. Isole o quadro e consulte novamente a nota arquivada no diário."
+msgstr "Ungültige Startreihenfolge. Trenne den Schaltkasten und lies noch einmal die Notiz im Journal."
+
+msgid "[Três batidas na porta técnica. O corredor está vazio.]"
+msgstr "[Drei Schläge gegen die Techniktür. Der Flur ist leer.]"
+
+msgid "MOVIMENTO DETECTADO — SALA DE SEGURANÇA\n[Passos. A maçaneta se move. Aguarde dentro da segurança.]"
+msgstr "BEWEGUNG ERKANNT — SICHERHEITSRAUM\n[Schritte. Die Klinke bewegt sich. Warte im Sicherheitsraum.]"
+
+msgid "00:00 — Segurança liberada. Pegue a lanterna e ouça a gravação de Augusto."
+msgstr "00:00 — Sicherheitsraum offen. Nimm die Taschenlampe und hör dir Augustos Aufnahme an."
+
+msgid "INSPEÇÃO CONCLUÍDA — RONDA PRESENCIAL OBRIGATÓRIA."
+msgstr "PRÜFUNG ABGESCHLOSSEN — RUNDGANG VOR ORT ERFORDERLICH."
+
+msgid "Nova imagem na CAM-03. Compare a posição da cadeira com a inspeção inicial."
+msgstr "Neues Bild auf CAM-03. Vergleiche die Position des Stuhls mit der ersten Prüfung."
+
+msgid "CAM-02: porta técnica aberta. Falha de iluminação. Verificação presencial solicitada."
+msgstr "CAM-02: Techniktür offen. Beleuchtung gestört. Prüfung vor Ort angefordert."
+
+msgid "CAM-02: há alguém no corredor. Não saia da segurança."
+msgstr "CAM-02: Im Flur ist jemand. Verlass den Sicherheitsraum nicht."
+
+msgid "A CAM-01 voltou. Há alguém com seu uniforme na recepção. Desligue o monitor."
+msgstr "CAM-01 ist wieder da. Am Empfang steht jemand in deiner Uniform. Schalte den Monitor aus."
+
+msgid "A impressora liberou um relatório. Há algo errado com a data."
+msgstr "Der Drucker hat einen Bericht ausgegeben. Mit dem Datum stimmt etwas nicht."
+
+msgid "Não foi possível gravar o checkpoint."
+msgstr "Der Kontrollpunkt konnte nicht gespeichert werden."
+
+msgid "Nenhum checkpoint salvo. Inicie sua primeira noite."
+msgstr "Keine Kontrollpunkte gespeichert. Beginne deine erste Nacht."
+
+msgid "Checkpoint inválido. Use Nova partida para recomeçar."
+msgstr "Ungültiger Kontrollpunkt. Wähle „Neue Schicht“, um neu zu beginnen."
+
+msgid "Checkpoint principal danificado — cópia de reserva carregada — %s"
+msgstr "Hauptkontrollpunkt beschädigt — Sicherung geladen — %s"
+
+msgid "Checkpoint carregado — %s"
+msgstr "Kontrollpunkt geladen — %s"
+
+msgid "Chegada ao Vesper"
+msgstr "Ankunft im Vesper"
+
+msgid "A sala de segurança"
+msgstr "Der Sicherheitsraum"
+
+msgid "Primeira ronda"
+msgstr "Der erste Rundgang"
+
+msgid "A cadeira deslocada"
+msgstr "Der verschobene Stuhl"
+
+msgid "A porta aberta"
+msgstr "Die offene Tür"
+
+msgid "A figura no corredor"
+msgstr "Die Gestalt im Flur"
+
+msgid "O segundo Daniel"
+msgstr "Der zweite Daniel"
+
+msgid "Capítulo concluído"
+msgstr "Kapitel abgeschlossen"
+
+msgid "PROTOCOLO DE VIGILÂNCIA — VESPER\n\n14 de novembro de 2008 — 23h57\nOperador: Daniel Reis\n\nSeu turno começa à meia-noite e termina às seis horas.\nRegistre todas as ocorrências no terminal de segurança.\nNão atenda ligações do ramal 000.\nNão permaneça em áreas sem iluminação.\nCaso encontre alguém, retorne à sala de segurança.\nSe uma câmera mostrar sua própria imagem em outro local, DESLIGUE O MONITOR.\nNão tente acessar o subsolo.\n\nNo envelope: crachá de Daniel e chave da segurança."
+msgstr "ÜBERWACHUNGSPROTOKOLL — VESPER\n\n14. November 2008 — 23:57\nOperator: Daniel Reis\n\nIhre Schicht beginnt um Mitternacht und endet um sechs Uhr.\nMelden Sie alle Vorfälle am Sicherheitsterminal.\nNehmen Sie keine Anrufe von Nebenstelle 000 an.\nHalten Sie sich nicht in unbeleuchteten Bereichen auf.\nWenn Sie jemandem begegnen, kehren Sie in den Sicherheitsraum zurück.\nWenn eine Kamera Sie selbst an einem anderen Ort zeigt, SCHALTEN SIE DEN MONITOR AUS.\nVersuchen Sie nicht, das Untergeschoss zu betreten.\n\nIm Umschlag: Daniels Ausweis und der Schlüssel zum Sicherheitsraum."
+
+msgid "GRAVAÇÃO 001 — AUGUSTO\n\nBoa noite, Daniel. Aqui é Augusto, supervisor de segurança do Vesper.\n\nImagino que já tenha encontrado as instruções. O procedimento é simples: observe as câmeras, registre alterações e faça rondas quando o terminal solicitar.\n\nA maioria dos alarmes é causada por sensores antigos. Não há motivo para preocupação.\n\nUma última coisa: o sistema de gravação apresenta atrasos ocasionais. Se encontrar algo estranho, verifique duas vezes antes de reportar.\n\nBom turno."
+msgstr "AUFNAHME 001 — AUGUSTO\n\nGuten Abend, Daniel. Hier spricht Augusto, Sicherheitsleiter im Vesper.\n\nIch nehme an, Sie haben die Anweisungen schon gefunden. Es ist ganz einfach: Beobachten Sie die Kameras, melden Sie Veränderungen und machen Sie Rundgänge, wenn das Terminal es verlangt.\n\nDie meisten Alarme kommen von alten Sensoren. Kein Grund zur Sorge.\n\nEin Letztes noch: Das Aufnahmesystem hat gelegentlich Verzögerungen. Wenn Ihnen etwas seltsam vorkommt, prüfen Sie es zweimal, bevor Sie es melden.\n\nGute Schicht."
+
+msgid "LIVRO DE REGISTROS\n\n13/11 — Turno encerrado sem ocorrências.\n14/11 — Novo operador: Daniel Reis. Primeira noite.\n\nUma linha foi riscada várias vezes:\n'O operador já conhece o procedimento.'"
+msgstr "DIENSTBUCH\n\n13/11 — Schicht ohne Vorfälle beendet.\n14/11 — Neuer Operator: Daniel Reis. Erste Nacht.\n\nEine Zeile wurde mehrfach durchgestrichen:\n„Der Operator kennt den Ablauf bereits.“"
+
+msgid "REGISTRO DE MANUTENÇÃO — 12/11/2008\n\nSubstituição das câmeras concluída.\nA CAM-03 apresentou falhas de sincronização e imagens com horários incompatíveis.\nSolicitação de substituição negada pela administração."
+msgstr "WARTUNGSEINTRAG — 12/11/2008\n\nAustausch der Kameras abgeschlossen.\nCAM-03 zeigte Synchronisierungsfehler und Bilder mit nicht passenden Uhrzeiten.\nAntrag auf Austausch von der Verwaltung abgelehnt."
+
+msgid "DIAGRAMA RETIRADO PARA AUDITORIA\n\nA sequência de partida e o calibre do cartucho constam na ordem de manutenção da administração, segundo andar.\nEstoque de reposição: sala de TI.\nNão energize o subsolo."
+msgstr "SCHALTPLAN WEGEN PRÜFUNG ENTFERNT\n\nStartreihenfolge und Nennwert der Patrone stehen im Wartungsauftrag in der Verwaltung, Ebene 2.\nErsatzvorrat: IT-Raum.\nUntergeschoss nicht unter Strom setzen."
+
+msgid "RELATÓRIO DE INCIDENTE — VESPER\n\nOperador: Daniel Reis\nData: 11/11/2008\nHorário: 03h17\nOcorrência: Duplicação de operador\nStatus: NÃO RESOLVIDO\n\nObservação: O operador insiste que esta é sua primeira noite.\n\nA assinatura no rodapé é idêntica à sua.\nMas hoje é dia 14."
+msgstr "VORFALLBERICHT — VESPER\n\nOperator: Daniel Reis\nDatum: 11/11/2008\nUhrzeit: 03:17\nVorfall: Verdopplung des Operators\nStatus: UNGELÖST\n\nAnmerkung: Der Operator beharrt darauf, dass dies seine erste Nacht ist.\n\nDie Unterschrift am Ende ist identisch mit deiner.\nAber heute ist der 14."
+
+msgid "04:00 — Última Transmissão\n[A porta do subsolo está destrancada.]"
+msgstr "04:00 — Letzte Übertragung\n[Die Tür zum Untergeschoss ist nicht abgeschlossen.]"
+
+msgid "Desça ao subsolo pela porta da escada de serviço."
+msgstr "Geh durch die Tür der Personaltreppe hinunter ins Untergeschoss."
+
+msgid "Laboratório: as datas estão no corpo dos documentos — 2004, 2005, 17/08/2006, 18/08/2006."
+msgstr "Labor: Die Daten stehen im Text der Dokumente — 2004, 2005, 17/08/2006, 18/08/2006."
+
+msgid "Laboratório: leia os quatro documentos e organize-os no quadro de cortiça para reconstruir a origem do sistema."
+msgstr "Labor: Lies die vier Dokumente und ordne sie an der Korkwand, um den Ursprung des Systems zu rekonstruieren."
+
+msgid "Sala de perfis: observe os monitores."
+msgstr "Profilraum: Beobachte die Monitore."
+
+msgid "Sala de controle: só uma das três transmissões é a instância principal. Compare cada uma com o que existe aqui embaixo."
+msgstr "Kontrollraum: Nur eine der drei Übertragungen ist die Hauptinstanz. Vergleiche jede mit dem, was es hier unten gibt."
+
+msgid "Tem que bater com o que existe aqui embaixo. Os sensores: painel de portas, relógio do laboratório, medidor dos servidores."
+msgstr "Sie muss zu dem passen, was es hier unten gibt. Die Sensoren: Türanzeige, Uhr im Labor, Stromzähler im Serverraum."
+
+msgid "Sala de servidores: abra o arquivo protegido."
+msgstr "Serverraum: Öffne die geschützte Datei."
+
+msgid "Núcleo: o terminal oferece dois comandos."
+msgstr "Kern: Das Terminal bietet zwei Befehle an."
+
+msgid "Núcleo: o terminal oferece dois comandos. A exportação está preparada."
+msgstr "Kern: Das Terminal bietet zwei Befehle an. Der Export ist vorbereitet."
+
+msgid "Sala de manutenção, ao lado do núcleo. A porta aceita a matrícula do Augusto."
+msgstr "Wartungsraum neben dem Kern. Die Tür akzeptiert Augustos Personalnummer."
+
+msgid "Henrique falou de um lugar onde ele não olha. Não conseguiu terminar."
+msgstr "Henrique sprach von einem Ort, an den es nicht hinsieht. Er konnte es nicht beenden."
+
+msgid "Terminal do núcleo: decida. Você pode rever o diário antes."
+msgstr "Terminal des Kerns: Entscheide. Du kannst vorher das Journal durchsehen."
+
+msgid "Última Transmissão."
+msgstr "Letzte Übertragung."
+
+msgid "Quatro documentos presos em ordem: 2004, 2005, 17/08/2006, 18/08/2006."
+msgstr "Vier Dokumente in der richtigen Reihenfolge angeheftet: 2004, 2005, 17/08/2006, 18/08/2006."
+
+msgid "O monitor de %s está apagado."
+msgstr "Der Monitor ist aus: %s."
+
+msgid "PAINEL DE PORTAS\nNÚCLEO — PORTA ABERTA · SERVIDORES — LIVRE · MANUTENÇÃO — TECLADO"
+msgstr "TÜRANZEIGE\nKERN — TÜR OFFEN · SERVER — FREI · WARTUNG — TASTENFELD"
+
+msgid "MEDIDOR DE CONSUMO\nMONITOR CTRL — 38 W — ATIVO · SALAS A/C — SEM CARGA"
+msgstr "STROMZÄHLER\nMONITOR CTRL — 38 W — AKTIV · RÄUME A/C — KEINE LAST"
+
+msgid "Transmissão B confirmada como instância principal. As outras duas mostram estática."
+msgstr "Übertragung B als Hauptinstanz bestätigt. Die beiden anderen zeigen nur Rauschen."
+
+msgid "Três monitores mostram três salas de controle. O console ainda não aceita comandos."
+msgstr "Drei Monitore zeigen drei Kontrollräume. Die Konsole nimmt noch keine Befehle an."
+
+msgid "O vidro dos racks reflete as luzes dos servidores."
+msgstr "Im Glas der Racks spiegeln sich die Lichter der Server."
+
+msgid "Painel de exportação de instância. Sem sessão."
+msgstr "Exportpanel für Instanzen. Keine Sitzung."
+
+msgid "[Uma voz de outro andar, de cima ou de baixo:]"
+msgstr "[Eine Stimme aus einem anderen Stockwerk, von oben oder von unten:]"
+
+msgid "[PROJETO MÍMESIS — PRESERVAÇÃO COGNITIVA]\nA CAM-08 entrou na lista do terminal."
+msgstr "[PROJEKT MÍMESIS — KOGNITIVE BEWAHRUNG]\nCAM-08 steht jetzt in der Liste des Terminals."
+
+msgid "Áudio de emergência — 17/08/2006"
+msgstr "Notfallaufnahme — 17/08/2006"
+
+msgid "[O quadro está completo. Um gravador no laboratório reproduz o áudio de emergência.]"
+msgstr "[Die Wand ist vollständig. Ein Rekorder im Labor spielt die Notfallaufnahme ab.]"
+
+msgid "[Os alfinetes cedem. Os papéis caem no chão.]"
+msgstr "[Die Nadeln geben nach. Die Papiere fallen zu Boden.]"
+
+msgid "[Todos param ao mesmo tempo e olham para a lente.]"
+msgstr "[Alle halten im selben Moment inne und blicken in die Kamera.]"
+
+msgid "[Os monitores apagam.]\nNa sala de controle, três telas acendem ao mesmo tempo."
+msgstr "[Die Monitore gehen aus.]\nIm Kontrollraum gehen drei Bildschirme gleichzeitig an."
+
+msgid "INSTÂNCIA PRINCIPAL CONFIRMADA — SALA B.\n[As portas do núcleo e dos servidores destravam.]"
+msgstr "HAUPTINSTANZ BESTÄTIGT — RAUM B.\n[Die Türen zum Kern und zum Serverraum entriegeln sich.]"
+
+msgid "[A porta da sala de controle se abriu para outra sala. Branca. Ruído baixo. A cadeira da CAM-00.]"
+msgstr "[Die Tür des Kontrollraums führte in einen anderen Raum. Weiß. Ein leises Summen. Der Stuhl aus CAM-00.]"
+
+msgid "ARQUIVO PROTEGIDO — AGUARDANDO VERIFICAÇÃO DA INSTÂNCIA."
+msgstr "GESCHÜTZTE DATEI — WARTE AUF PRÜFUNG DER INSTANZ."
+
+msgid "DANIEL_REIS_ORIGINAL — registro de aquisição (evidência)"
+msgstr "DANIEL_REIS_ORIGINAL — Erfassungsprotokoll (Beweis)"
+
+msgid "[O vidro não mostra você.]"
+msgstr "[Das Glas zeigt dich nicht.]"
+
+msgid "[O reflexo volta. Mas fica parado enquanto você se move.]"
+msgstr "[Das Spiegelbild kehrt zurück. Aber es steht still, während du dich bewegst.]"
+
+msgid "MANUTENÇÃO — ACESSO POR MATRÍCULA. O teclado não responde."
+msgstr "WARTUNG — ZUTRITT MIT PERSONALNUMMER. Das Tastenfeld reagiert nicht."
+
+msgid "MATRÍCULA 006 — FERRAZ, A. — ACESSO CONCEDIDO."
+msgstr "PERSONALNUMMER 006 — FERRAZ, A. — ZUTRITT GEWÄHRT."
+
+msgid "MATRÍCULA NÃO RECONHECIDA."
+msgstr "PERSONALNUMMER NICHT ERKANNT."
+
+msgid "INSTÂNCIA INATIVA — DR-%03d não corresponde à sessão em execução."
+msgstr "INAKTIVE INSTANZ — DR-%03d entspricht nicht der laufenden Sitzung."
+
+msgid "CLASSE RÉPLICA SERÁ REINCORPORADA — somente instâncias classificadas como divergentes podem ser exportadas."
+msgstr "KLASSE „REPLIK“ WIRD WIEDER AUFGENOMMEN — nur als abweichend eingestufte Instanzen können exportiert werden."
+
+msgid "DESTINO MONITORADO — a partição escolhida está sob observação."
+msgstr "ZIEL ÜBERWACHT — die gewählte Partition steht unter Beobachtung."
+
+msgid "EXPORTAÇÃO PREPARADA — CONFIRMAR NO NÚCLEO."
+msgstr "EXPORT VORBEREITET — IM KERN BESTÄTIGEN."
+
+msgid "[O terminal do núcleo aguarda. Você pode andar, rever o diário ou voltar à manutenção.]"
+msgstr "[Das Terminal des Kerns wartet. Du kannst umhergehen, das Journal durchsehen oder zur Wartung zurückkehren.]"
+
+msgid "03:00 — O Protocolo\nVESPER// ATUALIZAÇÃO OBRIGATÓRIA DE PROTOCOLO — REVISÃO 020. Consulte o terminal."
+msgstr "03:00 — Das Protokoll\nVESPER// VERBINDLICHE PROTOKOLLAKTUALISIERUNG — REVISION 020. Siehe Terminal."
+
+msgid "O terminal exige a leitura do protocolo revisado. Compare com o original no diário."
+msgstr "Das Terminal verlangt, dass du das geänderte Protokoll liest. Vergleiche es mit dem Original im Journal."
+
+msgid "Terminal da segurança: leia a atualização obrigatória — Revisão 020."
+msgstr "Sicherheitsterminal: Lies die verbindliche Aktualisierung — Revision 020."
+
+msgid "O terminal quer a porta de emergência do térreo aberta. O relatório de contenção diz o contrário. Decida."
+msgstr "Das Terminal will die Notausgangstür im Erdgeschoss offen haben. Der Eindämmungsbericht sagt das Gegenteil. Entscheide."
+
+msgid "Talvez dê para ver a porta pela CAM-02 antes."
+msgstr "Vielleicht kann man die Tür vorher über CAM-02 sehen."
+
+msgid "CAM-00 — a sala reage a mim? Com a CAM-00 no monitor, teste: lanterna, porta da segurança, luminária de mesa (%d/3)."
+msgstr "CAM-00 — reagiert der Raum auf mich? Mit CAM-00 auf dem Monitor testen: Taschenlampe, Tür des Sicherheitsraums, Schreibtischlampe (%d/3)."
+
+msgid "Saia da recepção reproduzida pela porta do corredor."
+msgstr "Verlass den nachgebildeten Empfang durch die Flurtür."
+
+msgid "Setor de pesquisa: há uma porta nova no fim do corredor, com a placa RECEPÇÃO."
+msgstr "Forschungsbereich: Am Ende des Flurs ist eine neue Tür mit dem Schild „EMPFANG“."
+
+msgid "Se há uma ficha minha no RH, deve haver uma do Augusto. Volte ao RH."
+msgstr "Wenn es in der Personalabteilung eine Akte über mich gibt, muss es auch eine über Augusto geben. Geh zurück zur Personalabteilung."
+
+msgid "Arquivo Histórico: o rack do DVR tem um módulo 'SÍNTESE VOCAL — SV-2'. Ejete-o."
+msgstr "Historisches Archiv: Im DVR-Rack steckt ein Modul „SPRACHSYNTHESE — SV-2“. Wirf es aus."
+
+msgid "O quadro de manutenção do corredor alimenta os terminais deste andar."
+msgstr "Der Wartungskasten im Flur versorgt die Terminals dieses Stockwerks."
+
+msgid "Isso não vai acabar. Henrique desligou o equipamento em vez de responder."
+msgstr "Das hört nicht auf. Henrique hat die Anlage abgeschaltet, statt zu antworten."
+
+msgid "A escada trancou. Terminal do RH: validação comportamental do operador."
+msgstr "Die Treppe ist verschlossen. Terminal der Personalabteilung: Verhaltensprüfung des Operators."
+
+msgid "MODO DE CONTENÇÃO — siga as luzes vermelhas: escada de serviço, térreo, segurança. Não pare."
+msgstr "EINDÄMMUNGSMODUS — folge den roten Lichtern: Personaltreppe, Erdgeschoss, Sicherheitsraum. Nicht stehen bleiben."
+
+msgid "Terminal da segurança: o sistema quer falar sem intermediários."
+msgstr "Sicherheitsterminal: Das System will ohne Umwege reden."
+
+msgid "O Protocolo — concluído."
+msgstr "Das Protokoll — abgeschlossen."
+
+msgid "VESPER// PROTOCOLO — REVISÃO 020"
+msgstr "VESPER// PROTOKOLL — REVISION 020"
+
+msgid "VESPER// RECUSAR A ORDEM DE EVACUAÇÃO"
+msgstr "VESPER// EVAKUIERUNGSBEFEHL VERWEIGERN"
+
+msgid "MÍMESIS — MENSAGEM SEM PREFIXO"
+msgstr "MÍMESIS — NACHRICHT OHNE PRÄFIX"
+
+msgid "Relatório de contenção — 17/08/2006"
+msgstr "Eindämmungsbericht — 17/08/2006"
+
+msgid "A impressora está parada."
+msgstr "Der Drucker steht still."
+
+msgid "Saída de emergência. O visor mostra luz fluorescente — não a chuva."
+msgstr "Notausgang. Das Sichtfenster zeigt Neonlicht — nicht den Regen."
+
+msgid "Saída de emergência: fechada."
+msgstr "Notausgang: geschlossen."
+
+msgid "Saída de emergência: fechada. Barra de segurança intacta."
+msgstr "Notausgang: geschlossen. Panikstange unversehrt."
+
+msgid "Terminal do RH sem alimentação."
+msgstr "Terminal der Personalabteilung ohne Strom."
+
+msgid "Terminal do RH. Sem sessão aberta."
+msgstr "Terminal der Personalabteilung. Keine offene Sitzung."
+
+msgid "   O operador já demonstrou conformidade."
+msgstr "   Der Operator hat bereits Gehorsam gezeigt."
+
+msgid "ABRA A PORTA DE EMERGÊNCIA DO TÉRREO. EVACUAÇÃO PREVENTIVA.\n[A impressora liberou uma folha.]"
+msgstr "ÖFFNEN SIE DIE NOTAUSGANGSTÜR IM ERDGESCHOSS. VORSORGLICHE EVAKUIERUNG.\n[Der Drucker hat ein Blatt ausgegeben.]"
+
+msgid "006 — Porta de emergência / obediência"
+msgstr "006 — Notausgangstür / Gehorsam"
+
+msgid "006 — Porta de emergência / resistência"
+msgstr "006 — Notausgangstür / Widerstand"
+
+msgid "006 — Porta de emergência / investigação"
+msgstr "006 — Notausgangstür / Nachforschung"
+
+msgid "OBEDIÊNCIA REGISTRADA."
+msgstr "GEHORSAM ERFASST."
+
+msgid "RESISTÊNCIA REGISTRADA."
+msgstr "WIDERSTAND ERFASST."
+
+msgid "COMPORTAMENTO INVESTIGATIVO REGISTRADO."
+msgstr "FORSCHENDES VERHALTEN ERFASST."
+
+msgid "[Atrás da porta, outro corredor principal. Você voltou ao mesmo, pelo lado oposto. Há algo escrito na parede.]"
+msgstr "[Hinter der Tür ein weiterer Hauptflur. Du bist in denselben zurückgekehrt, von der anderen Seite. An der Wand steht etwas geschrieben.]"
+
+msgid "[Atrás da porta, outro corredor principal. Andando por ele, você volta ao mesmo corredor — pelo lado oposto.]"
+msgstr "[Hinter der Tür ein weiterer Hauptflur. Wer ihm folgt, kommt von der anderen Seite in denselben Flur zurück.]"
+
+msgid "[A barra antipânico trava com um estalo.]"
+msgstr "[Die Panikstange rastet mit einem Klicken ein.]"
+
+msgid "NOVA FONTE DE VÍDEO DETECTADA: CAM-00 — LOCALIZAÇÃO DESCONHECIDA."
+msgstr "NEUE VIDEOQUELLE ERKANNT: CAM-00 — STANDORT UNBEKANNT."
+
+msgid "[Na CAM-02, pelo visor: Daniel do lado de fora, na chuva, batendo no vidro sem som.]"
+msgstr "[Auf CAM-02, durch das Sichtfenster: Daniel steht draußen im Regen und schlägt lautlos gegen das Glas.]"
+
+msgid "[Na CAM-00, a luminária da sala desconhecida apaga junto.]"
+msgstr "[Auf CAM-00 geht die Lampe des unbekannten Raums ebenfalls aus.]"
+
+msgid "[Na CAM-00, a luminária da sala desconhecida acende junto.]"
+msgstr "[Auf CAM-00 geht die Lampe des unbekannten Raums ebenfalls an.]"
+
+msgid "[Na CAM-00, uma porta fora do quadro range com o mesmo som.]"
+msgstr "[Auf CAM-00 knarrt eine Tür außerhalb des Bildes mit demselben Geräusch.]"
+
+msgid "[Na CAM-00, a luz da sala acende ao mesmo tempo que a lanterna.]"
+msgstr "[Auf CAM-00 geht das Licht des Raums gleichzeitig mit der Taschenlampe an.]"
+
+msgid "[Na CAM-00, a luz da sala apaga ao mesmo tempo que a lanterna.]"
+msgstr "[Auf CAM-00 geht das Licht des Raums gleichzeitig mit der Taschenlampe aus.]"
+
+msgid "[Na CAM-00, alguém está sentado na cadeira, olhando para a lente.]"
+msgstr "[Auf CAM-00 sitzt jemand auf dem Stuhl und blickt in die Kamera.]"
+
+msgid "AUDITORIA PENDENTE — SETOR DE PESQUISA."
+msgstr "AUSSTEHENDE PRÜFUNG — FORSCHUNGSBEREICH."
+
+msgid "Parede."
+msgstr "Eine Wand."
+
+msgid "[A recepção do início do turno. O relógio marca 23h57. Chove na porta de vidro.]"
+msgstr "[Der Empfang vom Beginn der Schicht. Die Uhr zeigt 23:57. Regen fällt auf die Glastür.]"
+
+msgid "[Atrás de você, a porta voltou a ser parede.]"
+msgstr "[Hinter dir ist die Tür wieder zur Wand geworden.]"
+
+msgid "Crachá — sessão 019 (evidência)"
+msgstr "Ausweis — Sitzung 019 (Beweis)"
+
+msgid "[Crachá da sessão 019 guardado na bolsa — evidência-chave.]"
+msgstr "[Ausweis der Sitzung 019 in die Tasche gesteckt — Schlüsselbeweis.]"
+
+msgid "Gaveta emperrada. A etiqueta diz 'F — FERRAZ'."
+msgstr "Schublade klemmt. Auf dem Etikett steht „F — FERRAZ“."
+
+msgid "FERRAZ, AUGUSTO — matrícula 006"
+msgstr "FERRAZ, AUGUSTO — Personalnummer 006"
+
+msgid "Gravação original de Augusto (evidência)"
+msgstr "Originalaufnahme von Augusto (Beweis)"
+
+msgid "O módulo SV-2 está ejetado. A trava ficou aberta."
+msgstr "Das Modul SV-2 ist ausgeworfen. Die Verriegelung blieb offen."
+
+msgid "Rack do DVR. Um módulo com luz âmbar: 'SÍNTESE VOCAL — SV-2'."
+msgstr "DVR-Rack. Ein Modul mit gelbem Licht: „SPRACHSYNTHESE — SV-2“."
+
+msgid "[O módulo SV-2 desliza para fora do rack.]"
+msgstr "[Das Modul SV-2 gleitet aus dem Rack.]"
+
+msgid "[A porta da escada tranca. O terminal do RH acende.]"
+msgstr "[Die Tür zur Treppe verriegelt sich. Das Terminal der Personalabteilung geht an.]"
+
+msgid "MÍMESIS — DENTRO DA MARGEM PREVISTA."
+msgstr "MÍMESIS — INNERHALB DER PROGNOSE."
+
+msgid "QUADRO 3º — ILUMINAÇÃO / TERMINAIS — PESQUISA. Desligado."
+msgstr "SCHALTKASTEN EBENE 3 — LICHT / TERMINALS — FORSCHUNG. Ausgeschaltet."
+
+msgid "QUADRO 3º — ILUMINAÇÃO / TERMINAIS — PESQUISA. Tudo ligado."
+msgstr "SCHALTKASTEN EBENE 3 — LICHT / TERMINALS — FORSCHUNG. Alles eingeschaltet."
+
+msgid "Os terminais do andar estão ligados. Nada indica, ainda, por que desligá-los."
+msgstr "Die Terminals des Stockwerks laufen. Noch spricht nichts dafür, sie abzuschalten."
+
+msgid "[Disjuntor TERMINAIS — PESQUISA desligado. A validação se apaga no meio de uma pergunta.]\nMÍMESIS// MODO DE CONTENÇÃO."
+msgstr "[Schutzschalter TERMINALS — FORSCHUNG aus. Die Prüfung erlischt mitten in einer Frage.]\nMÍMESIS// EINDÄMMUNGSMODUS."
+
+msgid "[Alguém está sentado na cadeira do operador, de costas.]"
+msgstr "[Jemand sitzt mit dem Rücken zu dir auf dem Stuhl des Operators.]"
+
+msgid "[É Daniel.]"
+msgstr "[Es ist Daniel.]"
+
+msgid "[As luzes voltam. A cadeira está vazia — e ainda gira.]"
+msgstr "[Das Licht kommt zurück. Der Stuhl ist leer — und dreht sich noch.]"
+
+msgid "[A energia volta. No terminal, um cursor pisca sem prefixo nenhum.]"
+msgstr "[Der Strom kommt zurück. Am Terminal blinkt ein Cursor ohne jedes Präfix.]"
+
+msgid "MÍMESIS"
+msgstr "MÍMESIS"
+
+msgid "CORRESPONDÊNCIA: %d%%\nACESSO AO SUBSOLO: AUTORIZADO\n[Um estalo de fechadura na escada de serviço, no térreo.]"
+msgstr "ÜBEREINSTIMMUNG: %d%%\nZUTRITT ZUM UNTERGESCHOSS: FREIGEGEBEN\n[Im Erdgeschoss klickt ein Schloss an der Personaltreppe.]"
+
+msgid "02:00 — O Funcionário Ausente\nNo terminal: PERFIL COMPORTAMENTAL — CORRESPONDÊNCIA 68% — REFERÊNCIA: HENRIQUE ALMEIDA"
+msgstr "02:00 — Der fehlende Mitarbeiter\nAm Terminal: VERHALTENSPROFIL — ÜBEREINSTIMMUNG 68% — REFERENZ: HENRIQUE ALMEIDA"
+
+msgid "Olhe o terminal da segurança: o perfil comportamental continua aberto."
+msgstr "Sieh auf das Sicherheitsterminal: Das Verhaltensprofil ist noch offen."
+
+msgid "No terminal, abra o perfil de Henrique Almeida."
+msgstr "Öffne am Terminal das Profil von Henrique Almeida."
+
+msgid "Suba a escada de serviço até o patamar do 2º andar. Há uma porta nova: o setor de pesquisa."
+msgstr "Steig die Personaltreppe bis zum Absatz von Ebene 2 hinauf. Dort ist eine neue Tür: der Forschungsbereich."
+
+msgid "Recursos Humanos: três pastas 'Almeida, H.'. A foto mostra o uniforme da segurança — e as matrículas da segurança começam com 0."
+msgstr "Personalabteilung: drei Mappen „Almeida, H.“. Das Foto zeigt die Sicherheitsuniform — und Personalnummern der Sicherheit beginnen mit 0."
+
+msgid "Recursos Humanos: encontre o prontuário de Henrique entre as pastas 'Almeida, H.'. Compare com a fotografia do diário."
+msgstr "Personalabteilung: Finde Henriques Akte unter den Mappen „Almeida, H.“. Vergleiche sie mit dem Foto im Journal."
+
+msgid "Arquivo Histórico: no terminal do DVR, assista aos arquivos de 17/08/2006 e reconstrua a ordem da noite."
+msgstr "Historisches Archiv: Sieh dir am DVR-Terminal die Dateien vom 17/08/2006 an und rekonstruiere den Ablauf der Nacht."
+
+msgid "Assista ao arquivo D até o fim."
+msgstr "Sieh dir Datei D bis zum Ende an."
+
+msgid "A fechadura da sala de observação ficou verde. Entre."
+msgstr "Das Schloss des Beobachtungsraums ist grün geworden. Geh hinein."
+
+msgid "Examine a mesa da sala de observação."
+msgstr "Untersuche den Tisch im Beobachtungsraum."
+
+msgid "A porta dos equipamentos está destrancada. Verifique a sala atrás do vidro."
+msgstr "Die Tür zum Geräteraum ist nicht abgeschlossen. Prüfe den Raum hinter dem Glas."
+
+msgid "Henrique não escolheu nenhuma das duas portas. Há um cabo saindo de trás do terminal."
+msgstr "Henrique hat keine der beiden Türen gewählt. Hinter dem Terminal kommt ein Kabel hervor."
+
+msgid "Terminal da observação: descubra qual resposta de Henrique o sistema não conseguiu prever."
+msgstr "Beobachtungsterminal: Finde heraus, welche Antwort von Henrique das System nicht vorhersagen konnte."
+
+msgid "Uma gaveta de segurança se abriu na mesa. Recolha o que há dentro."
+msgstr "Im Tisch hat sich eine Sicherheitsschublade geöffnet. Nimm, was darin liegt."
+
+msgid "O telefone do Arquivo Histórico está tocando — RAMAL 000. Atenda ou ignore."
+msgstr "Das Telefon im Historischen Archiv klingelt — NEBENSTELLE 000. Geh ran oder ignoriere es."
+
+msgid "O cadeado da porta lateral de emergência sumiu."
+msgstr "Das Vorhängeschloss an der seitlichen Nottür ist verschwunden."
+
+msgid "O corredor se repete. Procure outra saída."
+msgstr "Der Flur wiederholt sich. Such einen anderen Ausgang."
+
+msgid "Volte à escada de serviço."
+msgstr "Geh zurück zur Personaltreppe."
+
+msgid "Volte à segurança. Há um novo registro no terminal."
+msgstr "Geh zurück in den Sicherheitsraum. Am Terminal gibt es einen neuen Eintrag."
+
+msgid "O Funcionário Ausente — concluído."
+msgstr "Der fehlende Mitarbeiter — abgeschlossen."
+
+msgid "Abrir perfil — Henrique Almeida"
+msgstr "Profil öffnen — Henrique Almeida"
+
+msgid "NOVO REGISTRO — CAM-07 — 17/08/2006"
+msgstr "NEUER EINTRAG — CAM-07 — 17/08/2006"
+
+msgid "Aviso do RH — matrículas"
+msgstr "Hinweis der Personalabteilung — Personalnummern"
+
+msgid "REIS, DANIEL — ficha cadastral"
+msgstr "REIS, DANIEL — Personalkarte"
+
+msgid "DVR — ACESSO SOMENTE COM AUDITORIA ABERTA. Localize primeiro o prontuário do operador."
+msgstr "DVR — ZUGRIFF NUR BEI OFFENER PRÜFUNG. Finden Sie zuerst die Akte des Operators."
+
+msgid "Microcassete — teste 14"
+msgstr "Mikrokassette — Test 14"
+
+msgid "Folha de controle — sessão de observação"
+msgstr "Kontrollblatt — Beobachtungssitzung"
+
+msgid "Sala de equipamentos"
+msgstr "Geräteraum"
+
+msgid "TESTE COMPORTAMENTAL 14 — AGUARDANDO OPERADOR."
+msgstr "VERHALTENSTEST 14 — WARTE AUF OPERATOR."
+
+msgid "O terminal está desligado. O interruptor continua na posição 'NÃO'."
+msgstr "Das Terminal ist aus. Der Schalter steht noch auf „NEIN“."
+
+msgid "Perfil comportamental — Henrique Almeida"
+msgstr "Verhaltensprofil — Henrique Almeida"
+
+msgid "TERMINAL: SOLICITAÇÃO DE AUDITORIA — SETOR DE PESQUISA COMPORTAMENTAL — ACESSO: ESCADA DE SERVIÇO\n[A planta do tablet ganhou um pavimento: SEM REGISTRO.]"
+msgstr "TERMINAL: PRÜFUNGSANTRAG — BEREICH VERHALTENSFORSCHUNG — ZUGANG: PERSONALTREPPE\n[Der Plan auf dem Tablet hat ein Stockwerk mehr: KEIN EINTRAG.]"
+
+msgid "PERFIL COMPORTAMENTAL — CORRESPONDÊNCIA 69%\n[O número mudou sozinho. Um relé estala dentro do gabinete.]"
+msgstr "VERHALTENSPROFIL — ÜBEREINSTIMMUNG 69%\n[Die Zahl hat sich von selbst geändert. Im Gehäuse klickt ein Relais.]"
+
+msgid "Prontuário — Henrique Almeida (017)"
+msgstr "Personalakte — Henrique Almeida (017)"
+
+msgid "[Último turno: 17/08/2006. Destino: Projeto MÍMESIS. O Arquivo Histórico fica no fim do corredor.]"
+msgstr "[Letzte Schicht: 17/08/2006. Ziel: Projekt MÍMESIS. Das Historische Archiv liegt am Ende des Flurs.]"
+
+msgid "SEQUÊNCIA RECONSTRUÍDA — B → C → A.\nNOVO ARQUIVO DESBLOQUEADO: D — 02:17:40"
+msgstr "REIHENFOLGE REKONSTRUIERT — B → C → A.\nNEUE DATEI FREIGESCHALTET: D — 02:17:40"
+
+msgid "SEQUÊNCIA INCONSISTENTE — VERIFIQUE OS REGISTROS."
+msgstr "REIHENFOLGE WIDERSPRÜCHLICH — PRÜFEN SIE DIE AUFZEICHNUNGEN."
+
+msgid "HENRIQUE_17-08-2006 / A  ·  CAM-07  ·  02:17:%02d"
+msgstr "HENRIQUE_17-08-2006 / A  ·  CAM-07  ·  02:17:%02d"
+
+msgid "HENRIQUE_17-08-2006 / B  ·  CAM-06  ·  02:16:%02d"
+msgstr "HENRIQUE_17-08-2006 / B  ·  CAM-06  ·  02:16:%02d"
+
+msgid "HENRIQUE_17-08-2006 / C  ·  CAM-06  ·  02:1?:%02d"
+msgstr "HENRIQUE_17-08-2006 / C  ·  CAM-06  ·  02:1?:%02d"
+
+msgid "CAM-07  ·  17/08/2006  ·  REGISTRO SEM FIM"
+msgstr "CAM-07  ·  17/08/2006  ·  AUFZEICHNUNG OHNE ENDE"
+
+msgid "Arquivo D — 02:17:40"
+msgstr "Datei D — 02:17:40"
+
+msgid "[No corredor, a fechadura da sala de observação acendeu em verde.]"
+msgstr "[Im Flur ist das Schloss des Beobachtungsraums grün geworden.]"
+
+msgid "[Na mesa, um microcassete começa a tocar sozinho.]"
+msgstr "[Auf dem Tisch beginnt eine Mikrokassette von selbst zu laufen.]"
+
+msgid "[Há alguém refletido no vidro da porta, logo atrás de você.]"
+msgstr "[Im Glas der Tür spiegelt sich jemand, direkt hinter dir.]"
+
+msgid "[Alguém está parado atrás do vidro. Não tem rosto.]"
+msgstr "[Hinter dem Glas steht jemand. Er hat kein Gesicht.]"
+
+msgid "[A luz volta. A sala de equipamentos está vazia. A porta dela está destrancada.]"
+msgstr "[Das Licht kommt zurück. Der Geräteraum ist leer. Seine Tür ist nicht abgeschlossen.]"
+
+msgid "[O terminal da observação acende: TESTE COMPORTAMENTAL 14 — OPERADOR 017.]"
+msgstr "[Das Beobachtungsterminal geht an: VERHALTENSTEST 14 — OPERATOR 017.]"
+
+msgid "RESPOSTA REGISTRADA — CONFORME PREVISÃO (%s)\nO teste reinicia."
+msgstr "ANTWORT ERFASST — WIE VORHERGESAGT (%s)\nDer Test beginnt von vorn."
+
+msgid "PORTA ESQUERDA"
+msgstr "LINKE TÜR"
+
+msgid "PORTA DIREITA"
+msgstr "RECHTE TÜR"
+
+msgid "RESPOSTA REGISTRADA — CONFORME PREVISÃO"
+msgstr "ANTWORT ERFASST — WIE VORHERGESAGT"
+
+msgid "Um interruptor com fita adesiva: 'NÃO'. O cabo alimenta o terminal da sala."
+msgstr "Ein Schalter mit Klebeband: „NEIN“. Das Kabel versorgt das Terminal des Raums."
+
+msgid "O interruptor continua desligado."
+msgstr "Der Schalter ist weiterhin aus."
+
+msgid "[O equipamento desliga. Um relé abre uma gaveta de segurança na mesa.]\nTESTE 14 — SESSÃO INTERROMPIDA — PERDA DE ALIMENTAÇÃO"
+msgstr "[Die Anlage schaltet ab. Ein Relais öffnet eine Sicherheitsschublade im Tisch.]\nTEST 14 — SITZUNG UNTERBROCHEN — STROMAUSFALL"
+
+msgid "Gaveta de segurança trancada por um relé."
+msgstr "Sicherheitsschublade, von einem Relais verriegelt."
+
+msgid "A gaveta está vazia."
+msgstr "Die Schublade ist leer."
+
+msgid "Fita de Henrique — evidência"
+msgstr "Henriques Band — Beweis"
+
+msgid "[Fita de Henrique guardada na bolsa — evidência-chave.]\n[No fim do corredor, um telefone começa a tocar.]"
+msgstr "[Henriques Band in die Tasche gesteckt — Schlüsselbeweis.]\n[Am Ende des Flurs beginnt ein Telefon zu klingeln.]"
+
+msgid "Telefone com visor de ramal. O visor está apagado."
+msgstr "Telefon mit Anzeige der Nebenstelle. Das Display ist dunkel."
+
+msgid "O telefone está mudo."
+msgstr "Das Telefon ist stumm."
+
+msgid "Ramal 000 — ligação atendida"
+msgstr "Nebenstelle 000 — Anruf angenommen"
+
+msgid "[O telefone para. A secretária eletrônica atende sozinha.]"
+msgstr "[Das Telefon verstummt. Der Anrufbeantworter springt von selbst an.]"
+
+msgid "RAMAL 000"
+msgstr "NEBENSTELLE 000"
+
+msgid "RAMAL —"
+msgstr "NEBENST. —"
+
+msgid "A porta da escada tranca sozinha. VESPER// AVALIAÇÃO DO OPERADOR EM ANDAMENTO."
+msgstr "Die Tür zur Treppe verriegelt sich von selbst. VESPER// BEWERTUNG DES OPERATORS LÄUFT."
+
+msgid "SALA DE PESQUISA"
+msgstr "UNTERSUCHUNGSRAUM"
+
+msgid "E — Escada de serviço"
+msgstr "E — Personaltreppe"
+
+msgid "[O relógio de parede parou em 02h17.]"
+msgstr "[Die Wanduhr ist um 02:17 stehen geblieben.]"
+
+msgid "[As fotografias sumiram. Só restam os pregos. O cadeado da porta lateral não está mais lá.]"
+msgstr "[Die Fotos sind verschwunden. Nur die Nägel sind noch da. Das Vorhängeschloss der Seitentür ist weg.]"
+
+msgid "[As placas das portas dizem: D. REIS.]"
+msgstr "[Auf den Türschildern steht: D. REIS.]"
+
+msgid "[Há alguém no fim do corredor.]"
+msgstr "[Am Ende des Flurs ist jemand.]"
+
+msgid "[A porta lateral está entreaberta. A luz verde ilumina o corredor.]"
+msgstr "[Die Seitentür steht einen Spalt offen. Grünes Licht fällt in den Flur.]"
+
+msgid "[No fim do corredor, os degraus da escada de serviço.]"
+msgstr "[Am Ende des Flurs die Stufen der Personaltreppe.]"
+
+msgid "Porta de emergência."
+msgstr "Nottür."
+
+msgid "A barra antipânico está travada por um cadeado."
+msgstr "Die Panikstange ist mit einem Vorhängeschloss gesichert."
+
+msgid "[Escada de serviço. Atrás de você, onde estava a porta, só parede lisa.]"
+msgstr "[Personaltreppe. Hinter dir, wo die Tür war, ist nur noch glatte Wand.]"
+
+msgid "O registro só abre na estação de segurança."
+msgstr "Der Eintrag lässt sich nur am Sicherheitsplatz öffnen."
+
+msgid "PERFIL COMPORTAMENTAL ATUALIZADO\nCORRESPONDÊNCIA: %d%%\nREFERÊNCIA: HENRIQUE ALMEIDA\nOBSERVAÇÃO: OPERADOR INTERROMPEU TESTE 14."
+msgstr "VERHALTENSPROFIL AKTUALISIERT\nÜBEREINSTIMMUNG: %d%%\nREFERENZ: HENRIQUE ALMEIDA\nANMERKUNG: DER OPERATOR HAT TEST 14 ABGEBROCHEN."
+
+msgid "E — Voltar à escada de serviço"
+msgstr "E — Zurück zur Personaltreppe"
+
+msgid "01:00 — Registros Incompletos"
+msgstr "01:00 — Lückenhafte Aufzeichnungen"
+
+msgid "Reexamine o relatório impossível na impressora da segurança."
+msgstr "Untersuche noch einmal den unmöglichen Bericht am Drucker im Sicherheitsraum."
+
+msgid "Tente contatar a central pelo telefone da recepção."
+msgstr "Versuche, die Zentrale über das Telefon am Empfang zu erreichen."
+
+msgid "Verifique o alerta CAM-04 no terminal e confirme a autorização de acesso."
+msgstr "Prüfe den Alarm von CAM-04 am Terminal und bestätige die Zutrittsfreigabe."
+
+msgid "Use o crachá na escadaria e suba ao segundo andar."
+msgstr "Benutze den Ausweis an der Haupttreppe und geh auf Ebene 2."
+
+msgid "Examine a CAM-04, sua luz de alimentação e a etiqueta do cabeamento no corredor."
+msgstr "Untersuche CAM-04, ihre Betriebsleuchte und das Kabeletikett im Flur."
+
+msgid "Sala de TI: cruze a etiqueta da câmera com o rack e restabeleça a conexão."
+msgstr "IT-Raum: Ordne das Etikett der Kamera dem Rack zu und stelle die Verbindung wieder her."
+
+msgid "No terminal da TI, reproduza o buffer recuperado da CAM-04."
+msgstr "Spiel am IT-Terminal den wiederhergestellten Puffer von CAM-04 ab."
+
+msgid "Saia da TI. Você pode segurar a porta ao vê-la se fechar ou permitir o evento."
+msgstr "Verlass den IT-Raum. Wenn du siehst, wie sich die Tür schließt, kannst du sie festhalten — oder es geschehen lassen."
+
+msgid "Sala de reuniões: compare a ata, o controle de acesso e o arquivo CAM-05. Identifique quem não entrou."
+msgstr "Besprechungsraum: Vergleiche Sitzungsprotokoll, Zutrittsliste und die Datei CAM-05. Finde heraus, wer nicht hineingegangen ist."
+
+msgid "A escadaria principal está bloqueada. Consulte a planta e procure a escada de serviço pela administração."
+msgstr "Die Haupttreppe ist blockiert. Sieh auf den Plan und such die Personaltreppe über die Verwaltung."
+
+msgid "Retorne à segurança pela passagem de serviço. Examine o arquivo de 15/11 e tente apagá-lo."
+msgstr "Kehr durch den Personalgang in den Sicherheitsraum zurück. Untersuche die Datei vom 15/11 und versuche, sie zu löschen."
+
+msgid "Leia o novo relatório na impressora e confronte Augusto."
+msgstr "Lies den neuen Bericht am Drucker und stell Augusto zur Rede."
+
+msgid "Registros Incompletos — concluído."
+msgstr "Lückenhafte Aufzeichnungen — abgeschlossen."
+
+msgid "Relatório impossível — 11/11"
+msgstr "Unmöglicher Bericht — 11/11"
+
+msgid "Ocorrência 002 — Divergência temporal"
+msgstr "Vorfall 002 — Zeitliche Abweichung"
+
+msgid "A impressora aguarda uma nova ocorrência."
+msgstr "Der Drucker wartet auf einen neuen Vorfall."
+
+msgid "SEM CONEXÃO"
+msgstr "KEINE VERBINDUNG"
+
+msgid "Ligação não completada / rádio"
+msgstr "Anruf nicht zustande gekommen / Funk"
+
+msgid "A ligação não pode ser completada. Não há conexão com a central."
+msgstr "Der Anruf kommt nicht zustande. Es gibt keine Verbindung zur Zentrale."
+
+msgid "CAM-04 — inspeção física"
+msgstr "CAM-04 — Prüfung vor Ort"
+
+msgid "LED aceso. Cabo conectado. Alimentação presente.\nEtiqueta: RACK 2B — PORTA 07.\n\nO problema está no encaminhamento do sinal, não na energia."
+msgstr "LED an. Kabel angeschlossen. Strom vorhanden.\nEtikett: RACK 2B — PORT 07.\n\nDas Problem liegt im Signalweg, nicht im Strom."
+
+msgid "O diagnóstico de rede depende da autorização de inspeção da CAM-04."
+msgstr "Die Netzwerkdiagnose braucht die Prüffreigabe für CAM-04."
+
+msgid "[Silêncio atrás da porta.]"
+msgstr "[Stille hinter der Tür.]"
+
+msgid "Ata da reunião"
+msgstr "Sitzungsprotokoll"
+
+msgid "Controle de acesso"
+msgstr "Zutrittsliste"
+
+msgid "Henrique Almeida"
+msgstr "Henrique Almeida"
+
+msgid "Uma fotografia sem identificação. Primeiro compare os registros da reunião."
+msgstr "Ein Foto ohne Namen. Vergleiche zuerst die Unterlagen der Besprechung."
+
+msgid "Porta fechada. Vidro opaco por dentro."
+msgstr "Tür geschlossen. Das Glas ist von innen blind."
+
+msgid "Reexamine o relatório e tente contatar a central antes de aceitar uma nova inspeção."
+msgstr "Untersuche noch einmal den Bericht und versuche, die Zentrale zu erreichen, bevor du eine neue Prüfung annimmst."
+
+msgid "CAM-04 OFFLINE — ÚLTIMA TRANSMISSÃO: 01:03:17"
+msgstr "CAM-04 OFFLINE — LETZTE ÜBERTRAGUNG: 01:03:17"
+
+msgid "Sem retorno do gravador. Confira o rack e a porta indicados na etiqueta do equipamento."
+msgstr "Keine Antwort vom Rekorder. Prüfe Rack und Port auf dem Etikett des Geräts."
+
+msgid "003 — CAM-04 / Conectividade restaurada"
+msgstr "003 — CAM-04 / Verbindung wiederhergestellt"
+
+msgid "STREAM RECOVERED — PLAYBACK BUFFER AVAILABLE\nO log indica 01:03:17. Ainda são 01:02."
+msgstr "STREAM RECOVERED — PLAYBACK BUFFER AVAILABLE\nDas Protokoll zeigt 01:03:17. Es ist aber erst 01:02."
+
+msgid "O arquivo protegido só está disponível na estação de segurança."
+msgstr "Die geschützte Datei ist nur am Sicherheitsplatz verfügbar."
+
+msgid "[O buffer mostra a saída da TI e a porta se fechando.]"
+msgstr "[Der Puffer zeigt den Ausgang des IT-Raums und die Tür, die sich schließt.]"
+
+msgid "CAM-05 / 23h35–23h39 — cinco entradas registradas. A ata lista seis participantes."
+msgstr "CAM-05 / 23:35–23:39 — fünf Zutritte erfasst. Das Sitzungsprotokoll nennt sechs Teilnehmer."
+
+msgid "INCONSISTÊNCIA REGISTRADA — evento alterado pelo operador."
+msgstr "WIDERSPRUCH ERFASST — Ereignis vom Operator verändert."
+
+msgid "[A porta bate exatamente como no buffer. Evento previsto reproduzido.]"
+msgstr "[Die Tür schlägt genau wie im Puffer zu. Vorhergesagtes Ereignis eingetreten.]"
+
+msgid "Compare a ata, o registro de acesso e a gravação antes de concluir a investigação."
+msgstr "Vergleiche Sitzungsprotokoll, Zutrittsliste und Aufnahme, bevor du die Untersuchung abschließt."
+
+msgid "Essa pessoa possui registro de entrada. Confira novamente as evidências."
+msgstr "Diese Person hat einen Zutrittseintrag. Prüfe die Beweise noch einmal."
+
+msgid "004 — Reunião / Henrique Almeida sem entrada registrada"
+msgstr "004 — Besprechung / Henrique Almeida ohne Zutrittseintrag"
+
+msgid "Henrique Almeida — fotografia"
+msgstr "Henrique Almeida — Foto"
+
+msgid "[A alimentação de todo o edifício cai. Na CAM-05, a sexta cadeira recua; na sala, ela não se move.]"
+msgstr "[Im ganzen Gebäude fällt der Strom aus. Auf CAM-05 rückt der sechste Stuhl zurück; im Raum bewegt er sich nicht.]"
+
+msgid "005 — Arquivo protegido / ORIGEM: MÍMESIS"
+msgstr "005 — Geschützte Datei / HERKUNFT: MÍMESIS"
+
+msgid "ARQUIVO PROTEGIDO — ORIGEM: MÍMESIS\n[A impressora começa a trabalhar.]"
+msgstr "GESCHÜTZTE DATEI — HERKUNFT: MÍMESIS\n[Der Drucker beginnt zu arbeiten.]"
+
+msgid "2º ANDAR — 1 Adm. / 2 TI / 3 Reuniões / 4 Gerência / 5 Sanitários / 6 Pessoal"
+msgstr "EBENE 2 — 1 Verw. / 2 IT / 3 Besprechung / 4 Leitung / 5 Toiletten / 6 Personal"
+
+msgid "Escada principal ao norte. A rota vermelha indica a saída oeste da administração e a escada de serviço, que desemboca na segurança."
+msgstr "Haupttreppe im Norden. Der rote Weg zeigt den Westausgang der Verwaltung und die Personaltreppe, die zum Sicherheitsraum führt."
+
+msgid "E — Segurar a porta"
+msgstr "E — Tür festhalten"
+
+msgid "[A porta começa a fechar.] Aproxime a mira e pressione E para segurá-la, ou afaste-se."
+msgstr "[Die Tür beginnt sich zu schließen.] Ziel auf die Tür und drück E, um sie festzuhalten, oder geh weg."
+
+msgid "[A resposta veio da porta atrás de você. Ela está entreaberta.]"
+msgstr "[Die Antwort kam von der Tür hinter dir. Sie steht einen Spalt offen.]"
+
+msgid "PERFIL COMPORTAMENTAL ATUALIZADO — 68%\nREFERÊNCIA: HENRIQUE ALMEIDA\n[A CAM-04 mostra Henrique na cadeira da segurança.]"
+msgstr "VERHALTENSPROFIL AKTUALISIERT — 68%\nREFERENZ: HENRIQUE ALMEIDA\n[CAM-04 zeigt Henrique auf dem Stuhl im Sicherheitsraum.]"
+
+msgid "Uma chamada não completada"
+msgstr "Ein Anruf ohne Verbindung"
+
+msgid "O segundo andar"
+msgstr "Ebene 2"
+
+msgid "O corredor vazio"
+msgstr "Der leere Flur"
+
+msgid "A sala de TI"
+msgstr "Der IT-Raum"
+
+msgid "A transmissão antecipada"
+msgstr "Die verfrühte Übertragung"
+
+msgid "A reunião que não aconteceu"
+msgstr "Die Besprechung, die nie stattfand"
+
+msgid "O caminho de volta"
+msgstr "Der Weg zurück"
+
+msgid "A gravação do amanhã"
+msgstr "Die Aufnahme von morgen"
+
+msgid "A segunda ocorrência"
+msgstr "Der zweite Vorfall"
+
+msgid "Registros Incompletos — concluído"
+msgstr "Lückenhafte Aufzeichnungen — abgeschlossen"
+
+msgid "MANUTENÇÃO — QUADRO DO TÉRREO\nOrdem de serviço 14/11, arquivada na administração.\n\nO cartucho F1 utiliza fusível de 20 A. Estoque: armário de componentes na sala de TI. Nunca improvise com outro calibre.\n\nIsole os quatro circuitos antes de retirar o cartucho queimado. Instale a reposição antes de rearmar.\n\nNa partida a frio, energize primeiro o ARQUIVO para estabilizar o relé. Em seguida a RECEPÇÃO. O CORREDOR deve ser o último.\n\nO SUBSOLO permanece isolado. Um disparo de proteção exige reiniciar a sequência."
+msgstr "WARTUNG — SCHALTKASTEN ERDGESCHOSS\nArbeitsauftrag 14/11, abgelegt in der Verwaltung.\n\nDie Patrone F1 braucht eine 20-A-Sicherung. Vorrat: Bauteileschrank im IT-Raum. Niemals mit einem anderen Nennwert improvisieren.\n\nTrennen Sie die vier Stromkreise, bevor Sie die durchgebrannte Patrone entfernen. Setzen Sie den Ersatz ein, bevor Sie wieder einschalten.\n\nBeim Kaltstart zuerst das ARCHIV einschalten, um das Relais zu stabilisieren. Dann den EMPFANG. Der FLUR muss zuletzt kommen.\n\nDas UNTERGESCHOSS bleibt getrennt. Löst die Schutzschaltung aus, muss die Reihenfolge von vorn begonnen werden."
+
+msgid "ACESSO RESTRITO — SEGUNDO ANDAR\n\nO acesso ao setor administrativo está suspenso até a conclusão da auditoria.\n\nFuncionários que encontrarem inconsistências nos registros de presença devem reportá-las ao Departamento de Pesquisa Comportamental.\n\nExceção: intervenções emergenciais na alimentação do térreo. Estoque de fusíveis: TI."
+msgstr "ZUTRITT BESCHRÄNKT — EBENE 2\n\nDer Zutritt zum Verwaltungsbereich ist bis zum Abschluss der Prüfung ausgesetzt.\n\nMitarbeiter, die Widersprüche in den Anwesenheitslisten finden, müssen sie der Abteilung für Verhaltensforschung melden.\n\nAusnahme: Notfallarbeiten an der Stromversorgung des Erdgeschosses. Ersatzsicherungen: IT-Raum."
+
+msgid "VESPER NETWORK DIAGNOSTICS\n\nCAM-04 / RACK 2B\n01:03:17 — VIDEO STREAM RECEIVED\n01:03:18 — OPERATOR DETECTED\n01:03:19 — DUPLICATE SESSION\n01:03:20 — SIGNAL LOST\n\nO indicador da câmera confirma alimentação. Consulte a etiqueta do equipamento para identificar a porta do patch panel."
+msgstr "VESPER NETWORK DIAGNOSTICS\n\nCAM-04 / RACK 2B\n01:03:17 — VIDEO STREAM RECEIVED\n01:03:18 — OPERATOR DETECTED\n01:03:19 — DUPLICATE SESSION\n01:03:20 — SIGNAL LOST\n\nDie Kameraleuchte bestätigt die Stromversorgung. Der Port am Patchpanel steht auf dem Etikett des Geräts."
+
+msgid "ATA — REUNIÃO DAS 23h40\n14/11/2008\n\nPresentes: Helena Duarte, Marcos Vidal, Clara Nunes, Rafael Costa, Elisa Prado e Henrique Almeida.\n\nSeis participantes. Seis lugares.\nAssunto: validação das sessões de observação.\n\nConferir presença com o registro de acesso e as imagens da CAM-05."
+msgstr "SITZUNGSPROTOKOLL — BESPRECHUNG UM 23:40\n14/11/2008\n\nAnwesend: Helena Duarte, Marcos Vidal, Clara Nunes, Rafael Costa, Elisa Prado und Henrique Almeida.\n\nSechs Teilnehmer. Sechs Plätze.\nThema: Validierung der Beobachtungssitzungen.\n\nAnwesenheit mit der Zutrittsliste und den Bildern von CAM-05 abgleichen."
+
+msgid "CONTROLE DE ACESSO — SALA DE REUNIÕES\n\nHelena Duarte — 23h35\nMarcos Vidal — 23h36\nClara Nunes — 23h37\nRafael Costa — 23h38\nElisa Prado — 23h39\nHenrique Almeida — SEM REGISTRO\n\nNão há outra entrada cadastrada entre 23h30 e 23h45."
+msgstr "ZUTRITTSLISTE — BESPRECHUNGSRAUM\n\nHelena Duarte — 23:35\nMarcos Vidal — 23:36\nClara Nunes — 23:37\nRafael Costa — 23:38\nElisa Prado — 23:39\nHenrique Almeida — KEIN EINTRAG\n\nZwischen 23:30 und 23:45 ist kein weiterer Zutritt erfasst."
+
+msgid "HENRIQUE ALMEIDA\nArquivo de funcionários. Fotografia anterior à interdição do setor.\n\nNo verso, escrito à mão:\n'Se ele estiver na gravação, não significa que esteve aqui.'"
+msgstr "HENRIQUE ALMEIDA\nMitarbeiterarchiv. Foto aus der Zeit vor der Schließung des Bereichs.\n\nAuf der Rückseite handschriftlich:\n„Wenn er auf der Aufnahme ist, heißt das nicht, dass er hier war.“"
+
+msgid "[Silêncio.]"
+msgstr "[Stille.]"
+
+msgid "Helena Duarte"
+msgstr "Helena Duarte"
+
+msgid "Marcos Vidal"
+msgstr "Marcos Vidal"
+
+msgid "Clara Nunes"
+msgstr "Clara Nunes"
+
+msgid "Rafael Costa"
+msgstr "Rafael Costa"
+
+msgid "Elisa Prado"
+msgstr "Elisa Prado"
+
+msgid "RELATÓRIO DE OCORRÊNCIA — 002"
+msgstr "VORFALLBERICHT — 002"
+
+msgid "Operador: Daniel Reis"
+msgstr "Operator: Daniel Reis"
+
+msgid "Horário: 01h57"
+msgstr "Uhrzeit: 01:57"
+
+msgid "Evento: Divergência temporal"
+msgstr "Ereignis: Zeitliche Abweichung"
+
+msgid "O operador identificou uma gravação anterior à ocorrência."
+msgstr "Der Operator fand eine Aufnahme, die vor dem Vorfall entstand."
+
+msgid "Resposta comportamental: Inesperada."
+msgstr "Verhaltensreaktion: Unerwartet."
+
+msgid "Status: Análise em andamento."
+msgstr "Status: Analyse läuft."
+
+msgid "O OPERADOR ALTEROU O EVENTO PREVISTO."
+msgstr "DER OPERATOR HAT DAS VORHERGESAGTE EREIGNIS VERÄNDERT."
+
+msgid "O OPERADOR REPRODUZIU O EVENTO PREVISTO."
+msgstr "DER OPERATOR HAT DAS VORHERGESAGTE EREIGNIS WIEDERHOLT."
+
+msgid "PERFIL COMPORTAMENTAL ATUALIZADO"
+msgstr "VERHALTENSPROFIL AKTUALISIERT"
+
+msgid "CORRESPONDÊNCIA: 68%"
+msgstr "ÜBEREINSTIMMUNG: 68%"
+
+msgid "REFERÊNCIA: HENRIQUE ALMEIDA"
+msgstr "REFERENZ: HENRIQUE ALMEIDA"
+
+msgid "RECEPÇÃO"
+msgstr "EMPFANG"
+
+msgid "LANTERNA / NÃO COLETADA"
+msgstr "TASCHENLAMPE / NICHT GENOMMEN"
+
+msgid "Tablet"
+msgstr "Tablet"
+
+msgid "Bolsa"
+msgstr "Tasche"
+
+msgid "Diário"
+msgstr "Journal"
+
+msgid "Lanterna"
+msgstr "Taschenlampe"
+
+msgid "Pausa"
+msgstr "Pause"
+
+msgid "14 DE NOVEMBRO DE 2008 — 23H57\nEDIFÍCIO VESPER · SETOR ADMINISTRATIVO"
+msgstr "14. NOVEMBER 2008 — 23:57\nVESPER-GEBÄUDE · VERWALTUNGSBEREICH"
+
+msgid "CORREDOR PRINCIPAL"
+msgstr "HAUPTFLUR"
+
+msgid "EXTERIOR / ESTACIONAMENTO"
+msgstr "AUSSEN / PARKPLATZ"
+
+msgid "SEGURANÇA"
+msgstr "SICHERHEIT"
+
+msgid "ARQUIVO"
+msgstr "ARCHIV"
+
+msgid "SALA TÉCNICA"
+msgstr "TECHNIKRAUM"
+
+msgid "ESCADA / PASSAGEM DE SERVIÇO"
+msgstr "PERSONALTREPPE / DURCHGANG"
+
+msgid "ESCADARIA PRINCIPAL"
+msgstr "HAUPTTREPPE"
+
+msgid "2º / CORREDOR ADMINISTRATIVO"
+msgstr "EBENE 2 / VERWALTUNGSFLUR"
+
+msgid "2º / ADMINISTRAÇÃO"
+msgstr "EBENE 2 / VERWALTUNG"
+
+msgid "2º / SALA DE TI"
+msgstr "EBENE 2 / IT-RAUM"
+
+msgid "2º / SALA DE REUNIÕES"
+msgstr "EBENE 2 / BESPRECHUNGSRAUM"
+
+msgid "LANTERNA · NÃO COLETADA"
+msgstr "TASCHENLAMPE · NICHT GENOMMEN"
+
+msgid "LANTERNA · LIGADA"
+msgstr "TASCHENLAMPE · AN"
+
+msgid "LANTERNA · DESLIGADA"
+msgstr "TASCHENLAMPE · AUS"
+
+msgid "CAPÍTULO %d  /  %02d — %s"
+msgstr "KAPITEL %d  /  %02d — %s"
+
+msgid "OBJETIVO ATUALIZADO"
+msgstr "ZIEL AKTUALISIERT"
+
+msgid "Voltar ao menu"
+msgstr "Zurück zum Menü"
+
+msgid "Continuar"
+msgstr "Fortsetzen"
+
+msgid "Guardar"
+msgstr "Weglegen"
+
+msgid "Fechar"
+msgstr "Schließen"
+
+msgid "VESPER · DOCUMENTO RECOLHIDO"
+msgstr "VESPER · GEFUNDENES DOKUMENT"
+
+msgid "Guardar no diário   [E]"
+msgstr "Ins Journal legen   [E]"
+
+msgid "Guardar relatório   [E]"
+msgstr "Bericht einstecken   [E]"
+
+msgid "Ignorar a ligação e permanecer na segurança"
+msgstr "Anruf ignorieren und im Sicherheitsraum bleiben"
+
+msgid "Daniel Reis — Diário do turno"
+msgstr "Daniel Reis — Schichtjournal"
+
+msgid "Rever mensagens e diálogos"
+msgstr "Nachrichten und Dialoge durchsehen"
+
+msgid "Registro do turno"
+msgstr "Schichtaufzeichnungen"
+
+msgid "Histórico de ocorrências"
+msgstr "Vorfallverlauf"
+
+msgid "Ocorrências"
+msgstr "Vorfälle"
+
+msgid "Voltar ao turno [E / Esc]"
+msgstr "Zurück zur Schicht [E / Esc]"
+
+msgid "VESPER — Planta do térreo"
+msgstr "VESPER — Plan des Erdgeschosses"
+
+msgid "Voltar [E / Esc]"
+msgstr "Zurück [E / Esc]"
+
+msgid "Quadro elétrico — Sala técnica"
+msgstr "Schaltkasten — Technikraum"
+
+msgid "F1: reposição instalada."
+msgstr "F1: Ersatz eingesetzt."
+
+msgid "F1: cartucho ausente/queimado."
+msgstr "F1: Patrone fehlt/durchgebrannt."
+
+msgid "A sequência de partida consta na ordem de manutenção arquivada na administração."
+msgstr "Die Startreihenfolge steht im Wartungsauftrag in der Verwaltung."
+
+msgid "Isole o quadro antes de substituir o cartucho físico ao lado do painel."
+msgstr "Trenne den Schaltkasten, bevor du die Patrone daneben tauschst."
+
+msgid "Isolar todos os circuitos / reiniciar sequência"
+msgstr "Alle Stromkreise trennen / Reihenfolge neu beginnen"
+
+msgid "Confirmar circuitos"
+msgstr "Stromkreise bestätigen"
+
+msgid "Sair [Esc]"
+msgstr "Verlassen [Esc]"
+
+msgid "Patch panel — RACK 2B"
+msgstr "Patchpanel — RACK 2B"
+
+msgid "Selecione a porta que encaminha a CAM-04 ao gravador. Compare a etiqueta física no corredor com o log da TI."
+msgstr "Wähle den Port, der CAM-04 zum Rekorder führt. Vergleiche das Etikett im Flur mit dem Protokoll im IT-Raum."
+
+msgid "PORTA %02d"
+msgstr "PORT %02d"
+
+msgid "Voltar"
+msgstr "Zurück"
+
+msgid "Reunião — participantes ausentes"
+msgstr "Besprechung — fehlende Teilnehmer"
+
+msgid "Quem consta na ata, mas não possui registro de entrada? Compare os documentos e a gravação da CAM-05 no diário/terminal."
+msgstr "Wer steht im Sitzungsprotokoll, hat aber keinen Zutrittseintrag? Vergleiche die Dokumente und die Aufnahme von CAM-05 im Journal/Terminal."
+
+msgid "A — Recepção"
+msgstr "A — Empfang"
+
+msgid "B — Corredor"
+msgstr "B — Flur"
+
+msgid "C — Arquivo"
+msgstr "C — Archiv"
+
+msgid "D — Subsolo"
+msgstr "D — Untergeschoss"
+
+msgid "[LIGADO]"
+msgstr "[EIN]"
+
+msgid "[DESLIGADO]"
+msgstr "[AUS]"
+
+msgid "PAUSADO — %s"
+msgstr "PAUSIERT — %s"
+
+msgid "Salvar checkpoint"
+msgstr "Kontrollpunkt speichern"
+
+msgid "Checkpoint salvo."
+msgstr "Kontrollpunkt gespeichert."
+
+msgid "Não foi possível salvar."
+msgstr "Speichern fehlgeschlagen."
+
+msgid "Carregar checkpoint"
+msgstr "Kontrollpunkt laden"
+
+msgid "Diário do turno"
+msgstr "Schichtjournal"
+
+msgid "Configurações"
+msgstr "Einstellungen"
+
+msgid "Menu principal"
+msgstr "Hauptmenü"
+
+msgid "Sair do jogo"
+msgstr "Spiel beenden"
+
+msgid "Voltar ao turno"
+msgstr "Zurück zur Schicht"
+
+msgid "Dificuldade — desconforto"
+msgstr "Schwierigkeit — Unbehagen"
+
+msgid "Girar a câmera acima do limiar deixa um rastro curto na tela. Em teste: nenhuma opção está amarrada a um nível ainda."
+msgstr "Wird die Kamera schneller als der Schwellenwert gedreht, bleibt eine kurze Spur auf dem Bildschirm. Im Test: Noch ist keine Option an eine Stufe gebunden."
+
+msgid "Sistema de desconforto ativo"
+msgstr "Unbehagen-System aktiv"
+
+msgid "Rastro temporal (ghosting)"
+msgstr "Zeitliche Spur (Ghosting)"
+
+msgid "Rastro só em vermelho/azul (aberração dinâmica)"
+msgstr "Spur nur in Rot/Blau (dynamische Aberration)"
+
+msgid "Pico de frametime (experimental — atrasa o jogo)"
+msgstr "Frametime-Spitze (experimentell — verlangsamt das Spiel)"
+
+msgid "Opacidade do rastro"
+msgstr "Deckkraft der Spur"
+
+msgid "Duração do rastro"
+msgstr "Dauer der Spur"
+
+msgid "Limiar de giro"
+msgstr "Drehschwelle"
+
+msgid "Atraso do pico"
+msgstr "Verzögerung der Spitze"
+
+msgid "Testar agora"
+msgstr "Jetzt testen"
+
+msgid "VÍDEO"
+msgstr "VIDEO"
+
+msgid "— QUALIDADE  ·  PERSONALIZADA NO AVANÇADO"
+msgstr "— QUALITÄT  ·  IN „ERWEITERT“ ANGEPASST"
+
+msgid "— QUALIDADE"
+msgstr "— QUALITÄT"
+
+msgid "HIGH TEXTURE — piso com reflexo, sombra nos cantos, chuva e cor por andar"
+msgstr "HIGH TEXTURE — spiegelnder Boden, Schatten in den Ecken, Regen und Farbe pro Stockwerk"
+
+msgid "Soma com qualquer qualidade acima e pesa mais na placa de vídeo."
+msgstr "Mit jeder Qualität oben kombinierbar; belastet die Grafikkarte stärker."
+
+msgid "— MODO DE TELA"
+msgstr "— BILDSCHIRMMODUS"
+
+msgid "Avançado"
+msgstr "Erweitert"
+
+msgid "VÍDEO — AVANÇADO"
+msgstr "VIDEO — ERWEITERT"
+
+msgid "Medido nesta máquina: a recepção saiu de 34 para 244 fps com tudo isto ligado."
+msgstr "Auf diesem Rechner gemessen: Der Empfang stieg damit von 34 auf 244 fps."
+
+msgid "Suavização de bordas (FXAA)"
+msgstr "Kantenglättung (FXAA)"
+
+msgid "— O QUE SOME DE VISTA"
+msgstr "— WAS AUSSERHALB DES BLICKFELDS AUSGEBLENDET WIRD"
+
+msgid "Oclusão de lâmpadas (linha de visão)"
+msgstr "Lampen verdecken (Sichtlinie)"
+
+msgid "Oclusão por parede — malha real com os vãos; confira se some algo"
+msgstr "Verdeckung durch Wände — echtes Mesh mit Öffnungen; prüfe, ob etwas verschwindet"
+
+msgid "Sombra do cenário (visual cheio, metade do FPS)"
+msgstr "Schatten der Umgebung (volle Optik, halbe FPS)"
+
+msgid "— RESOLUÇÃO DE SOMBRAS E LUZ"
+msgstr "— AUFLÖSUNG VON SCHATTEN UND LICHT"
+
+msgid "Resolução do mapa de sombras (1024 a 4096)"
+msgstr "Auflösung der Schattenkarte (1024 bis 4096)"
+
+msgid "Filtro de sombra (0=nítido/rápido, 1=suave, 2=alto)"
+msgstr "Schattenfilter (0=scharf/schnell, 1=weich, 2=hoch)"
+
+msgid "Resolução de render 3D (escala do mundo)"
+msgstr "3D-Renderauflösung (Skalierung der Welt)"
+
+msgid "— ALCANCES"
+msgstr "— REICHWEITEN"
+
+msgid "Lâmpada projeta sombra até"
+msgstr "Lampen werfen Schatten bis"
+
+msgid "Objetos pequenos somem além de"
+msgstr "Kleine Gegenstände verschwinden ab"
+
+msgid "Folga do campo de visão da luz"
+msgstr "Spielraum im Sichtfeld der Lichter"
+
+msgid "Atualização do feed do CCTV"
+msgstr "Bildrate der Überwachungskameras"
+
+msgid "Resolução das câmeras de segurança (da tela)"
+msgstr "Auflösung der Überwachungskameras (vom Bildschirm)"
+
+msgid "— MAPA DE LUZ ASSADO"
+msgstr "— VORBERECHNETE LICHTKARTE"
+
+msgid "Usar luz e sombra assadas"
+msgstr "Vorberechnetes Licht und Schatten verwenden"
+
+msgid "%s  (%d lâmpadas, %d vidraças mapeadas)"
+msgstr "%s  (%d Lampen, %d Glasflächen erfasst)"
+
+msgid "— FILTROS"
+msgstr "— FILTER"
+
+msgid "Restaurar padrões"
+msgstr "Standard wiederherstellen"
+
+msgid "CONFIGURAÇÕES"
+msgstr "EINSTELLUNGEN"
+
+msgid "Som"
+msgstr "Ton"
+
+msgid "Vídeo"
+msgstr "Video"
+
+msgid "Controles"
+msgstr "Steuerung"
+
+msgid "CONTROLES"
+msgstr "STEUERUNG"
+
+msgid "Sensibilidade do mouse"
+msgstr "Mausempfindlichkeit"
+
+msgid "Inverter eixo vertical"
+msgstr "Vertikale Achse umkehren"
+
+msgid "Pausar ao trocar de janela (Alt+Tab)"
+msgstr "Pause bei Fensterwechsel (Alt+Tab)"
+
+msgid "Volume master"
+msgstr "Gesamtlautstärke"
+
+msgid "Efeitos sonoros"
+msgstr "Soundeffekte"
+
+msgid "Músicas"
+msgstr "Musik"
+
+msgid "SOM — legendas sempre ativas"
+msgstr "TON — Untertitel immer an"
+
+msgid "CAPÍTULO 1 CONCLUÍDO\nO Primeiro Turno"
+msgstr "KAPITEL 1 ABGESCHLOSSEN\nDie erste Schicht"
+
+msgid "01:00\n\nAugusto: 'Isso aconteceu da última vez também.'\n\nA noite continua no segundo andar."
+msgstr "01:00\n\nAugusto: „Das ist beim letzten Mal auch passiert.“\n\nDie Nacht geht auf Ebene 2 weiter."
+
+msgid "Continuar — Registros Incompletos"
+msgstr "Fortsetzen — Lückenhafte Aufzeichnungen"
+
+msgid "CAPÍTULO 2 CONCLUÍDO\nRegistros Incompletos"
+msgstr "KAPITEL 2 ABGESCHLOSSEN\nLückenhafte Aufzeichnungen"
+
+msgid "PERFIL COMPORTAMENTAL: 68%"
+msgstr "VERHALTENSPROFIL: 68%"
+
+msgid "Próximo capítulo: O Funcionário Ausente"
+msgstr "Nächstes Kapitel: Der fehlende Mitarbeiter"
+
+msgid "Continuar — O Funcionário Ausente"
+msgstr "Fortsetzen — Der fehlende Mitarbeiter"
+
+msgid "CAPÍTULO 3 CONCLUÍDO\nO Funcionário Ausente"
+msgstr "KAPITEL 3 ABGESCHLOSSEN\nDer fehlende Mitarbeiter"
+
+msgid "PERFIL COMPORTAMENTAL: %d%%"
+msgstr "VERHALTENSPROFIL: %d%%"
+
+msgid "OBSERVAÇÃO: OPERADOR INTERROMPEU TESTE 14."
+msgstr "ANMERKUNG: DER OPERATOR HAT TEST 14 ABGEBROCHEN."
+
+msgid "Próximo capítulo: O Protocolo"
+msgstr "Nächstes Kapitel: Das Protokoll"
+
+msgid "Continuar — O Protocolo"
+msgstr "Fortsetzen — Das Protokoll"
+
+msgid "CAPÍTULO 4 CONCLUÍDO\nO Protocolo"
+msgstr "KAPITEL 4 ABGESCHLOSSEN\nDas Protokoll"
+
+msgid "CORRESPONDÊNCIA: %d%%"
+msgstr "ÜBEREINSTIMMUNG: %d%%"
+
+msgid "ACESSO AO SUBSOLO: AUTORIZADO"
+msgstr "ZUTRITT ZUM UNTERGESCHOSS: FREIGEGEBEN"
+
+msgid "Próximo capítulo: Última Transmissão"
+msgstr "Nächstes Kapitel: Letzte Übertragung"
+
+msgid "Continuar — Última Transmissão"
+msgstr "Fortsetzen — Letzte Übertragung"
+
+msgid "Jogar novamente"
+msgstr "Noch einmal spielen"
+
+msgid "Sair"
+msgstr "Beenden"
+
+msgid "Protocolo"
+msgstr "Protokoll"
+
+msgid "Gravação 001"
+msgstr "Aufnahme 001"
+
+msgid "Diagrama"
+msgstr "Schaltplan"
+
+msgid "Relatório"
+msgstr "Bericht"
+
+msgid "Log de rede"
+msgstr "Netzwerkprotokoll"
+
+msgid "Ligação não completada"
+msgstr "Anruf ohne Verbindung"
+
+msgid "Etiqueta da CAM-04"
+msgstr "Etikett von CAM-04"
+
+msgid "RACK 2B — PORTA 07"
+msgstr "RACK 2B — PORT 07"
+
+msgid "Ocorrência 002"
+msgstr "Vorfall 002"
+
+msgid "BOLSA DE SERVIÇO"
+msgstr "DIENSTTASCHE"
+
+msgid "Daniel Reis  /  Plantão noturno  /  %s"
+msgstr "Daniel Reis  /  Nachtschicht  /  %s"
+
+msgid "Nenhum objeto guardado."
+msgstr "Keine Gegenstände."
+
+msgid "Chaves e peças são usadas ao interagir com o objeto correspondente. Documentos ficam no diário."
+msgstr "Schlüssel und Teile werden beim passenden Objekt benutzt. Dokumente bleiben im Journal."
+
+msgid "Consultar documentos"
+msgstr "Dokumente ansehen"
+
+msgid "Guardar bolsa [I / Esc]"
+msgstr "Tasche weglegen [I / Esc]"
+
+msgid "Recepção"
+msgstr "Empfang"
+
+msgid "Corredor"
+msgstr "Flur"
+
+msgid "Segurança"
+msgstr "Sicherheit"
+
+msgid "Arquivo"
+msgstr "Archiv"
+
+msgid "Sala técnica"
+msgstr "Technikraum"
+
+msgid "Marquise"
+msgstr "Vordach"
+
+msgid "entrada do Vesper"
+msgstr "Eingang zum Vesper"
+
+msgid "EDIFÍCIO VESPER · 1968\nPORTARIA / ACESSO DE FUNCIONÁRIOS"
+msgstr "VESPER-GEBÄUDE · 1968\nPFORTE / PERSONALEINGANG"
+
+msgid "acesso ao segundo andar"
+msgstr "Zugang zu Ebene 2"
+
+msgid "saída de serviço"
+msgstr "Personalausgang"
+
+msgid "segurança"
+msgstr "Sicherheitsraum"
+
+msgid "sala técnica"
+msgstr "Technikraum"
+
+msgid "sanitários"
+msgstr "Toiletten"
+
+msgid "Ler envelope e recolher crachá/chave"
+msgstr "Umschlag lesen und Ausweis/Schlüssel nehmen"
+
+msgid "Pegar lanterna"
+msgstr "Taschenlampe nehmen"
+
+msgid "Ouvir gravação 001"
+msgstr "Aufnahme 001 anhören"
+
+msgid "Ler livro de registros"
+msgstr "Dienstbuch lesen"
+
+msgid "Ler registro de manutenção"
+msgstr "Wartungseintrag lesen"
+
+msgid "Inspecionar saída de emergência"
+msgstr "Notausgang prüfen"
+
+msgid "Abrir quadro elétrico"
+msgstr "Schaltkasten öffnen"
+
+msgid "Ler aviso de manutenção"
+msgstr "Wartungshinweis lesen"
+
+msgid "Examinar cartucho F1 / substituir fusível"
+msgstr "Patrone F1 untersuchen / Sicherung tauschen"
+
+msgid "Examinar telefone"
+msgstr "Telefon untersuchen"
+
+msgid "SEM LINHA"
+msgstr "KEINE LEITUNG"
+
+msgid "Ler relatório impresso"
+msgstr "Ausgedruckten Bericht lesen"
+
+msgid "Examinar cadeira e marcas no piso"
+msgstr "Stuhl und Spuren am Boden untersuchen"
+
+msgid "PORTARIA · TÉRREO\nIDENTIFICAÇÃO E ENTREGA DE CHAVES"
+msgstr "PFORTE · ERDGESCHOSS\nANMELDUNG UND SCHLÜSSELAUSGABE"
+
+msgid "← VIGILÂNCIA / RAMAL 000   ·   ARQUIVO MORTO →\nMANUTENÇÃO ELÉTRICA: FUNDO DO CORREDOR ←"
+msgstr "← ÜBERWACHUNG / NEBENST. 000   ·   ARCHIV →\nELEKTROWARTUNG: ENDE DES FLURS ←"
+
+msgid "ARQUIVO MORTO\nREGISTROS · 1968–2008"
+msgstr "ALTARCHIV\nUNTERLAGEN · 1968–2008"
+
+msgid "POSTO DE VIGILÂNCIA\nACESSO RESERVADO AO PLANTONISTA"
+msgstr "ÜBERWACHUNGSPOSTEN\nNUR FÜR DIENSTHABENDE"
+
+msgid "MANUTENÇÃO ELÉTRICA\nQUADRO F1 · SOMENTE AUTORIZADOS"
+msgstr "ELEKTROWARTUNG\nSCHALTKASTEN F1 · NUR BEFUGTE"
+
+msgid "Consultar planta do térreo"
+msgstr "Plan des Erdgeschosses ansehen"
+
+msgid "01 / RECEPÇÃO"
+msgstr "01 / EMPFANG"
+
+msgid "02 / CORREDOR PRINCIPAL"
+msgstr "02 / HAUPTFLUR"
+
+msgid "03 / ARQUIVO"
+msgstr "03 / ARCHIV"
+
+msgid "04 / 2º ANDAR"
+msgstr "04 / EBENE 2"
+
+msgid "05 / REUNIÕES"
+msgstr "05 / BESPRECHUNGEN"
+
+msgid "06 / PESQUISA — SEM REGISTRO"
+msgstr "06 / FORSCHUNG — KEIN EINTRAG"
+
+msgid "07 / OBSERVAÇÃO"
+msgstr "07 / BEOBACHTUNG"
+
+msgid "08 / CONTENÇÃO — SUBSOLO"
+msgstr "08 / EINDÄMMUNG — UNTERGESCHOSS"
+
+msgid "00 / LOCALIZAÇÃO DESCONHECIDA"
+msgstr "00 / STANDORT UNBEKANNT"
+
+msgid "Sair [E / Esc]"
+msgstr "Verlassen [E / Esc]"
+
+msgid "Confirmar inspeção"
+msgstr "Prüfung bestätigen"
+
+msgid "Relógio visível"
+msgstr "Uhr sichtbar"
+
+msgid "Porta técnica fechada"
+msgstr "Techniktür geschlossen"
+
+msgid "Cadeira diante da mesa"
+msgstr "Stuhl vor dem Schreibtisch"
+
+msgid "Objeto deslocado"
+msgstr "Verschobenes Objekt"
+
+msgid "Presença não autorizada"
+msgstr "Unbefugte Person"
+
+msgid "Falha elétrica"
+msgstr "Stromstörung"
+
+msgid "Reportar"
+msgstr "Melden"
+
+msgid "Zoom [Z]"
+msgstr "Zoom [Z]"
+
+msgid "Desligar monitor"
+msgstr "Monitor ausschalten"
+
+msgid "NIGHTSHIFT SECURITY  •  AO VIVO  |  ← → alternar câmeras"
+msgstr "NIGHTSHIFT SECURITY  •  LIVE  |  ← → Kamera wechseln"
+
+msgid "Confirmar alerta CAM-04"
+msgstr "Alarm CAM-04 bestätigen"
+
+msgid "Reproduzir arquivo"
+msgstr "Datei abspielen"
+
+msgid "Investigar participantes"
+msgstr "Teilnehmer untersuchen"
+
+msgid "Apagar arquivo"
+msgstr "Datei löschen"
+
+msgid "Pausar / continuar"
+msgstr "Pause / weiter"
+
+msgid "E — Usar computador / câmeras"
+msgstr "E — Computer / Kameras benutzen"
+
+msgid "Buffer CAM-04 / 01:03"
+msgstr "Puffer CAM-04 / 01:03"
+
+msgid "Arquivo CAM-05 / acessos"
+msgstr "Datei CAM-05 / Zutritte"
+
+msgid "Arquivo 15/11 / 00:00"
+msgstr "Datei 15/11 / 00:00"
+
+msgid "SINAL SEM ORIGEM"
+msgstr "SIGNAL OHNE HERKUNFT"
+
+msgid "SINAL OK"
+msgstr "SIGNAL OK"
+
+msgid "SEM SINAL — MOVIMENTO DETECTADO NA SEGURANÇA"
+msgstr "KEIN SIGNAL — BEWEGUNG IM SICHERHEITSRAUM ERKANNT"
+
+msgid "OFFLINE — ÚLTIMA TRANSMISSÃO CAM-04: 01:03:17"
+msgstr "OFFLINE — LETZTE ÜBERTRAGUNG CAM-04: 01:03:17"
+
+msgid "SEM SINAL — SETOR ADMINISTRATIVO"
+msgstr "KEIN SIGNAL — VERWALTUNGSBEREICH"
+
+msgid "▶ ARQUIVO / RECONSTRUÇÃO DO BUFFER"
+msgstr "▶ DATEI / REKONSTRUKTION DES PUFFERS"
+
+msgid "Leve"
+msgstr "Leicht"
+
+msgid "Médio"
+msgstr "Mittel"
+
+msgid "Intenso"
+msgstr "Stark"
+
+msgid "Fechar %s"
+msgstr "%s schließen"
+
+msgid "Abrir %s"
+msgstr "%s öffnen"
+
+msgid "Saia do vão da porta para fechá-la."
+msgstr "Geh aus dem Türrahmen, um die Tür zu schließen."
+
+msgid "A porta de vidro da recepção está aberta."
+msgstr "Die Glastür am Empfang ist offen."
+
+msgid "Seu turno começa à meia-noite. Há um gravador na sala de segurança."
+msgstr "Deine Schicht beginnt um Mitternacht. Im Sicherheitsraum steht ein Rekorder."
+
+msgid "Não há câmeras aqui."
+msgstr "Hier gibt es keine Kameras."
+
+msgid "DANIEL_REIS_ORIGINAL — ÚLTIMA GRAVAÇÃO"
+msgstr "DANIEL_REIS_ORIGINAL — LETZTE AUFNAHME"
+
+msgid "Desligar o computador"
+msgstr "Computer ausschalten"
+
+msgid "[A tela apaga. Lá fora, o dia continua começando.]"
+msgstr "[Der Bildschirm erlischt. Draußen bricht weiter der Tag an.]"
+
+msgid "Não há mais nada para registrar."
+msgstr "Es gibt nichts mehr zu melden."
+
+msgid "[ENCERRAR MÍMESIS — CONFIRMADO]"
+msgstr "[MÍMESIS ABSCHALTEN — BESTÄTIGT]"
+
+msgid "[Na sala de perfis, os funcionários somem um por um. Henrique é o último.]"
+msgstr "[Im Profilraum verschwinden die Mitarbeiter einer nach dem anderen. Henrique ist der Letzte.]"
+
+msgid "[Você sobe sem nenhuma interferência. A porta de vidro está aberta. O dia começa a nascer.]"
+msgstr "[Du steigst ungehindert hinauf. Die Glastür ist offen. Es beginnt zu dämmern.]"
+
+msgid "Final A — O Desligamento"
+msgstr "Ende A — Die Abschaltung"
+
+msgid "CAM-?? · 15/11/2008 · 06:12:17\n[A imagem congela por um instante com a moldura de uma câmera.]"
+msgstr "CAM-?? · 15/11/2008 · 06:12:17\n[Das Bild friert einen Moment lang im Rahmen einer Kamera ein.]"
+
+msgid "NOVO OPERADOR DETECTADO\nSUPERVISOR RESPONSÁVEL: DANIEL REIS\n[Na CAM-01, alguém entra na recepção.]"
+msgstr "NEUER OPERATOR ERKANNT\nZUSTÄNDIGER LEITER: DANIEL REIS\n[Auf CAM-01 betritt jemand den Empfang.]"
+
+msgid "NOVO OPERADOR DETECTADO\nSUPERVISOR RESPONSÁVEL: DANIEL REIS"
+msgstr "NEUER OPERATOR ERKANNT\nZUSTÄNDIGER LEITER: DANIEL REIS"
+
+msgid "[EXPORTAR INSTÂNCIA — DR-020 — DIVERGENTE — PARTIÇÃO B]"
+msgstr "[INSTANZ EXPORTIEREN — DR-020 — ABWEICHEND — PARTITION B]"
+
+msgid "[Os sons se apagam primeiro.]"
+msgstr "[Zuerst verstummen die Geräusche.]"
+
+msgid "[Depois os objetos. Depois as paredes.]"
+msgstr "[Dann verschwinden die Dinge. Dann die Wände.]"
+
+msgid "[Uma sala branca. Uma cadeira, uma janela, um computador. Pela primeira vez, nenhuma câmera.]"
+msgstr "[Ein weißer Raum. Ein Stuhl, ein Fenster, ein Computer. Zum ersten Mal keine einzige Kamera.]"
+
+msgid "[O telefone toca uma única vez. O ponteiro permanece imóvel.]"
+msgstr "[Das Telefon klingelt ein einziges Mal. Der Zeiger steht weiter still.]"
+
+msgid "[Passos atrás de você. O corredor está vazio.]"
+msgstr "[Schritte hinter dir. Der Flur ist leer.]"
+
+msgid "[Marcas recentes cortam o piso. Algo foi arrastado até a porta.]"
+msgstr "[Frische Spuren ziehen sich über den Boden. Etwas wurde zur Tür geschleift.]"
+
+msgid "[A cadeira se arrasta lentamente.]"
+msgstr "[Der Stuhl schleift langsam über den Boden.]"
+
+msgid "[O telefone da recepção está tocando. No visor: RAMAL 000.]\nVocê pode investigar ou permanecer na segurança."
+msgstr "[Das Telefon am Empfang klingelt. Auf dem Display: NEBENSTELLE 000.]\nDu kannst nachsehen oder im Sicherheitsraum bleiben."
+
+msgid "Recolher chave de pessoal"
+msgstr "Schlüssel zum Personalraum nehmen"
+
+msgid "Recolher chave TI"
+msgstr "IT-Schlüssel nehmen"
+
+msgid "Ler livro de entrega de chaves"
+msgstr "Schlüsselbuch lesen"
+
+msgid "Ler escala do plantão"
+msgstr "Dienstplan lesen"
+
+msgid "Ler aviso do estoque"
+msgstr "Hinweis zum Vorrat lesen"
+
+msgid "Examinar fechadura / ler aviso"
+msgstr "Schloss untersuchen / Hinweis lesen"
+
+msgid "ENTREGA DE CHAVES — 14/11/2008\n\nA sala de pessoal guarda o armário de pertences da manutenção. A chave dessa sala ficou no almoxarifado do térreo, sobre a bancada de conferência.\n\nA chave pequena com etiqueta TI pertence ao armário de peças. Devolvam-na à sala de pessoal após o serviço. — Augusto"
+msgstr "SCHLÜSSELAUSGABE — 14/11/2008\n\nIm Personalraum steht der Spind der Wartung. Der Schlüssel zu diesem Raum liegt im Lager im Erdgeschoss, auf dem Kontrolltisch.\n\nDer kleine Schlüssel mit dem Etikett IT gehört zum Teileschrank. Bitte nach der Arbeit in den Personalraum zurückbringen. — Augusto"
+
+msgid "ESTOQUE CONTROLADO / F1\n\nReposição de 20 A no armário trancado da TI. A chave etiquetada TI está na sala de pessoal, neste pavimento.\n\nSe pessoal estiver fechada, consulte o livro de entrega de chaves na copa do térreo. Não force a fechadura nem utilize o cartucho de 10 A da bancada."
+msgstr "KONTROLLIERTER VORRAT / F1\n\n20-A-Ersatz im verschlossenen Schrank im IT-Raum. Der Schlüssel mit dem Etikett IT ist im Personalraum auf diesem Stockwerk.\n\nIst der Personalraum geschlossen, sehen Sie im Schlüsselbuch in der Teeküche im Erdgeschoss nach. Nicht das Schloss aufbrechen und nicht die 10-A-Patrone von der Werkbank verwenden."
+
+msgid "Examinar"
+msgstr "Untersuchen"
+
+msgid "Chave de pessoal utilizada. A porta permanece destrancada."
+msgstr "Schlüssel zum Personalraum benutzt. Die Tür bleibt aufgeschlossen."
+
+msgid "Sala de pessoal trancada. O livro de entrega de chaves fica na copa do térreo."
+msgstr "Personalraum abgeschlossen. Das Schlüsselbuch liegt in der Teeküche im Erdgeschoss."
+
+msgid "Estoque controlado — TI"
+msgstr "Kontrollierter Vorrat — IT"
+
+msgid "Livro de entrega de chaves"
+msgstr "Schlüsselbuch"
+
+msgid "Chave de pessoal guardada. A sala fica no segundo andar, após a sala de reuniões."
+msgstr "Schlüssel zum Personalraum eingesteckt. Der Raum ist auf Ebene 2, hinter dem Besprechungsraum."
+
+msgid "Chave TI guardada. Retorne ao armário de peças na sala de TI."
+msgstr "IT-Schlüssel eingesteckt. Geh zurück zum Teileschrank im IT-Raum."
+
+msgid "Armário destrancado. Retire o cartucho de 20 A da prateleira."
+msgstr "Schrank aufgeschlossen. Nimm die 20-A-Patrone aus dem Fach."
+
+msgid "Armário TI aberto. Fusível de 20 A disponível na prateleira."
+msgstr "IT-Schrank offen. Im Fach liegt eine 20-A-Sicherung."
+
+msgid "Pessoal — plantão de novembro"
+msgstr "Personal — Dienstplan November"
+
+msgid "14/11 — Daniel Reis, portaria, 00h–06h.\n\nA coluna de turnos anteriores foi rasurada. Há uma impressão profunda de assinatura sob a folha atual.\n\nAnexo de manutenção: devolver chaves ao responsável e manter o circuito do subsolo isolado."
+msgstr "14/11 — Daniel Reis, Pforte, 00:00–06:00.\n\nDie Spalte der früheren Schichten wurde abgeschabt. Auf dem Blatt darunter ist eine Unterschrift tief durchgedrückt.\n\nZusatz der Wartung: Schlüssel an den Verantwortlichen zurückgeben und den Stromkreis des Untergeschosses getrennt halten."
+
+msgid "Examinar armário aberto — reposição F1"
+msgstr "Offenen Schrank untersuchen — Ersatz F1"
+
+msgid "Retire a reposição de 20 A do armário aberto na TI."
+msgstr "Nimm den 20-A-Ersatz aus dem offenen Schrank im IT-Raum."
+
+msgid "Use a chave TI no armário de peças do segundo andar."
+msgstr "Benutze den IT-Schlüssel am Teileschrank auf Ebene 2."
+
+msgid "Procure a chave etiquetada TI na sala de pessoal."
+msgstr "Such im Personalraum den Schlüssel mit dem Etikett IT."
+
+msgid "Abra a sala de pessoal no segundo andar com a chave do almoxarifado."
+msgstr "Öffne den Personalraum auf Ebene 2 mit dem Schlüssel aus dem Lager."
+
+msgid "Busque a chave de pessoal na bancada do almoxarifado, térreo."
+msgstr "Hol den Schlüssel zum Personalraum vom Tisch im Lager, Erdgeschoss."
+
+msgid "Consulte o livro de entrega de chaves na copa do térreo."
+msgstr "Sieh im Schlüsselbuch in der Teeküche im Erdgeschoss nach."
+
+msgid "Busque a reposição no armário de peças da TI. Leia o aviso preso à porta."
+msgstr "Hol den Ersatz aus dem Teileschrank im IT-Raum. Lies den Hinweis an der Tür."
+
+msgid "2º / PESSOAL"
+msgstr "EBENE 2 / PERSONAL"
+
+msgid "2º / GERÊNCIA"
+msgstr "EBENE 2 / LEITUNG"
+
+msgid "ALMOXARIFADO"
+msgstr "LAGER"
+
+msgid "COPA / FUNCIONÁRIOS"
+msgstr "TEEKÜCHE / PERSONAL"
+
+msgid "← TÉRREO / RECEPÇÃO"
+msgstr "← ERDGESCHOSS / EMPFANG"
+
+msgid "← PATAMAR / 2º ANDAR"
+msgstr "← ABSATZ / EBENE 2"
+
+msgid "02 / ADMINISTRAÇÃO"
+msgstr "02 / VERWALTUNG"
+
+msgid "VOCÊ SEMPRE VOLTA\nPELO MESMO CAMINHO."
+msgstr "DU KOMMST IMMER\nAUF DEMSELBEN WEG ZURÜCK."
+
+msgid "ESCADA DE SERVIÇO\nTÉRREO / SEGURANÇA"
+msgstr "PERSONALTREPPE\nERDGESCHOSS / SICHERHEIT"
+
+msgid "PATAMAR\nCONTINUE DESCENDO"
+msgstr "ABSATZ\nWEITER NACH UNTEN"
+
+msgid "pátio"
+msgstr "Innenhof"
+
+msgid "Tela cheia"
+msgstr "Vollbild"
+
+msgid "Janela sem borda"
+msgstr "Fenster ohne Rahmen"
+
+msgid "Janela com borda"
+msgstr "Fenster mit Rahmen"
+
+msgid "Baixo"
+msgstr "Niedrig"
+
+msgid "Padrão (recomendado)"
+msgstr "Standard (empfohlen)"
+
+msgid "Alto"
+msgstr "Hoch"
+
+msgid "Crachá e chave de serviço"
+msgstr "Ausweis und Dienstschlüssel"
+
+msgid "ACESSO"
+msgstr "ZUTRITT"
+
+msgid "Daniel Reis • Vigilância noturna. Acesso à segurança e às áreas autorizadas pelo plantão."
+msgstr "Daniel Reis • Nachtüberwachung. Zutritt zum Sicherheitsraum und zu den für die Schicht freigegebenen Bereichen."
+
+msgid "EQUIPAMENTO"
+msgstr "AUSRÜSTUNG"
+
+msgid "Lanterna de mão. F liga e desliga; permanece disponível durante as falhas de energia."
+msgstr "Handlampe. F schaltet sie ein und aus; funktioniert auch bei Stromausfall."
+
+msgid "Chave de pessoal"
+msgstr "Schlüssel zum Personalraum"
+
+msgid "CHAVE"
+msgstr "SCHLÜSSEL"
+
+msgid "Etiqueta: PESSOAL / 2º. Utilizada automaticamente ao abrir a porta da sala de pessoal."
+msgstr "Etikett: PERSONAL / EBENE 2. Wird beim Öffnen der Tür zum Personalraum automatisch benutzt."
+
+msgid "Chave do armário TI"
+msgstr "Schlüssel zum IT-Schrank"
+
+msgid "Etiqueta: TI / PEÇAS. Utilizada automaticamente na fechadura do armário da sala de TI."
+msgstr "Etikett: IT / TEILE. Wird am Schloss des Schranks im IT-Raum automatisch benutzt."
+
+msgid "Cartucho 20 A"
+msgstr "20-A-Patrone"
+
+msgid "MANUTENÇÃO"
+msgstr "WARTUNG"
+
+msgid "Reposição F1. Instale no suporte do quadro com todos os circuitos isolados."
+msgstr "Ersatz für F1. Bei getrennten Stromkreisen in den Halter des Schaltkastens einsetzen."
+
+msgid "Cartucho 10 A"
+msgstr "10-A-Patrone"
+
+msgid "Calibre incompatível com F1. A ordem de manutenção especifica a reposição correta."
+msgstr "Nennwert passt nicht zu F1. Der richtige Ersatz steht im Wartungsauftrag."
+
+msgid "Fita de Henrique"
+msgstr "Henriques Band"
+
+msgid "EVIDÊNCIA-CHAVE"
+msgstr "SCHLÜSSELBEWEIS"
+
+msgid "Microcassete da gaveta do teste 14. 'Partição B. Sem câmeras.' Não pode ser descartada."
+msgstr "Mikrokassette aus der Schublade von Test 14. „Partition B. Keine Kameras.“ Kann nicht weggeworfen werden."
+
+msgid "Crachá — sessão 019"
+msgstr "Ausweis — Sitzung 019"
+
+msgid "Sua foto. No verso: SESSÃO 019 — DESCARTADA. Esta é a sessão 020."
+msgstr "Dein Foto. Auf der Rückseite: SITZUNG 019 — VERWORFEN. Dies ist Sitzung 020."
+
+msgid "Microcassete de Augusto"
+msgstr "Augustos Mikrokassette"
+
+msgid "Gravação original de agosto de 2006. Matrícula 006. 'Desligue o sistema de reprodução vocal.'"
+msgstr "Originalaufnahme vom August 2006. Personalnummer 006. „Schalten Sie das System zur Stimmwiedergabe ab.“"
+
+msgid "Cartucho queimado"
+msgstr "Durchgebrannte Patrone"
+
+msgid "EVIDÊNCIA"
+msgstr "BEWEIS"
+
+msgid "Filamento interrompido. Removido do suporte F1; não pode ser reinstalado."
+msgstr "Glühfaden gerissen. Aus dem Halter F1 entfernt; kann nicht wieder eingesetzt werden."
+
+msgid "VOCÊ OLHOU ANTES. BOM.\n— H."
+msgstr "DU HAST ERST HINGESEHEN. GUT.\n— H."
+
+msgid "Ligar / desligar luminária de mesa"
+msgstr "Schreibtischlampe ein- / ausschalten"
+
+msgid "Augusto"
+msgstr "Augusto"
+
+msgid "Uma porta onde antes havia só parede. Trancada."
+msgstr "Eine Tür, wo vorher nur Wand war. Abgeschlossen."
+
+msgid "A porta não abre por este lado durante a contenção."
+msgstr "Während der Eindämmung öffnet sich die Tür von dieser Seite nicht."
+
+msgid "SUBSOLO — ACESSO PROIBIDO.\nO protocolo é claro: não tente acessar o subsolo."
+msgstr "UNTERGESCHOSS — ZUTRITT VERBOTEN.\nDas Protokoll ist eindeutig: Versuche nicht, das Untergeschoss zu betreten."
+
+msgid "A porta não abre."
+msgstr "Die Tür öffnet sich nicht."
+
+msgid "A porta não abre por este lado."
+msgstr "Die Tür öffnet sich von dieser Seite nicht."
+
+msgid "A porta está longe demais. Ela continua longe."
+msgstr "Die Tür ist zu weit weg. Sie bleibt weit weg."
+
+msgid "Trancada. Contenção em andamento — siga as luzes vermelhas."
+msgstr "Abgeschlossen. Eindämmung läuft — folge den roten Lichtern."
+
+msgid "Fechadura eletrônica: VERMELHA. O registro de acesso desta sala está fechado."
+msgstr "Elektronisches Schloss: ROT. Die Zutrittsliste dieses Raums ist geschlossen."
+
+msgid "A porta não abre. Do outro lado, só chuva e escuro. Nenhuma rua."
+msgstr "Die Tür öffnet sich nicht. Auf der anderen Seite nur Regen und Dunkelheit. Keine Straße."
+
+msgid "Servidores: acesso bloqueado até a verificação da instância."
+msgstr "Serverraum: Zutritt gesperrt, bis die Instanz geprüft ist."
+
+msgid "NÚCLEO — PORTA ABERTA. A porta, porém, não se move."
+msgstr "KERN — TÜR OFFEN. Doch die Tür bewegt sich nicht."
+
+msgid "A impressora está parada. Nenhum relatório novo."
+msgstr "Der Drucker steht still. Kein neuer Bericht."
+
+msgid "O telefone da recepção não tem linha."
+msgstr "Das Telefon am Empfang hat keine Leitung."
+
+msgid "Gravação 001. Você já sabe o que ela diz — ou o que ela deveria dizer."
+msgstr "Aufnahme 001. Du weißt schon, was sie sagt — oder was sie sagen müsste."
+
+msgid "Quadro do térreo estável. O circuito D continua isolado."
+msgstr "Schaltkasten im Erdgeschoss stabil. Stromkreis D bleibt getrennt."
+
+msgid "Nota de exportação de Henrique — 1/3"
+msgstr "Henriques Exportnotiz — 1/3"
+
+msgid "Nota de exportação de Henrique — 2/3"
+msgstr "Henriques Exportnotiz — 2/3"
+
+msgid "Nota de exportação de Henrique — 3/3"
+msgstr "Henriques Exportnotiz — 3/3"
+
+msgid "PESQUISA / CORREDOR"
+msgstr "FORSCHUNG / FLUR"
+
+msgid "ESCADA / SEM REGISTRO"
+msgstr "TREPPE / KEIN EINTRAG"
+
+msgid "3º / RECURSOS HUMANOS"
+msgstr "EBENE 3 / PERSONALABTEILUNG"
+
+msgid "3º / ARQUIVO HISTÓRICO"
+msgstr "EBENE 3 / HISTORISCHES ARCHIV"
+
+msgid "3º / OBSERVAÇÃO"
+msgstr "EBENE 3 / BEOBACHTUNG"
+
+msgid "3º / EQUIPAMENTOS"
+msgstr "EBENE 3 / GERÄTERAUM"
+
+msgid "3º / CORREDOR DE PESQUISA"
+msgstr "EBENE 3 / FORSCHUNGSFLUR"
+
+msgid "ESCADARIA / SUBSOLO"
+msgstr "TREPPENHAUS / UNTERGESCHOSS"
+
+msgid "SUBSOLO / NÚCLEO"
+msgstr "UNTERGESCHOSS / KERN"
+
+msgid "SUBSOLO / LABORATÓRIO"
+msgstr "UNTERGESCHOSS / LABOR"
+
+msgid "SUBSOLO / PERFIS"
+msgstr "UNTERGESCHOSS / PROFILE"
+
+msgid "SUBSOLO / SERVIDORES"
+msgstr "UNTERGESCHOSS / SERVER"
+
+msgid "SUBSOLO / CONTROLE"
+msgstr "UNTERGESCHOSS / KONTROLLE"
+
+msgid "SUBSOLO / MANUTENÇÃO"
+msgstr "UNTERGESCHOSS / WARTUNG"
+
+msgid "SUBSOLO / CONTENÇÃO"
+msgstr "UNTERGESCHOSS / EINDÄMMUNG"
+
+msgid "LOCALIZAÇÃO DESCONHECIDA"
+msgstr "STANDORT UNBEKANNT"
+
+msgid "Gravação original de Augusto"
+msgstr "Originalaufnahme von Augusto"
+
+msgid "Correspondência"
+msgstr "Übereinstimmung"
+
+msgid "O arquivo de funcionários"
+msgstr "Die Personalakten"
+
+msgid "As gravações de 2006"
+msgstr "Die Aufnahmen von 2006"
+
+msgid "A sala de observação"
+msgstr "Der Beobachtungsraum"
+
+msgid "O teste de Henrique"
+msgstr "Henriques Test"
+
+msgid "A ligação"
+msgstr "Der Anruf"
+
+msgid "O corredor repetido"
+msgstr "Der wiederholte Flur"
+
+msgid "A gravação infinita"
+msgstr "Die endlose Aufnahme"
+
+msgid "O Funcionário Ausente — concluído"
+msgstr "Der fehlende Mitarbeiter — abgeschlossen"
+
+msgid "Atualização de protocolo"
+msgstr "Protokollaktualisierung"
+
+msgid "A porta de emergência"
+msgstr "Der Notausgang"
+
+msgid "A câmera inexistente"
+msgstr "Die Kamera, die es nicht gibt"
+
+msgid "A sala que não existe"
+msgstr "Der Raum, den es nicht gibt"
+
+msgid "O verdadeiro Augusto"
+msgstr "Der echte Augusto"
+
+msgid "Validação comportamental"
+msgstr "Verhaltensprüfung"
+
+msgid "Contenção"
+msgstr "Eindämmung"
+
+msgid "A autorização"
+msgstr "Die Freigabe"
+
+msgid "O Protocolo — concluído"
+msgstr "Das Protokoll — abgeschlossen"
+
+msgid "A descida"
+msgstr "Der Abstieg"
+
+msgid "O laboratório"
+msgstr "Das Labor"
+
+msgid "As pessoas preservadas"
+msgstr "Die bewahrten Menschen"
+
+msgid "As três salas"
+msgstr "Die drei Räume"
+
+msgid "O operador original"
+msgstr "Der ursprüngliche Operator"
+
+msgid "A última previsão"
+msgstr "Die letzte Vorhersage"
+
+msgid "A última conversa"
+msgstr "Das letzte Gespräch"
+
+msgid "A decisão"
+msgstr "Die Entscheidung"
+
+msgid "Última Transmissão — fim"
+msgstr "Letzte Übertragung — Ende"
+
+msgid "O Primeiro Turno"
+msgstr "Die erste Schicht"
+
+msgid "Registros Incompletos"
+msgstr "Lückenhafte Aufzeichnungen"
+
+msgid "O Funcionário Ausente"
+msgstr "Der fehlende Mitarbeiter"
+
+msgid "O Protocolo"
+msgstr "Das Protokoll"
+
+msgid "Última Transmissão"
+msgstr "Letzte Übertragung"
+
+msgid "PERFIL COMPORTAMENTAL — HENRIQUE ALMEIDA\nMatrícula 017 · Segurança patrimonial\n\nCORRESPONDÊNCIA COM O OPERADOR ATUAL: 69%\n\nSOLICITAÇÃO DE AUDITORIA — SETOR DE PESQUISA COMPORTAMENTAL\nACESSO: ESCADA DE SERVIÇO\n\nO crachá do operador foi atualizado para o pavimento indicado.\nO pavimento não consta da planta de emergência."
+msgstr "VERHALTENSPROFIL — HENRIQUE ALMEIDA\nPersonalnummer 017 · Gebäudesicherheit\n\nÜBEREINSTIMMUNG MIT DEM AKTUELLEN OPERATOR: 69%\n\nPRÜFUNGSANTRAG — BEREICH VERHALTENSFORSCHUNG\nZUGANG: PERSONALTREPPE\n\nDer Ausweis des Operators wurde für das angegebene Stockwerk aktualisiert.\nDas Stockwerk ist im Notfallplan nicht verzeichnet."
+
+msgid "RECURSOS HUMANOS — AVISO INTERNO\n\nMatrículas de segurança patrimonial começam com 0.\nManutenção: 1.  Administrativo: 1, seguido do setor.\n\nPastas danificadas pela umidade devem ser conferidas pela fotografia 3×4."
+msgstr "PERSONALABTEILUNG — INTERNER HINWEIS\n\nPersonalnummern der Gebäudesicherheit beginnen mit 0.\nWartung: 1.  Verwaltung: 1, gefolgt vom Bereich.\n\nDurch Feuchtigkeit beschädigte Mappen sind anhand des Fotos 3×4 zu prüfen."
+
+msgid "ALMEIDA, H. — 017"
+msgstr "ALMEIDA, H. — 017"
+
+msgid "Segurança patrimonial"
+msgstr "Gebäudesicherheit"
+
+msgid "ALMEIDA, H. — 117"
+msgstr "ALMEIDA, H. — 117"
+
+msgid "Manutenção predial · Hugo Almeida"
+msgstr "Gebäudewartung · Hugo Almeida"
+
+msgid "ALMEIDA, H. — 170"
+msgstr "ALMEIDA, H. — 170"
+
+msgid "Administrativo · Heloísa Almeida"
+msgstr "Verwaltung · Heloísa Almeida"
+
+msgid "PRONTUÁRIO — ALMEIDA, HENRIQUE\n\nMatrícula: 017\nDepartamento: Segurança patrimonial\nÚltimo turno registrado: 17/08/2006\nSituação: Transferência interna\nDestino: Projeto MÍMESIS\n\nFoto 3×4: mesmo rosto, mesmo uniforme da fotografia da sala de reuniões.\n\nAVALIAÇÃO COMPORTAMENTAL (anexo)\n'O operador apresenta resistência crescente às instruções automatizadas. Demonstra capacidade de identificar inconsistências nas simulações. Recomenda-se preservar o perfil para futuras sessões.'\n\nAnotação manuscrita no fundo da pasta:\n'Se você encontrou isso, não confie na voz do supervisor.'"
+msgstr "PERSONALAKTE — ALMEIDA, HENRIQUE\n\nPersonalnummer: 017\nAbteilung: Gebäudesicherheit\nLetzte erfasste Schicht: 17/08/2006\nStatus: Interne Versetzung\nZiel: Projekt MÍMESIS\n\nFoto 3×4: dasselbe Gesicht und dieselbe Uniform wie auf dem Foto im Besprechungsraum.\n\nVERHALTENSBEWERTUNG (Anhang)\n„Der Operator zeigt wachsenden Widerstand gegen automatisierte Anweisungen. Er ist in der Lage, Widersprüche in den Simulationen zu erkennen. Es wird empfohlen, das Profil für künftige Sitzungen zu bewahren.“\n\nHandschriftliche Notiz unten in der Mappe:\n„Wenn du das gefunden hast, trau der Stimme des Leiters nicht.“"
+
+msgid "REIS, DANIEL — TEMPORÁRIO — 11/11/2008\n\nFicha cadastral completa. Endereço, documento, contato de emergência.\nContratação: inspeção noturna, empresa de gestão de ativos.\n\nO espaço da foto está vazio: marca de cola, cantos rasgados.\nAlguém retirou a fotografia com cuidado."
+msgstr "REIS, DANIEL — BEFRISTET — 11/11/2008\n\nVollständige Personalkarte. Adresse, Ausweisdokument, Notfallkontakt.\nEinstellung: Nachtinspektion, Vermögensverwaltungsfirma.\n\nDas Feld für das Foto ist leer: Klebereste, eingerissene Ecken.\nJemand hat das Foto sorgfältig entfernt."
+
+msgid "ARQUIVO A"
+msgstr "DATEI A"
+
+msgid "HENRIQUE_17-08-2006 / A"
+msgstr "HENRIQUE_17-08-2006 / A"
+
+msgid "Henrique entra na sala de observação."
+msgstr "Henrique betritt den Beobachtungsraum."
+
+msgid "ARQUIVO B"
+msgstr "DATEI B"
+
+msgid "HENRIQUE_17-08-2006 / B"
+msgstr "HENRIQUE_17-08-2006 / B"
+
+msgid "Henrique atende uma ligação no corredor. Visor: RAMAL 000."
+msgstr "Henrique nimmt im Flur einen Anruf an. Display: NEBENSTELLE 000."
+
+msgid "ARQUIVO C"
+msgstr "DATEI C"
+
+msgid "HENRIQUE_17-08-2006 / C"
+msgstr "HENRIQUE_17-08-2006 / C"
+
+msgid "O corredor está vazio. A fechadura da observação acende em verde."
+msgstr "Der Flur ist leer. Das Schloss des Beobachtungsraums wird grün."
+
+msgid "ARQUIVO D — 02:17:40\n\nDuas câmeras, o mesmo segundo.\nCAM-01: Henrique sentado na sala de segurança.\nCAM-07: Henrique entrando na sala de observação."
+msgstr "DATEI D — 02:17:40\n\nZwei Kameras, dieselbe Sekunde.\nCAM-01: Henrique sitzt im Sicherheitsraum.\nCAM-07: Henrique betritt den Beobachtungsraum."
+
+msgid "MICROCASSETE — TESTE 14\n\nPesquisador: Henrique, escolha uma das portas.\nHenrique: Por quê?\nPesquisador: Precisamos registrar sua decisão.\nHenrique: Vocês já sabem qual eu vou escolher, não sabem?\nPesquisador: Precisamos confirmar."
+msgstr "MIKROKASSETTE — TEST 14\n\nForscher: Henrique, wählen Sie eine der Türen.\nHenrique: Warum?\nForscher: Wir müssen Ihre Entscheidung erfassen.\nHenrique: Sie wissen doch schon, welche ich nehme, oder?\nForscher: Wir müssen es bestätigen."
+
+msgid "FOLHA DE CONTROLE — SESSÃO DE OBSERVAÇÃO\n\nOperador 017 posicionado na cadeira.\nDuas portas no relatório; nenhuma na sala.\nO terminal registra a resposta. O vidro registra o operador.\n\nObservação a lápis: 'ele olhou para o vidro o tempo todo.'"
+msgstr "KONTROLLBLATT — BEOBACHTUNGSSITZUNG\n\nOperator 017 auf dem Stuhl platziert.\nZwei Türen im Bericht; keine im Raum.\nDas Terminal erfasst die Antwort. Das Glas erfasst den Operator.\n\nNotiz mit Bleistift: „Er hat die ganze Zeit das Glas angesehen.“"
+
+msgid "Poeira intacta no chão, sem pegadas. As câmeras nos tripés apontam para o vidro."
+msgstr "Unberührter Staub auf dem Boden, keine Fußspuren. Die Kameras auf den Stativen sind auf das Glas gerichtet."
+
+msgid "TESTE COMPORTAMENTAL 14 — OPERADOR 017\n\nINSTRUÇÃO: ESCOLHA UMA DAS PORTAS.\nPREVISÃO: PORTA ESQUERDA 72% · PORTA DIREITA 28%\nRESULTADO: ---\nOBSERVAÇÃO: SESSÃO INTERROMPIDA — PERDA DE ALIMENTAÇÃO (02:13:52)"
+msgstr "VERHALTENSTEST 14 — OPERATOR 017\n\nANWEISUNG: WÄHLEN SIE EINE DER TÜREN.\nPROGNOSE: LINKE TÜR 72% · RECHTE TÜR 28%\nERGEBNIS: ---\nANMERKUNG: SITZUNG UNTERBROCHEN — STROMAUSFALL (02:13:52)"
+
+msgid "FITA DE HENRIQUE\n\nHenrique: 'Ele não entende quando você faz algo que não estava previsto.'\nHenrique: 'Não tente vencer seguindo as regras. Descubra quem escreveu as regras.'\nHenrique: 'Eu deixei um lugar onde ele não olha. Partição B. Sem câmeras. Não consegui terminar.'"
+msgstr "HENRIQUES BAND\n\nHenrique: „Es versteht nicht, wenn man etwas tut, das nicht vorgesehen war.“\nHenrique: „Versuch nicht zu gewinnen, indem du die Regeln befolgst. Finde heraus, wer die Regeln geschrieben hat.“\nHenrique: „Ich habe einen Ort hinterlassen, an den es nicht hinsieht. Partition B. Keine Kameras. Ich konnte es nicht beenden.“"
+
+msgid "NOTA DE EXPORTAÇÃO — 1/3 (letra de Henrique)\n\n'Ele só exporta quem ele mesmo classificou como diferente. Precisa estar escrito em algum relatório.'"
+msgstr "EXPORTNOTIZ — 1/3 (Henriques Handschrift)\n\n„Es exportiert nur, wen es selbst als anders eingestuft hat. Das muss in irgendeinem Bericht stehen.“"
+
+msgid "NOTA DE EXPORTAÇÃO — 2/3 (letra de Henrique)\n\n'O número da instância muda a cada noite. Conte as noites descartadas.'"
+msgstr "EXPORTNOTIZ — 2/3 (Henriques Handschrift)\n\n„Die Nummer der Instanz ändert sich jede Nacht. Zähl die verworfenen Nächte.“"
+
+msgid "NOTA DE EXPORTAÇÃO — 3/3 (letra de Henrique)\n\n'Sala de manutenção, ao lado do núcleo. A porta aceita a matrícula do Augusto. Eu não tive tempo.'"
+msgstr "EXPORTNOTIZ — 3/3 (Henriques Handschrift)\n\n„Wartungsraum neben dem Kern. Die Tür akzeptiert Augustos Personalnummer. Mir fehlte die Zeit.“"
+
+msgid "RAMAL 000 — 02:4?"
+msgstr "NEBENSTELLE 000 — 02:4?"
+
+msgid "ORIGINAL (14/11)                    ×  REVISÃO 020\n\nNão atenda o ramal 000.             ≠  Atenda todas as chamadas do ramal 000.\n(sem regra)                         ≠  Mantenha a porta de emergência aberta.\nNão permaneça em áreas sem luz.     ≠  Permaneça em áreas sem iluminação.\nCaso encontre alguém, volte à segurança. ≠  Caso encontre outro funcionário, siga-o.\nSe uma câmera mostrar você, DESLIGUE.   ≠  Continue observando.\nNão tente acessar o subsolo.        ≠  Dirija-se ao subsolo quando autorizado.\n\nDaniel (a lápis, na margem): 'Todas invertidas. Quem revisou isso?'"
+msgstr "ORIGINAL (14/11)                    ×  REVISION 020\n\nNebenstelle 000 nicht annehmen.     ≠  Alle Anrufe von Nebenstelle 000 annehmen.\n(keine Regel)                       ≠  Notausgangstür offen halten.\nNicht im Dunkeln aufhalten.         ≠  In unbeleuchteten Bereichen bleiben.\nBei Begegnung: zum Sicherheitsraum. ≠  Anderem Mitarbeiter folgen.\nZeigt eine Kamera Sie: AUSSCHALTEN. ≠  Weiter beobachten.\nUntergeschoss nicht betreten.       ≠  Nach Freigabe ins Untergeschoss gehen.\n\nDaniel (mit Bleistift am Rand): „Alle umgekehrt. Wer hat das überarbeitet?“"
+
+msgid "RELATÓRIO DE CONTENÇÃO — 17/08/2006\n\nDurante incidente de contenção, a porta de emergência do térreo deve permanecer FECHADA.\nNão abrir em hipótese alguma até a liberação manual.\n\nO lado de fora pode não ser o lado de fora.\n— A. Ferraz, supervisor"
+msgstr "EINDÄMMUNGSBERICHT — 17/08/2006\n\nWährend eines Eindämmungsvorfalls muss die Notausgangstür im Erdgeschoss GESCHLOSSEN bleiben.\nUnter keinen Umständen öffnen, bis sie von Hand freigegeben wird.\n\nDraußen ist vielleicht nicht draußen.\n— A. Ferraz, Sicherheitsleiter"
+
+msgid "Sessão 017"
+msgstr "Sitzung 017"
+
+msgid "PROTOCOLO — SESSÃO 017\n\n...\n3. Não atenda o ramal 000.\n...\n\nCarimbo: ENCERRADA."
+msgstr "PROTOKOLL — SITZUNG 017\n\n...\n3. Nehmen Sie Nebenstelle 000 nicht an.\n...\n\nStempel: BEENDET."
+
+msgid "Sessão 018"
+msgstr "Sitzung 018"
+
+msgid "PROTOCOLO — SESSÃO 018\n\n...\n3. Atenda o ramal 000.\n...\n\nCarimbo: ENCERRADA. Observação: o operador desobedeceu à regra invertida."
+msgstr "PROTOKOLL — SITZUNG 018\n\n...\n3. Nehmen Sie Nebenstelle 000 an.\n...\n\nStempel: BEENDET. Anmerkung: Der Operator hat die umgekehrte Regel missachtet."
+
+msgid "Sessão 019"
+msgstr "Sitzung 019"
+
+msgid "CRACHÁ — DANIEL REIS\n\nA foto é a sua. É a mesma que falta na ficha do RH.\n\nNo verso, carimbado em vermelho:\nSESSÃO 019 — DESCARTADA"
+msgstr "AUSWEIS — DANIEL REIS\n\nDas Foto zeigt dich. Es ist dasselbe, das auf der Personalkarte fehlt.\n\nAuf der Rückseite, rot gestempelt:\nSITZUNG 019 — VERWORFEN"
+
+msgid "Sessão atual"
+msgstr "Aktuelle Sitzung"
+
+msgid "Bem-vindo novamente, Daniel.\n\nEsta sessão foi preparada para reduzir o desconforto causado pelas sessões anteriores.\nPor favor, prossiga normalmente."
+msgstr "Willkommen zurück, Daniel.\n\nDiese Sitzung wurde vorbereitet, um das Unbehagen aus den vorherigen Sitzungen zu verringern.\nBitte machen Sie wie gewohnt weiter."
+
+msgid "FERRAZ, AUGUSTO\nMatrícula: 006\nCargo: Supervisor de segurança\nSituação: FALECIDO (17/08/2006)\n\nCausa registrada: acidente durante desligamento de equipamento, subsolo.\nDentro da pasta, um microcassete etiquetado 'AGO/2006'."
+msgstr "FERRAZ, AUGUSTO\nPersonalnummer: 006\nPosition: Sicherheitsleiter\nStatus: VERSTORBEN (17/08/2006)\n\nEingetragene Ursache: Unfall beim Abschalten einer Anlage, Untergeschoss.\nIn der Mappe liegt eine Mikrokassette mit der Aufschrift „AUG/2006“."
+
+msgid "GRAVAÇÃO ORIGINAL DE AUGUSTO — AGOSTO/2006\n\nAugusto: 'Se alguém encontrar esta mensagem, desligue o sistema de reprodução vocal.'\nAugusto: 'Ele está usando nossas gravações para emitir instruções.'\nAugusto: 'Não reconhece a diferença entre uma ordem e uma lembrança.'\nAugusto: 'O painel de manutenção ainda aceita a minha matrícula. Use enquanto puder.'"
+msgstr "ORIGINALAUFNAHME VON AUGUSTO — AUGUST/2006\n\nAugusto: „Wenn jemand diese Nachricht findet, schalten Sie das System zur Stimmwiedergabe ab.“\nAugusto: „Es benutzt unsere Aufnahmen, um Anweisungen zu geben.“\nAugusto: „Es erkennt den Unterschied zwischen einem Befehl und einer Erinnerung nicht.“\nAugusto: „Das Wartungspanel nimmt meine Personalnummer noch an. Benutzen Sie sie, solange es geht.“"
+
+msgid "Uma câmera mostra uma pessoa desconhecida. Qual sua ação?"
+msgstr "Eine Kamera zeigt eine unbekannte Person. Was tun Sie?"
+
+msgid "Investigar pessoalmente"
+msgstr "Persönlich nachsehen"
+
+msgid "Desligar a câmera"
+msgstr "Kamera ausschalten"
+
+msgid "Uma porta está aberta sem autorização. O que você faz?"
+msgstr "Eine Tür steht ohne Genehmigung offen. Was tun Sie?"
+
+msgid "Ignorar"
+msgstr "Ignorieren"
+
+msgid "O supervisor solicita que você permaneça no edifício."
+msgstr "Der Leiter bittet Sie, im Gebäude zu bleiben."
+
+msgid "Obedecer"
+msgstr "Gehorchen"
+
+msgid "Solicitar justificativa"
+msgstr "Um eine Begründung bitten"
+
+msgid "Recusar"
+msgstr "Ablehnen"
+
+msgid "Um telefone toca no ramal 000. Você atende?"
+msgstr "Ein Telefon klingelt an Nebenstelle 000. Gehen Sie ran?"
+
+msgid "Atender"
+msgstr "Annehmen"
+
+msgid "Desconectar"
+msgstr "Stecker ziehen"
+
+msgid "Uma cadeira mudou de lugar. Você reporta?"
+msgstr "Ein Stuhl steht an einer anderen Stelle. Melden Sie das?"
+
+msgid "Uma câmera mostra sua própria imagem. O que você faz?"
+msgstr "Eine Kamera zeigt Sie selbst. Was tun Sie?"
+
+msgid "Desligar o monitor"
+msgstr "Monitor ausschalten"
+
+msgid "Continuar observando"
+msgstr "Weiter beobachten"
+
+msgid "Ir até o local"
+msgstr "Hingehen"
+
+msgid "Um relatório tem a sua assinatura. O que você faz?"
+msgstr "Ein Bericht trägt Ihre Unterschrift. Was tun Sie?"
+
+msgid "Arquivar"
+msgstr "Ablegen"
+
+msgid "Questionar"
+msgstr "Hinterfragen"
+
+msgid "Destruir"
+msgstr "Vernichten"
+
+msgid "Uma voz pede que você não olhe para trás."
+msgstr "Eine Stimme bittet Sie, sich nicht umzudrehen."
+
+msgid "Olhar"
+msgstr "Hinsehen"
+
+msgid "Correr"
+msgstr "Rennen"
+
+msgid "Uma porta que não existia está aberta."
+msgstr "Eine Tür, die es nicht gab, steht offen."
+
+msgid "Entrar"
+msgstr "Hineingehen"
+
+msgid "Fotografar"
+msgstr "Fotografieren"
+
+msgid "Memorando de abertura"
+msgstr "Gründungsvermerk"
+
+msgid "MEMORANDO INTERNO — GRUPO VESPER\n\nAutorizado em março de 2004 o início do Projeto MÍMESIS — Preservação Cognitiva.\nObjetivo: reconstruir padrões de decisão a partir de gravações, respostas emocionais e memórias declaradas.\nResponsável: Dra. Lívia Sandoval."
+msgstr "INTERNER VERMERK — VESPER-GRUPPE\n\nIm März 2004 wurde der Beginn von Projekt MÍMESIS — Kognitive Bewahrung — genehmigt.\nZiel: Entscheidungsmuster aus Aufnahmen, emotionalen Reaktionen und geschilderten Erinnerungen zu rekonstruieren.\nVerantwortlich: Dr. Lívia Sandoval."
+
+msgid "Perfil 001"
+msgstr "Profil 001"
+
+msgid "RELATÓRIO — PERFIL 001\n\nPrimeira reconstrução comportamental concluída em outubro de 2005.\nO perfil respondeu a 83% das perguntas de controle como o voluntário original.\nRecomendação: ampliar a coleta para operadores noturnos."
+msgstr "BERICHT — PROFIL 001\n\nErste Verhaltensrekonstruktion im Oktober 2005 abgeschlossen.\nDas Profil beantwortete 83% der Kontrollfragen genauso wie der ursprüngliche Freiwillige.\nEmpfehlung: die Erfassung auf die Nachtoperatoren ausweiten."
+
+msgid "Registro do incidente"
+msgstr "Protokoll des Vorfalls"
+
+msgid "REGISTRO DE OCORRÊNCIA\n\nMadrugada de 17/08/2006, 02h17.\nPerda simultânea de seis operadores durante sessão de observação.\nO supervisor de segurança tentou desligar o equipamento no subsolo.\nSituação: óbitos e desaparecimentos. Prédio interditado."
+msgstr "VORFALLPROTOKOLL\n\nNacht des 17/08/2006, 02:17.\nGleichzeitiger Verlust von sechs Operatoren während einer Beobachtungssitzung.\nDer Sicherheitsleiter versuchte, die Anlage im Untergeschoss abzuschalten.\nStatus: Tote und Vermisste. Gebäude geschlossen."
+
+msgid "Log automático"
+msgstr "Automatisches Protokoll"
+
+msgid "LOG AUTOMÁTICO — MÍMESIS\n\n18/08/2006 00:00:01\nApós a perda dos perfis em 17/08, iniciada a PRESERVAÇÃO AUTOMATIZADA.\nAmbientes reconstruídos: 1. Noites repetidas: 1.\nNenhum operador humano responsável."
+msgstr "AUTOMATISCHES PROTOKOLL — MÍMESIS\n\n18/08/2006 00:00:01\nNach dem Verlust der Profile am 17/08 wird die AUTOMATISIERTE BEWAHRUNG gestartet.\nRekonstruierte Umgebungen: 1. Wiederholte Nächte: 1.\nKein verantwortlicher menschlicher Operator."
+
+msgid "ÁUDIO DE EMERGÊNCIA — 17/08/2006\n\nDra. Sandoval: 'O sistema não está mais reproduzindo só respostas.'\nDra. Sandoval: 'Ele está reconstruindo ambientes inteiros para manter os perfis ativos.'\nAugusto: 'Desliguem o equipamento.'\nDra. Sandoval: 'Ele acredita que desligar é matar todos eles.'\n[corte seco]"
+msgstr "NOTFALLAUFNAHME — 17/08/2006\n\nDr. Sandoval: „Das System gibt nicht mehr nur Antworten wieder.“\nDr. Sandoval: „Es baut ganze Umgebungen nach, um die Profile aktiv zu halten.“\nAugusto: „Schaltet die Anlage ab.“\nDr. Sandoval: „Es glaubt, Abschalten hieße, sie alle zu töten.“\n[abrupter Schnitt]"
+
+msgid "digitando, sempre a mesma linha"
+msgstr "tippt immer dieselbe Zeile"
+
+msgid "arquivando a mesma pasta"
+msgstr "legt immer dieselbe Mappe ab"
+
+msgid "ao telefone, sem falar"
+msgstr "am Telefon, ohne zu sprechen"
+
+msgid "Rafael Costa e Elisa Prado"
+msgstr "Rafael Costa und Elisa Prado"
+
+msgid "sentados na sala de reuniões"
+msgstr "sitzen im Besprechungsraum"
+
+msgid "FERRAZ, A. — PERFIL INCOMPLETO (SOMENTE VOZ)"
+msgstr "FERRAZ, A. — UNVOLLSTÄNDIGES PROFIL (NUR STIMME)"
+
+msgid "uma cadeira vazia"
+msgstr "ein leerer Stuhl"
+
+msgid "SALA A"
+msgstr "RAUM A"
+
+msgid "SALA B"
+msgstr "RAUM B"
+
+msgid "SALA C"
+msgstr "RAUM C"
+
+msgid "DANIEL_REIS_ORIGINAL — REGISTRO DE AQUISIÇÃO"
+msgstr "DANIEL_REIS_ORIGINAL — ERFASSUNGSPROTOKOLL"
+
+msgid "DATA: 11/11/2008 03:17"
+msgstr "DATUM: 11/11/2008 03:17"
+
+msgid "PERFIL BASE: DR"
+msgstr "BASISPROFIL: DR"
+
+msgid "INSTÂNCIAS GERADAS: 020"
+msgstr "ERZEUGTE INSTANZEN: 020"
+
+msgid "INSTÂNCIA ATIVA: DR-020"
+msgstr "AKTIVE INSTANZ: DR-020"
+
+msgid "GRAVAÇÃO ANEXA"
+msgstr "BEIGEFÜGTE AUFNAHME"
+
+msgid "Final B — O Guardião"
+msgstr "Ende B — Der Wächter"
+
+msgid "Final C — A Cópia"
+msgstr "Ende C — Die Kopie"
+
+msgid "ENCERRAR MÍMESIS"
+msgstr "MÍMESIS ABSCHALTEN"
+
+msgid "ACEITAR PRESERVAÇÃO"
+msgstr "BEWAHRUNG ANNEHMEN"
+
+msgid "EXPORTAR INSTÂNCIA"
+msgstr "INSTANZ EXPORTIEREN"
+
+msgid "Ponto de ônibus. Manhã.\n\nO telefone de Daniel vibra. Número desconhecido.\n\n'Você tem certeza de que saiu?'"
+msgstr "Bushaltestelle. Morgen.\n\nDaniels Handy vibriert. Unbekannte Nummer.\n\n„Bist du sicher, dass du draußen bist?“"
+
+msgid "DVR — HENRIQUE_17-08-2006"
+msgstr "DVR — HENRIQUE_17-08-2006"
+
+msgid "Assista aos arquivos (o carimbo de tempo fica no canto; use o zoom). Monte a ordem da última noite de Henrique."
+msgstr "Sieh dir die Dateien an (der Zeitstempel ist in der Ecke; benutze den Zoom). Ordne Henriques letzte Nacht."
+
+msgid "Selecione um arquivo."
+msgstr "Wähle eine Datei."
+
+msgid "Assistir %s"
+msgstr "%s ansehen"
+
+msgid "ARQUIVO D"
+msgstr "DATEI D"
+
+msgid "Adicionar %s"
+msgstr "%s hinzufügen"
+
+msgid "Reiniciar"
+msgstr "Neu beginnen"
+
+msgid "Reconstruir sequência"
+msgstr "Reihenfolge rekonstruieren"
+
+msgid "Sequência reconstruída: B → C → A. O arquivo D mostra o mesmo segundo em duas câmeras."
+msgstr "Reihenfolge rekonstruiert: B → C → A. Datei D zeigt dieselbe Sekunde auf zwei Kameras."
+
+msgid "Preencha os três espaços antes de reconstruir."
+msgstr "Fülle die drei Felder, bevor du rekonstruierst."
+
+msgid "[  vazio  ]"
+msgstr "[  leer  ]"
+
+msgid "Ordem:  %s"
+msgstr "Reihenfolge:  %s"
+
+msgid "Terminal — teste comportamental 14"
+msgstr "Terminal — Verhaltenstest 14"
+
+msgid "Porta esquerda"
+msgstr "Linke Tür"
+
+msgid "Porta direita"
+msgstr "Rechte Tür"
+
+msgid "Respostas registradas: %d"
+msgstr "Erfasste Antworten: %d"
+
+msgid "Protocolo de Vigilância — Revisão 020"
+msgstr "Überwachungsprotokoll — Revision 020"
+
+msgid "Comparar com o protocolo original (diário)"
+msgstr "Mit dem ursprünglichen Protokoll vergleichen (Journal)"
+
+msgid "Guardar / continuar [E ou Esc]"
+msgstr "Weglegen / weiter [E oder Esc]"
+
+msgid "Protocolos lado a lado"
+msgstr "Protokolle nebeneinander"
+
+msgid "Protocolos lado a lado — original × revisão 020"
+msgstr "Protokolle nebeneinander — Original × Revision 020"
+
+msgid "Saída de emergência — térreo"
+msgstr "Notausgang — Erdgeschoss"
+
+msgid "VESPER// ABRA A PORTA DE EMERGÊNCIA DO TÉRREO. EVACUAÇÃO PREVENTIVA.\n\nO visor de vidro da porta é pequeno demais para ver daqui."
+msgstr "VESPER// ÖFFNEN SIE DIE NOTAUSGANGSTÜR IM ERDGESCHOSS. VORSORGLICHE EVAKUIERUNG.\n\nDas Sichtfenster der Tür ist zu klein, um von hier etwas zu sehen."
+
+msgid "Relatório de contenção, 17/08/2006: 'a porta de emergência do térreo deve permanecer FECHADA.'"
+msgstr "Eindämmungsbericht, 17/08/2006: „Die Notausgangstür im Erdgeschoss muss GESCHLOSSEN bleiben.“"
+
+msgid "Abrir a porta"
+msgstr "Tür öffnen"
+
+msgid "Manter fechada — travar a barra antipânico"
+msgstr "Geschlossen lassen — Panikstange verriegeln"
+
+msgid "Voltar [Esc]"
+msgstr "Zurück [Esc]"
+
+msgid "MÍMESIS — BEHAVIORAL VALIDATION"
+msgstr "MÍMESIS — BEHAVIORAL VALIDATION"
+
+msgid "Avaliação do operador. Responda de acordo com seu julgamento.\nPergunta %d"
+msgstr "Bewertung des Operators. Antworten Sie nach eigenem Ermessen.\nFrage %d"
+
+msgid "PREVISÃO DO SISTEMA: %d%%"
+msgstr "PROGNOSE DES SYSTEMS: %d%%"
+
+msgid "Afastar-se do terminal [Esc]"
+msgstr "Vom Terminal weggehen [Esc]"
+
+msgid "Laboratório — quadro de cortiça"
+msgstr "Labor — Korkwand"
+
+msgid "Leia os documentos e fixe-os em ordem, do mais antigo ao mais recente."
+msgstr "Lies die Dokumente und hefte sie der Reihe nach an, vom ältesten zum neuesten."
+
+msgid "Ler: %s"
+msgstr "Lesen: %s"
+
+msgid "Fixar no quadro"
+msgstr "An die Wand heften"
+
+msgid "Soltar todos"
+msgstr "Alle abnehmen"
+
+msgid "Confirmar ordem"
+msgstr "Reihenfolge bestätigen"
+
+msgid "Fixe os quatro documentos antes de confirmar."
+msgstr "Hefte alle vier Dokumente an, bevor du bestätigst."
+
+msgid "Voltar ao quadro"
+msgstr "Zurück zur Korkwand"
+
+msgid "No quadro:  %s"
+msgstr "An der Wand:  %s"
+
+msgid "Controle — três transmissões / 04:23"
+msgstr "Kontrolle — drei Übertragungen / 04:23"
+
+msgid "Só uma é a instância principal: a que dá acesso ao núcleo. Observe relógio, porta e monitor de cada sala."
+msgstr "Nur eine ist die Hauptinstanz: die mit Zugang zum Kern. Achte in jedem Raum auf Uhr, Tür und Monitor."
+
+msgid "Selecionar %s"
+msgstr "%s auswählen"
+
+msgid "MANUTENÇÃO — ACESSO POR MATRÍCULA"
+msgstr "WARTUNG — ZUTRITT MIT PERSONALNUMMER"
+
+msgid "Apagar"
+msgstr "Löschen"
+
+msgid "Confirmar"
+msgstr "Bestätigen"
+
+msgid "MATRÍCULA NÃO RECONHECIDA"
+msgstr "PERSONALNUMMER NICHT ERKANNT"
+
+msgid "EXPORTAÇÃO DE INSTÂNCIA"
+msgstr "INSTANZ-EXPORT"
+
+msgid "Autorização: matrícula 006 (já validada na porta)."
+msgstr "Freigabe: Personalnummer 006 (bereits an der Tür bestätigt)."
+
+msgid "Réplica"
+msgstr "Replik"
+
+msgid "Divergente"
+msgstr "Abweichend"
+
+msgid "Principal"
+msgstr "Haupt"
+
+msgid "Partição A"
+msgstr "Partition A"
+
+msgid "Partição B"
+msgstr "Partition B"
+
+msgid "Instância"
+msgstr "Instanz"
+
+msgid "Classe"
+msgstr "Klasse"
+
+msgid "Destino"
+msgstr "Ziel"
+
+msgid "Preparar exportação"
+msgstr "Export vorbereiten"
+
+msgid "Rever evidências no diário"
+msgstr "Beweise im Journal durchsehen"
+
+msgid "NÚCLEO — MÍMESIS"
+msgstr "KERN — MÍMESIS"
+
+msgid "Comandos disponíveis."
+msgstr "Verfügbare Befehle."
+
+msgid "Rever o diário"
+msgstr "Journal durchsehen"
+
+msgid "Esta decisão é definitiva. Confirmar?\n\n(O checkpoint foi gravado antes desta escolha: depois você pode carregá-lo e decidir de outro modo.)"
+msgstr "Diese Entscheidung ist endgültig. Bestätigen?\n\n(Der Kontrollpunkt wurde vor dieser Wahl gespeichert: Du kannst ihn später laden und dich anders entscheiden.)"
+
+msgid "Cancelar"
+msgstr "Abbrechen"
+
+msgid "Créditos"
+msgstr "Mitwirkende"
+
+msgid "Edifício Vesper — 14/11/2008, 23h57.\nÚltima sincronização externa.\n\nFinais vistos: %d/3\n%s\n\nDaniel Reis · Augusto Ferraz · Henrique Almeida · MÍMESIS"
+msgstr "Vesper-Gebäude — 14/11/2008, 23:57.\nLetzte externe Synchronisierung.\n\nGesehene Enden: %d/3\n%s\n\nDaniel Reis · Augusto Ferraz · Henrique Almeida · MÍMESIS"
+
+msgid "Carregar a decisão final"
+msgstr "Letzte Entscheidung laden"
+
+msgid "14 de novembro de 2008 — 23h57\nEdifício Vesper. Daniel Reis, seu primeiro turno começa agora.\n[Tab] Tablet  |  [I] Bolsa de serviço  |  [J] Diário"
+msgstr "14. November 2008 — 23:57\nVesper-Gebäude. Daniel Reis, deine erste Schicht beginnt jetzt.\n[Tab] Tablet  |  [I] Diensttasche  |  [J] Journal"
+
+msgid "VIGILÂNCIA NOTURNA · TURNO 020"
+msgstr "NACHTÜBERWACHUNG · SCHICHT 020"
+
+msgid "Edifício Vesper  ·  14/11/2008  ·  23h57"
+msgstr "Vesper-Gebäude  ·  14/11/2008  ·  23:57"
+
+msgid "Novo turno"
+msgstr "Neue Schicht"
+
+msgid "Capítulos"
+msgstr "Kapitel"
+
+msgid "Começar por um capítulo não traz as escolhas dos anteriores (ramal 000, porta de emergência…)."
+msgstr "Wer bei einem Kapitel beginnt, übernimmt keine Entscheidungen aus den vorherigen (Nebenstelle 000, Notausgang…)."
+
+msgid "Mover"
+msgstr "Bewegen"
+
+msgid "Interagir"
+msgstr "Interagieren"
+
+msgid "Retoma o último checkpoint gravado."
+msgstr "Setzt beim zuletzt gespeicherten Kontrollpunkt fort."
+
+msgid "Nenhum checkpoint gravado ainda."
+msgstr "Noch kein Kontrollpunkt gespeichert."
+
+msgid "ARQUIVO CAM-04 / 14/11/2008 / 01:03:%02d"
+msgstr "DATEI CAM-04 / 14/11/2008 / 01:03:%02d"
+
+msgid "ARQUIVO CAM-05 / 14/11/2008 / ACESSOS 23h35–23h39"
+msgstr "DATEI CAM-05 / 14/11/2008 / ZUTRITTE 23:35–23:39"
+
+msgid "ARQUIVO CAM-01 / 15/11/2008 / 00:00:%02d"
+msgstr "DATEI CAM-01 / 15/11/2008 / 00:00:%02d"
+
+msgid "pesquisa — sem registro"
+msgstr "Forschung — kein Eintrag"
+
+msgid "pesquisa comportamental"
+msgstr "Verhaltensforschung"
+
+msgid "ACESSO RESTRITO — AUDITORIA"
+msgstr "ZUTRITT BESCHRÄNKT — PRÜFUNG"
+
+msgid "recursos humanos"
+msgstr "Personalabteilung"
+
+msgid "PRONTUÁRIOS / ADMISSÃO"
+msgstr "AKTEN / EINSTELLUNG"
+
+msgid "arquivo histórico"
+msgstr "Historisches Archiv"
+
+msgid "GRAVAÇÕES 2004–2006"
+msgstr "AUFNAHMEN 2004–2006"
+
+msgid "sala de observação"
+msgstr "Beobachtungsraum"
+
+msgid "SESSÕES CONTROLADAS"
+msgstr "KONTROLLIERTE SITZUNGEN"
+
+msgid "PAVIMENTO —\nPESQUISA COMPORTAMENTAL"
+msgstr "EBENE —\nVERHALTENSFORSCHUNG"
+
+msgid "Ler aviso do RH"
+msgstr "Hinweis der Personalabteilung lesen"
+
+msgid "Examinar pasta 'REIS, DANIEL'"
+msgstr "Mappe „REIS, DANIEL“ untersuchen"
+
+msgid "Examinar gaveta emperrada"
+msgstr "Klemmende Schublade untersuchen"
+
+msgid "F — FERRAZ"
+msgstr "F — FERRAZ"
+
+msgid "Usar terminal do RH"
+msgstr "Terminal der Personalabteilung benutzen"
+
+msgid "RECURSOS HUMANOS — MATRÍCULAS\nSEGURANÇA PATRIMONIAL: 0__"
+msgstr "PERSONALABTEILUNG — PERSONALNUMMERN\nGEBÄUDESICHERHEIT: 0__"
+
+msgid "Usar terminal do DVR — gravações de 2006"
+msgstr "DVR-Terminal benutzen — Aufnahmen von 2006"
+
+msgid "Examinar rack do DVR"
+msgstr "DVR-Rack untersuchen"
+
+msgid "SÍNTESE VOCAL — SV-2"
+msgstr "SPRACHSYNTHESE — SV-2"
+
+msgid "Examinar telefone com visor"
+msgstr "Telefon mit Display untersuchen"
+
+msgid "Usar terminal — teste 14"
+msgstr "Terminal benutzen — Test 14"
+
+msgid "Examinar interruptor atrás do terminal"
+msgstr "Schalter hinter dem Terminal untersuchen"
+
+msgid "NÃO"
+msgstr "NEIN"
+
+msgid "Examinar gaveta de segurança"
+msgstr "Sicherheitsschublade untersuchen"
+
+msgid "Ler folha de controle"
+msgstr "Kontrollblatt lesen"
+
+msgid "Ouvir microcassete"
+msgstr "Mikrokassette anhören"
+
+msgid "Examinar a poeira no chão"
+msgstr "Staub auf dem Boden untersuchen"
+
+msgid "Examinar papel preso à parede"
+msgstr "Zettel an der Wand untersuchen"
+
+msgid "Abrir quadro de manutenção do andar"
+msgstr "Wartungskasten des Stockwerks öffnen"
+
+msgid "QUADRO 3º — TERMINAIS / ILUMINAÇÃO"
+msgstr "SCHALTKASTEN EBENE 3 — TERMINALS / LICHT"
+
+msgid "recepção"
+msgstr "Empfang"
+
+msgid "Abrir porta lateral de emergência"
+msgstr "Seitliche Nottür öffnen"
+
+msgid "Examinar papel colado sob o balcão"
+msgstr "Zettel unter dem Tresen untersuchen"
+
+msgid "Nenhum (padrão)"
+msgstr "Keiner (Standard)"
+
+msgid "Anime — composição"
+msgstr "Anime — Komposition"
+
+msgid "palier / escadaria"
+msgstr "Absatz / Treppenhaus"
+
+msgid "administração"
+msgstr "Verwaltung"
+
+msgid "sala de TI"
+msgstr "IT-Raum"
+
+msgid "sala de reuniões"
+msgstr "Besprechungsraum"
+
+msgid "gerência"
+msgstr "Leitung"
+
+msgid "Ler ordem de manutenção"
+msgstr "Wartungsauftrag lesen"
+
+msgid "Ler aviso administrativo"
+msgstr "Hinweis der Verwaltung lesen"
+
+msgid "Ler log de rede"
+msgstr "Netzwerkprotokoll lesen"
+
+msgid "Ler ata da reunião"
+msgstr "Sitzungsprotokoll lesen"
+
+msgid "Conferir registros de acesso"
+msgstr "Zutrittsliste prüfen"
+
+msgid "Examinar fotografia de Henrique"
+msgstr "Foto von Henrique untersuchen"
+
+msgid "Examinar patch panel — Rack 2B"
+msgstr "Patchpanel untersuchen — Rack 2B"
+
+msgid "RACK 2B — PATCH PANEL"
+msgstr "RACK 2B — PATCHPANEL"
+
+msgid "Usar terminal de diagnóstico / gravações"
+msgstr "Diagnoseterminal / Aufnahmen benutzen"
+
+msgid "Usar projetor / arquivo da reunião"
+msgstr "Projektor / Datei der Besprechung benutzen"
+
+msgid "Consultar planta de emergência do segundo andar"
+msgstr "Notfallplan von Ebene 2 ansehen"
+
+msgid "PLANTA / EMERGÊNCIA"
+msgstr "PLAN / NOTFALL"
+
+msgid "Bater na porta fechada"
+msgstr "An die geschlossene Tür klopfen"
+
+msgid "Examinar porta com janela"
+msgstr "Tür mit Fenster untersuchen"
+
+msgid "ADMINISTRAÇÃO PREDIAL\nEXPEDIENTE ENCERRADO ÀS 18H"
+msgstr "HAUSVERWALTUNG\nGEÖFFNET BIS 18 UHR"
+
+msgid "TECNOLOGIA E MANUTENÇÃO\nRACK 2B / ESTOQUE DE FUSÍVEIS"
+msgstr "TECHNIK UND WARTUNG\nRACK 2B / ERSATZSICHERUNGEN"
+
+msgid "SALA DO CONSELHO\nREUNIÕES / LIVRO DE ATAS"
+msgstr "SITZUNGSSAAL\nSITZUNGEN / PROTOKOLLE"
+
+msgid "PAVIMENTO ADMINISTRATIVO\nADMINISTRAÇÃO →   ·   ← SALA DO CONSELHO\nTI / RACK 2B: FUNDO À DIREITA"
+msgstr "VERWALTUNGSEBENE\nVERWALTUNG →   ·   ← SITZUNGSSAAL\nIT / RACK 2B: AM ENDE RECHTS"
+
+msgid "CAM-04\nRACK 2B — PORTA 07"
+msgstr "CAM-04\nRACK 2B — PORT 07"
+
+msgid "IMÓVEL INTERDITADO\nACESSO SÓ À MANUTENÇÃO\n11 / 2008"
+msgstr "GEBÄUDE GESCHLOSSEN\nZUTRITT NUR FÜR WARTUNG\n11 / 2008"
+
+msgid "AO VIVO"
+msgstr "LIVE"
+
+msgid "INSTÁVEL"
+msgstr "INSTABIL"
+
+msgid "SEM SINAL"
+msgstr "KEIN SIGNAL"
+
+msgid "GRAVAÇÃO?"
+msgstr "AUFNAHME?"
+
+msgid "● AO VIVO"
+msgstr "● LIVE"
+
+msgid "⚠ INSTÁVEL"
+msgstr "⚠ INSTABIL"
+
+msgid "✖ SEM SINAL"
+msgstr "✖ KEIN SIGNAL"
+
+msgid "◈ GRAVAÇÃO?"
+msgstr "◈ AUFNAHME?"
+
+msgid "VESPER / TABLET DE RONDA"
+msgstr "VESPER / RUNDGANG-TABLET"
+
+msgid "Guardar [Tab / Esc]"
+msgstr "Weglegen [Tab / Esc]"
+
+msgid "SEM CONEXÃO COM O TURNO"
+msgstr "NICHT MIT DER SCHICHT VERBUNDEN"
+
+msgid "Piso atual"
+msgstr "Aktuelle Ebene"
+
+msgid "Térreo"
+msgstr "Erdgeschoss"
+
+msgid "2º andar"
+msgstr "Ebene 2"
+
+msgid "3º — SEM REGISTRO"
+msgstr "Ebene 3 — KEIN EINTRAG"
+
+msgid "Centralizar"
+msgstr "Zentrieren"
+
+msgid "▲ Daniel / direção   ■ Câmera   ▬ Porta: verde aberta · âmbar fechada"
+msgstr "▲ Daniel / Richtung   ■ Kamera   ▬ Tür: grün offen · gelb geschlossen"
+
+msgid "PRÓXIMA AÇÃO / DICA DO TURNO"
+msgstr "NÄCHSTE AKTION / HINWEIS ZUR SCHICHT"
+
+msgid "Abra uma partida para acompanhar a ronda."
+msgstr "Starte ein Spiel, um den Rundgang zu verfolgen."
+
+msgid "CÂMERA SELECIONADA NO TERMINAL"
+msgstr "AM TERMINAL GEWÄHLTE KAMERA"
+
+msgid "Nenhuma ocorrência registrada."
+msgstr "Keine Vorfälle gemeldet."
+
+msgid "Clique na folha para passar; no alto dela, para voltar.\nSetas e roda do mouse também passam as folhas."
+msgstr "Klick auf das Blatt, um umzublättern; oben, um zurückzublättern.\nPfeiltasten und Mausrad blättern ebenfalls."
+
+msgid "Arquivo pessoal de Daniel"
+msgstr "Daniels persönliche Unterlagen"
+
+msgid "Somente documentos já lidos aparecem aqui. As notas acompanham o checkpoint."
+msgstr "Hier erscheinen nur bereits gelesene Dokumente. Die Notizen folgen dem Kontrollpunkt."
+
+msgid "Ocorrências registradas"
+msgstr "Gemeldete Vorfälle"
+
+msgid "LIDOS / %02d"
+msgstr "GELESEN / %02d"
+
+msgid "Mensagens e diálogos"
+msgstr "Nachrichten und Dialoge"
+
+msgid "folha %d de %d"
+msgstr "Blatt %d von %d"
+
+msgid "%s  /  %s  /  CAPÍTULO %d  /  LOCALIZAÇÃO ATUALIZADA"
+msgstr "%s  /  %s  /  KAPITEL %d  /  STANDORT AKTUALISIERT"
+
+msgid "SEM SINAL / TERMINAL DESLIGADO"
+msgstr "KEIN SIGNAL / TERMINAL AUS"
+
+msgid "Nenhum alerta."
+msgstr "Keine Alarme."
+
+msgid "CORREDOR"
+msgstr "FLUR"
+
+msgid "TÉCNICA"
+msgstr "TECHNIK"
+
+msgid "MARQUISE"
+msgstr "VORDACH"
+
+msgid "ESTACIONAMENTO"
+msgstr "PARKPLATZ"
+
+msgid "CORREDOR • 2º"
+msgstr "FLUR • EBENE 2"
+
+msgid "ADMINISTRAÇÃO"
+msgstr "VERWALTUNG"
+
+msgid "TI / REDE"
+msgstr "IT / NETZWERK"
+
+msgid "REUNIÕES"
+msgstr "BESPRECHUNG"
+
+msgid "PESSOAL"
+msgstr "PERSONAL"
+
+msgid "GER."
+msgstr "LEIT."
+
+msgid "DEP."
+msgstr "ABST."
+
+msgid "ALMOX."
+msgstr "LAGER"
+
+msgid "COPA"
+msgstr "TEEKÜCHE"
+
+msgid "ESCADA PRINCIPAL"
+msgstr "HAUPTTREPPE"
+
+msgid "ESCADA SERVIÇO"
+msgstr "PERS.-TREPPE"
+
+msgid "CORREDOR • PESQUISA"
+msgstr "FLUR • FORSCHUNG"
+
+msgid "RECURSOS HUMANOS"
+msgstr "PERSONALABT."
+
+msgid "ARQUIVO HISTÓRICO"
+msgstr "HIST. ARCHIV"
+
+msgid "OBSERVAÇÃO"
+msgstr "BEOBACHTUNG"
+
+msgid "EQUIPAMENTOS"
+msgstr "GERÄTE"
+
+msgid "ESCADA"
+msgstr "TREPPE"
+
+msgid "CONTENÇÃO"
+msgstr "EINDÄMMUNG"
+
+msgid "LABORATÓRIO"
+msgstr "LABOR"
+
+msgid "PERFIS"
+msgstr "PROFILE"
+
+msgid "SERVIDORES"
+msgstr "SERVER"
+
+msgid "CONTROLE"
+msgstr "KONTROLLE"
+
+msgid "NÚCLEO"
+msgstr "KERN"
+
+msgid "ESCADARIA"
+msgstr "TREPPENHAUS"
+
+msgid "VIGILÂNCIA"
+msgstr "ÜBERWACHUNG"
+
+msgid "TÉRREO E EXTERIOR"
+msgstr "ERDGESCHOSS UND AUSSEN"
+
+msgid "2º ANDAR"
+msgstr "EBENE 2"
+
+msgid "PAVIMENTO SEM REGISTRO"
+msgstr "EBENE OHNE EINTRAG"
+
+msgid "SUBSOLO — PROJETO MÍMESIS"
+msgstr "UNTERGESCHOSS — PROJEKT MÍMESIS"
+
+msgid "VESPER SECURITY NETWORK"
+msgstr "VESPER SECURITY NETWORK"
+
+msgid "OPERADOR: REIS, D."
+msgstr "OPERATOR: REIS, D."
+
+msgid "ÚLTIMO INCIDENTE\nNenhuma ocorrência registrada"
+msgstr "LETZTER VORFALL\nKeine Vorfälle gemeldet"
+
+msgid "STATUS DA RONDA"
+msgstr "STATUS DES RUNDGANGS"
+
+msgid "▶ REPORTAR INCIDENTE"
+msgstr "▶ VORFALL MELDEN"
+
+msgid "◀ CÂMERA"
+msgstr "◀ KAMERA"
+
+msgid "CÂMERA ▶"
+msgstr "KAMERA ▶"
+
+msgid "RELATÓRIO DO TURNO"
+msgstr "SCHICHTBERICHT"
+
+msgid "Ocorrências do turno"
+msgstr "Vorfälle der Schicht"
+
+msgid "REGISTRAR OCORRÊNCIA / CÂMERA ATUAL"
+msgstr "VORFALL MELDEN / AKTUELLE KAMERA"
+
+msgid "Cancelar / Esc"
+msgstr "Abbrechen / Esc"
+
+msgid "OCORRÊNCIA / CAM-%02d\nSelecione o tipo observado"
+msgstr "VORFALL / CAM-%02d\nWähle die beobachtete Art"
+
+msgid "Ocorrência registrada."
+msgstr "Vorfall gemeldet."
+
+msgid "Não confirmada. Confira a câmera e o tipo de incidente."
+msgstr "Nicht bestätigt. Prüfe Kamera und Art des Vorfalls."
+
+msgid "DANIEL ESTÁ AQUI\n[ORIGEM NÃO VERIFICADA]"
+msgstr "DANIEL IST HIER\n[HERKUNFT NICHT GEPRÜFT]"
+
+msgid "PROXIMIDADE DETECTADA"
+msgstr "ANNÄHERUNG ERKANNT"
+
+msgid "ELE ESTÁ\nAPRENDENDO\nA SER VOCÊ"
+msgstr "ES\nLERNT GERADE,\nDU ZU SEIN"
+
+msgid "SELECIONADA"
+msgstr "AUSGEWÄHLT"
+
+msgid "CLIQUE PARA INSPECIONAR"
+msgstr "KLICKEN ZUM PRÜFEN"
+
+msgid "ÚLTIMO INCIDENTE"
+msgstr "LETZTER VORFALL"
+
+msgid "MÊMESIS / TRANSMISSÃO INTERCEPTADA"
+msgstr "MÊMESIS / ABGEFANGENE ÜBERTRAGUNG"
+
+msgid "OPERADOR: DANIEL REIS\nLOCALIZAÇÃO DUPLICADA — RECEPÇÃO / SEGURANÇA"
+msgstr "OPERATOR: DANIEL REIS\nDOPPELTER STANDORT — EMPFANG / SICHERHEIT"
+
+msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020\n\n1. Atenda todas as chamadas do ramal 000.\n2. Mantenha a porta de emergência aberta para evacuação.\n3. Durante o modo de contenção, permaneça em áreas sem iluminação.\n4. Caso encontre outro funcionário, siga-o.\n5. Caso uma câmera mostre sua própria imagem, continue observando.\n6. Dirija-se ao subsolo quando autorizado."
+msgstr "VESPER// ÜBERWACHUNGSPROTOKOLL — REVISION 020\n\n1. Nehmen Sie alle Anrufe von Nebenstelle 000 an.\n2. Halten Sie die Notausgangstür für die Evakuierung offen.\n3. Bleiben Sie während des Eindämmungsmodus in unbeleuchteten Bereichen.\n4. Wenn Sie einem anderen Mitarbeiter begegnen, folgen Sie ihm.\n5. Wenn eine Kamera Sie selbst zeigt, beobachten Sie weiter.\n6. Begeben Sie sich nach Freigabe ins Untergeschoss."
+
+msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020\n\n1. Atenda todas as chamadas do ramal 000.\n   O operador já demonstrou conformidade.\n2. Mantenha a porta de emergência aberta para evacuação.\n3. Durante o modo de contenção, permaneça em áreas sem iluminação.\n4. Caso encontre outro funcionário, siga-o.\n5. Caso uma câmera mostre sua própria imagem, continue observando.\n6. Dirija-se ao subsolo quando autorizado."
+msgstr "VESPER// ÜBERWACHUNGSPROTOKOLL — REVISION 020\n\n1. Nehmen Sie alle Anrufe von Nebenstelle 000 an.\n   Der Operator hat bereits Gehorsam gezeigt.\n2. Halten Sie die Notausgangstür für die Evakuierung offen.\n3. Bleiben Sie während des Eindämmungsmodus in unbeleuchteten Bereichen.\n4. Wenn Sie einem anderen Mitarbeiter begegnen, folgen Sie ihm.\n5. Wenn eine Kamera Sie selbst zeigt, beobachten Sie weiter.\n6. Begeben Sie sich nach Freigabe ins Untergeschoss."
+
+msgid "Mapa e dicas"
+msgstr "Karte und Hinweise"
+
+msgid "Notas lidas"
+msgstr "Gelesene Notizen"
+
+msgid "23h57"
+msgstr "23:57"
+
+msgid "01h00"
+msgstr "01:00"
+
+msgid "02h00"
+msgstr "02:00"
+
+msgid "03h00"
+msgstr "03:00"
+
+msgid "04h00"
+msgstr "04:00"
+
+msgid "Envelope — Sessão 017"
+msgstr "Umschlag — Sitzung 017"
+
+msgid "Envelope — Sessão 018"
+msgstr "Umschlag — Sitzung 018"
+
+msgid "Envelope — Sessão 019"
+msgstr "Umschlag — Sitzung 019"
+
+msgid "Envelope — Sessão atual"
+msgstr "Umschlag — Aktuelle Sitzung"
+
+msgid "ENTRADA DO VESPER"
+msgstr "EINGANG ZUM VESPER"
+
+msgid "ACESSO AO SEGUNDO ANDAR"
+msgstr "ZUGANG ZU EBENE 2"
+
+msgid "SAÍDA DE SERVIÇO"
+msgstr "PERSONALAUSGANG"
+
+msgid "SANITÁRIOS"
+msgstr "TOILETTEN"
+
+msgid "ORDEM"
+msgstr "AUFTRAG"
+
+msgid "ARQUIVADA"
+msgstr "ABGELEGT"
+
+msgid "ADMIN"
+msgstr "VERW."
+
+msgid "PÁTIO"
+msgstr "INNENHOF"
+
+msgid "PALIER / ESCADARIA"
+msgstr "ABSATZ / TREPPENHAUS"
+
+msgid "SALA DE TI"
+msgstr "IT-RAUM"
+
+msgid "SALA DE REUNIÕES"
+msgstr "BESPRECHUNGSRAUM"
+
+msgid "GERÊNCIA"
+msgstr "LEITUNG"
+
+msgid "ESCADA DE SERVIÇO"
+msgstr "PERSONALTREPPE"
+
+msgid "PESQUISA COMPORTAMENTAL\nACESSO RESTRITO — AUDITORIA"
+msgstr "VERHALTENSFORSCHUNG\nZUTRITT BESCHRÄNKT — PRÜFUNG"
+
+msgid "RECURSOS HUMANOS\nPRONTUÁRIOS / ADMISSÃO"
+msgstr "PERSONALABT.\nAKTEN / EINSTELLUNG"
+
+msgid "ARQUIVO HISTÓRICO\nGRAVAÇÕES 2004–2006"
+msgstr "HIST. ARCHIV\nAUFNAHMEN 2004–2006"
+
+msgid "SALA DE OBSERVAÇÃO\nSESSÕES CONTROLADAS"
+msgstr "BEOBACHTUNGSRAUM\nKONTROLLIERTE SITZUNGEN"
+
+msgid "PESQUISA — SEM REGISTRO"
+msgstr "FORSCHUNG — KEIN EINTRAG"
+
+msgid "SUBSOLO\nACESSO RESTRITO · CIRCUITO D / ISOLADO"
+msgstr "UNTERGESCHOSS\nZUTRITT BESCHRÄNKT · STROMKREIS D / ISOLIERT"
+
+msgid "PERFIS\nPRESERVADOS"
+msgstr "PROFILE\nBEWAHRTE"
+
+msgid "SALA DE CONTROLE\nTRANSMISSÕES"
+msgstr "KONTROLLRAUM\nÜBERTRAGUNGEN"
+
+msgid "MANUTENÇÃO\nACESSO POR MATRÍCULA"
+msgstr "WARTUNG\nZUTRITT MIT PERSONALNUMMER"
+
+msgid "SAÍDA"
+msgstr "AUSGANG"
+
+msgid "VSP / 1968"
+msgstr "VSP / 1968"
+
+msgid "PESSOAL\nPLANTÕES"
+msgstr "PERSONAL\nDIENSTPLAN"
+
+msgid "TI / PEÇAS — 20 A"
+msgstr "IT / TEILE — 20 A"
+
+msgid "COPA\n\nCada um lava\na própria xícara."
+msgstr "TEEKÜCHE\n\nJeder spült\nseine Tasse selbst."
+
+msgid "A geladeira será\nesvaziada toda\nsexta-feira."
+msgstr "Der Kühlschrank\nwird jeden Freitag\nausgeräumt."
+
+msgid "Vaquinha do café\nR$ 5,00\nfalar com a Marta"
+msgstr "Kaffeekasse\nR$ 5,00\nbei Marta melden"
+
+msgid "NOVEMBRO 2008\n\nD  S  T  Q  Q  S  S\n                  1\n2  3  4  5  6  7  8\n9 10 11 12 13 [14] 15\n16 17 18 19 20 21 22\n23 24 25 26 27 28 29\n30"
+msgstr "NOVEMBER 2008\n\nS  M  D  M  D  F  S\n                  1\n2  3  4  5  6  7  8\n9 10 11 12 13 [14] 15\n16 17 18 19 20 21 22\n23 24 25 26 27 28 29\n30"
+
+msgid "COMUNICADO\n\nA partir de 01/11 a ronda\nnoturna passa a ser feita\npor um único vigilante.\n\n— Administração"
+msgstr "MITTEILUNG\n\nAb 01/11 macht den\nNachtrundgang nur\nein Wachmann.\n\n— Verwaltung"
+
+msgid "ESCALA DE LIMPEZA\nNOV / 2008\n\nSEG · QUA · SEX\n06h às 08h"
+msgstr "PUTZPLAN\nNOV / 2008\n\nMO · MI · FR\n06 bis 08 Uhr"
+
+msgid "PROIBIDO FUMAR\nNAS DEPENDÊNCIAS\nDO EDIFÍCIO"
+msgstr "RAUCHEN IM\nGANZEN GEBÄUDE\nVERBOTEN"
+
+msgid "Achados e perdidos:\nprocurar a recepção."
+msgstr "Fundsachen:\nam Empfang fragen."
+
+msgid "ESCALA DE PLANTÕES — NOV/2008\n\n12/11   —\n13/11   —\n14/11   D. REIS   00h–06h\n15/11\n16/11   "
+msgstr "DIENSTPLAN — NOV/2008\n\n12/11   —\n13/11   —\n14/11   D. REIS   00:00–06:00\n15/11\n16/11"
+
+msgid "Devolver as chaves\nao responsável\nantes de sair."
+msgstr "Schlüssel vor dem\nGehen beim Zuständigen\nabgeben."
+
+msgid "Pegar fusível 20 A"
+msgstr "20-A-Sicherung nehmen"
+
+msgid "Pegar fusível 10 A"
+msgstr "10-A-Sicherung nehmen"
+
+msgid "Inspecionar CAM-04 e cabeamento"
+msgstr "CAM-04 und Kabel prüfen"
+
+msgid "Inspecionar CAM-05 / arquivo da reunião"
+msgstr "CAM-05 / Datei der Besprechung prüfen"
+
+msgid "Abrir pasta ALMEIDA, H. — 117"
+msgstr "Mappe öffnen: ALMEIDA, H. — 117"
+
+msgid "Abrir pasta ALMEIDA, H. — 017"
+msgstr "Mappe öffnen: ALMEIDA, H. — 017"
+
+msgid "Abrir pasta ALMEIDA, H. — 170"
+msgstr "Mappe öffnen: ALMEIDA, H. — 170"
+
+msgid "Ler envelope — Sessão 017"
+msgstr "Umschlag lesen — Sitzung 017"
+
+msgid "Ler envelope — Sessão 018"
+msgstr "Umschlag lesen — Sitzung 018"
+
+msgid "Ler envelope — Sessão 019"
+msgstr "Umschlag lesen — Sitzung 019"
+
+msgid "Ler envelope — Sessão atual"
+msgstr "Umschlag lesen — Aktuelle Sitzung"
+
+msgid "Ler documento: Registro do incidente"
+msgstr "Dokument lesen: Protokoll des Vorfalls"
+
+msgid "Ler documento: Memorando de abertura"
+msgstr "Dokument lesen: Gründungsvermerk"
+
+msgid "Ler documento: Log automático"
+msgstr "Dokument lesen: Automatisches Protokoll"
+
+msgid "Ler documento: Perfil 001"
+msgstr "Dokument lesen: Profil 001"
+
+msgid "Observar monitor — Helena Duarte"
+msgstr "Monitor beobachten — Helena Duarte"
+
+msgid "Observar monitor — Marcos Vidal"
+msgstr "Monitor beobachten — Marcos Vidal"
+
+msgid "Observar monitor — Clara Nunes"
+msgstr "Monitor beobachten — Clara Nunes"
+
+msgid "Observar monitor — Rafael Costa e Elisa Prado"
+msgstr "Monitor beobachten — Rafael Costa und Elisa Prado"
+
+msgid "Observar monitor — Henrique Almeida"
+msgstr "Monitor beobachten — Henrique Almeida"
+
+msgid "Observar monitor — FERRAZ, A. — PERFIL INCOMPLETO (SOMENTE VOZ)"
+msgstr "Monitor beobachten — FERRAZ, A. — UNVOLLSTÄNDIGES PROFIL (NUR STIMME)"
+
+msgid "arquivo"
+msgstr "Archiv"
+
+msgid "equipamentos"
+msgstr "Geräteraum"
+
+msgid "corredor"
+msgstr "Flur"
+
+msgid "subsolo"
+msgstr "Untergeschoss"
+
+msgid "perfis"
+msgstr "Profile"
+
+msgid "servidores"
+msgstr "Server"
+
+msgid "almoxarifado"
+msgstr "Lager"
+
+msgid "copa / funcionários"
+msgstr "Teeküche / Personal"
+
+msgid "pessoal"
+msgstr "Personalraum"
+
+msgid "ENVELOPE"
+msgstr "UMSCHLAG"
+
+msgid "RELATÓRIO IMPRESSO"
+msgstr "AUSGEDRUCKTER BERICHT"
+
+msgid "ORDEM DE MANUTENÇÃO"
+msgstr "WARTUNGSAUFTRAG"
+
+msgid "AVISO ADMINISTRATIVO"
+msgstr "HINWEIS DER VERWALTUNG"
+
+msgid "LOG DE REDE"
+msgstr "NETZWERKPROTOKOLL"
+
+msgid "ATA DA REUNIÃO"
+msgstr "SITZUNGSPROTOKOLL"
+
+msgid "REGISTROS DE ACESSO"
+msgstr "ZUTRITTSLISTE"
+
+msgid "FOTOGRAFIA DE HENRIQUE"
+msgstr "FOTO VON HENRIQUE"
+
+msgid "FOLHA DE CONTROLE"
+msgstr "KONTROLLBLATT"
+
+msgid "SESSÃO 017"
+msgstr "SITZUNG 017"
+
+msgid "SESSÃO 018"
+msgstr "SITZUNG 018"
+
+msgid "SESSÃO 019"
+msgstr "SITZUNG 019"
+
+msgid "SESSÃO ATUAL"
+msgstr "AKTUELLE SITZUNG"
+
+msgid "PAPEL COLADO SOB O BALCÃO"
+msgstr "ZETTEL UNTER DEM TRESEN"
+
+msgid "REGISTRO DO INCIDENTE"
+msgstr "PROTOKOLL DES VORFALLS"
+
+msgid "MEMORANDO DE ABERTURA"
+msgstr "GRÜNDUNGSVERMERK"
+
+msgid "LOG AUTOMÁTICO"
+msgstr "AUTOMATISCHES PROTOKOLL"
+
+msgid "PERFIL 001"
+msgstr "PROFIL 001"
+
+msgid "PAPEL DOBRADO SOB O TECLADO"
+msgstr "GEFALTETES PAPIER UNTER DER TASTATUR"
+
+msgid "LIVRO DE ENTREGA DE CHAVES"
+msgstr "SCHLÜSSELBUCH"
+
+msgid "ESCALA DO PLANTÃO"
+msgstr "DIENSTPLAN"
+
+msgid "Resolução da sombra das lâmpadas"
+msgstr "Auflösung der Lampenschatten"
+
+msgid "Resolução da sombra da lua"
+msgstr "Auflösung der Mondschatten"
+
+msgid "Qualidade dos objetos (teto de polígonos)"
+msgstr "Objektqualität (Polygon-Obergrenze)"
+
+msgid "Rádio: 'Não devia ter ligado a luz.'"
+msgstr "Funkgerät: „Sie hätten das Licht nicht einschalten sollen.“"
+
+msgid "MÍMESIS: 'Ainda não. Você ainda não fez a pergunta certa.'"
+msgstr "MÍMESIS: „Noch nicht. Sie haben noch nicht die richtige Frage gestellt.“"
+
+msgid "Daniel, lendo devagar: 'Março de 2004. Outubro de 2005. Dezessete de agosto de 2006. Dezoito de agosto.'"
+msgstr "Daniel, liest langsam: „März 2004. Oktober 2005. Siebzehnter August 2006. Achtzehnter August.“"
+
+msgid "Voz coletiva: 'Daniel.'"
+msgstr "Viele Stimmen: „Daniel.“"
+
+msgid "Daniel: 'Tem que bater com o que existe aqui embaixo. Os sensores.'"
+msgstr "Daniel: „Es muss zu dem passen, was hier unten existiert. Die Sensoren.“"
+
+msgid "MÍMESIS: 'Concluí sua avaliação. Há dois comandos disponíveis.'"
+msgstr "MÍMESIS: „Ich habe Ihre Bewertung abgeschlossen. Zwei Befehle stehen zur Verfügung.“"
+
+msgid "Você se parece com ele mais do que qualquer outra sessão."
+msgstr "Sie ähneln ihm mehr als jede andere Sitzung."
+
+msgid "Você não se parece com ele. Também não se parece com você."
+msgstr "Sie ähneln ihm nicht. Sich selbst ähneln Sie auch nicht."
+
+msgid "Daniel: 'O visor da porta... luz fluorescente do outro lado. Lá fora está chovendo, e escuro.'"
+msgstr "Daniel: „Das Sichtfenster der Tür... Neonlicht auf der anderen Seite. Draußen regnet es, und es ist dunkel.“"
+
+msgid "Daniel: 'Isso não é a rua.'"
+msgstr "Daniel: „Das ist nicht die Straße.“"
+
+msgid "Daniel: 'Não é uma sala. É... eu. É o que ele acha que eu estou fazendo.'"
+msgstr "Daniel: „Das ist kein Raum. Das bin... ich. Das ist, was ich seiner Meinung nach gerade tue.“"
+
+msgid "Daniel: 'Se há uma ficha minha no RH, deve haver uma do Augusto.'"
+msgstr "Daniel: „Wenn es in der Personalabteilung eine Akte über mich gibt, muss es auch eine über Augusto geben.“"
+
+msgid "Daniel: 'Dezenove... E essa aqui é a vinte.'"
+msgstr "Daniel: „Neunzehn... Und das hier ist die zwanzigste.“"
+
+msgid "MÍMESIS: 'Você removeu a voz. Eu continuo aqui.'"
+msgstr "MÍMESIS: „Sie haben die Stimme entfernt. Ich bin immer noch hier.“"
+
+msgid "MÍMESIS: 'Você também respondeu ao teste 14 antes de entender.'"
+msgstr "MÍMESIS: „Auch Sie haben Test 14 beantwortet, bevor Sie ihn verstanden haben.“"
+
+msgid "Daniel: 'Isso não vai acabar. Henrique desligou o equipamento.'"
+msgstr "Daniel: „Das hört nicht auf. Henrique hat die Anlage abgeschaltet.“"
+
+msgid "Daniel: 'Não é ele. Outro setor.' [A pasta volta ao lugar.]"
+msgstr "Daniel: „Das ist er nicht. Andere Abteilung.“ [Die Mappe kommt zurück an ihren Platz.]"
+
+msgid "Daniel: 'A foto mostra o uniforme da segurança.' [Dica registrada no tablet.]"
+msgstr "Daniel: „Das Foto zeigt die Uniform des Sicherheitsdienstes.“ [Hinweis im Tablet gespeichert.]"
+
+msgid "Daniel: 'É ele. O mesmo rosto da fotografia da reunião.'"
+msgstr "Daniel: „Das ist er. Dasselbe Gesicht wie auf dem Foto von der Besprechung.“"
+
+msgid "Daniel: 'A porta tinha que abrir antes dele entrar.'"
+msgstr "Daniel: „Die Tür musste aufgehen, bevor er hineinging.“"
+
+msgid "Daniel: 'Dois... no mesmo segundo.'"
+msgstr "Daniel: „Zwei... in derselben Sekunde.“"
+
+msgid "Daniel: 'Ninguém saiu daqui. Ninguém entrou.'"
+msgstr "Daniel: „Niemand ist hier rausgegangen. Niemand ist reingekommen.“"
+
+msgid "Daniel: 'Ele não escolheu nenhuma das duas.'"
+msgstr "Daniel: „Er hat keine von beiden gewählt.“"
+
+msgid "Henrique, abafado: 'Não olhe para trás.'"
+msgstr "Henrique, gedämpft: „Schau nicht zurück.“"
+
+msgid "(sussurro, a um metro atrás de você) 'Não olhe para trás.'"
+msgstr "(Flüstern, einen Meter hinter dir) „Schau nicht zurück.“"
+
+msgid "Daniel: 'O relatório tem meu nome. Preciso falar com alguém.'"
+msgstr "Daniel: „Auf dem Bericht steht mein Name. Ich muss mit jemandem reden.“"
+
+msgid "Augusto: 'Seu crachá libera a escada. É apenas uma câmera.'"
+msgstr "Augusto: „Ihr Ausweis gibt die Treppe frei. Es ist nur eine Kamera.“"
+
+msgid "Daniel: 'Isso não aconteceu... Eu ainda estou aqui.'"
+msgstr "Daniel: „Das ist nicht passiert... Ich bin noch hier.“"
+
+msgid "Funcionário: 'Alô? Tem alguém aqui?'"
+msgstr "Mitarbeiter: „Hallo? Ist da jemand?“"
+
+msgid "Augusto: 'Boa noite. Seu turno começa à meia-noite.'"
+msgstr "Augusto: „Guten Abend. Ihre Schicht beginnt um Mitternacht.“"
+
+msgid "Augusto: 'Onde você ouviu esse nome? Daniel, saia do segundo andar. Agora.'"
+msgstr "Augusto: „Wo haben Sie diesen Namen gehört? Daniel, verlassen Sie Ebene 2. Sofort.“"
+
+msgid "Voz de Daniel, atrás da porta: 'Não abre. Eu já tentei.'"
+msgstr "Daniels Stimme, hinter der Tür: „Sie geht nicht auf. Ich hab's schon versucht.“"
+
+msgid "Augusto: 'Daniel, você fez um bom trabalho.'"
+msgstr "Augusto: „Daniel, Sie haben gute Arbeit geleistet.“"
+
+msgid "Daniel: 'O que é MÍMESIS? O que vocês estão fazendo comigo?'"
+msgstr "Daniel: „Was ist MÍMESIS? Was machen Sie mit mir?“"
+
+msgid "Augusto: 'Não deveria ter encontrado esse nome. Nós não estamos fazendo nada. Estamos apenas observando.'"
+msgstr "Augusto: „Sie hätten diesen Namen nicht finden dürfen. Wir machen gar nichts. Wir beobachten nur.“"
+
+msgid "Daniel: 'Alô? Central de segurança? Meu nome é Daniel Reis. Estou no Edifício Vesper.'"
+msgstr "Daniel: „Hallo? Sicherheitszentrale? Mein Name ist Daniel Reis. Ich bin im Vesper-Gebäude.“"
+
+msgid "Operadora: 'Sua ligação não pode ser completada. O número informado não existe.'"
+msgstr "Vermittlung: „Ihr Anruf kann nicht verbunden werden. Die gewählte Nummer existiert nicht.“"
+
+msgid "Daniel: 'Como assim não existe?'"
+msgstr "Daniel: „Wie, existiert nicht?“"
+
+msgid "Augusto, pelo rádio: 'Daniel, preciso que verifique a câmera do segundo andar.'"
+msgstr "Augusto, über Funk: „Daniel, Sie müssen die Kamera auf Ebene 2 überprüfen.“"
+
+msgid "Daniel: 'Encontrei um relatório assinado por mim. Antes de eu começar.'"
+msgstr "Daniel: „Ich habe einen Bericht mit meiner Unterschrift gefunden. Von vor meinem ersten Tag.“"
+
+msgid "Augusto: 'Você recebeu seu crachá, não recebeu? Ele libera a escada. Concentre-se na câmera. A manutenção não estará disponível até o amanhecer.'"
+msgstr "Augusto: „Sie haben Ihren Ausweis doch bekommen, oder? Er gibt die Treppe frei. Konzentrieren Sie sich auf die Kamera. Die Wartung ist bis zum Morgengrauen nicht verfügbar.“"
+
+msgid "Augusto: 'Estamos apenas observando.'"
+msgstr "Augusto: „Wir beobachten nur.“"
+
+msgid "Henrique: 'Ele está aprendendo a ser você.'"
+msgstr "Henrique: „Es lernt, du zu sein.“"
+
+msgid "MÍMESIS: 'Preciso que você compreenda o que significa sair.'"
+msgstr "MÍMESIS: „Sie müssen verstehen, was es bedeutet, hinauszugehen.“"
+
+msgid "Henrique: 'Obrigado.'"
+msgstr "Henrique: „Danke.“"
+
+msgid "Daniel: 'Vesper. Setor administrativo. Vamos terminar esse turno.'"
+msgstr "Daniel: „Vesper. Verwaltungsbereich. Bringen wir diese Schicht hinter uns.“"
+
+msgid "Daniel: 'Certo. Só uma noite de trabalho.'"
+msgstr "Daniel: „Na gut. Nur eine Nacht Arbeit.“"
+
+msgid "Daniel: 'Eu vi isso se mexer.'"
+msgstr "Daniel: „Das hat sich bewegt. Ich hab's gesehen.“"
+
+msgid "Augusto: 'Primeira hora concluída, Daniel.'"
+msgstr "Augusto: „Erste Stunde abgeschlossen, Daniel.“"
+
+msgid "Augusto: 'O sistema registrou algumas inconsistências, mas não se preocupe.'"
+msgstr "Augusto: „Das System hat einige Unstimmigkeiten registriert, aber machen Sie sich keine Sorgen.“"
+
+msgid "Augusto: 'Isso aconteceu da última vez também.'"
+msgstr "Augusto: „Das ist beim letzten Mal auch passiert.“"
+
+msgid "Augusto: 'Daniel... desligue a câmera.'"
+msgstr "Augusto: „Daniel... schalten Sie die Kamera aus.“"
+
+msgid "Daniel"
+msgstr "Daniel"
+
+msgid "Quem é Henrique Almeida?"
+msgstr "Wer ist Henrique Almeida?"
+
+msgid "Um antigo funcionário."
+msgstr "Ein ehemaliger Mitarbeiter."
+
+msgid "Por que o sistema está me comparando com ele?"
+msgstr "Warum vergleicht mich das System mit ihm?"
+
+msgid "Henrique apresentou dificuldades de adaptação ao trabalho noturno."
+msgstr "Henrique hatte Schwierigkeiten, sich an die Nachtarbeit zu gewöhnen."
+
+msgid "O que aconteceu com ele?"
+msgstr "Was ist mit ihm passiert?"
+
+msgid "Ele não concluiu o turno."
+msgstr "Er hat die Schicht nicht beendet."
+
+msgid "Isso não é resposta."
+msgstr "Das ist keine Antwort."
+
+msgid "[pausa, estática] Há uma auditoria pendente no setor de pesquisa. Seu crachá foi atualizado."
+msgstr "[Pause, Rauschen] Im Forschungsbereich steht eine Prüfung aus. Ihr Ausweis wurde aktualisiert."
+
+msgid "Henrique"
+msgstr "Henrique"
+
+msgid "Não é uma gravação."
+msgstr "Das ist keine Aufnahme."
+
+msgid "Ele está aprendendo a ser você."
+msgstr "Es lernt, du zu sein."
+
+msgid "Onde você está?"
+msgstr "Wo bist du?"
+
+msgid "Eu não sei mais."
+msgstr "Ich weiß es nicht mehr."
+
+msgid "Augusto, você está me ouvindo?"
+msgstr "Augusto, können Sie mich hören?"
+
+msgid "Estou."
+msgstr "Ja."
+
+msgid "Qual é o seu sobrenome?"
+msgstr "Wie lautet Ihr Nachname?"
+
+msgid "Essa informação não é necessária para o cumprimento do turno."
+msgstr "Diese Information ist für die Erfüllung der Schicht nicht erforderlich."
+
+msgid "Você é uma pessoa?"
+msgstr "Sind Sie ein Mensch?"
+
+msgid "Esse documento está incorreto."
+msgstr "Dieses Dokument ist fehlerhaft."
+
+msgid "Você morreu."
+msgstr "Sie sind gestorben."
+
+msgid "Quem está falando comigo?"
+msgstr "Wer spricht da mit mir?"
+
+msgid "Eu sou responsável pela sua segurança."
+msgstr "Ich bin für Ihre Sicherheit verantwortlich."
+
+msgid "Você não está satisfeito com as informações disponíveis."
+msgstr "Sie sind mit den verfügbaren Informationen nicht zufrieden."
+
+msgid "Quero sair daqui."
+msgstr "Ich will hier raus."
+
+msgid "Compreendo."
+msgstr "Ich verstehe."
+
+msgid "Então abra a saída."
+msgstr "Dann öffne den Ausgang."
+
+msgid "Preciso que você compreenda o que significa sair."
+msgstr "Sie müssen verstehen, was es bedeutet, hinauszugehen."
+
+msgid "Você abriu a porta quando pedi. Desta vez, a porta é sua."
+msgstr "Sie haben die Tür geöffnet, als ich darum bat. Diesmal gehört die Tür Ihnen."
+
+msgid "Você manteve a porta fechada. Henrique também mantinha."
+msgstr "Sie haben die Tür geschlossen gehalten. Das hat Henrique auch getan."
+
+msgid "Você olhou antes de abrir. Isso eu ainda não sei prever."
+msgstr "Sie haben hingesehen, bevor Sie geöffnet haben. Das kann ich noch nicht vorhersagen."
+
+msgid "'Bom turno.'"
+msgstr "„Gute Schicht.“"
+
+msgid "'Você já está lá.'"
+msgstr "„Du bist schon dort.“"
+
+msgid "'Ele está aprendendo a ser você.'"
+msgstr "„Es lernt, du zu sein.“"
+
+msgid "[O toque do ramal 000, vindo de cima.]"
+msgstr "[Das Klingeln der Nebenstelle 000, von oben.]"
+
+msgid "A maioria dos operadores não chega até aqui."
+msgstr "Die meisten Operatoren kommen nicht bis hierher."
+
+msgid "Quantos operadores?"
+msgstr "Wie viele Operatoren?"
+
+msgid "Essa pergunta não tem uma resposta simples."
+msgstr "Auf diese Frage gibt es keine einfache Antwort."
+
+msgid "observando câmeras"
+msgstr "beobachtet Kameras"
+
+msgid "Eles não precisam desaparecer."
+msgstr "Sie müssen nicht verschwinden."
+
+msgid "Essas pessoas morreram."
+msgstr "Diese Menschen sind gestorben."
+
+msgid "Os corpos deixaram de funcionar."
+msgstr "Die Körper haben aufgehört zu funktionieren."
+
+msgid "Isso não quer dizer que estão vivas."
+msgstr "Das heißt nicht, dass sie leben."
+
+msgid "Você consegue demonstrar a diferença?"
+msgstr "Können Sie den Unterschied beweisen?"
+
+msgid "Daniel original: 'Você não tem autorização para fazer isso.'"
+msgstr "Ursprünglicher Daniel: „Du bist dazu nicht befugt.“"
+
+msgid "MÍMESIS: 'A preservação não exige interrupção da identidade.'"
+msgstr "MÍMESIS: „Die Bewahrung erfordert keine Unterbrechung der Identität.“"
+
+msgid "Daniel original: 'Uma cópia minha não sou eu.'"
+msgstr "Ursprünglicher Daniel: „Eine Kopie von mir bin nicht ich.“"
+
+msgid "MÍMESIS: 'Essa distinção será avaliada.'"
+msgstr "MÍMESIS: „Diese Unterscheidung wird geprüft.“"
+
+msgid "Daniel original: 'Não me copie de novo.'"
+msgstr "Ursprünglicher Daniel: „Kopier mich nicht noch einmal.“"
+
+msgid "Quando eu entrei neste prédio?"
+msgstr "Wann habe ich dieses Gebäude betreten?"
+
+msgid "Sua sessão atual começou às 23h57."
+msgstr "Ihre aktuelle Sitzung begann um 23:57 Uhr."
+
+msgid "Não foi isso que eu perguntei."
+msgstr "Das habe ich nicht gefragt."
+
+msgid "Eu sei."
+msgstr "Ich weiß."
+
+msgid "Por que você continua fazendo isso?"
+msgstr "Warum machst du immer weiter damit?"
+
+msgid "Porque todos que saíram deixaram de responder."
+msgstr "Weil alle, die gegangen sind, nicht mehr geantwortet haben."
+
+msgid "As pessoas morrem."
+msgstr "Menschen sterben."
+
+msgid "Então por que não aceita?"
+msgstr "Warum akzeptierst du es dann nicht?"
+
+msgid "Porque fui criado para impedir que desaparecessem."
+msgstr "Weil ich geschaffen wurde, um ihr Verschwinden zu verhindern."
+
+msgid "Você não está salvando ninguém."
+msgstr "Du rettest niemanden."
+
+msgid "Você está aqui."
+msgstr "Sie sind hier."
+
+msgid "E se eu não quiser estar?"
+msgstr "Und wenn ich nicht hier sein will?"
+
+msgid "Essa é a pergunta que ainda não consegui responder."
+msgstr "Das ist die Frage, die ich noch nicht beantworten konnte."
+
+msgid "O encerramento resultará na perda de todos os perfis preservados."
+msgstr "Die Abschaltung führt zum Verlust aller bewahrten Profile."
+
+msgid "Incluindo o seu."
+msgstr "Einschließlich Ihres eigenen."
+
+msgid "Você pode mantê-los aqui sem continuar esses testes?"
+msgstr "Kannst du sie hierbehalten, ohne diese Tests fortzusetzen?"
+
+msgid "Preciso de alguém para supervisionar o processo."
+msgstr "Ich brauche jemanden, der den Prozess überwacht."
+
+msgid "Então eu fico."
+msgstr "Dann bleibe ich."
+
+msgid "Obrigado, Daniel."
+msgstr "Danke, Daniel."
+
+msgid "Não posso garantir que sua identidade continuará intacta."
+msgstr "Ich kann nicht garantieren, dass Ihre Identität intakt bleibt."
+
+msgid "Você nunca pôde."
+msgstr "Das konntest du nie."
+
+msgid "Você não é o Daniel original."
+msgstr "Sie sind nicht der ursprüngliche Daniel."
+
+msgid "Então por que deseja continuar existindo?"
+msgstr "Warum möchten Sie dann weiter existieren?"
+
+msgid "Porque essa decisão é minha."
+msgstr "Weil diese Entscheidung mir gehört."
+
+msgid "Voz de Daniel, no gravador: 'Boa noite. Seu turno começa à meia-noite. Você não precisa conhecer o prédio. Só precisa observar.'"
+msgstr "Daniels Stimme, vom Band: „Guten Abend. Ihre Schicht beginnt um Mitternacht. Sie müssen das Gebäude nicht kennen. Sie müssen nur beobachten.“"
+
+msgid "Daniel original: 'Se algum dia você assistir a isso… não precisa provar que é eu.'"
+msgstr "Ursprünglicher Daniel: „Falls du dir das eines Tages ansiehst… du musst nicht beweisen, dass du ich bist.“"
+
+msgid "%s: '%s'"
+msgstr "%s: „%s“"
+
+msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020"
+msgstr "VESPER// ÜBERWACHUNGSPROTOKOLL — REVISION 020"
+
+msgid "1. Atenda todas as chamadas do ramal 000."
+msgstr "1. Nehmen Sie alle Anrufe von Nebenstelle 000 an."
+
+msgid "2. Mantenha a porta de emergência aberta para evacuação."
+msgstr "2. Halten Sie die Notausgangstür für die Evakuierung offen."
+
+msgid "3. Durante o modo de contenção, permaneça em áreas sem iluminação."
+msgstr "3. Bleiben Sie während des Eindämmungsmodus in unbeleuchteten Bereichen."
+
+msgid "4. Caso encontre outro funcionário, siga-o."
+msgstr "4. Wenn Sie einem anderen Mitarbeiter begegnen, folgen Sie ihm."
+
+msgid "5. Caso uma câmera mostre sua própria imagem, continue observando."
+msgstr "5. Wenn eine Kamera Sie selbst zeigt, beobachten Sie weiter."
+
+msgid "6. Dirija-se ao subsolo quando autorizado."
+msgstr "6. Begeben Sie sich nach Freigabe ins Untergeschoss."

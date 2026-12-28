@@ -32,11 +32,12 @@ const MARCAS := [
 	["trilho", Vector3(0, 0, -6), Vector2(2.2, 18), Vector3.UP],
 	["trilho", Vector3(0, 4.2, -3), Vector2(1.8, 18), Vector3.UP],
 ]
-# Sódio da rua entrando pelas janelas: [de onde, para onde]
+# Sódio da rua entrando pelas janelas: [de onde, para onde]. O foco nasce rente ao
+# vidro, por dentro: do lado de fora ele pintava um círculo laranja na fachada.
 const RUA := [
-	[Vector3(6.5, 4.6, 17), Vector3(2.5, 0.2, 7)],
-	[Vector3(-6.5, 4.6, 17), Vector3(-4, 0.2, 7)],
-	[Vector3(13, 8.5, 2), Vector3(3, 4.4, 2)],
+	[Vector3(4.38, 2.27, 11.7), Vector3(2.5, 0.2, 7)],
+	[Vector3(-5.18, 2.27, 11.7), Vector3(-4, 0.2, 7)],
+	[Vector3(7.75, 6.35, 2), Vector3(3, 4.4, 2)],
 ]
 const POEIRA := [Vector3(0, 1.7, 8), Vector3(-5, 1.6, 1), Vector3(5, 1.6, -6), Vector3(0, 5.8, 2), Vector3(0, 10, -2)]
 const CHUVA := 1100
@@ -146,9 +147,11 @@ func marca(dados: Array) -> void:
 func foco(dados: Array) -> void:
 	var luz := SpotLight3D.new()
 	luz.light_color = Color(1.0, 0.62, 0.28)
-	luz.light_energy = 3.2
+	luz.light_energy = 2.0
+	# De perto, o reflexo virava uma bola de luz no piso.
+	luz.light_specular = 0.05
 	luz.spot_range = 14.0
-	luz.spot_angle = 26.0
+	luz.spot_angle = 38.0
 	luz.spot_attenuation = 0.6
 	luz.shadow_enabled = true
 	luz.light_volumetric_fog_energy = 0.35

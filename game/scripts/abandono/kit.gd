@@ -236,19 +236,54 @@ func buraco(ponto: Vector3, normal: Vector3) -> void:
 	no.basis = base_da_parede(normal)
 	no.position = ponto + normal * 0.004
 
-# Luminária queimada: explica o escuro. `solta` pende de um lado só.
+# Luminária queimada: explica o escuro. `solta` caiu do forro e ficou pendurada
+# torta, por um fio em cada ponta; cada fio sai de um furo no gesso.
 func lampada_apagada(ponto: Vector3, giro: float = 0.0, solta: bool = false) -> void:
 	var no := Node3D.new()
 	no.name = "LampadaQueimada"
 	raiz.add_child(no)
 	no.position = ponto
 	no.rotation.y = giro
-	if solta: no.basis = no.basis * Basis(Vector3.BACK, -0.30)
-	Art.external(no, "mounted_fluorescent_lights", Vector3(0.0 if not solta else 0.52, -0.14, 0), Vector3(1.12, 0.14, 0.32))
-	if solta: fio([ponto + Vector3(-0.05, 0, 0), ponto + Basis(Vector3.UP, giro) * Vector3(0.95, -0.36, 0)], 0.006)
+	var calha := Node3D.new()
+	no.add_child(calha)
+	if solta: calha.transform = Transform3D(Basis(Vector3.BACK, -0.30), Vector3(0, -0.12, 0))
+	Art.external(calha, "mounted_fluorescent_lights", Vector3(0.0 if not solta else 0.60, -0.14, 0), Vector3(1.12, 0.14, 0.32))
+	for preso in ([Vector2(0.08, 0.05), Vector2(1.10, -0.07)] if solta else []):
+		var ponta: Vector3 = calha.transform * Vector3(preso.x, -0.005, 0)
+		var furo := Vector3(ponta.x + preso.y, 0.0, 0.02)
+		world.dressing.cable(no, [ponta, ponta.lerp(furo, 0.5) + Vector3(-preso.y * 0.25, 0, 0), furo + Vector3.UP * 0.01], 0.005, Color(0.05, 0.05, 0.045))
+		furo_no_forro(no, furo)
 	for malha in no.find_children("*", "MeshInstance3D", true, false):
 		for i in malha.mesh.get_surface_count():
 			if malha.get_active_material(i).emission_enabled: malha.set_surface_override_material(i, cache_material("tubo"))
+
+# Gesso quebrado em volta de um vão escuro: duas manchas irregulares rentes ao forro.
+func furo_no_forro(pai: Node3D, ponto: Vector3) -> void:
+	for camada in [[0.085, -0.003, "lasca"], [0.048, -0.005, "vao"]]:
+		var pontos := PackedVector3Array()
+		var normais := PackedVector3Array()
+		var cores := PackedColorArray()
+		var borda: Array = range(11).map(func(i): return Vector3(cos(i * TAU / 11), 0, sin(i * TAU / 11)) * camada[0] * rng.randf_range(0.7, 1.25))
+		for i in borda.size():
+			for p in [Vector3.ZERO, borda[(i + 1) % borda.size()], borda[i]]:
+				pontos.append(p)
+				normais.append(Vector3.DOWN)
+				cores.append(Color.WHITE)
+		var dados := []
+		dados.resize(Mesh.ARRAY_MAX)
+		dados[Mesh.ARRAY_VERTEX] = pontos
+		dados[Mesh.ARRAY_NORMAL] = normais
+		dados[Mesh.ARRAY_COLOR] = cores
+		var malha := ArrayMesh.new()
+		malha.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, dados)
+		var no := MeshInstance3D.new()
+		no.name = "FuroNoForro"
+		no.mesh = malha
+		no.material_override = cache_material(camada[2])
+		no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		no.visibility_range_end = ALCANCE
+		pai.add_child(no)
+		no.position = ponto + Vector3.UP * camada[1]
 
 # ---------------------------------------------------------------- material
 # O material comum do projeto (dressing.surface) tem um grão forte, que em peça
@@ -289,6 +324,8 @@ static func cache_material(nome: String) -> Material:
 		"poeira":
 			material.albedo_color = Color(0.36, 0.33, 0.27, 0.55)
 			material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		"vao":
+			material.albedo_color = Color(0.012, 0.011, 0.010)
 		"tubo":
 			material.albedo_color = Color(0.36, 0.36, 0.32)
 	feitos[nome] = material

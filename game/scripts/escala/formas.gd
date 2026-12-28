@@ -42,11 +42,17 @@ static func levantar(game: Node) -> Dictionary:
 			if no.shape is BoxShape3D: cena.colisores.append(no)
 		elif no is MeshInstance3D and no.mesh is SphereMesh: cena.brilhos.append(no)
 		elif not no.scene_file_path.is_empty():
-			var nome: String = no.scene_file_path.get_file().get_basename()
+			var nome := modelo(no).get_file().get_basename()
 			if not (ESCALA.has(nome) or nome in PROPRIOS) or razao(no, nome == "crt_monitor") < LIMITE: continue
 			if not cena.modelos.has(nome): cena.modelos[nome] = []
 			cena.modelos[nome].append(no)
 	return cena
+
+# As salas gravadas no editor usam cópias do modelo ("variant_c565…"); o arquivo
+# de origem fica anotado no pai.
+static func modelo(no: Node) -> String:
+	if "scenery_models" in no.scene_file_path and no.get_parent().has_meta("source_scene"): return no.get_parent().get_meta("source_scene").resource_path
+	return no.scene_file_path
 
 # Quanto um eixo foi mais esticado que o outro. TV só se vê de frente.
 static func razao(no: Node3D, frente: bool) -> float:

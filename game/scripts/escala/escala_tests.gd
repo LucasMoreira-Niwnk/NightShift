@@ -2,6 +2,7 @@ extends RefCounted
 ## NIGHTSHIFT — ESCALA: confere o prédio montado contra medidas.gd.
 ## Só física e geometria, sem foto. Cada falha diz qual peça e quanto mediu.
 
+const Formas = preload("res://scripts/escala/formas.gd")
 const M = preload("res://scripts/escala/medidas.gd")
 const Art = preload("res://scripts/art.gd")
 
@@ -162,6 +163,11 @@ func penduradas() -> void:
 	for no in mundo.lighting_fixtures:
 		if no.get("wall_mount") != true: quantas += pendurada("luminárias", no)
 	confere("luminárias", quantas >= 25, "só %d luminárias de teto nas salas" % quantas)
+	var piscam: Array = mundo.corridor_lights + mundo.room_lights.map(func(e): return e.light)
+	for luz in piscam:
+		# Pela caixa do modelo: na escada de serviço ele foi movido no editor, longe do nó.
+		var acesa: bool = mundo.lighting_fixtures.any(func(no): return no.is_visible_in_tree() == luz.get_parent().is_visible_in_tree() and not no.glow.is_empty() and caixa_de(no).get_center().distance_to(luz.global_position) < 0.9)
+		confere("lâmpadas", acesa, "a luz de %s pisca sem lâmpada" % ponto(luz.global_position))
 	quantas = 0
 	for no in mundo.camera_mounts + mundo.research.mounts + mundo.basement.mounts: quantas += pendurada("câmeras", no)
 	confere("câmeras", quantas == 9, "%d câmeras nas salas, esperadas 9" % quantas)
@@ -190,7 +196,9 @@ func portas() -> void:
 		var folha := Art.mesh_bounds(porta.pivot, escala)
 		confere("folhas", absf(folha.size.x - medida.x) < FOLGA_PORTA and absf(folha.end.y - medida.y) < FOLGA_PORTA and absf(folha.position.y) < FOLGA_PORTA,
 			"%s tem folha de %.2f x %.2f m com a base a %.2f, esperado %.2f x %.2f" % [id, folha.size.x, folha.end.y, folha.position.y, medida.x, medida.y])
-		var macaneta := Art.mesh_bounds(porta.handle, escala * porta.pivot.transform).get_center().y
+		var pega := Art.mesh_bounds(porta.handle, escala * porta.pivot.transform)
+		confere("maçanetas", pega.position.z < -0.1 and pega.end.z > 0.05, "%s não tem maçaneta dos dois lados" % id)
+		var macaneta := pega.get_center().y
 		confere("maçanetas", macaneta > 1.0 and macaneta < 1.12, "%s tem a maçaneta a %.2f m, esperado 1.00 a 1.12" % [id, macaneta])
 		var bloco: AABB = escala * porta.collider.transform * AABB(-porta.collider.shape.size / 2, porta.collider.shape.size)
 		confere("colisão das portas", absf(bloco.size.x - medida.x) < FOLGA_PORTA and absf(bloco.end.y - medida.y) < FOLGA_PORTA and absf(bloco.get_center().x) < FOLGA_PORTA,
@@ -286,8 +294,9 @@ func deformacao(no: Node3D) -> float:
 func formas() -> void:
 	var piores := {}
 	for no in mundo.find_children("*", "Node3D", true, false):
-		if not no.scene_file_path.get_extension() in ["gltf", "glb"]: continue
-		var nome: String = no.scene_file_path.get_file().get_basename()
+		var arquivo: String = Formas.modelo(no)
+		if not arquivo.get_extension() in ["gltf", "glb"]: continue
+		var nome := arquivo.get_file().get_basename()
 		var pior: Array = piores.get(nome, [0.0, no, 0])
 		var razao := deformacao(no)
 		piores[nome] = [maxf(razao, pior[0]), no if razao > pior[0] else pior[1], pior[2] + int(razao > DEFORMACAO)]

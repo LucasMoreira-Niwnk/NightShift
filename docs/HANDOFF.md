@@ -4,6 +4,31 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-28 — Claude — personagens: personalidade, carisma e modelos 3D
+
+**Estado:** branch `feat/historia`, enviada e integrada em `main` a pedido do usuário. O mesmo está na outra versão. Jogo e roteiro não mudaram: **nenhum modelo foi colocado no jogo ainda**.
+
+- [personagens/README.md](personagens/README.md): personalidade, lista de quem tem 3D e como usar. O que não vem da bíblia está marcado como proposta.
+- [personagens/CARISMA_E_VOZES.md](personagens/CARISMA_E_VOZES.md): lado cômico de cada um (aprovado pelo usuário), com regras para não atrapalhar o terror, e a ficha de voz. Só a voz do MÍMESIS foi aprovada; falta conferir se a Microsoft permite distribuí-la.
+- `docs/personagens/modelos/`: 30 `.glb` feitos no projeto, sem material de fora: 7 personagens, 7 cabeças e 8 roupas em dois corpos. 55 ossos com nomes do humanoide do Godot, 10 movimentos nos completos. Daniel e Henrique têm rosto completo (18 formas); os outros piscam, mexem os olhos e abrem a boca.
+- Cada rosto segue o carisma. Óculos, brincos e piercing ficam na peça `Acessorios`; Rafael tem manga dobrada e tatuagem no braço esquerdo.
+- [TRADUCAO.md](TRADUCAO.md): pesquisa de países e idiomas e o que falta para traduzir.
+- `docs/personagens/`: as mesmas peças em 120 imagens. `tools/personagens/`: `desenha.ps1` (imagens) e `gera_3d.ps1` (modelos).
+
+**Testes:** os 30 modelos abertos escondidos no Godot 4.0 e no 4.7, sem erro, com fotos de cada pessoa em pose, piscando e de boca aberta. Depois disso só a pintura das narinas mudou, conferida no 4.0. `gera_3d.ps1` rodado com uma pessoa. **Não validado:** modelos dentro do jogo, custo de vários ao mesmo tempo e encaixe das mãos em teclado, telefone e vidro reais.
+
+---
+
+## 2026-12-28 — Claude — estudo do que a história precisa
+
+**Estado:** branch `feat/historia`, enviada e integrada em `main` a pedido do usuário. O mesmo está na outra versão. Só documento: jogo e roteiro não mudaram.
+
+- Lista por prioridade em [HISTORIA_O_QUE_FALTA.md](HISTORIA_O_QUE_FALTA.md): personagens, vozes, animações, objetos, efeitos e sons, mais quatro contradições que esperam decisão do autor (a principal é a data da reunião do capítulo 2).
+
+**Base:** leitura dos roteiros e dos scripts dos cinco capítulos, e fotos escondidas dos bonecos no 4.0. **Não validado:** partida jogada por uma pessoa.
+
+---
+
 ## 2026-12-28 — Claude — fio arrebentado com faísca, marca no forro e mancha que dobra na quina
 
 **Estado:** branch `feat/escala-do-personagem`, enviada e integrada em `main` a pedido do usuário. O mesmo está na outra versão.

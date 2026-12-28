@@ -4,6 +4,39 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-27 — Claude — prédio na escala do personagem
+
+**Estado:** commitado na branch local `feat/escala-do-personagem`, criada a partir da branch das notas e câmeras, sem envio ao GitHub. O mesmo está na outra versão.
+
+**Pedido do usuário:** branch nova com tudo na altura do personagem, incluindo portas e teto; e procurar objetos achatados ou deformados. O personagem não mudou (cerca de 1,72 m, olhos a 1,60 m).
+
+**Como funciona (`scripts/escala/`):** o prédio é montado como antes e `escala.gd` ajusta tudo depois de `cenario_editavel.tscn` ser aplicado (`main.gd`, `apply_authored_scenery`). Nenhuma posição do código nem do editor mudou, porque os IDs do cenário dependem delas. **Para mover um objeto, continue mexendo no lugar de sempre; as medidas ficam em `medidas.gd`.**
+
+| | Antes | Agora |
+|---|---|---|
+| Teto | 3,00 m | 2,70 m |
+| Portas internas | 1,50 x 2,50 m | 1,00 x 2,10 m |
+| Maçaneta | 1,27 m | 1,07 m |
+| Mesas | 1,08 m | 0,80 m (balcões 0,90 m) |
+| Cadeiras | variavam | 0,92 m |
+
+- **`teto.gd`:** a laje cresce para baixo, sem abrir fresta para o andar de cima. Descem junto luminárias, luzes, câmeras, manchas, mofo, dutos e placas. `computer.camera_positions` virou a única fonte da posição das câmeras. CAM-03, 04 e 07 andaram de 0,3 a 0,8 m para o lado, porque com a lente mais baixa um móvel ou placa entrava na frente.
+- **`portas.gd`:** folha, batente, maçaneta, colisão e a parede em volta, inclusive nas portas que só fazem cena. As portas de vidro da entrada ficaram do tamanho que tinham, só com a maçaneta mais baixa. `door.out_of_wall()` tira da parede quem salvou rente ao batente antigo.
+- **`mesas.gd`:** o tampo desce com tudo o que está em cima. A figura da CAM-00 agora fica sentada na cadeira, como o texto da história já dizia.
+- **`formas.gd` e `formas_partes.gd`:** arbustos, blocos de notas, luminárias, vassouras, quadros de luz, gaveteiros, rádios, abajures, livros, lixeiras e plantas voltaram à proporção do modelo original.
+
+**Não mexido de propósito:** extintores (pedido do usuário; seguem 1,5x esticados), estantes, caixas de papelão, escadas, marquise e fachada.
+
+**Diferença desta versão:** `cast_shadows.gd` copia cada peça ao montar, então `escala.gd` refaz as sombras no fim. Na 4.7 isso não existe.
+
+**Testes:** `escala_tests.gd` entrou na suíte e mede tudo isso sala por sala. `prop_layout`, `abandono`, `late_chapters` e `chapter_tests` usam as medidas novas.
+
+**Validado nesta versão:** suíte completa (`--smoke-test`) com código 0 e 15 `_TEST_OK`; 1084 medidas sem falha; as 35 salas fotografadas de dois cantos, as oito gravações e o modo Ultra olhados em foto. As fotos dos andares do mapa do Tab foram refeitas depois da suíte.
+
+**Não validado:** partida jogada por uma pessoa. Nas gravações `h2006_a`, `b` e `c` as paredes do 3º andar saem riscadas; já era assim antes desta mudança. A luz pré-calculada de `scenes/bake/` (desligada por padrão) é do prédio antigo e teria de ser refeita antes de alguém ligar.
+
+---
+
 ## 2026-12-27 — Claude — prancheta das notas, folhas, copo caído, câmeras, letreiros e plantas
 
 **Estado:** commitado na branch local `feat/video-e-mapa`, sem envio ao GitHub. O mesmo está na outra versão.

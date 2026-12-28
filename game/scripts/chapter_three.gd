@@ -165,17 +165,17 @@ func setup_recording(player: Node, kind: String) -> void:
 	player.actors.append(henrique)
 	match kind:
 		"h2006_a":
-			camera.position = Research.CAM07[0]
+			camera.position = game.computer.camera_positions[late.CAM07]
 			camera.look_at(Research.CAM07[1])
 		"h2006_b", "h2006_c":
-			camera.position = Research.CAM06[0]
+			camera.position = game.computer.camera_positions[late.CAM06]
 			camera.look_at(Research.CAM06[1])
 		"h2006_d":
-			camera.position = Vector3(-7.5, 2.7, 3.5)
+			camera.position = game.computer.SEGURANCA_VAZIA
 			camera.look_at(Vector3(-5, 1, 0))
 			player.actors.append(game.world.humanoid(Color(0.32, 0.42, 0.38), scene))
 		"infinite":
-			camera.position = Vector3(-7.4, 2.6, 3.4)
+			camera.position = Vector3(-7.4, 2.3, 3.4)
 			camera.look_at(Vector3(-6.4, 1.3, -0.6))
 	var lock: Node = scene.get_node_or_null(game.world.get_path_to(late.research.lock_light))
 	if lock is MeshInstance3D and lock.material_override != null:
@@ -198,17 +198,18 @@ func pose_recording(player: Node) -> void:
 			set_lock(lock, t > 3.0)
 		"h2006_a":
 			var progress := clampf((t - 1.0) / 4.0, 0, 1)
-			henrique.position = Research.RESEARCH + Vector3(lerpf(1.0, 4.3, progress), 0, lerpf(1.0, 2.6, progress))
+			# Reto até passar da porta (z 1, com 1 m de largura); só então vira para a mesa.
+			henrique.position = Research.RESEARCH + Vector3(lerpf(1.0, 4.3, progress), 0, lerpf(1.0, 2.6, maxf(progress - 0.3, 0.0) / 0.7))
 			henrique.rotation.y = lerpf(-PI / 2, PI, progress)
 			set_lock(lock, true)
 		"h2006_d":
 			var second: Node3D = player.actors[1]
 			var observation := int(t / 1.6) % 2 == 1
 			if observation:
-				player.camera.position = Research.CAM07[0]
+				player.camera.position = game.computer.camera_positions[late.CAM07]
 				player.camera.look_at(Research.CAM07[1])
 			else:
-				player.camera.position = Vector3(-7.5, 2.7, 3.5)
+				player.camera.position = game.computer.SEGURANCA_VAZIA
 				player.camera.look_at(Vector3(-5, 1, 0))
 			henrique.position = Vector3(-5.15, -0.32, 0.2)
 			henrique.scale = Vector3(1, 0.86, 1)
@@ -252,7 +253,7 @@ func recording_finished(kind: String) -> void:
 func observation_entered() -> void:
 	if late.flag("C3_S4_AUDIO"): return
 	late.mark("C3_S4_AUDIO")
-	game.sound.play("switch", late.research.root_research.global_position + Vector3(4.95, 1.2, 1.1), -14)
+	game.sound.play("switch", game.world.objects.test_audio.global_position, -14)
 	late.document("c3_test_audio", "Microcassete — teste 14", Data.TEST_AUDIO)
 	late.say("[Na mesa, um microcassete começa a tocar sozinho.]")
 	game.chapter.save_game()

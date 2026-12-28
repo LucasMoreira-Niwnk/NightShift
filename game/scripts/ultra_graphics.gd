@@ -23,12 +23,12 @@ const SEGUNDO := Color(1.0, 0.74, 0.46)
 const TERCEIRO := Color(0.78, 0.92, 1.0)
 # [textura, posição, tamanho, normal da face]
 const MARCAS := [
-	["escorrido", Vector3(1.9, 2.1, -2.5), Vector2(2.2, 1.9), Vector3.LEFT],
-	["escorrido", Vector3(-1.9, 2.1, -8.5), Vector2(1.6, 1.9), Vector3.RIGHT],
-	["escorrido", Vector3(-5.6, 2.1, 4.1), Vector2(2.6, 1.9), Vector3.BACK],
-	["escorrido", Vector3(6, 2.1, -9.9), Vector2(2.4, 1.9), Vector3.BACK],
-	["escorrido", Vector3(-1.5, 6.3, -4), Vector2(2.0, 1.9), Vector3.RIGHT],
-	["escorrido", Vector3(1.5, 6.3, 2), Vector2(2.4, 1.9), Vector3.LEFT],
+	["escorrido", Vector3(1.9, 1.75, -2.5), Vector2(2.2, 1.9), Vector3.LEFT],
+	["escorrido", Vector3(-1.9, 1.75, -8.5), Vector2(1.6, 1.9), Vector3.RIGHT],
+	["escorrido", Vector3(-5.6, 1.75, 4.1), Vector2(2.6, 1.9), Vector3.BACK],
+	["escorrido", Vector3(6, 1.75, -9.9), Vector2(2.4, 1.9), Vector3.BACK],
+	["escorrido", Vector3(-1.5, 5.95, -4), Vector2(2.0, 1.9), Vector3.RIGHT],
+	["escorrido", Vector3(1.5, 5.95, 2), Vector2(2.4, 1.9), Vector3.LEFT],
 	["trilho", Vector3(0, 0, -6), Vector2(2.2, 18), Vector3.UP],
 	["trilho", Vector3(0, 4.2, -3), Vector2(1.8, 18), Vector3.UP],
 ]

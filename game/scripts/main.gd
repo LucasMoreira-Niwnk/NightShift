@@ -133,6 +133,7 @@ func apply_authored_scenery() -> void:
 		world.set_interior_power(world.interior_powered)
 		preload("res://scripts/rua.gd").montar(world)
 		abandono = preload("res://scripts/abandono/abandono.gd").montar(self)
+		preload("res://scripts/escala/escala.gd").aplicar(self)
 		world.tag_upper_layer(world)
 		world.tag_exterior_layer()
 		scenery_applied = true

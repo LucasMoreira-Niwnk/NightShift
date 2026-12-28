@@ -23,6 +23,8 @@ var channel_label: Label
 var clock_label: Label
 var elapsed := 0.0
 var camera_names := ["01 / RECEPÇÃO", "02 / CORREDOR PRINCIPAL", "03 / ARQUIVO", "04 / 2º ANDAR", "05 / REUNIÕES"]
+# A sala vista de um canto onde não há câmera nenhuma: logo abaixo do forro.
+const SEGURANCA_VAZIA := Vector3(-7.5, 2.4, 3.5)
 var camera_positions: Array = preload("res://scripts/security_camera_layout.gd").POSITIONS
 var camera_targets: Array = preload("res://scripts/security_camera_layout.gd").TARGETS
 var observation: OptionButton
@@ -458,7 +460,7 @@ func show_reflection() -> void:
 	reflecting = false
 
 func show_empty_security() -> void:
-	security_camera.position = Vector3(-7.5, 2.7, 3.5)
+	security_camera.position = SEGURANCA_VAZIA
 	security_camera.look_at(Vector3(-5, 1, 0))
 
 func _process(delta: float) -> void:

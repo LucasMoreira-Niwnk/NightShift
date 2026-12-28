@@ -108,7 +108,7 @@ func _draw() -> void:
 		if sector < 2 and ((door.global_position.y > 3.5) != upper or door.global_position.y > 8.0): continue
 		if sector == 2 and door.global_position.y < 8.0 and id != "research_portal": continue
 		draw_door(door)
-	var positions: Array = preload("res://scripts/security_camera_layout.gd").POSITIONS
+	var positions: Array = game.computer.camera_positions.slice(0, 5)
 	if sector >= 2: positions = []
 	for i in range(positions.size()):
 		if (i >= 3) != upper: continue
@@ -133,10 +133,10 @@ func text_at(point: Vector2, text: String, font_size: int, color: Color) -> void
 # A folha no lugar em que está, com o arco que ela varreu quando aberta.
 func draw_door(door: Node3D) -> void:
 	var hinge := project(door.pivot.global_position - offset)
-	var tip := project(door.pivot.global_transform * Vector3(1.5,0,0) - offset)
+	var tip := project(door.pivot.global_transform * Vector3(door.width,0,0) - offset)
 	var color := Color("58f0b4") if door.is_open else Color("ffc45e")
 	if door.is_open:
-		var closed := project(door.global_transform * (door.pivot.position + Vector3(1.5,0,0)) - offset)
+		var closed := project(door.global_transform * (door.pivot.position + Vector3(door.width,0,0)) - offset)
 		var from := (closed-hinge).angle()
 		draw_arc(hinge,hinge.distance_to(tip),from,from+wrapf((tip-hinge).angle()-from,-PI,PI),16,Color(color,0.55),1.0)
 	draw_line(hinge,tip,Color(0.02,0.04,0.05,0.9),maxf(4.0,0.3*scale_unit))

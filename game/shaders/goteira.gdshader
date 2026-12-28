@@ -5,8 +5,8 @@ render_mode world_vertex_coords, shadows_disabled, depth_draw_never;
 // Quem monta: abandono/goteiras.gd.
 uniform bool gota = false;
 uniform float raio = 0.27;
-const float ALTURA = 2.97;
-const float QUEDA = 0.7785;  // segundos para cair ALTURA
+const float ALTURA = 2.67;
+const float QUEDA = 0.7382;  // segundos para cair ALTURA
 varying flat float tempo;    // desde que a gota se soltou
 varying vec3 mundo;
 varying flat vec3 centro;

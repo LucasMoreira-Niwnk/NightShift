@@ -14,8 +14,9 @@ extends Node
 
 const Map := preload("res://scripts/huds/live_floor_map.gd")
 const PIXELS_PER_METER := 40
-# Altura do corte acima do piso: tira teto e luminária, deixa móvel e parede.
-const CUT := 2.3
+# Altura do corte acima do piso: tira teto, luminária e verga (a porta tem 2,1 m),
+# deixa móvel e parede.
+const CUT := 2.0
 const CAP_LAYER := 1 << 18
 # Faixa em z de cada andar: fora dela é marquise, telhado ou poste da rua.
 const RANGE := [Vector2(-33, 33), Vector2(-25, 12.6), Vector2(-14.4, 8.4), Vector2(-33, 33)]

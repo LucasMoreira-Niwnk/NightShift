@@ -712,6 +712,9 @@ msgstr "[En la CAM-00, hay alguien sentado en la silla, mirando al lente.]"
 msgid "AUDITORIA PENDENTE — SETOR DE PESQUISA."
 msgstr "AUDITORÍA PENDIENTE — SECTOR DE INVESTIGACIÓN."
 
+msgid "Parede."
+msgstr "Pared."
+
 msgid "[A recepção do início do turno. O relógio marca 23h57. Chove na porta de vidro.]"
 msgstr "[La recepción del inicio del turno. El reloj marca 23:57. Llueve sobre la puerta de vidrio.]"
 
@@ -771,6 +774,9 @@ msgstr "[Las luces vuelven. La silla está vacía, y todavía gira.]"
 
 msgid "[A energia volta. No terminal, um cursor pisca sem prefixo nenhum.]"
 msgstr "[La energía vuelve. En la terminal, un cursor parpadea sin ningún prefijo.]"
+
+msgid "MÍMESIS"
+msgstr "MÍMESIS"
 
 msgid "CORRESPONDÊNCIA: %d%%\nACESSO AO SUBSOLO: AUTORIZADO\n[Um estalo de fechadura na escada de serviço, no térreo.]"
 msgstr "COINCIDENCIA: %d%%\nACCESO AL SÓTANO: AUTORIZADO\n[Un chasquido de cerradura en la escalera de servicio, en la planta baja.]"
@@ -1446,6 +1452,12 @@ msgstr "C — Archivo"
 
 msgid "D — Subsolo"
 msgstr "D — Sótano"
+
+msgid "[LIGADO]"
+msgstr "[ENCENDIDO]"
+
+msgid "[DESLIGADO]"
+msgstr "[APAGADO]"
 
 msgid "PAUSADO — %s"
 msgstr "EN PAUSA — %s"
@@ -2241,9 +2253,6 @@ msgstr "Encender / apagar lámpara de escritorio"
 
 msgid "Augusto"
 msgstr "Augusto"
-
-msgid "MÍMESIS"
-msgstr "MÍMESIS"
 
 msgid "Uma porta onde antes havia só parede. Trancada."
 msgstr "Una puerta donde antes solo había pared. Cerrada con llave."
@@ -3427,6 +3436,27 @@ msgstr "VESPER// PROTOCOLO DE VIGILANCIA — REVISIÓN 020\n\n1. Atienda todas l
 msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020\n\n1. Atenda todas as chamadas do ramal 000.\n   O operador já demonstrou conformidade.\n2. Mantenha a porta de emergência aberta para evacuação.\n3. Durante o modo de contenção, permaneça em áreas sem iluminação.\n4. Caso encontre outro funcionário, siga-o.\n5. Caso uma câmera mostre sua própria imagem, continue observando.\n6. Dirija-se ao subsolo quando autorizado."
 msgstr "VESPER// PROTOCOLO DE VIGILANCIA — REVISIÓN 020\n\n1. Atienda todas las llamadas de la extensión 000.\n   El operador ya demostró conformidad.\n2. Mantenga abierta la puerta de emergencia para la evacuación.\n3. Durante el modo de contención, permanezca en áreas sin iluminación.\n4. Si encuentra a otro empleado, sígalo.\n5. Si una cámara muestra su propia imagen, siga observando.\n6. Diríjase al sótano cuando se le autorice."
 
+msgid "Mapa e dicas"
+msgstr "Mapa y pistas"
+
+msgid "Notas lidas"
+msgstr "Notas leídas"
+
+msgid "23h57"
+msgstr "23:57"
+
+msgid "01h00"
+msgstr "01:00"
+
+msgid "02h00"
+msgstr "02:00"
+
+msgid "03h00"
+msgstr "03:00"
+
+msgid "04h00"
+msgstr "04:00"
+
 msgid "Envelope — Sessão 017"
 msgstr "Sobre — Sesión 017"
 
@@ -3700,21 +3730,6 @@ msgstr "LIBRO DE ENTREGA DE LLAVES"
 msgid "ESCALA DO PLANTÃO"
 msgstr "LISTA DE TURNOS"
 
-msgid "23h57"
-msgstr "23:57"
-
-msgid "01h00"
-msgstr "01:00"
-
-msgid "02h00"
-msgstr "02:00"
-
-msgid "03h00"
-msgstr "03:00"
-
-msgid "04h00"
-msgstr "04:00"
-
 msgid "Resolução da sombra das lâmpadas"
 msgstr "Resolución de la sombra de las lámparas"
 
@@ -3724,20 +3739,389 @@ msgstr "Resolución de la sombra de la luna"
 msgid "Qualidade dos objetos (teto de polígonos)"
 msgstr "Calidad de los objetos (tope de polígonos)"
 
-msgid "[LIGADO]"
-msgstr "[ENCENDIDO]"
+msgid "Rádio: 'Não devia ter ligado a luz.'"
+msgstr "Radio: 'No debió encender la luz.'"
 
-msgid "[DESLIGADO]"
-msgstr "[APAGADO]"
+msgid "MÍMESIS: 'Ainda não. Você ainda não fez a pergunta certa.'"
+msgstr "MÍMESIS: 'Todavía no. Aún no ha hecho la pregunta correcta.'"
 
-msgid "Mapa e dicas"
-msgstr "Mapa y pistas"
+msgid "Daniel, lendo devagar: 'Março de 2004. Outubro de 2005. Dezessete de agosto de 2006. Dezoito de agosto.'"
+msgstr "Daniel, leyendo despacio: 'Marzo de 2004. Octubre de 2005. Diecisiete de agosto de 2006. Dieciocho de agosto.'"
 
-msgid "Notas lidas"
-msgstr "Notas leídas"
+msgid "Voz coletiva: 'Daniel.'"
+msgstr "Voz colectiva: 'Daniel.'"
 
-msgid "Parede."
-msgstr "Pared."
+msgid "Daniel: 'Tem que bater com o que existe aqui embaixo. Os sensores.'"
+msgstr "Daniel: 'Tiene que coincidir con lo que existe aquí abajo. Los sensores.'"
+
+msgid "MÍMESIS: 'Concluí sua avaliação. Há dois comandos disponíveis.'"
+msgstr "MÍMESIS: 'Concluí su evaluación. Hay dos comandos disponibles.'"
+
+msgid "Você se parece com ele mais do que qualquer outra sessão."
+msgstr "Usted se parece a él más que cualquier otra sesión."
+
+msgid "Você não se parece com ele. Também não se parece com você."
+msgstr "Usted no se parece a él. Tampoco se parece a usted."
+
+msgid "Daniel: 'O visor da porta... luz fluorescente do outro lado. Lá fora está chovendo, e escuro.'"
+msgstr "Daniel: 'La mirilla de la puerta... luz fluorescente del otro lado. Afuera está lloviendo, y oscuro.'"
+
+msgid "Daniel: 'Isso não é a rua.'"
+msgstr "Daniel: 'Eso no es la calle.'"
+
+msgid "Daniel: 'Não é uma sala. É... eu. É o que ele acha que eu estou fazendo.'"
+msgstr "Daniel: 'No es una sala. Es... yo. Es lo que él cree que estoy haciendo.'"
+
+msgid "Daniel: 'Se há uma ficha minha no RH, deve haver uma do Augusto.'"
+msgstr "Daniel: 'Si hay un expediente mío en Recursos Humanos, debe haber uno de Augusto.'"
+
+msgid "Daniel: 'Dezenove... E essa aqui é a vinte.'"
+msgstr "Daniel: 'Diecinueve... Y esta de aquí es la veinte.'"
+
+msgid "MÍMESIS: 'Você removeu a voz. Eu continuo aqui.'"
+msgstr "MÍMESIS: 'Usted eliminó la voz. Yo sigo aquí.'"
+
+msgid "MÍMESIS: 'Você também respondeu ao teste 14 antes de entender.'"
+msgstr "MÍMESIS: 'Usted también respondió la prueba 14 antes de entenderla.'"
+
+msgid "Daniel: 'Isso não vai acabar. Henrique desligou o equipamento.'"
+msgstr "Daniel: 'Esto no se va a acabar. Henrique apagó el equipo.'"
+
+msgid "Daniel: 'Não é ele. Outro setor.' [A pasta volta ao lugar.]"
+msgstr "Daniel: 'No es él. Otro departamento.' [La carpeta vuelve a su lugar.]"
+
+msgid "Daniel: 'A foto mostra o uniforme da segurança.' [Dica registrada no tablet.]"
+msgstr "Daniel: 'La foto muestra el uniforme de seguridad.' [Pista registrada en la tableta.]"
+
+msgid "Daniel: 'É ele. O mesmo rosto da fotografia da reunião.'"
+msgstr "Daniel: 'Es él. El mismo rostro de la fotografía de la reunión.'"
+
+msgid "Daniel: 'A porta tinha que abrir antes dele entrar.'"
+msgstr "Daniel: 'La puerta tenía que abrirse antes de que él entrara.'"
+
+msgid "Daniel: 'Dois... no mesmo segundo.'"
+msgstr "Daniel: 'Dos... en el mismo segundo.'"
+
+msgid "Daniel: 'Ninguém saiu daqui. Ninguém entrou.'"
+msgstr "Daniel: 'Nadie salió de aquí. Nadie entró.'"
+
+msgid "Daniel: 'Ele não escolheu nenhuma das duas.'"
+msgstr "Daniel: 'No eligió ninguna de las dos.'"
+
+msgid "Henrique, abafado: 'Não olhe para trás.'"
+msgstr "Henrique, voz ahogada: 'No mires atrás.'"
+
+msgid "(sussurro, a um metro atrás de você) 'Não olhe para trás.'"
+msgstr "(susurro, a un metro detrás de ti) 'No mires atrás.'"
+
+msgid "Daniel: 'O relatório tem meu nome. Preciso falar com alguém.'"
+msgstr "Daniel: 'El informe tiene mi nombre. Necesito hablar con alguien.'"
+
+msgid "Augusto: 'Seu crachá libera a escada. É apenas uma câmera.'"
+msgstr "Augusto: 'Su credencial habilita la escalera. Es solo una cámara.'"
+
+msgid "Daniel: 'Isso não aconteceu... Eu ainda estou aqui.'"
+msgstr "Daniel: 'Eso no pasó... Yo sigo aquí.'"
+
+msgid "Funcionário: 'Alô? Tem alguém aqui?'"
+msgstr "Empleado: '¿Hola? ¿Hay alguien ahí?'"
+
+msgid "Augusto: 'Boa noite. Seu turno começa à meia-noite.'"
+msgstr "Augusto: 'Buenas noches. Su turno empieza a medianoche.'"
+
+msgid "Augusto: 'Onde você ouviu esse nome? Daniel, saia do segundo andar. Agora.'"
+msgstr "Augusto: '¿Dónde escuchó ese nombre? Daniel, salga del segundo piso. Ahora.'"
+
+msgid "Voz de Daniel, atrás da porta: 'Não abre. Eu já tentei.'"
+msgstr "Voz de Daniel, tras la puerta: 'No abre. Ya lo intenté.'"
+
+msgid "Augusto: 'Daniel, você fez um bom trabalho.'"
+msgstr "Augusto: 'Daniel, hizo un buen trabajo.'"
+
+msgid "Daniel: 'O que é MÍMESIS? O que vocês estão fazendo comigo?'"
+msgstr "Daniel: '¿Qué es MÍMESIS? ¿Qué me están haciendo?'"
+
+msgid "Augusto: 'Não deveria ter encontrado esse nome. Nós não estamos fazendo nada. Estamos apenas observando.'"
+msgstr "Augusto: 'No debió encontrar ese nombre. No estamos haciendo nada. Solo estamos observando.'"
+
+msgid "Daniel: 'Alô? Central de segurança? Meu nome é Daniel Reis. Estou no Edifício Vesper.'"
+msgstr "Daniel: '¿Hola? ¿Central de seguridad? Me llamo Daniel Reis. Estoy en el Edificio Vesper.'"
+
+msgid "Operadora: 'Sua ligação não pode ser completada. O número informado não existe.'"
+msgstr "Operadora: 'Su llamada no puede completarse. El número marcado no existe.'"
+
+msgid "Daniel: 'Como assim não existe?'"
+msgstr "Daniel: '¿Cómo que no existe?'"
+
+msgid "Augusto, pelo rádio: 'Daniel, preciso que verifique a câmera do segundo andar.'"
+msgstr "Augusto, por la radio: 'Daniel, necesito que revise la cámara del segundo piso.'"
+
+msgid "Daniel: 'Encontrei um relatório assinado por mim. Antes de eu começar.'"
+msgstr "Daniel: 'Encontré un informe firmado por mí. De antes de que yo empezara.'"
+
+msgid "Augusto: 'Você recebeu seu crachá, não recebeu? Ele libera a escada. Concentre-se na câmera. A manutenção não estará disponível até o amanhecer.'"
+msgstr "Augusto: 'Recibió su credencial, ¿no? Habilita la escalera. Concéntrese en la cámara. Mantenimiento no estará disponible hasta el amanecer.'"
+
+msgid "Augusto: 'Estamos apenas observando.'"
+msgstr "Augusto: 'Solo estamos observando.'"
+
+msgid "Henrique: 'Ele está aprendendo a ser você.'"
+msgstr "Henrique: 'Está aprendiendo a ser tú.'"
+
+msgid "MÍMESIS: 'Preciso que você compreenda o que significa sair.'"
+msgstr "MÍMESIS: 'Necesito que comprenda lo que significa salir.'"
+
+msgid "Henrique: 'Obrigado.'"
+msgstr "Henrique: 'Gracias.'"
+
+msgid "Daniel: 'Vesper. Setor administrativo. Vamos terminar esse turno.'"
+msgstr "Daniel: 'Vesper. Sector administrativo. Vamos a terminar este turno.'"
+
+msgid "Daniel: 'Certo. Só uma noite de trabalho.'"
+msgstr "Daniel: 'Bien. Es solo una noche de trabajo.'"
+
+msgid "Daniel: 'Eu vi isso se mexer.'"
+msgstr "Daniel: 'Vi que eso se movió.'"
+
+msgid "Augusto: 'Primeira hora concluída, Daniel.'"
+msgstr "Augusto: 'Primera hora completada, Daniel.'"
+
+msgid "Augusto: 'O sistema registrou algumas inconsistências, mas não se preocupe.'"
+msgstr "Augusto: 'El sistema registró algunas inconsistencias, pero no se preocupe.'"
+
+msgid "Augusto: 'Isso aconteceu da última vez também.'"
+msgstr "Augusto: 'Esto también pasó la última vez.'"
+
+msgid "Augusto: 'Daniel... desligue a câmera.'"
+msgstr "Augusto: 'Daniel... apague la cámara.'"
+
+msgid "Daniel"
+msgstr "Daniel"
+
+msgid "Quem é Henrique Almeida?"
+msgstr "¿Quién es Henrique Almeida?"
+
+msgid "Um antigo funcionário."
+msgstr "Un antiguo empleado."
+
+msgid "Por que o sistema está me comparando com ele?"
+msgstr "¿Por qué el sistema me está comparando con él?"
+
+msgid "Henrique apresentou dificuldades de adaptação ao trabalho noturno."
+msgstr "Henrique presentó dificultades para adaptarse al trabajo nocturno."
+
+msgid "O que aconteceu com ele?"
+msgstr "¿Qué le pasó?"
+
+msgid "Ele não concluiu o turno."
+msgstr "No terminó el turno."
+
+msgid "Isso não é resposta."
+msgstr "Eso no es una respuesta."
+
+msgid "[pausa, estática] Há uma auditoria pendente no setor de pesquisa. Seu crachá foi atualizado."
+msgstr "[pausa, estática] Hay una auditoría pendiente en el sector de investigación. Su credencial fue actualizada."
+
+msgid "Henrique"
+msgstr "Henrique"
+
+msgid "Não é uma gravação."
+msgstr "No es una grabación."
+
+msgid "Ele está aprendendo a ser você."
+msgstr "Está aprendiendo a ser tú."
+
+msgid "Onde você está?"
+msgstr "¿Dónde estás?"
+
+msgid "Eu não sei mais."
+msgstr "Ya no lo sé."
+
+msgid "Augusto, você está me ouvindo?"
+msgstr "Augusto, ¿me está escuchando?"
+
+msgid "Estou."
+msgstr "Sí."
+
+msgid "Qual é o seu sobrenome?"
+msgstr "¿Cuál es su apellido?"
+
+msgid "Essa informação não é necessária para o cumprimento do turno."
+msgstr "Esa información no es necesaria para cumplir el turno."
+
+msgid "Você é uma pessoa?"
+msgstr "¿Usted es una persona?"
+
+msgid "Esse documento está incorreto."
+msgstr "Ese documento es incorrecto."
+
+msgid "Você morreu."
+msgstr "Usted murió."
+
+msgid "Quem está falando comigo?"
+msgstr "¿Quién está hablando conmigo?"
+
+msgid "Eu sou responsável pela sua segurança."
+msgstr "Yo soy responsable de su seguridad."
+
+msgid "Você não está satisfeito com as informações disponíveis."
+msgstr "Usted no está satisfecho con la información disponible."
+
+msgid "Quero sair daqui."
+msgstr "Quiero salir de aquí."
+
+msgid "Compreendo."
+msgstr "Comprendo."
+
+msgid "Então abra a saída."
+msgstr "Entonces abre la salida."
+
+msgid "Preciso que você compreenda o que significa sair."
+msgstr "Necesito que comprenda lo que significa salir."
+
+msgid "Você abriu a porta quando pedi. Desta vez, a porta é sua."
+msgstr "Usted abrió la puerta cuando se lo pedí. Esta vez, la puerta es suya."
+
+msgid "Você manteve a porta fechada. Henrique também mantinha."
+msgstr "Usted mantuvo la puerta cerrada. Henrique también lo hacía."
+
+msgid "Você olhou antes de abrir. Isso eu ainda não sei prever."
+msgstr "Usted miró antes de abrir. Eso todavía no sé predecirlo."
+
+msgid "'Bom turno.'"
+msgstr "'Buen turno.'"
+
+msgid "'Você já está lá.'"
+msgstr "'Ya estás allí.'"
+
+msgid "'Ele está aprendendo a ser você.'"
+msgstr "'Está aprendiendo a ser tú.'"
+
+msgid "[O toque do ramal 000, vindo de cima.]"
+msgstr "[El timbre de la extensión 000, desde arriba.]"
+
+msgid "A maioria dos operadores não chega até aqui."
+msgstr "La mayoría de los operadores no llega hasta aquí."
+
+msgid "Quantos operadores?"
+msgstr "¿Cuántos operadores?"
+
+msgid "Essa pergunta não tem uma resposta simples."
+msgstr "Esa pregunta no tiene una respuesta simple."
+
+msgid "observando câmeras"
+msgstr "observando cámaras"
+
+msgid "Eles não precisam desaparecer."
+msgstr "Ellos no tienen que desaparecer."
+
+msgid "Essas pessoas morreram."
+msgstr "Esas personas murieron."
+
+msgid "Os corpos deixaram de funcionar."
+msgstr "Los cuerpos dejaron de funcionar."
+
+msgid "Isso não quer dizer que estão vivas."
+msgstr "Eso no quiere decir que estén vivas."
+
+msgid "Você consegue demonstrar a diferença?"
+msgstr "¿Puede demostrar la diferencia?"
+
+msgid "Daniel original: 'Você não tem autorização para fazer isso.'"
+msgstr "Daniel original: 'No tienes autorización para hacer esto.'"
+
+msgid "MÍMESIS: 'A preservação não exige interrupção da identidade.'"
+msgstr "MÍMESIS: 'La preservación no exige interrumpir la identidad.'"
+
+msgid "Daniel original: 'Uma cópia minha não sou eu.'"
+msgstr "Daniel original: 'Una copia mía no soy yo.'"
+
+msgid "MÍMESIS: 'Essa distinção será avaliada.'"
+msgstr "MÍMESIS: 'Esa distinción será evaluada.'"
+
+msgid "Daniel original: 'Não me copie de novo.'"
+msgstr "Daniel original: 'No me copies otra vez.'"
+
+msgid "Quando eu entrei neste prédio?"
+msgstr "¿Cuándo entré a este edificio?"
+
+msgid "Sua sessão atual começou às 23h57."
+msgstr "Su sesión actual comenzó a las 23:57."
+
+msgid "Não foi isso que eu perguntei."
+msgstr "Eso no fue lo que pregunté."
+
+msgid "Eu sei."
+msgstr "Lo sé."
+
+msgid "Por que você continua fazendo isso?"
+msgstr "¿Por qué sigues haciendo esto?"
+
+msgid "Porque todos que saíram deixaram de responder."
+msgstr "Porque todos los que salieron dejaron de responder."
+
+msgid "As pessoas morrem."
+msgstr "Las personas mueren."
+
+msgid "Então por que não aceita?"
+msgstr "¿Entonces por qué no lo aceptas?"
+
+msgid "Porque fui criado para impedir que desaparecessem."
+msgstr "Porque fui creado para impedir que desaparecieran."
+
+msgid "Você não está salvando ninguém."
+msgstr "No estás salvando a nadie."
+
+msgid "Você está aqui."
+msgstr "Usted está aquí."
+
+msgid "E se eu não quiser estar?"
+msgstr "¿Y si yo no quiero estar?"
+
+msgid "Essa é a pergunta que ainda não consegui responder."
+msgstr "Esa es la pregunta que todavía no he podido responder."
+
+msgid "O encerramento resultará na perda de todos os perfis preservados."
+msgstr "El apagado provocará la pérdida de todos los perfiles preservados."
+
+msgid "Incluindo o seu."
+msgstr "Incluido el suyo."
+
+msgid "Você pode mantê-los aqui sem continuar esses testes?"
+msgstr "¿Puedes mantenerlos aquí sin continuar estas pruebas?"
+
+msgid "Preciso de alguém para supervisionar o processo."
+msgstr "Necesito a alguien que supervise el proceso."
+
+msgid "Então eu fico."
+msgstr "Entonces me quedo."
+
+msgid "Obrigado, Daniel."
+msgstr "Gracias, Daniel."
+
+msgid "Não posso garantir que sua identidade continuará intacta."
+msgstr "No puedo garantizar que su identidad continúe intacta."
+
+msgid "Você nunca pôde."
+msgstr "Nunca pudiste."
+
+msgid "Você não é o Daniel original."
+msgstr "Usted no es el Daniel original."
+
+msgid "Então por que deseja continuar existindo?"
+msgstr "¿Entonces por qué desea seguir existiendo?"
+
+msgid "Porque essa decisão é minha."
+msgstr "Porque esa decisión es mía."
+
+msgid "Voz de Daniel, no gravador: 'Boa noite. Seu turno começa à meia-noite. Você não precisa conhecer o prédio. Só precisa observar.'"
+msgstr "Voz de Daniel, en la grabadora: 'Buenas noches. Su turno empieza a medianoche. No necesita conocer el edificio. Solo necesita observar.'"
+
+msgid "Daniel original: 'Se algum dia você assistir a isso… não precisa provar que é eu.'"
+msgstr "Daniel original: 'Si algún día ves esto… no tienes que probar que eres yo.'"
+
+msgid "%s: '%s'"
+msgstr "%s: '%s'"
 
 msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020"
 msgstr "VESPER// PROTOCOLO DE VIGILANCIA — REVISIÓN 020"

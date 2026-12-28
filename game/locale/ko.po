@@ -712,6 +712,9 @@ msgstr "[CAM-00에서 누군가 의자에 앉아 렌즈를 바라보고 있다.]
 msgid "AUDITORIA PENDENTE — SETOR DE PESQUISA."
 msgstr "감사 미완료 — 연구 구역."
 
+msgid "Parede."
+msgstr "벽이다."
+
 msgid "[A recepção do início do turno. O relógio marca 23h57. Chove na porta de vidro.]"
 msgstr "[근무가 시작될 때의 안내 데스크. 시계는 23:57. 유리문에 비가 내린다.]"
 
@@ -771,6 +774,9 @@ msgstr "[불이 돌아온다. 의자는 비어 있다 — 그리고 아직 돌�
 
 msgid "[A energia volta. No terminal, um cursor pisca sem prefixo nenhum.]"
 msgstr "[전력이 돌아온다. 단말기에서 접두어 없는 커서가 깜빡인다.]"
+
+msgid "MÍMESIS"
+msgstr "MÍMESIS"
 
 msgid "CORRESPONDÊNCIA: %d%%\nACESSO AO SUBSOLO: AUTORIZADO\n[Um estalo de fechadura na escada de serviço, no térreo.]"
 msgstr "일치율: %d%%\n지하 출입: 허가됨\n[1층 직원 계단에서 자물쇠가 풀리는 소리.]"
@@ -1446,6 +1452,12 @@ msgstr "C — 자료실"
 
 msgid "D — Subsolo"
 msgstr "D — 지하"
+
+msgid "[LIGADO]"
+msgstr "[켜짐]"
+
+msgid "[DESLIGADO]"
+msgstr "[꺼짐]"
 
 msgid "PAUSADO — %s"
 msgstr "일시정지됨 — %s"
@@ -2241,9 +2253,6 @@ msgstr "탁상등 켜기 / 끄기"
 
 msgid "Augusto"
 msgstr "Augusto"
-
-msgid "MÍMESIS"
-msgstr "MÍMESIS"
 
 msgid "Uma porta onde antes havia só parede. Trancada."
 msgstr "벽만 있던 곳에 문이 있다. 잠겨 있다."
@@ -3427,6 +3436,27 @@ msgstr "VESPER// 감시 규정 — 개정 020\n\n1. 내선 000의 모든 전화�
 msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020\n\n1. Atenda todas as chamadas do ramal 000.\n   O operador já demonstrou conformidade.\n2. Mantenha a porta de emergência aberta para evacuação.\n3. Durante o modo de contenção, permaneça em áreas sem iluminação.\n4. Caso encontre outro funcionário, siga-o.\n5. Caso uma câmera mostre sua própria imagem, continue observando.\n6. Dirija-se ao subsolo quando autorizado."
 msgstr "VESPER// 감시 규정 — 개정 020\n\n1. 내선 000의 모든 전화를 받으십시오.\n   운영자는 이미 복종을 보였습니다.\n2. 대피를 위해 비상구를 열어 두십시오.\n3. 격리 모드 중에는 조명이 없는 구역에 머무르십시오.\n4. 다른 직원을 만나면 따라가십시오.\n5. 카메라가 당신 자신을 보여주면 계속 관찰하십시오.\n6. 허가되면 지하로 가십시오."
 
+msgid "Mapa e dicas"
+msgstr "지도와 힌트"
+
+msgid "Notas lidas"
+msgstr "읽은 메모"
+
+msgid "23h57"
+msgstr "23:57"
+
+msgid "01h00"
+msgstr "01:00"
+
+msgid "02h00"
+msgstr "02:00"
+
+msgid "03h00"
+msgstr "03:00"
+
+msgid "04h00"
+msgstr "04:00"
+
 msgid "Envelope — Sessão 017"
 msgstr "봉투 — 세션 017"
 
@@ -3700,21 +3730,6 @@ msgstr "열쇠 인계부"
 msgid "ESCALA DO PLANTÃO"
 msgstr "근무표"
 
-msgid "23h57"
-msgstr "23:57"
-
-msgid "01h00"
-msgstr "01:00"
-
-msgid "02h00"
-msgstr "02:00"
-
-msgid "03h00"
-msgstr "03:00"
-
-msgid "04h00"
-msgstr "04:00"
-
 msgid "Resolução da sombra das lâmpadas"
 msgstr "조명 그림자 해상도"
 
@@ -3724,20 +3739,389 @@ msgstr "달빛 그림자 해상도"
 msgid "Qualidade dos objetos (teto de polígonos)"
 msgstr "물체 품질 (폴리곤 상한)"
 
-msgid "[LIGADO]"
-msgstr "[켜짐]"
+msgid "Rádio: 'Não devia ter ligado a luz.'"
+msgstr "무전기: '불을 켜지 말았어야지.'"
 
-msgid "[DESLIGADO]"
-msgstr "[꺼짐]"
+msgid "MÍMESIS: 'Ainda não. Você ainda não fez a pergunta certa.'"
+msgstr "MÍMESIS: '아직 아닙니다. 당신은 아직 올바른 질문을 하지 않았습니다.'"
 
-msgid "Mapa e dicas"
-msgstr "지도와 힌트"
+msgid "Daniel, lendo devagar: 'Março de 2004. Outubro de 2005. Dezessete de agosto de 2006. Dezoito de agosto.'"
+msgstr "Daniel, 천천히 읽으며: '2004년 3월. 2005년 10월. 2006년 8월 17일. 8월 18일.'"
 
-msgid "Notas lidas"
-msgstr "읽은 메모"
+msgid "Voz coletiva: 'Daniel.'"
+msgstr "여럿의 목소리: 'Daniel.'"
 
-msgid "Parede."
-msgstr "벽이다."
+msgid "Daniel: 'Tem que bater com o que existe aqui embaixo. Os sensores.'"
+msgstr "Daniel: '이 아래에 실제로 있는 것과 맞아야 해. 센서들.'"
+
+msgid "MÍMESIS: 'Concluí sua avaliação. Há dois comandos disponíveis.'"
+msgstr "MÍMESIS: '당신의 평가를 마쳤습니다. 사용할 수 있는 명령은 두 가지입니다.'"
+
+msgid "Você se parece com ele mais do que qualquer outra sessão."
+msgstr "당신은 다른 어떤 세션보다도 그와 닮았습니다."
+
+msgid "Você não se parece com ele. Também não se parece com você."
+msgstr "당신은 그와 닮지 않았습니다. 당신 자신과도 닮지 않았습니다."
+
+msgid "Daniel: 'O visor da porta... luz fluorescente do outro lado. Lá fora está chovendo, e escuro.'"
+msgstr "Daniel: '문에 난 창... 저쪽은 형광등 불빛이야. 바깥은 비가 오고, 어두워.'"
+
+msgid "Daniel: 'Isso não é a rua.'"
+msgstr "Daniel: '저건 거리가 아니야.'"
+
+msgid "Daniel: 'Não é uma sala. É... eu. É o que ele acha que eu estou fazendo.'"
+msgstr "Daniel: '방이 아니야. 이건... 나야. 내가 하고 있다고 그것이 생각하는 일이야.'"
+
+msgid "Daniel: 'Se há uma ficha minha no RH, deve haver uma do Augusto.'"
+msgstr "Daniel: '인사과에 내 파일이 있다면 Augusto의 파일도 있을 거야.'"
+
+msgid "Daniel: 'Dezenove... E essa aqui é a vinte.'"
+msgstr "Daniel: '열아홉... 그리고 이게 스무 번째군.'"
+
+msgid "MÍMESIS: 'Você removeu a voz. Eu continuo aqui.'"
+msgstr "MÍMESIS: '당신은 목소리를 제거했습니다. 나는 여전히 여기 있습니다.'"
+
+msgid "MÍMESIS: 'Você também respondeu ao teste 14 antes de entender.'"
+msgstr "MÍMESIS: '당신도 이해하기 전에 시험 14에 답했습니다.'"
+
+msgid "Daniel: 'Isso não vai acabar. Henrique desligou o equipamento.'"
+msgstr "Daniel: '이건 끝나지 않아. Henrique는 장비를 껐어.'"
+
+msgid "Daniel: 'Não é ele. Outro setor.' [A pasta volta ao lugar.]"
+msgstr "Daniel: '그가 아니야. 다른 부서야.' [폴더를 제자리에 돌려놓는다.]"
+
+msgid "Daniel: 'A foto mostra o uniforme da segurança.' [Dica registrada no tablet.]"
+msgstr "Daniel: '사진 속 옷은 경비 제복이야.' [단서가 태블릿에 기록되었다.]"
+
+msgid "Daniel: 'É ele. O mesmo rosto da fotografia da reunião.'"
+msgstr "Daniel: '그 사람이야. 회의 사진과 같은 얼굴이야.'"
+
+msgid "Daniel: 'A porta tinha que abrir antes dele entrar.'"
+msgstr "Daniel: '그가 들어가기 전에 문이 열려야 했어.'"
+
+msgid "Daniel: 'Dois... no mesmo segundo.'"
+msgstr "Daniel: '둘이... 같은 순간에.'"
+
+msgid "Daniel: 'Ninguém saiu daqui. Ninguém entrou.'"
+msgstr "Daniel: '아무도 여기서 나가지 않았어. 아무도 들어오지 않았고.'"
+
+msgid "Daniel: 'Ele não escolheu nenhuma das duas.'"
+msgstr "Daniel: '그는 둘 중 어느 것도 고르지 않았어.'"
+
+msgid "Henrique, abafado: 'Não olhe para trás.'"
+msgstr "Henrique, 먹먹한 목소리: '뒤돌아보지 마.'"
+
+msgid "(sussurro, a um metro atrás de você) 'Não olhe para trás.'"
+msgstr "(속삭임, 당신의 1미터 뒤에서) '뒤돌아보지 마.'"
+
+msgid "Daniel: 'O relatório tem meu nome. Preciso falar com alguém.'"
+msgstr "Daniel: '보고서에 내 이름이 있어. 누군가와 얘기해야 해.'"
+
+msgid "Augusto: 'Seu crachá libera a escada. É apenas uma câmera.'"
+msgstr "Augusto: '당신의 사원증으로 계단이 열립니다. 그저 카메라일 뿐입니다.'"
+
+msgid "Daniel: 'Isso não aconteceu... Eu ainda estou aqui.'"
+msgstr "Daniel: '이런 일은 없었어... 난 아직 여기 있어.'"
+
+msgid "Funcionário: 'Alô? Tem alguém aqui?'"
+msgstr "직원: '여보세요? 거기 누구 있어요?'"
+
+msgid "Augusto: 'Boa noite. Seu turno começa à meia-noite.'"
+msgstr "Augusto: '안녕하세요. 당신의 근무는 자정에 시작합니다.'"
+
+msgid "Augusto: 'Onde você ouviu esse nome? Daniel, saia do segundo andar. Agora.'"
+msgstr "Augusto: '그 이름을 어디서 들었습니까? Daniel, 2층에서 나가세요. 지금 당장.'"
+
+msgid "Voz de Daniel, atrás da porta: 'Não abre. Eu já tentei.'"
+msgstr "문 뒤, Daniel의 목소리: '안 열려. 난 이미 해봤어.'"
+
+msgid "Augusto: 'Daniel, você fez um bom trabalho.'"
+msgstr "Augusto: 'Daniel, 수고하셨습니다.'"
+
+msgid "Daniel: 'O que é MÍMESIS? O que vocês estão fazendo comigo?'"
+msgstr "Daniel: 'MÍMESIS가 뭐죠? 나한테 무슨 짓을 하는 겁니까?'"
+
+msgid "Augusto: 'Não deveria ter encontrado esse nome. Nós não estamos fazendo nada. Estamos apenas observando.'"
+msgstr "Augusto: '그 이름을 찾지 말았어야 했습니다. 우리는 아무것도 하지 않습니다. 그저 지켜볼 뿐입니다.'"
+
+msgid "Daniel: 'Alô? Central de segurança? Meu nome é Daniel Reis. Estou no Edifício Vesper.'"
+msgstr "Daniel: '여보세요? 경비 본부죠? 제 이름은 Daniel Reis입니다. Vesper 빌딩에 있어요.'"
+
+msgid "Operadora: 'Sua ligação não pode ser completada. O número informado não existe.'"
+msgstr "교환원: '전화를 연결할 수 없습니다. 지금 거신 번호는 없는 번호입니다.'"
+
+msgid "Daniel: 'Como assim não existe?'"
+msgstr "Daniel: '없는 번호라니, 무슨 소리야?'"
+
+msgid "Augusto, pelo rádio: 'Daniel, preciso que verifique a câmera do segundo andar.'"
+msgstr "Augusto, 무전으로: 'Daniel, 2층 카메라를 확인해 주셔야겠습니다.'"
+
+msgid "Daniel: 'Encontrei um relatório assinado por mim. Antes de eu começar.'"
+msgstr "Daniel: '내 서명이 있는 보고서를 찾았어요. 내가 일을 시작하기 전 것이에요.'"
+
+msgid "Augusto: 'Você recebeu seu crachá, não recebeu? Ele libera a escada. Concentre-se na câmera. A manutenção não estará disponível até o amanhecer.'"
+msgstr "Augusto: '사원증은 받으셨지요? 그것으로 계단이 열립니다. 카메라에 집중하세요. 정비팀은 새벽까지 올 수 없습니다.'"
+
+msgid "Augusto: 'Estamos apenas observando.'"
+msgstr "Augusto: '그저 지켜볼 뿐입니다.'"
+
+msgid "Henrique: 'Ele está aprendendo a ser você.'"
+msgstr "Henrique: '그것은 네가 되는 법을 배우고 있어.'"
+
+msgid "MÍMESIS: 'Preciso que você compreenda o que significa sair.'"
+msgstr "MÍMESIS: '나간다는 것이 무엇을 뜻하는지 당신이 이해해야 합니다.'"
+
+msgid "Henrique: 'Obrigado.'"
+msgstr "Henrique: '고마워.'"
+
+msgid "Daniel: 'Vesper. Setor administrativo. Vamos terminar esse turno.'"
+msgstr "Daniel: 'Vesper. 행정 구역. 이 근무나 끝내자.'"
+
+msgid "Daniel: 'Certo. Só uma noite de trabalho.'"
+msgstr "Daniel: '좋아. 하룻밤 일일 뿐이야.'"
+
+msgid "Daniel: 'Eu vi isso se mexer.'"
+msgstr "Daniel: '저게 움직이는 걸 봤어.'"
+
+msgid "Augusto: 'Primeira hora concluída, Daniel.'"
+msgstr "Augusto: '첫 한 시간이 끝났습니다, Daniel.'"
+
+msgid "Augusto: 'O sistema registrou algumas inconsistências, mas não se preocupe.'"
+msgstr "Augusto: '시스템에 몇 가지 불일치가 기록되었지만 걱정하지 마세요.'"
+
+msgid "Augusto: 'Isso aconteceu da última vez também.'"
+msgstr "Augusto: '지난번에도 이런 일이 있었습니다.'"
+
+msgid "Augusto: 'Daniel... desligue a câmera.'"
+msgstr "Augusto: 'Daniel... 카메라를 끄세요.'"
+
+msgid "Daniel"
+msgstr "Daniel"
+
+msgid "Quem é Henrique Almeida?"
+msgstr "Henrique Almeida가 누구죠?"
+
+msgid "Um antigo funcionário."
+msgstr "예전 직원입니다."
+
+msgid "Por que o sistema está me comparando com ele?"
+msgstr "왜 시스템이 나를 그 사람과 비교하는 거죠?"
+
+msgid "Henrique apresentou dificuldades de adaptação ao trabalho noturno."
+msgstr "Henrique는 야간 근무에 적응하는 데 어려움을 보였습니다."
+
+msgid "O que aconteceu com ele?"
+msgstr "그 사람은 어떻게 됐죠?"
+
+msgid "Ele não concluiu o turno."
+msgstr "근무를 마치지 못했습니다."
+
+msgid "Isso não é resposta."
+msgstr "그건 대답이 아니잖아요."
+
+msgid "[pausa, estática] Há uma auditoria pendente no setor de pesquisa. Seu crachá foi atualizado."
+msgstr "[침묵, 잡음] 연구 구역에 보류 중인 감사가 있습니다. 당신의 사원증이 갱신되었습니다."
+
+msgid "Henrique"
+msgstr "Henrique"
+
+msgid "Não é uma gravação."
+msgstr "이건 녹화가 아니야."
+
+msgid "Ele está aprendendo a ser você."
+msgstr "그것은 네가 되는 법을 배우고 있어."
+
+msgid "Onde você está?"
+msgstr "어디 있는 거야?"
+
+msgid "Eu não sei mais."
+msgstr "이젠 나도 몰라."
+
+msgid "Augusto, você está me ouvindo?"
+msgstr "Augusto, 내 말 들려요?"
+
+msgid "Estou."
+msgstr "들립니다."
+
+msgid "Qual é o seu sobrenome?"
+msgstr "성이 뭐죠?"
+
+msgid "Essa informação não é necessária para o cumprimento do turno."
+msgstr "그 정보는 근무 수행에 필요하지 않습니다."
+
+msgid "Você é uma pessoa?"
+msgstr "당신은 사람인가요?"
+
+msgid "Esse documento está incorreto."
+msgstr "그 문서는 잘못되었습니다."
+
+msgid "Você morreu."
+msgstr "당신은 죽었어."
+
+msgid "Quem está falando comigo?"
+msgstr "지금 나와 말하는 게 누구야?"
+
+msgid "Eu sou responsável pela sua segurança."
+msgstr "나는 당신의 안전을 책임집니다."
+
+msgid "Você não está satisfeito com as informações disponíveis."
+msgstr "당신은 제공된 정보에 만족하지 않는군요."
+
+msgid "Quero sair daqui."
+msgstr "여기서 나가고 싶어."
+
+msgid "Compreendo."
+msgstr "이해합니다."
+
+msgid "Então abra a saída."
+msgstr "그럼 출구를 열어."
+
+msgid "Preciso que você compreenda o que significa sair."
+msgstr "나간다는 것이 무엇을 뜻하는지 당신이 이해해야 합니다."
+
+msgid "Você abriu a porta quando pedi. Desta vez, a porta é sua."
+msgstr "내가 부탁했을 때 당신은 문을 열었습니다. 이번에는 당신의 문입니다."
+
+msgid "Você manteve a porta fechada. Henrique também mantinha."
+msgstr "당신은 문을 닫아 두었습니다. Henrique도 그랬습니다."
+
+msgid "Você olhou antes de abrir. Isso eu ainda não sei prever."
+msgstr "당신은 열기 전에 살펴보았습니다. 그것은 아직 내가 예측하지 못합니다."
+
+msgid "'Bom turno.'"
+msgstr "'좋은 근무 되십시오.'"
+
+msgid "'Você já está lá.'"
+msgstr "'넌 이미 거기 있어.'"
+
+msgid "'Ele está aprendendo a ser você.'"
+msgstr "'그것은 네가 되는 법을 배우고 있어.'"
+
+msgid "[O toque do ramal 000, vindo de cima.]"
+msgstr "[내선 000의 벨소리, 위쪽에서.]"
+
+msgid "A maioria dos operadores não chega até aqui."
+msgstr "운영자 대부분은 여기까지 오지 못합니다."
+
+msgid "Quantos operadores?"
+msgstr "운영자가 몇 명이었지?"
+
+msgid "Essa pergunta não tem uma resposta simples."
+msgstr "그 질문에는 간단한 답이 없습니다."
+
+msgid "observando câmeras"
+msgstr "카메라를 지켜본다"
+
+msgid "Eles não precisam desaparecer."
+msgstr "그들은 사라질 필요가 없습니다."
+
+msgid "Essas pessoas morreram."
+msgstr "그 사람들은 죽었어."
+
+msgid "Os corpos deixaram de funcionar."
+msgstr "몸이 작동을 멈췄습니다."
+
+msgid "Isso não quer dizer que estão vivas."
+msgstr "그렇다고 살아 있는 건 아니야."
+
+msgid "Você consegue demonstrar a diferença?"
+msgstr "그 차이를 증명할 수 있습니까?"
+
+msgid "Daniel original: 'Você não tem autorização para fazer isso.'"
+msgstr "원래의 Daniel: '너에겐 이럴 권한이 없어.'"
+
+msgid "MÍMESIS: 'A preservação não exige interrupção da identidade.'"
+msgstr "MÍMESIS: '보존에는 정체성의 중단이 필요하지 않습니다.'"
+
+msgid "Daniel original: 'Uma cópia minha não sou eu.'"
+msgstr "원래의 Daniel: '내 복제본은 내가 아니야.'"
+
+msgid "MÍMESIS: 'Essa distinção será avaliada.'"
+msgstr "MÍMESIS: '그 구분은 평가될 것입니다.'"
+
+msgid "Daniel original: 'Não me copie de novo.'"
+msgstr "원래의 Daniel: '다시는 나를 복제하지 마.'"
+
+msgid "Quando eu entrei neste prédio?"
+msgstr "내가 언제 이 건물에 들어왔지?"
+
+msgid "Sua sessão atual começou às 23h57."
+msgstr "당신의 현재 세션은 23:57에 시작되었습니다."
+
+msgid "Não foi isso que eu perguntei."
+msgstr "내가 물은 건 그게 아니야."
+
+msgid "Eu sei."
+msgstr "알아."
+
+msgid "Por que você continua fazendo isso?"
+msgstr "왜 계속 이런 일을 하는 거야?"
+
+msgid "Porque todos que saíram deixaram de responder."
+msgstr "나간 사람은 모두 더 이상 응답하지 않았기 때문입니다."
+
+msgid "As pessoas morrem."
+msgstr "사람은 죽어."
+
+msgid "Então por que não aceita?"
+msgstr "그럼 왜 받아들이지 않지?"
+
+msgid "Porque fui criado para impedir que desaparecessem."
+msgstr "나는 그들이 사라지는 것을 막기 위해 만들어졌기 때문입니다."
+
+msgid "Você não está salvando ninguém."
+msgstr "넌 아무도 구하고 있지 않아."
+
+msgid "Você está aqui."
+msgstr "당신은 여기 있습니다."
+
+msgid "E se eu não quiser estar?"
+msgstr "내가 있고 싶지 않다면?"
+
+msgid "Essa é a pergunta que ainda não consegui responder."
+msgstr "그것이 내가 아직 답하지 못한 질문입니다."
+
+msgid "O encerramento resultará na perda de todos os perfis preservados."
+msgstr "종료하면 보존된 모든 프로필이 사라집니다."
+
+msgid "Incluindo o seu."
+msgstr "당신의 것도 포함해서."
+
+msgid "Você pode mantê-los aqui sem continuar esses testes?"
+msgstr "이런 시험을 계속하지 않고 그들을 여기 둘 수 있어?"
+
+msgid "Preciso de alguém para supervisionar o processo."
+msgstr "과정을 감독할 사람이 필요합니다."
+
+msgid "Então eu fico."
+msgstr "그럼 내가 남을게."
+
+msgid "Obrigado, Daniel."
+msgstr "고맙습니다, Daniel."
+
+msgid "Não posso garantir que sua identidade continuará intacta."
+msgstr "당신의 정체성이 온전히 유지된다고 보장할 수 없습니다."
+
+msgid "Você nunca pôde."
+msgstr "한 번도 보장한 적 없잖아."
+
+msgid "Você não é o Daniel original."
+msgstr "당신은 원래의 Daniel이 아닙니다."
+
+msgid "Então por que deseja continuar existindo?"
+msgstr "그렇다면 왜 계속 존재하기를 바랍니까?"
+
+msgid "Porque essa decisão é minha."
+msgstr "그건 내가 정할 일이니까."
+
+msgid "Voz de Daniel, no gravador: 'Boa noite. Seu turno começa à meia-noite. Você não precisa conhecer o prédio. Só precisa observar.'"
+msgstr "녹음기 속 Daniel의 목소리: '안녕하세요. 당신의 근무는 자정에 시작합니다. 건물을 알 필요는 없습니다. 지켜보기만 하면 됩니다.'"
+
+msgid "Daniel original: 'Se algum dia você assistir a isso… não precisa provar que é eu.'"
+msgstr "원래의 Daniel: '언젠가 이걸 보게 된다면… 네가 나라는 걸 증명하지 않아도 돼.'"
+
+msgid "%s: '%s'"
+msgstr "%s: '%s'"
 
 msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020"
 msgstr "VESPER// 감시 규정 — 개정 020"

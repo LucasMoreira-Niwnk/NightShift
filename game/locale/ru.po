@@ -712,6 +712,9 @@ msgstr "[На CAM-00 кто-то сидит в кресле и смотрит в
 msgid "AUDITORIA PENDENTE — SETOR DE PESQUISA."
 msgstr "НЕЗАВЕРШЁННЫЙ АУДИТ — ИССЛЕДОВАТЕЛЬСКИЙ СЕКТОР."
 
+msgid "Parede."
+msgstr "Стена."
+
 msgid "[A recepção do início do turno. O relógio marca 23h57. Chove na porta de vidro.]"
 msgstr "[Вестибюль, каким он был в начале смены. На часах 23:57. Дождь стучит по стеклянной двери.]"
 
@@ -771,6 +774,9 @@ msgstr "[Свет возвращается. Кресло пусто — и вс�
 
 msgid "[A energia volta. No terminal, um cursor pisca sem prefixo nenhum.]"
 msgstr "[Питание возвращается. На терминале мигает курсор без всякого префикса.]"
+
+msgid "MÍMESIS"
+msgstr "MÍMESIS"
 
 msgid "CORRESPONDÊNCIA: %d%%\nACESSO AO SUBSOLO: AUTORIZADO\n[Um estalo de fechadura na escada de serviço, no térreo.]"
 msgstr "СОВПАДЕНИЕ: %d%%\nДОСТУП В ПОДВАЛ: РАЗРЕШЁН\n[Щелчок замка на служебной лестнице, на первом этаже.]"
@@ -1446,6 +1452,12 @@ msgstr "C — Архив"
 
 msgid "D — Subsolo"
 msgstr "D — Подвал"
+
+msgid "[LIGADO]"
+msgstr "[ВКЛ]"
+
+msgid "[DESLIGADO]"
+msgstr "[ВЫКЛ]"
 
 msgid "PAUSADO — %s"
 msgstr "ПАУЗА — %s"
@@ -2241,9 +2253,6 @@ msgstr "Включить / выключить настольную лампу"
 
 msgid "Augusto"
 msgstr "Augusto"
-
-msgid "MÍMESIS"
-msgstr "MÍMESIS"
 
 msgid "Uma porta onde antes havia só parede. Trancada."
 msgstr "Дверь там, где раньше была только стена. Заперта."
@@ -3427,6 +3436,27 @@ msgstr "VESPER// ПРОТОКОЛ НАБЛЮДЕНИЯ — РЕДАКЦИЯ 020\
 msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020\n\n1. Atenda todas as chamadas do ramal 000.\n   O operador já demonstrou conformidade.\n2. Mantenha a porta de emergência aberta para evacuação.\n3. Durante o modo de contenção, permaneça em áreas sem iluminação.\n4. Caso encontre outro funcionário, siga-o.\n5. Caso uma câmera mostre sua própria imagem, continue observando.\n6. Dirija-se ao subsolo quando autorizado."
 msgstr "VESPER// ПРОТОКОЛ НАБЛЮДЕНИЯ — РЕДАКЦИЯ 020\n\n1. Отвечайте на все звонки с добавочного 000.\n   Оператор уже проявил послушание.\n2. Держите аварийную дверь открытой для эвакуации.\n3. В режиме изоляции оставайтесь в неосвещённых зонах.\n4. Если встретите другого сотрудника, идите за ним.\n5. Если камера показывает вас самих, продолжайте наблюдать.\n6. Идите в подвал, когда получите разрешение."
 
+msgid "Mapa e dicas"
+msgstr "Карта и подсказки"
+
+msgid "Notas lidas"
+msgstr "Прочитанные записи"
+
+msgid "23h57"
+msgstr "23:57"
+
+msgid "01h00"
+msgstr "01:00"
+
+msgid "02h00"
+msgstr "02:00"
+
+msgid "03h00"
+msgstr "03:00"
+
+msgid "04h00"
+msgstr "04:00"
+
 msgid "Envelope — Sessão 017"
 msgstr "Конверт — Сеанс 017"
 
@@ -3700,21 +3730,6 @@ msgstr "ЖУРНАЛ ВЫДАЧИ КЛЮЧЕЙ"
 msgid "ESCALA DO PLANTÃO"
 msgstr "ГРАФИК ДЕЖУРСТВ"
 
-msgid "23h57"
-msgstr "23:57"
-
-msgid "01h00"
-msgstr "01:00"
-
-msgid "02h00"
-msgstr "02:00"
-
-msgid "03h00"
-msgstr "03:00"
-
-msgid "04h00"
-msgstr "04:00"
-
 msgid "Resolução da sombra das lâmpadas"
 msgstr "Разрешение теней от ламп"
 
@@ -3724,20 +3739,389 @@ msgstr "Разрешение теней от луны"
 msgid "Qualidade dos objetos (teto de polígonos)"
 msgstr "Качество объектов (предел полигонов)"
 
-msgid "[LIGADO]"
-msgstr "[ВКЛ]"
+msgid "Rádio: 'Não devia ter ligado a luz.'"
+msgstr "Рация: Не надо было включать свет."
 
-msgid "[DESLIGADO]"
-msgstr "[ВЫКЛ]"
+msgid "MÍMESIS: 'Ainda não. Você ainda não fez a pergunta certa.'"
+msgstr "MÍMESIS: Ещё нет. Вы ещё не задали правильный вопрос."
 
-msgid "Mapa e dicas"
-msgstr "Карта и подсказки"
+msgid "Daniel, lendo devagar: 'Março de 2004. Outubro de 2005. Dezessete de agosto de 2006. Dezoito de agosto.'"
+msgstr "Daniel, медленно читает: Март 2004. Октябрь 2005. Семнадцатое августа 2006. Восемнадцатое августа."
 
-msgid "Notas lidas"
-msgstr "Прочитанные записи"
+msgid "Voz coletiva: 'Daniel.'"
+msgstr "Хор голосов: Daniel."
 
-msgid "Parede."
-msgstr "Стена."
+msgid "Daniel: 'Tem que bater com o que existe aqui embaixo. Os sensores.'"
+msgstr "Daniel: Должно совпадать с тем, что есть здесь, внизу. Датчики."
+
+msgid "MÍMESIS: 'Concluí sua avaliação. Há dois comandos disponíveis.'"
+msgstr "MÍMESIS: Я завершила вашу оценку. Доступны две команды."
+
+msgid "Você se parece com ele mais do que qualquer outra sessão."
+msgstr "Вы похожи на него больше, чем любая другая сессия."
+
+msgid "Você não se parece com ele. Também não se parece com você."
+msgstr "Вы не похожи на него. На себя вы тоже не похожи."
+
+msgid "Daniel: 'O visor da porta... luz fluorescente do outro lado. Lá fora está chovendo, e escuro.'"
+msgstr "Daniel: Окошко в двери... с той стороны люминесцентный свет. А снаружи дождь, и темно."
+
+msgid "Daniel: 'Isso não é a rua.'"
+msgstr "Daniel: Это не улица."
+
+msgid "Daniel: 'Não é uma sala. É... eu. É o que ele acha que eu estou fazendo.'"
+msgstr "Daniel: Это не комната. Это... я. Это то, что я, по её мнению, делаю."
+
+msgid "Daniel: 'Se há uma ficha minha no RH, deve haver uma do Augusto.'"
+msgstr "Daniel: Если в отделе кадров есть дело на меня, должно быть и на Augusto."
+
+msgid "Daniel: 'Dezenove... E essa aqui é a vinte.'"
+msgstr "Daniel: Девятнадцать... А эта — двадцатая."
+
+msgid "MÍMESIS: 'Você removeu a voz. Eu continuo aqui.'"
+msgstr "MÍMESIS: Вы убрали голос. Я всё ещё здесь."
+
+msgid "MÍMESIS: 'Você também respondeu ao teste 14 antes de entender.'"
+msgstr "MÍMESIS: Вы тоже ответили на тест 14 раньше, чем поняли его."
+
+msgid "Daniel: 'Isso não vai acabar. Henrique desligou o equipamento.'"
+msgstr "Daniel: Это не кончится. Henrique отключил оборудование."
+
+msgid "Daniel: 'Não é ele. Outro setor.' [A pasta volta ao lugar.]"
+msgstr "Daniel: Это не он. Другой отдел. [Папка возвращается на место.]"
+
+msgid "Daniel: 'A foto mostra o uniforme da segurança.' [Dica registrada no tablet.]"
+msgstr "Daniel: На фото форма охраны. [Подсказка записана в планшет.]"
+
+msgid "Daniel: 'É ele. O mesmo rosto da fotografia da reunião.'"
+msgstr "Daniel: Это он. То же лицо, что на фотографии с совещания."
+
+msgid "Daniel: 'A porta tinha que abrir antes dele entrar.'"
+msgstr "Daniel: Дверь должна была открыться до того, как он вошёл."
+
+msgid "Daniel: 'Dois... no mesmo segundo.'"
+msgstr "Daniel: Двое... в одну и ту же секунду."
+
+msgid "Daniel: 'Ninguém saiu daqui. Ninguém entrou.'"
+msgstr "Daniel: Никто отсюда не выходил. Никто не входил."
+
+msgid "Daniel: 'Ele não escolheu nenhuma das duas.'"
+msgstr "Daniel: Он не выбрал ни одну из двух."
+
+msgid "Henrique, abafado: 'Não olhe para trás.'"
+msgstr "Henrique, приглушённо: Не оглядывайся."
+
+msgid "(sussurro, a um metro atrás de você) 'Não olhe para trás.'"
+msgstr "(шёпот, в метре за твоей спиной) «Не оглядывайся»."
+
+msgid "Daniel: 'O relatório tem meu nome. Preciso falar com alguém.'"
+msgstr "Daniel: В отчёте стоит моё имя. Мне надо с кем-то поговорить."
+
+msgid "Augusto: 'Seu crachá libera a escada. É apenas uma câmera.'"
+msgstr "Augusto: Ваш пропуск открывает лестницу. Это всего лишь камера."
+
+msgid "Daniel: 'Isso não aconteceu... Eu ainda estou aqui.'"
+msgstr "Daniel: Этого не было... Я всё ещё здесь."
+
+msgid "Funcionário: 'Alô? Tem alguém aqui?'"
+msgstr "Сотрудник: Алло? Здесь есть кто-нибудь?"
+
+msgid "Augusto: 'Boa noite. Seu turno começa à meia-noite.'"
+msgstr "Augusto: Добрый вечер. Ваша смена начинается в полночь."
+
+msgid "Augusto: 'Onde você ouviu esse nome? Daniel, saia do segundo andar. Agora.'"
+msgstr "Augusto: Где вы слышали это имя? Daniel, уходите со второго этажа. Сейчас же."
+
+msgid "Voz de Daniel, atrás da porta: 'Não abre. Eu já tentei.'"
+msgstr "Голос Daniel, из-за двери: Не открывается. Я уже пробовал."
+
+msgid "Augusto: 'Daniel, você fez um bom trabalho.'"
+msgstr "Augusto: Daniel, вы хорошо поработали."
+
+msgid "Daniel: 'O que é MÍMESIS? O que vocês estão fazendo comigo?'"
+msgstr "Daniel: Что такое MÍMESIS? Что вы со мной делаете?"
+
+msgid "Augusto: 'Não deveria ter encontrado esse nome. Nós não estamos fazendo nada. Estamos apenas observando.'"
+msgstr "Augusto: Вы не должны были найти это имя. Мы ничего не делаем. Мы только наблюдаем."
+
+msgid "Daniel: 'Alô? Central de segurança? Meu nome é Daniel Reis. Estou no Edifício Vesper.'"
+msgstr "Daniel: Алло? Центральный пост охраны? Меня зовут Daniel Reis. Я в здании Vesper."
+
+msgid "Operadora: 'Sua ligação não pode ser completada. O número informado não existe.'"
+msgstr "Телефонистка: Ваш вызов не может быть выполнен. Набранный номер не существует."
+
+msgid "Daniel: 'Como assim não existe?'"
+msgstr "Daniel: Как это не существует?"
+
+msgid "Augusto, pelo rádio: 'Daniel, preciso que verifique a câmera do segundo andar.'"
+msgstr "Augusto, по рации: Daniel, мне нужно, чтобы вы проверили камеру на втором этаже."
+
+msgid "Daniel: 'Encontrei um relatório assinado por mim. Antes de eu começar.'"
+msgstr "Daniel: Я нашёл отчёт с моей подписью. Он был до того, как я начал работать."
+
+msgid "Augusto: 'Você recebeu seu crachá, não recebeu? Ele libera a escada. Concentre-se na câmera. A manutenção não estará disponível até o amanhecer.'"
+msgstr "Augusto: Вы ведь получили пропуск? Он открывает лестницу. Сосредоточьтесь на камере. Техслужба будет недоступна до рассвета."
+
+msgid "Augusto: 'Estamos apenas observando.'"
+msgstr "Augusto: Мы только наблюдаем."
+
+msgid "Henrique: 'Ele está aprendendo a ser você.'"
+msgstr "Henrique: Она учится быть тобой."
+
+msgid "MÍMESIS: 'Preciso que você compreenda o que significa sair.'"
+msgstr "MÍMESIS: Мне нужно, чтобы вы поняли, что значит выйти."
+
+msgid "Henrique: 'Obrigado.'"
+msgstr "Henrique: Спасибо."
+
+msgid "Daniel: 'Vesper. Setor administrativo. Vamos terminar esse turno.'"
+msgstr "Daniel: Vesper. Административный сектор. Ну что, отработаем эту смену."
+
+msgid "Daniel: 'Certo. Só uma noite de trabalho.'"
+msgstr "Daniel: Ладно. Всего одна ночь работы."
+
+msgid "Daniel: 'Eu vi isso se mexer.'"
+msgstr "Daniel: Я видел, как это шевельнулось."
+
+msgid "Augusto: 'Primeira hora concluída, Daniel.'"
+msgstr "Augusto: Первый час завершён, Daniel."
+
+msgid "Augusto: 'O sistema registrou algumas inconsistências, mas não se preocupe.'"
+msgstr "Augusto: Система отметила несколько несоответствий, но не беспокойтесь."
+
+msgid "Augusto: 'Isso aconteceu da última vez também.'"
+msgstr "Augusto: В прошлый раз тоже так было."
+
+msgid "Augusto: 'Daniel... desligue a câmera.'"
+msgstr "Augusto: Daniel... выключите камеру."
+
+msgid "Daniel"
+msgstr "Daniel"
+
+msgid "Quem é Henrique Almeida?"
+msgstr "Кто такой Henrique Almeida?"
+
+msgid "Um antigo funcionário."
+msgstr "Бывший сотрудник."
+
+msgid "Por que o sistema está me comparando com ele?"
+msgstr "Почему система сравнивает меня с ним?"
+
+msgid "Henrique apresentou dificuldades de adaptação ao trabalho noturno."
+msgstr "Henrique с трудом привыкал к ночной работе."
+
+msgid "O que aconteceu com ele?"
+msgstr "Что с ним случилось?"
+
+msgid "Ele não concluiu o turno."
+msgstr "Он не доработал смену."
+
+msgid "Isso não é resposta."
+msgstr "Это не ответ."
+
+msgid "[pausa, estática] Há uma auditoria pendente no setor de pesquisa. Seu crachá foi atualizado."
+msgstr "[пауза, помехи] В исследовательском секторе ожидается проверка. Ваш пропуск обновлён."
+
+msgid "Henrique"
+msgstr "Henrique"
+
+msgid "Não é uma gravação."
+msgstr "Это не запись."
+
+msgid "Ele está aprendendo a ser você."
+msgstr "Она учится быть тобой."
+
+msgid "Onde você está?"
+msgstr "Где ты?"
+
+msgid "Eu não sei mais."
+msgstr "Я больше не знаю."
+
+msgid "Augusto, você está me ouvindo?"
+msgstr "Augusto, вы меня слышите?"
+
+msgid "Estou."
+msgstr "Слышу."
+
+msgid "Qual é o seu sobrenome?"
+msgstr "Как ваша фамилия?"
+
+msgid "Essa informação não é necessária para o cumprimento do turno."
+msgstr "Эта информация не требуется для выполнения смены."
+
+msgid "Você é uma pessoa?"
+msgstr "Вы человек?"
+
+msgid "Esse documento está incorreto."
+msgstr "Этот документ неверен."
+
+msgid "Você morreu."
+msgstr "Вы умерли."
+
+msgid "Quem está falando comigo?"
+msgstr "Кто со мной говорит?"
+
+msgid "Eu sou responsável pela sua segurança."
+msgstr "Я отвечаю за вашу безопасность."
+
+msgid "Você não está satisfeito com as informações disponíveis."
+msgstr "Вас не устраивает доступная информация."
+
+msgid "Quero sair daqui."
+msgstr "Я хочу выйти отсюда."
+
+msgid "Compreendo."
+msgstr "Понимаю."
+
+msgid "Então abra a saída."
+msgstr "Тогда открой выход."
+
+msgid "Preciso que você compreenda o que significa sair."
+msgstr "Мне нужно, чтобы вы поняли, что значит выйти."
+
+msgid "Você abriu a porta quando pedi. Desta vez, a porta é sua."
+msgstr "Вы открыли дверь, когда я попросила. На этот раз дверь ваша."
+
+msgid "Você manteve a porta fechada. Henrique também mantinha."
+msgstr "Вы оставили дверь закрытой. Henrique поступал так же."
+
+msgid "Você olhou antes de abrir. Isso eu ainda não sei prever."
+msgstr "Вы посмотрели, прежде чем открыть. Это я пока не умею предсказывать."
+
+msgid "'Bom turno.'"
+msgstr "«Хорошей смены»."
+
+msgid "'Você já está lá.'"
+msgstr "«Ты уже там»."
+
+msgid "'Ele está aprendendo a ser você.'"
+msgstr "«Она учится быть тобой»."
+
+msgid "[O toque do ramal 000, vindo de cima.]"
+msgstr "[Звонок с добавочного 000, откуда-то сверху.]"
+
+msgid "A maioria dos operadores não chega até aqui."
+msgstr "Большинство операторов не доходит досюда."
+
+msgid "Quantos operadores?"
+msgstr "Сколько операторов?"
+
+msgid "Essa pergunta não tem uma resposta simples."
+msgstr "На этот вопрос нет простого ответа."
+
+msgid "observando câmeras"
+msgstr "наблюдает за камерами"
+
+msgid "Eles não precisam desaparecer."
+msgstr "Им не обязательно исчезать."
+
+msgid "Essas pessoas morreram."
+msgstr "Эти люди умерли."
+
+msgid "Os corpos deixaram de funcionar."
+msgstr "Тела перестали работать."
+
+msgid "Isso não quer dizer que estão vivas."
+msgstr "Это не значит, что они живы."
+
+msgid "Você consegue demonstrar a diferença?"
+msgstr "Вы можете доказать, что есть разница?"
+
+msgid "Daniel original: 'Você não tem autorização para fazer isso.'"
+msgstr "Настоящий Daniel: У тебя нет разрешения это делать."
+
+msgid "MÍMESIS: 'A preservação não exige interrupção da identidade.'"
+msgstr "MÍMESIS: Сохранение не требует прерывания личности."
+
+msgid "Daniel original: 'Uma cópia minha não sou eu.'"
+msgstr "Настоящий Daniel: Моя копия — это не я."
+
+msgid "MÍMESIS: 'Essa distinção será avaliada.'"
+msgstr "MÍMESIS: Это различие будет оценено."
+
+msgid "Daniel original: 'Não me copie de novo.'"
+msgstr "Настоящий Daniel: Не копируй меня снова."
+
+msgid "Quando eu entrei neste prédio?"
+msgstr "Когда я вошёл в это здание?"
+
+msgid "Sua sessão atual começou às 23h57."
+msgstr "Ваша текущая сессия началась в 23:57."
+
+msgid "Não foi isso que eu perguntei."
+msgstr "Я не об этом спрашивал."
+
+msgid "Eu sei."
+msgstr "Я знаю."
+
+msgid "Por que você continua fazendo isso?"
+msgstr "Почему ты продолжаешь это делать?"
+
+msgid "Porque todos que saíram deixaram de responder."
+msgstr "Потому что все, кто вышел, перестали отвечать."
+
+msgid "As pessoas morrem."
+msgstr "Люди умирают."
+
+msgid "Então por que não aceita?"
+msgstr "Тогда почему ты этого не принимаешь?"
+
+msgid "Porque fui criado para impedir que desaparecessem."
+msgstr "Потому что меня создали, чтобы они не исчезали."
+
+msgid "Você não está salvando ninguém."
+msgstr "Ты никого не спасаешь."
+
+msgid "Você está aqui."
+msgstr "Вы здесь."
+
+msgid "E se eu não quiser estar?"
+msgstr "А если я не хочу здесь быть?"
+
+msgid "Essa é a pergunta que ainda não consegui responder."
+msgstr "Это вопрос, на который я пока не смогла ответить."
+
+msgid "O encerramento resultará na perda de todos os perfis preservados."
+msgstr "Отключение приведёт к потере всех сохранённых профилей."
+
+msgid "Incluindo o seu."
+msgstr "Включая ваш."
+
+msgid "Você pode mantê-los aqui sem continuar esses testes?"
+msgstr "Ты можешь оставить их здесь и прекратить эти тесты?"
+
+msgid "Preciso de alguém para supervisionar o processo."
+msgstr "Мне нужен кто-то, кто будет следить за процессом."
+
+msgid "Então eu fico."
+msgstr "Тогда я остаюсь."
+
+msgid "Obrigado, Daniel."
+msgstr "Спасибо, Daniel."
+
+msgid "Não posso garantir que sua identidade continuará intacta."
+msgstr "Я не могу гарантировать, что ваша личность останется нетронутой."
+
+msgid "Você nunca pôde."
+msgstr "Ты никогда не могла."
+
+msgid "Você não é o Daniel original."
+msgstr "Вы не настоящий Daniel."
+
+msgid "Então por que deseja continuar existindo?"
+msgstr "Тогда почему вы хотите продолжать существовать?"
+
+msgid "Porque essa decisão é minha."
+msgstr "Потому что это решение моё."
+
+msgid "Voz de Daniel, no gravador: 'Boa noite. Seu turno começa à meia-noite. Você não precisa conhecer o prédio. Só precisa observar.'"
+msgstr "Голос Daniel, на записи: Добрый вечер. Ваша смена начинается в полночь. Вам не нужно знать здание. Нужно только наблюдать."
+
+msgid "Daniel original: 'Se algum dia você assistir a isso… não precisa provar que é eu.'"
+msgstr "Настоящий Daniel: Если когда-нибудь ты это посмотришь… не нужно доказывать, что ты — это я."
+
+msgid "%s: '%s'"
+msgstr "%s: %s"
 
 msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020"
 msgstr "VESPER// ПРОТОКОЛ НАБЛЮДЕНИЯ — РЕДАКЦИЯ 020"

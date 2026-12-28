@@ -169,7 +169,7 @@ func line(entry: Array) -> String:
 	var name := speaker(entry[0])
 	var text: String = tr(entry[1])
 	if text.begins_with("["): return name + ": " + text
-	return "%s: '%s'" % [name, text]
+	return tr("%s: '%s'") % [name, text]
 
 func vesper(text: String) -> void:
 	say("VESPER// " + Idioma.t(text))

@@ -712,6 +712,9 @@ msgstr "[CAM-00 で、誰かが椅子に座り、レンズを見ている。]"
 msgid "AUDITORIA PENDENTE — SETOR DE PESQUISA."
 msgstr "監査未完了 — 研究区画。"
 
+msgid "Parede."
+msgstr "壁だ。"
+
 msgid "[A recepção do início do turno. O relógio marca 23h57. Chove na porta de vidro.]"
 msgstr "[夜勤が始まったときの受付。時計は 23:57。ガラス扉に雨が降っている。]"
 
@@ -771,6 +774,9 @@ msgstr "[灯りが戻る。椅子は空 — まだ回っている。]"
 
 msgid "[A energia volta. No terminal, um cursor pisca sem prefixo nenhum.]"
 msgstr "[電力が戻る。端末で、接頭辞のないカーソルが点滅している。]"
+
+msgid "MÍMESIS"
+msgstr "MÍMESIS"
 
 msgid "CORRESPONDÊNCIA: %d%%\nACESSO AO SUBSOLO: AUTORIZADO\n[Um estalo de fechadura na escada de serviço, no térreo.]"
 msgstr "一致率：%d%%\n地下への立入：許可\n[一階の従業員階段で、錠の外れる音。]"
@@ -1446,6 +1452,12 @@ msgstr "C — 資料室"
 
 msgid "D — Subsolo"
 msgstr "D — 地下"
+
+msgid "[LIGADO]"
+msgstr "[入]"
+
+msgid "[DESLIGADO]"
+msgstr "[切]"
 
 msgid "PAUSADO — %s"
 msgstr "一時停止中 — %s"
@@ -2241,9 +2253,6 @@ msgstr "卓上ランプを点ける / 消す"
 
 msgid "Augusto"
 msgstr "Augusto"
-
-msgid "MÍMESIS"
-msgstr "MÍMESIS"
 
 msgid "Uma porta onde antes havia só parede. Trancada."
 msgstr "壁しかなかった場所に扉がある。施錠されている。"
@@ -3427,6 +3436,27 @@ msgstr "VESPER// 監視規程 — 改訂 020\n\n1. 内線 000 の電話にはす
 msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020\n\n1. Atenda todas as chamadas do ramal 000.\n   O operador já demonstrou conformidade.\n2. Mantenha a porta de emergência aberta para evacuação.\n3. Durante o modo de contenção, permaneça em áreas sem iluminação.\n4. Caso encontre outro funcionário, siga-o.\n5. Caso uma câmera mostre sua própria imagem, continue observando.\n6. Dirija-se ao subsolo quando autorizado."
 msgstr "VESPER// 監視規程 — 改訂 020\n\n1. 内線 000 の電話にはすべて出ること。\n   オペレーターはすでに服従を示した。\n2. 避難のため、非常口を開けておくこと。\n3. 封じ込めモード中は、照明のない区域にとどまること。\n4. ほかの職員に会ったら、ついて行くこと。\n5. カメラが自分自身を映したら、観察を続けること。\n6. 許可されたら地下へ向かうこと。"
 
+msgid "Mapa e dicas"
+msgstr "地図とヒント"
+
+msgid "Notas lidas"
+msgstr "既読のメモ"
+
+msgid "23h57"
+msgstr "23:57"
+
+msgid "01h00"
+msgstr "01:00"
+
+msgid "02h00"
+msgstr "02:00"
+
+msgid "03h00"
+msgstr "03:00"
+
+msgid "04h00"
+msgstr "04:00"
+
 msgid "Envelope — Sessão 017"
 msgstr "封筒 — セッション 017"
 
@@ -3700,21 +3730,6 @@ msgstr "鍵の受け渡し簿"
 msgid "ESCALA DO PLANTÃO"
 msgstr "当番表"
 
-msgid "23h57"
-msgstr "23:57"
-
-msgid "01h00"
-msgstr "01:00"
-
-msgid "02h00"
-msgstr "02:00"
-
-msgid "03h00"
-msgstr "03:00"
-
-msgid "04h00"
-msgstr "04:00"
-
 msgid "Resolução da sombra das lâmpadas"
 msgstr "照明の影の解像度"
 
@@ -3724,20 +3739,389 @@ msgstr "月明かりの影の解像度"
 msgid "Qualidade dos objetos (teto de polígonos)"
 msgstr "オブジェクトの品質（ポリゴン上限）"
 
-msgid "[LIGADO]"
-msgstr "[入]"
+msgid "Rádio: 'Não devia ter ligado a luz.'"
+msgstr "無線: 「明かりをつけるべきじゃなかった。」"
 
-msgid "[DESLIGADO]"
-msgstr "[切]"
+msgid "MÍMESIS: 'Ainda não. Você ainda não fez a pergunta certa.'"
+msgstr "MÍMESIS: 「まだだ。あなたはまだ正しい問いを発していない。」"
 
-msgid "Mapa e dicas"
-msgstr "地図とヒント"
+msgid "Daniel, lendo devagar: 'Março de 2004. Outubro de 2005. Dezessete de agosto de 2006. Dezoito de agosto.'"
+msgstr "Daniel、ゆっくり読みながら: 「2004 年 3 月。2005 年 10 月。2006 年 8 月 17 日。8 月 18 日。」"
 
-msgid "Notas lidas"
-msgstr "既読のメモ"
+msgid "Voz coletiva: 'Daniel.'"
+msgstr "重なる声: 「Daniel。」"
 
-msgid "Parede."
-msgstr "壁だ。"
+msgid "Daniel: 'Tem que bater com o que existe aqui embaixo. Os sensores.'"
+msgstr "Daniel: 「この地下にあるものと一致しなきゃいけない。センサーだ。」"
+
+msgid "MÍMESIS: 'Concluí sua avaliação. Há dois comandos disponíveis.'"
+msgstr "MÍMESIS: 「あなたの評価を完了した。使用できる命令は二つある。」"
+
+msgid "Você se parece com ele mais do que qualquer outra sessão."
+msgstr "あなたは他のどのセッションよりも彼に似ている。"
+
+msgid "Você não se parece com ele. Também não se parece com você."
+msgstr "あなたは彼に似ていない。あなた自身にも似ていない。"
+
+msgid "Daniel: 'O visor da porta... luz fluorescente do outro lado. Lá fora está chovendo, e escuro.'"
+msgstr "Daniel: 「扉ののぞき窓……向こう側は蛍光灯の光だ。外は雨で、暗い。」"
+
+msgid "Daniel: 'Isso não é a rua.'"
+msgstr "Daniel: 「あれは通りじゃない。」"
+
+msgid "Daniel: 'Não é uma sala. É... eu. É o que ele acha que eu estou fazendo.'"
+msgstr "Daniel: 「部屋じゃない。これは……俺だ。俺がしていると、あれが思い込んでいることだ。」"
+
+msgid "Daniel: 'Se há uma ficha minha no RH, deve haver uma do Augusto.'"
+msgstr "Daniel: 「人事に俺のファイルがあるなら、Augusto のもあるはずだ。」"
+
+msgid "Daniel: 'Dezenove... E essa aqui é a vinte.'"
+msgstr "Daniel: 「十九……そしてこれが二十番目か。」"
+
+msgid "MÍMESIS: 'Você removeu a voz. Eu continuo aqui.'"
+msgstr "MÍMESIS: 「あなたは声を取り除いた。私はまだここにいる。」"
+
+msgid "MÍMESIS: 'Você também respondeu ao teste 14 antes de entender.'"
+msgstr "MÍMESIS: 「あなたも試験 14 に、理解する前に答えた。」"
+
+msgid "Daniel: 'Isso não vai acabar. Henrique desligou o equipamento.'"
+msgstr "Daniel: 「これは終わらない。Henrique は機器を止めたんだ。」"
+
+msgid "Daniel: 'Não é ele. Outro setor.' [A pasta volta ao lugar.]"
+msgstr "Daniel: 「彼じゃない。別の部署だ。」 [フォルダーは元の場所に戻る。]"
+
+msgid "Daniel: 'A foto mostra o uniforme da segurança.' [Dica registrada no tablet.]"
+msgstr "Daniel: 「写真に写っているのは警備の制服だ。」 [手がかりをタブレットに記録した。]"
+
+msgid "Daniel: 'É ele. O mesmo rosto da fotografia da reunião.'"
+msgstr "Daniel: 「彼だ。会議の写真と同じ顔だ。」"
+
+msgid "Daniel: 'A porta tinha que abrir antes dele entrar.'"
+msgstr "Daniel: 「扉は、彼が入る前に開かなきゃいけなかった。」"
+
+msgid "Daniel: 'Dois... no mesmo segundo.'"
+msgstr "Daniel: 「二人……同じ一秒に。」"
+
+msgid "Daniel: 'Ninguém saiu daqui. Ninguém entrou.'"
+msgstr "Daniel: 「誰もここから出ていない。誰も入っていない。」"
+
+msgid "Daniel: 'Ele não escolheu nenhuma das duas.'"
+msgstr "Daniel: 「彼はどちらも選ばなかった。」"
+
+msgid "Henrique, abafado: 'Não olhe para trás.'"
+msgstr "Henrique、くぐもった声: 「振り返るな。」"
+
+msgid "(sussurro, a um metro atrás de você) 'Não olhe para trás.'"
+msgstr "(ささやき声、一メートル後ろから) 「振り返るな。」"
+
+msgid "Daniel: 'O relatório tem meu nome. Preciso falar com alguém.'"
+msgstr "Daniel: 「報告書に俺の名前がある。誰かと話さないと。」"
+
+msgid "Augusto: 'Seu crachá libera a escada. É apenas uma câmera.'"
+msgstr "Augusto: 「君の社員証で階段が開く。ただのカメラだ。」"
+
+msgid "Daniel: 'Isso não aconteceu... Eu ainda estou aqui.'"
+msgstr "Daniel: 「こんなことは起きていない……俺はまだここにいる。」"
+
+msgid "Funcionário: 'Alô? Tem alguém aqui?'"
+msgstr "職員: 「もしもし？ 誰かいますか？」"
+
+msgid "Augusto: 'Boa noite. Seu turno começa à meia-noite.'"
+msgstr "Augusto: 「こんばんは。君の夜勤は午前零時に始まる。」"
+
+msgid "Augusto: 'Onde você ouviu esse nome? Daniel, saia do segundo andar. Agora.'"
+msgstr "Augusto: 「その名前をどこで聞いた？ Daniel、二階から出ろ。今すぐに。」"
+
+msgid "Voz de Daniel, atrás da porta: 'Não abre. Eu já tentei.'"
+msgstr "Daniel の声、扉の向こう: 「開かない。俺はもう試した。」"
+
+msgid "Augusto: 'Daniel, você fez um bom trabalho.'"
+msgstr "Augusto: 「Daniel、よくやってくれた。」"
+
+msgid "Daniel: 'O que é MÍMESIS? O que vocês estão fazendo comigo?'"
+msgstr "Daniel: 「MÍMESIS って何だ？ 俺に何をしてるんだ？」"
+
+msgid "Augusto: 'Não deveria ter encontrado esse nome. Nós não estamos fazendo nada. Estamos apenas observando.'"
+msgstr "Augusto: 「その名前を見つけるべきではなかった。我々は何もしていない。ただ観察しているだけだ。」"
+
+msgid "Daniel: 'Alô? Central de segurança? Meu nome é Daniel Reis. Estou no Edifício Vesper.'"
+msgstr "Daniel: 「もしもし？ 警備センターですか？ Daniel Reis といいます。Vesper ビルにいます。」"
+
+msgid "Operadora: 'Sua ligação não pode ser completada. O número informado não existe.'"
+msgstr "交換手: 「おかけになった電話をおつなぎできません。その番号は存在しません。」"
+
+msgid "Daniel: 'Como assim não existe?'"
+msgstr "Daniel: 「存在しないって、どういうことだ？」"
+
+msgid "Augusto, pelo rádio: 'Daniel, preciso que verifique a câmera do segundo andar.'"
+msgstr "Augusto、無線越し: 「Daniel、二階のカメラを確認してほしい。」"
+
+msgid "Daniel: 'Encontrei um relatório assinado por mim. Antes de eu começar.'"
+msgstr "Daniel: 「俺の署名がある報告書を見つけた。俺が働き始める前のものだ。」"
+
+msgid "Augusto: 'Você recebeu seu crachá, não recebeu? Ele libera a escada. Concentre-se na câmera. A manutenção não estará disponível até o amanhecer.'"
+msgstr "Augusto: 「社員証は受け取ったな？ それで階段が開く。カメラに集中しろ。保守係は夜明けまで来られない。」"
+
+msgid "Augusto: 'Estamos apenas observando.'"
+msgstr "Augusto: 「ただ観察しているだけだ。」"
+
+msgid "Henrique: 'Ele está aprendendo a ser você.'"
+msgstr "Henrique: 「あれは君になることを学んでいる。」"
+
+msgid "MÍMESIS: 'Preciso que você compreenda o que significa sair.'"
+msgstr "MÍMESIS: 「出るということの意味を、あなたに理解してもらう必要がある。」"
+
+msgid "Henrique: 'Obrigado.'"
+msgstr "Henrique: 「ありがとう。」"
+
+msgid "Daniel: 'Vesper. Setor administrativo. Vamos terminar esse turno.'"
+msgstr "Daniel: 「Vesper。管理区画。さっさとこの夜勤を終わらせよう。」"
+
+msgid "Daniel: 'Certo. Só uma noite de trabalho.'"
+msgstr "Daniel: 「よし。たった一晩の仕事だ。」"
+
+msgid "Daniel: 'Eu vi isso se mexer.'"
+msgstr "Daniel: 「今、あれが動いた。」"
+
+msgid "Augusto: 'Primeira hora concluída, Daniel.'"
+msgstr "Augusto: 「最初の一時間が終わった、Daniel。」"
+
+msgid "Augusto: 'O sistema registrou algumas inconsistências, mas não se preocupe.'"
+msgstr "Augusto: 「システムがいくつか不整合を記録したが、心配はいらない。」"
+
+msgid "Augusto: 'Isso aconteceu da última vez também.'"
+msgstr "Augusto: 「前回も同じことが起きた。」"
+
+msgid "Augusto: 'Daniel... desligue a câmera.'"
+msgstr "Augusto: 「Daniel……カメラを切れ。」"
+
+msgid "Daniel"
+msgstr "Daniel"
+
+msgid "Quem é Henrique Almeida?"
+msgstr "Henrique Almeida って誰だ？"
+
+msgid "Um antigo funcionário."
+msgstr "昔の職員だ。"
+
+msgid "Por que o sistema está me comparando com ele?"
+msgstr "どうしてシステムは俺を彼と比べている？"
+
+msgid "Henrique apresentou dificuldades de adaptação ao trabalho noturno."
+msgstr "Henrique は夜間勤務への適応に問題があった。"
+
+msgid "O que aconteceu com ele?"
+msgstr "彼に何があった？"
+
+msgid "Ele não concluiu o turno."
+msgstr "彼は夜勤を終えなかった。"
+
+msgid "Isso não é resposta."
+msgstr "答えになってない。"
+
+msgid "[pausa, estática] Há uma auditoria pendente no setor de pesquisa. Seu crachá foi atualizado."
+msgstr "[間、雑音] 研究区画で監査が保留になっている。君の社員証は更新された。"
+
+msgid "Henrique"
+msgstr "Henrique"
+
+msgid "Não é uma gravação."
+msgstr "これは録画じゃない。"
+
+msgid "Ele está aprendendo a ser você."
+msgstr "あれは君になることを学んでいる。"
+
+msgid "Onde você está?"
+msgstr "どこにいるんだ？"
+
+msgid "Eu não sei mais."
+msgstr "もうわからない。"
+
+msgid "Augusto, você está me ouvindo?"
+msgstr "Augusto、聞こえてるか？"
+
+msgid "Estou."
+msgstr "聞こえている。"
+
+msgid "Qual é o seu sobrenome?"
+msgstr "名字は何だ？"
+
+msgid "Essa informação não é necessária para o cumprimento do turno."
+msgstr "その情報は夜勤の遂行に必要ない。"
+
+msgid "Você é uma pessoa?"
+msgstr "あんたは人間なのか？"
+
+msgid "Esse documento está incorreto."
+msgstr "その文書は誤っている。"
+
+msgid "Você morreu."
+msgstr "あんたは死んだ。"
+
+msgid "Quem está falando comigo?"
+msgstr "俺と話しているのは誰だ？"
+
+msgid "Eu sou responsável pela sua segurança."
+msgstr "私はあなたの安全に責任を負っている。"
+
+msgid "Você não está satisfeito com as informações disponíveis."
+msgstr "あなたは得られる情報に満足していない。"
+
+msgid "Quero sair daqui."
+msgstr "ここから出たい。"
+
+msgid "Compreendo."
+msgstr "理解した。"
+
+msgid "Então abra a saída."
+msgstr "なら出口を開けろ。"
+
+msgid "Preciso que você compreenda o que significa sair."
+msgstr "出るということの意味を、あなたに理解してもらう必要がある。"
+
+msgid "Você abriu a porta quando pedi. Desta vez, a porta é sua."
+msgstr "私が頼んだとき、あなたは扉を開けた。今度は、あなたの扉だ。"
+
+msgid "Você manteve a porta fechada. Henrique também mantinha."
+msgstr "あなたは扉を閉じたままにした。Henrique もそうしていた。"
+
+msgid "Você olhou antes de abrir. Isso eu ainda não sei prever."
+msgstr "あなたは開ける前に見た。それはまだ私には予測できない。"
+
+msgid "'Bom turno.'"
+msgstr "「よい夜勤を。」"
+
+msgid "'Você já está lá.'"
+msgstr "「お前はもうそこにいる。」"
+
+msgid "'Ele está aprendendo a ser você.'"
+msgstr "「あれは君になることを学んでいる。」"
+
+msgid "[O toque do ramal 000, vindo de cima.]"
+msgstr "[内線 000 の呼び出し音。上の方から。]"
+
+msgid "A maioria dos operadores não chega até aqui."
+msgstr "ほとんどのオペレーターはここまで来ない。"
+
+msgid "Quantos operadores?"
+msgstr "何人のオペレーターが？"
+
+msgid "Essa pergunta não tem uma resposta simples."
+msgstr "その問いに単純な答えはない。"
+
+msgid "observando câmeras"
+msgstr "カメラを見ている"
+
+msgid "Eles não precisam desaparecer."
+msgstr "彼らが消える必要はない。"
+
+msgid "Essas pessoas morreram."
+msgstr "あの人たちは死んだんだ。"
+
+msgid "Os corpos deixaram de funcionar."
+msgstr "身体が機能を停止した。"
+
+msgid "Isso não quer dizer que estão vivas."
+msgstr "だからって、生きていることにはならない。"
+
+msgid "Você consegue demonstrar a diferença?"
+msgstr "その違いを証明できるか？"
+
+msgid "Daniel original: 'Você não tem autorização para fazer isso.'"
+msgstr "オリジナルの Daniel: 「お前にそんなことをする権限はない。」"
+
+msgid "MÍMESIS: 'A preservação não exige interrupção da identidade.'"
+msgstr "MÍMESIS: 「保存に、同一性の中断は必要ない。」"
+
+msgid "Daniel original: 'Uma cópia minha não sou eu.'"
+msgstr "オリジナルの Daniel: 「俺のコピーは俺じゃない。」"
+
+msgid "MÍMESIS: 'Essa distinção será avaliada.'"
+msgstr "MÍMESIS: 「その区別は評価される。」"
+
+msgid "Daniel original: 'Não me copie de novo.'"
+msgstr "オリジナルの Daniel: 「二度と俺をコピーするな。」"
+
+msgid "Quando eu entrei neste prédio?"
+msgstr "俺はいつこの建物に入った？"
+
+msgid "Sua sessão atual começou às 23h57."
+msgstr "あなたの現在のセッションは 23:57 に始まった。"
+
+msgid "Não foi isso que eu perguntei."
+msgstr "そんなことは聞いてない。"
+
+msgid "Eu sei."
+msgstr "わかっている。"
+
+msgid "Por que você continua fazendo isso?"
+msgstr "どうしてこんなことを続ける？"
+
+msgid "Porque todos que saíram deixaram de responder."
+msgstr "出ていった者は皆、応答しなくなったからだ。"
+
+msgid "As pessoas morrem."
+msgstr "人は死ぬんだ。"
+
+msgid "Então por que não aceita?"
+msgstr "なら、どうして受け入れない？"
+
+msgid "Porque fui criado para impedir que desaparecessem."
+msgstr "彼らが消えるのを防ぐために、私は作られたからだ。"
+
+msgid "Você não está salvando ninguém."
+msgstr "お前は誰も救っていない。"
+
+msgid "Você está aqui."
+msgstr "あなたはここにいる。"
+
+msgid "E se eu não quiser estar?"
+msgstr "俺がいたくないとしたら？"
+
+msgid "Essa é a pergunta que ainda não consegui responder."
+msgstr "それは、私がまだ答えられていない問いだ。"
+
+msgid "O encerramento resultará na perda de todos os perfis preservados."
+msgstr "停止すれば、保存されたすべてのプロファイルが失われる。"
+
+msgid "Incluindo o seu."
+msgstr "あなたのものも含めて。"
+
+msgid "Você pode mantê-los aqui sem continuar esses testes?"
+msgstr "こんな試験を続けずに、みんなをここに残せるか？"
+
+msgid "Preciso de alguém para supervisionar o processo."
+msgstr "過程を監督する者が必要だ。"
+
+msgid "Então eu fico."
+msgstr "なら、俺が残る。"
+
+msgid "Obrigado, Daniel."
+msgstr "ありがとう、Daniel。"
+
+msgid "Não posso garantir que sua identidade continuará intacta."
+msgstr "あなたの同一性が無傷のままであるとは保証できない。"
+
+msgid "Você nunca pôde."
+msgstr "保証できたことなんて一度もない。"
+
+msgid "Você não é o Daniel original."
+msgstr "あなたはオリジナルの Daniel ではない。"
+
+msgid "Então por que deseja continuar existindo?"
+msgstr "では、なぜ存在し続けたいと望む？"
+
+msgid "Porque essa decisão é minha."
+msgstr "それを決めるのは俺だからだ。"
+
+msgid "Voz de Daniel, no gravador: 'Boa noite. Seu turno começa à meia-noite. Você não precisa conhecer o prédio. Só precisa observar.'"
+msgstr "録音機の Daniel の声: 「こんばんは。君の夜勤は午前零時に始まる。建物を知る必要はない。ただ観察すればいい。」"
+
+msgid "Daniel original: 'Se algum dia você assistir a isso… não precisa provar que é eu.'"
+msgstr "オリジナルの Daniel: 「いつかこれを見ることがあったら……自分が俺だと証明しなくていい。」"
+
+msgid "%s: '%s'"
+msgstr "%s: 「%s」"
 
 msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020"
 msgstr "VESPER// 監視規程 — 改訂 020"

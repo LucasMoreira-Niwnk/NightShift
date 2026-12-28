@@ -168,7 +168,7 @@ func toggle_desk_lamp() -> bool:
 	if late.stage() < late.C4: return false
 	var off: bool = not late.flag("c4_desk_lamp_off")
 	late.mark("c4_desk_lamp_off", off)
-	game.sound.play("switch", Vector3(-7.25, 1.4, -1.35), -18)
+	game.sound.play("switch", game.world.objects.desk_lamp.global_position, -18)
 	apply_desk_lamp()
 	if late.stage() == 30 and game.computer.selected == late.CAM00:
 		late.basement.sim_lamp.visible = not off

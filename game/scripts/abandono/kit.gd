@@ -12,6 +12,10 @@ const ALCANCE := 18.0
 # Quantos modelos há de cada mancha (tools/texturas_abandono.py).
 const MODELOS := {"reboco": 10, "mofo": 9, "infiltracao": 7, "trinca": 4, "buraco": 6}
 const LADO_BURACO := 1.3
+# Luminária de teto já na forma final de escala/formas.gd (comprimento, largura) e a
+# marca que ela deixou, com a sujeira em volta.
+const CALHA := Vector2(1.23, 0.055)
+const MARCA := Vector2(1.30, 0.125)
 
 var world: Node3D
 var raiz: Node3D
@@ -236,19 +240,146 @@ func buraco(ponto: Vector3, normal: Vector3) -> void:
 	no.basis = base_da_parede(normal)
 	no.position = ponto + normal * 0.004
 
-# Luminária queimada: explica o escuro. `solta` pende de um lado só.
+# Luminária queimada: explica o escuro. `solta` caiu do forro e ficou pendurada
+# torta: um fio ainda segura a ponta alta, o da ponta baixa está meio arrebentado e
+# solta faísca. Lado, tombo e giro mudam de uma para outra; o lugar decide, então a
+# cópia da recepção sai igual à original.
 func lampada_apagada(ponto: Vector3, giro: float = 0.0, solta: bool = false) -> void:
 	var no := Node3D.new()
 	no.name = "LampadaQueimada"
 	raiz.add_child(no)
 	no.position = ponto
 	no.rotation.y = giro
-	if solta: no.basis = no.basis * Basis(Vector3.BACK, -0.30)
-	Art.external(no, "mounted_fluorescent_lights", Vector3(0.0 if not solta else 0.52, -0.14, 0), Vector3(1.12, 0.14, 0.32))
-	if solta: fio([ponto + Vector3(-0.05, 0, 0), ponto + Basis(Vector3.UP, giro) * Vector3(0.95, -0.36, 0)], 0.006)
+	var calha := Node3D.new()
+	no.add_child(calha)
+	Art.external(calha, "mounted_fluorescent_lights", Vector3(0.0 if not solta else 0.60, -0.14, 0), Vector3(1.12, 0.14, 0.32))
+	if solta: pendurar(no, calha, ponto)
 	for malha in no.find_children("*", "MeshInstance3D", true, false):
 		for i in malha.mesh.get_surface_count():
 			if malha.get_active_material(i).emission_enabled: malha.set_surface_override_material(i, cache_material("tubo"))
+
+func pendurar(no: Node3D, calha: Node3D, ponto: Vector3) -> void:
+	var acaso := RandomNumberGenerator.new()
+	acaso.seed = ("solta %.1f %.1f" % [ponto.x, ponto.z]).hash()
+	var lado := 1.0 if posmod(roundi(ponto.x * 10.0) + roundi(ponto.z * 10.0), 2) == 0 else -1.0
+	var tombo := Basis(Vector3.UP, acaso.randf_range(-0.10, 0.10)) * Basis(Vector3.BACK, -lado * acaso.randf_range(0.20, 0.36)) * Basis(Vector3.RIGHT, acaso.randf_range(-0.22, 0.22))
+	# Gira em volta da ponta que continua no alto.
+	var alto := Vector3(0.08 if lado > 0.0 else 1.12, 0, 0)
+	calha.transform = Transform3D(tombo, alto + Vector3.DOWN * acaso.randf_range(0.07, 0.15) - tombo * alto)
+	var inteiro: Vector3 = calha.transform * (alto + Vector3.DOWN * 0.005)
+	var furo_alto := Vector3(inteiro.x + lado * 0.05, 0, acaso.randf_range(-0.01, 0.01))
+	var baixo: Vector3 = calha.transform * Vector3(1.20 - alto.x, -0.005, 0)
+	var furo_baixo := Vector3(baixo.x + lado * acaso.randf_range(-0.02, 0.09), 0, acaso.randf_range(-0.012, 0.012))
+	var solto := func(quanto: float) -> Vector3: return Vector3(acaso.randf_range(-1, 1), acaso.randf_range(-0.5, 0.5), acaso.randf_range(-1, 1)) * quanto
+	# A capa abriu no meio: em cima e embaixo sobra fio inteiro, entre os dois só um
+	# fiapo de cobre segura; os outros fiapos já partiram e ficaram abertos.
+	var de_cima: Vector3 = furo_baixo.lerp(baixo, acaso.randf_range(0.36, 0.48)) + solto.call(0.022)
+	var de_baixo: Vector3 = furo_baixo.lerp(baixo, acaso.randf_range(0.70, 0.80)) + solto.call(0.022)
+	fiacao(no, [
+		[[inteiro, inteiro.lerp(furo_alto, 0.5) + Vector3(lado * 0.012, 0, 0), furo_alto + Vector3.UP * 0.01], 0.005],
+		[[furo_baixo + Vector3.UP * 0.01, furo_baixo.lerp(de_cima, 0.5) + solto.call(0.015), de_cima], 0.006],
+		[[de_baixo, de_baixo.lerp(baixo, 0.5) + solto.call(0.010), baixo], 0.006],
+	], Color(0.05, 0.05, 0.045))
+	var cobre := [[[de_cima, de_cima.lerp(de_baixo, 0.5) + solto.call(0.012), de_baixo], 0.0016]]
+	for i in 7:
+		var sai: Vector3 = de_cima if i < 4 else de_baixo
+		var rumo := (Vector3.DOWN if i < 4 else Vector3.UP) * acaso.randf_range(0.018, 0.034)
+		var abre: Vector3 = solto.call(0.028)
+		cobre.append([[sai, sai + rumo + abre * 0.4, sai + rumo * 1.5 + abre * 1.5], 0.0013])
+	fiacao(no, cobre, Color(0.62, 0.30, 0.13))
+	marca_da_calha(no)
+	for furo in [furo_alto, furo_baixo]: furo_no_forro(no, furo)
+	var faiscas := preload("res://scripts/abandono/faiscas.gd").new()
+	faiscas.name = "Faiscas"
+	faiscas.world = world
+	faiscas.do_corredor = "corredor" in str(raiz.name)
+	no.add_child(faiscas)
+	faiscas.position = de_cima
+
+# Onde a luminária ficou encaixada por anos: a tinta coberta não amarelou, e a
+# sujeira parou na beirada dela.
+func marca_da_calha(no: Node3D) -> void:
+	var plano := PlaneMesh.new()
+	plano.size = Vector2(MARCA.x, MARCA.y)
+	var marca := MeshInstance3D.new()
+	marca.name = "MarcaNoForro"
+	marca.mesh = plano
+	marca.material_override = cache_material("marca")
+	marca.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	marca.visibility_range_end = ALCANCE
+	no.add_child(marca)
+	marca.transform = Transform3D(Basis(Vector3.RIGHT, PI), Vector3(0.60, -0.0015, 0))
+
+static func textura_da_marca() -> ImageTexture:
+	var ruido := FastNoiseLite.new()
+	ruido.seed = 1808
+	ruido.frequency = 0.03
+	var lado := Vector2i(512, 50)
+	var imagem := Image.create(lado.x, lado.y, false, Image.FORMAT_RGBA8)
+	for y in lado.y:
+		for x in lado.x:
+			# Distância até a beirada da calha, em metros: positiva do lado de dentro.
+			var p := (Vector2(x + 0.5, y + 0.5) / Vector2(lado) - Vector2(0.5, 0.5)).abs() * MARCA
+			var dentro := minf(CALHA.x / 2 - p.x, CALHA.y / 2 - p.y)
+			var falha := ruido.get_noise_2d(x, y)
+			var limpo := smoothstep(0.0, 0.004, dentro) * (0.50 + falha * 0.25)
+			var sujo := (1.0 - smoothstep(0.0, 0.020 + falha * 0.018, absf(dentro))) * (0.62 + falha * 0.5) * (1.0 if dentro < 0.002 else 0.25)
+			imagem.set_pixel(x, y, Color(0.80, 0.79, 0.73, limpo).lerp(Color(0.17, 0.14, 0.09, clampf(sujo, 0, 1)), clampf(sujo, 0, 1)))
+	imagem.generate_mipmaps()
+	return ImageTexture.create_from_image(imagem)
+
+# Vários fios da mesma cor numa malha só. `fios`: [[pontos], raio].
+func fiacao(pai: Node3D, fios: Array, cor: Color) -> void:
+	var tubo := CylinderMesh.new()
+	tubo.top_radius = 1.0
+	tubo.bottom_radius = 1.0
+	tubo.height = 1.0
+	tubo.radial_segments = 6
+	tubo.rings = 1
+	var feitura := SurfaceTool.new()
+	feitura.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for fio_solto in fios:
+		var pontos: Array = fio_solto[0]
+		for i in pontos.size() - 1:
+			var a: Vector3 = pontos[i]
+			var b: Vector3 = pontos[i + 1]
+			var base := Basis(Quaternion(Vector3.UP, (b - a).normalized())) * Basis.from_scale(Vector3(fio_solto[1], a.distance_to(b), fio_solto[1]))
+			feitura.append_from(tubo, 0, Transform3D(base, (a + b) / 2))
+	var no := MeshInstance3D.new()
+	no.name = "Fiacao"
+	no.mesh = feitura.commit()
+	no.material_override = pintura(cor)
+	no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	no.visibility_range_end = ALCANCE
+	pai.add_child(no)
+
+# Gesso quebrado em volta de um vão escuro: duas manchas irregulares rentes ao forro.
+func furo_no_forro(pai: Node3D, ponto: Vector3) -> void:
+	for camada in [[0.052, -0.003, "lasca"], [0.025, -0.005, "vao"]]:
+		var pontos := PackedVector3Array()
+		var normais := PackedVector3Array()
+		var cores := PackedColorArray()
+		var borda: Array = range(11).map(func(i): return Vector3(cos(i * TAU / 11), 0, sin(i * TAU / 11)) * camada[0] * rng.randf_range(0.7, 1.25))
+		for i in borda.size():
+			for p in [Vector3.ZERO, borda[(i + 1) % borda.size()], borda[i]]:
+				pontos.append(p)
+				normais.append(Vector3.DOWN)
+				cores.append(Color.WHITE)
+		var dados := []
+		dados.resize(Mesh.ARRAY_MAX)
+		dados[Mesh.ARRAY_VERTEX] = pontos
+		dados[Mesh.ARRAY_NORMAL] = normais
+		dados[Mesh.ARRAY_COLOR] = cores
+		var malha := ArrayMesh.new()
+		malha.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, dados)
+		var no := MeshInstance3D.new()
+		no.name = "FuroNoForro"
+		no.mesh = malha
+		no.material_override = cache_material(camada[2])
+		no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		no.visibility_range_end = ALCANCE
+		pai.add_child(no)
+		no.position = ponto + Vector3.UP * camada[1]
 
 # ---------------------------------------------------------------- material
 # O material comum do projeto (dressing.surface) tem um grão forte, que em peça
@@ -289,6 +420,11 @@ static func cache_material(nome: String) -> Material:
 		"poeira":
 			material.albedo_color = Color(0.36, 0.33, 0.27, 0.55)
 			material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		"marca":
+			material.albedo_texture = textura_da_marca()
+			material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		"vao":
+			material.albedo_color = Color(0.012, 0.011, 0.010)
 		"tubo":
 			material.albedo_color = Color(0.36, 0.36, 0.32)
 	feitos[nome] = material

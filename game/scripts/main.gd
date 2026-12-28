@@ -124,6 +124,8 @@ func apply_authored_scenery() -> void:
 		world.set_interior_power(world.interior_powered)
 		preload("res://scripts/rua.gd").montar(world)
 		abandono = preload("res://scripts/abandono/abandono.gd").montar(self)
+		preload("res://scripts/escala/escala.gd").aplicar(self)
+		preload("res://scripts/abandono/dobras.gd").aplicar(self)
 		world.tag_upper_layer(world)
 		world.tag_exterior_layer()
 		scenery_applied = true
@@ -175,7 +177,10 @@ func configure_input() -> void:
 			InputMap.action_add_event(action, key)
 
 func update_setting(key: String, value) -> void:
-	settings[key] = value
+	update_settings({key: value})
+
+func update_settings(changes: Dictionary) -> void:
+	settings.merge(changes, true)
 	Settings.apply(self, settings)
 	Settings.save_all(settings)
 

@@ -132,7 +132,7 @@ asset = "res://assets/models/polyhaven/korean_fire_extinguisher_01/korean_fire_e
 dimensions = Vector3(0.25, 0.59, 0.33)
 
 [node name="FicharioBancada" type="Node3D" parent="AmbientacaoTerreo/Copa"]
-transform = Transform3D(0.968912, 0, 0.247404, 0, 1, 0, -0.247404, 0, 0.968912, 5.6, 1.08, 2.85)
+transform = Transform3D(-0.968912, 0, -0.247404, 0, 1, 0, 0.247404, 0, -0.968912, 5.6, 1.08, 2.85)
 script = ExtResource("1_prop")
 asset = "res://assets/models/polyhaven/binder_notebook/binder_notebook_1k.gltf"
 dimensions = Vector3(0.34, 0.03, 0.24)
@@ -185,6 +185,7 @@ script = ExtResource("1_prop")
 asset = "res://assets/models/polyhaven/stationery_supplies/stationery_supplies_1k.gltf"
 dimensions = Vector3(0.3, 0.164, 0.084)
 solid = false
+variante = 1
 
 [node name="Seguranca" type="Node3D" parent="AmbientacaoTerreo"]
 
@@ -320,7 +321,7 @@ asset = "res://assets/models/polyhaven/korean_fire_extinguisher_01/korean_fire_e
 dimensions = Vector3(0.25, 0.59, 0.33)
 
 [node name="Luminaria" type="Node3D" parent="Ambientacao2Andar/Pessoal"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.45, 5.28, 9.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.45, 5.28, 9.05)
 script = ExtResource("1_prop")
 asset = "res://assets/models/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf"
 dimensions = Vector3(0.17, 0.62, 0.43)
@@ -676,6 +677,7 @@ script = ExtResource("1_prop")
 asset = "res://assets/models/polyhaven/stationery_supplies/stationery_supplies_1k.gltf"
 dimensions = Vector3(0.3, 0.16, 0.22)
 solid = false
+variante = 2
 
 [node name="EstantePecas" type="Node3D" parent="AmbientacaoTerreo/Tecnica"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 0, -13.62)
@@ -804,7 +806,7 @@ dimensions = Vector3(0.34, 0.2, 0.3)
 solid = false
 
 [node name="Luminaria" type="Node3D" parent="Ambientacao2Andar/Gerencia"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -5.9, 5.28, 9.6)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.9, 5.28, 9.6)
 script = ExtResource("1_prop")
 asset = "res://assets/models/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf"
 dimensions = Vector3(0.17, 0.62, 0.43)

@@ -137,7 +137,7 @@ func chapter_three(chapter: Node, late: RefCounted) -> void:
 	check(game.computer.selected == 5, "CAM-00 does not exist yet")
 	game.computer.close()
 	check(late.research.portal_panel.visible and not late.research.portal_wall.visible, "The unregistered door replaces the wall on the upper service landing")
-	await reach_door("research_portal", Vector3(-8.7, 4.25, -9.1))
+	await reach_door("research_portal", Vector3(-8.96, 4.25, -9.1))
 	game.player.interaction_target().interact()
 	await wait(0.45)
 	await climb(late, r)
@@ -155,7 +155,7 @@ func chapter_three(chapter: Node, late: RefCounted) -> void:
 	game.player.interaction_target().interact()
 	check(game.ui.modal and late.panels.dvr_open, "DVR terminal opens the reconstruction panel")
 	late.panels.play("h2006_a")
-	check(game.computer.recording.active and game.computer.recording.camera.position.distance_to(Research.CAM07[0]) < 0.001, "File A plays from CAM-07")
+	check(game.computer.recording.active and game.computer.recording.camera.position.distance_to(game.computer.camera_positions[6]) < 0.001, "File A plays from CAM-07")
 	await frames(2)
 	await test.capture("chapter3-dvr")
 	var live_lock: Color = late.research.lock_light.material_override.albedo_color
@@ -263,7 +263,7 @@ func leave_shaft_early(late: RefCounted) -> void:
 	var o := Vector3.ZERO
 	var before: Vector3 = game.player.global_position
 	check(late.research.portal_wall.visible, "At stage 19 the landing still shows only wall")
-	game.player.global_position = Vector3(-8.7, 4.25, -5.0)
+	game.player.global_position = Vector3(-8.96, 4.25, -5.0)
 	await frames(3)
 	check(late.research.portal_panel.visible and not late.research.portal_wall.visible, "Whoever is inside the extra flight always gets a door out")
 	var culling: Node = game.world.light_culling
@@ -272,7 +272,9 @@ func leave_shaft_early(late: RefCounted) -> void:
 	for index in culling.lamps.size():
 		if culling.lamps[index].global_position.distance_to(Vector3(-8.75, 8.04, -4.6)) < 0.1:
 			check(culling.volumes[index].position.y < 4.3, "The lamp over the strip is measured down to the floor, so it stays lit by the door")
-	await reach_door("research_portal", Vector3(-8.7, 4.25, -6.3))
+	var gate: Node3D = game.world.doors.research_gate
+	check(gate.to_local(gate.out_of_wall(gate.to_global(Vector3(0.6, 0, 0.2)))).is_equal_approx(Vector3(0, 0, 0.2)), "A save beside the old jamb wakes up in the doorway, not in the wall")
+	await reach_door("research_portal", Vector3(-8.96, 4.25, -6.3))
 	game.world.doors.research_portal.interact()
 	await wait(0.45)
 	await walk_to("move_forward", -9.0, o, "out of the extra flight before the audit")
@@ -333,7 +335,8 @@ func descend() -> void:
 	for id in ["research_gate", "research_portal"]: game.world.doors[id].restore_open(true)
 	await walk_to("move_left", -13.0, o, "containment: down to the half landing")
 	await walk_to("move_back", 1.66, o, "containment: across the half landing")
-	await walk_to("move_right", -8.8, o, "containment: down to the second floor")
+	# Entre a ponta do corrimão (x -9,18) e o batente da porta (x -8,46).
+	await walk_to("move_right", -8.82, o, "containment: down to the second floor")
 	await walk_to("move_forward", -9.0, o, "containment: out of the unregistered door")
 	await walk_to("move_left", -13.0, o, "containment: down to the gallery")
 	await walk_to("move_back", 1.0, o, "containment: along the gallery")
@@ -474,7 +477,7 @@ func chapter_four(chapter: Node, late: RefCounted) -> void:
 		check(distance >= 3.0, "Entity marker keeps 3 m from the route: " + str(marker[0]))
 	await test.capture("chapter4-containment")
 	var containment: Dictionary = chapter.serialize_state()
-	game.player.global_position = Vector3(-8.7, 4.25, -9.1)
+	game.player.global_position = Vector3(-8.96, 4.25, -9.1)
 	check(late.portal("research_portal"), "During containment the door does not open from the landing")
 	await descend()
 	check(game.player.global_position.y < 0.2 and chapter.stage == 34, "Containment route is walked down to the ground without any jump")

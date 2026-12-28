@@ -191,7 +191,7 @@ func delete_tomorrow() -> bool:
 	return true
 
 func show_map() -> void:
-	game.ui.show_floor_plan(load("res://assets/signage/second_floor.svg"), "2º ANDAR — 1 Administração / 2 TI / 3 Reuniões / 4 Gerência / 5 Sanitários", "Escada principal ao norte. A rota vermelha indica a saída oeste da administração e a escada de serviço, que desemboca na segurança.")
+	game.ui.show_floor_plan(load("res://assets/signage/second_floor.svg"), "2º ANDAR — 1 Adm. / 2 TI / 3 Reuniões / 4 Gerência / 5 Sanitários / 6 Pessoal", "Escada principal ao norte. A rota vermelha indica a saída oeste da administração e a escada de serviço, que desemboca na segurança.")
 
 func apply_world() -> void:
 	game.world.upper.apply_state()
@@ -269,7 +269,7 @@ func voice_event() -> void:
 	shadow.show()
 	var tween := game.create_tween()
 	game.chapter.event_tweens.append(tween)
-	tween.tween_property(shadow, "position:x", 0.35, 0.45)
+	tween.tween_property(shadow, "position:x", absf(shadow.position.x), 0.45)
 	tween.tween_callback(shadow.hide)
 	game.chapter.save_game()
 

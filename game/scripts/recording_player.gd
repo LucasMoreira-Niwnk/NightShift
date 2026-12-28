@@ -48,15 +48,15 @@ func play(clip: String) -> void:
 	if game.chapter.late.owns_recording(kind):
 		game.chapter.late.setup_recording(self, kind)
 	elif kind == "tomorrow":
-		camera.position = Layout.POSITIONS[0]
+		camera.position = game.computer.camera_positions[0]
 		camera.look_at(Layout.TARGETS[0])
 		actors.append(game.world.humanoid(Color(0.45, 0.6, 0.52), scene))
 	elif kind == "meeting":
-		camera.position = Layout.POSITIONS[4]
+		camera.position = game.computer.camera_positions[4]
 		camera.look_at(Layout.TARGETS[4])
 		for index in range(5): actors.append(game.world.humanoid(Color(0.4, 0.53, 0.46), scene))
 	else:
-		camera.position = Layout.POSITIONS[3]
+		camera.position = game.computer.camera_positions[3]
 		camera.look_at(Layout.TARGETS[3])
 		actors.append(game.world.humanoid(Color(0.45, 0.6, 0.52), scene))
 		var relative: NodePath = game.world.get_path_to(game.world.doors.it)

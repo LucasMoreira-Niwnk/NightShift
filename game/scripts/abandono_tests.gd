@@ -4,8 +4,9 @@ extends RefCounted
 ## tapa porta, câmera nem interação, e o jogador continua chegando em tudo.
 
 const Art = preload("res://scripts/art.gd")
+const Kit = preload("res://scripts/abandono/kit.gd")
 const PASSO := 0.2
-const TETO := 3.0
+const TETO: float = preload("res://scripts/escala/medidas.gd").TETO
 const MAX_PECAS := 45
 const MAX_DECALQUES := 14
 # Limites por retângulo de chão, para não pesar.
@@ -44,6 +45,8 @@ func run(jogo: Node, teste: Object, so: Array = []) -> void:
 	if so.is_empty():
 		goteiras()
 		variedade()
+		faiscas()
+		dobras()
 	terminou = true
 	if test.failures == antes: print("ABANDONO_TEST_OK: %d montagens cabem, apoiam e deixam portas, câmeras, interações e história livres" % game.abandono.size())
 
@@ -60,19 +63,76 @@ func goteiras() -> void:
 	falha(manchas.size() >= 20 and pocas.size() == manchas.size(), "goteiras", "%d manchas para %d pocinhas" % [manchas.size(), pocas.size()])
 	for m in manchas:
 		# O 2º andar vai até z 10 e o 3º até z 8.
-		var telhado: bool = m.y > 11.0 or m.x > 100.0 or m.z > (8.0 if m.y > 7.0 else 10.0)
-		falha(telhado or juntas.call(pocas, m + Vector3(0, 1.206, 0)), "goteiras", "a mancha em %s não tem goteira em cima" % ponto(m))
+		var telhado: bool = m.y > 10.5 or m.x > 100.0 or m.z > (8.0 if m.y > 6.5 else 10.0)
+		falha(telhado or juntas.call(pocas, m + Vector3(0, 4.206 - TETO, 0)), "goteiras", "a mancha em %s não tem goteira em cima" % ponto(m))
 	for p in pocas:
-		falha(juntas.call(manchas, p + Vector3(0, 2.994, 0)), "goteiras", "a pocinha em %s não tem de onde pingar" % ponto(p))
+		falha(juntas.call(manchas, p + Vector3(0, TETO - 0.006, 0)), "goteiras", "a pocinha em %s não tem de onde pingar" % ponto(p))
 		for entrada in malhas:
 			var caixa: AABB = entrada[1]
 			if caixa.position.y > p.y + 1.0 or caixa.end.y < p.y + 0.08 or caixa.size.x > 5.0 or caixa.size.z > 5.0 or str(entrada[0].name).begins_with("Gota"): continue
 			falha(not caixa.has_point(Vector3(p.x, clampf(p.y + 0.1, caixa.position.y, caixa.end.y), p.z)), "goteiras", "%s fica em cima da pocinha em %s" % [entrada[0].name, ponto(p)])
 
+# Luminária caída: fio partido ora de um lado, ora do outro; faísca na piscada, e
+# nenhuma sem energia.
+func faiscas() -> void:
+	var world: Node3D = game.world
+	var todas: Array = world.find_children("*", "CPUParticles3D", true, false).filter(func(no): return no.has_method("soltar"))
+	var esquerda: int = todas.filter(func(no): return no.position.x < 0.6).size()
+	falha(todas.size() >= 9 and esquerda >= 3 and todas.size() - esquerda >= 3, "faíscas", "%d luminárias caídas, %d partidas do lado esquerdo" % [todas.size(), esquerda])
+	# A marca no forro é do tamanho da luminária que saiu dali.
+	for faisca in todas:
+		var luminaria: Node3D = faisca.get_parent().get_child(0)
+		var caixa := AABB()
+		for malha in luminaria.find_children("*", "MeshInstance3D", true, false):
+			if not malha.visible: continue
+			var parte: AABB = luminaria.global_transform.affine_inverse() * malha.global_transform * malha.get_aabb()
+			caixa = parte if caixa.size == Vector3.ZERO else caixa.merge(parte)
+		falha(Vector2(caixa.size.x, caixa.size.z).distance_to(Kit.CALHA) < 0.01, "faíscas", "a luminária em %s tem %.2f x %.3f m e a marca %s" % [ponto(luminaria.global_position), caixa.size.x, caixa.size.z, Kit.CALHA])
+	var uma: Node3D = todas.filter(func(no): return no.is_visible_in_tree() and not no.do_corredor)[0]
+	var camera := Camera3D.new()
+	world.add_child(camera)
+	camera.global_position = uma.global_position + Vector3.DOWN
+	var antiga: Camera3D = world.get_viewport().get_camera_3d()
+	camera.make_current()
+	var batida_antes: Array = world.ultima_batida
+	var energia_antes: bool = world.interior_powered
+	uma.set_process(false)
+	for caso in [[true, true, 1], [true, false, 0], [false, true, 0]]:
+		world.interior_powered = caso[0]
+		world.ultima_batida = [caso[1], true, caso[0]]
+		uma.batida = not caso[1]
+		var antes: int = uma.soltou
+		uma._process(0.0)
+		falha(uma.soltou - antes == caso[2], "faíscas", "com energia %s e batida %s soltou %d vezes" % [caso[0], caso[1], uma.soltou - antes])
+	world.interior_powered = energia_antes
+	world.ultima_batida = batida_antes
+	uma.set_process(true)
+	if antiga != null: antiga.make_current()
+	camera.queue_free()
+
+# Mancha que cruza uma quina com alvenaria do outro lado continua nela; perto da
+# quina, sem encostar, só a que um buraco na parede segura no lugar.
+func dobras() -> void:
+	var regra := preload("res://scripts/abandono/dobras.gd").new()
+	regra.world = game.world
+	regra.jogador = game.player
+	regra.espaco = espaco
+	var feitas := {}
+	for no in game.world.find_children("*", "MeshInstance3D", true, false):
+		if no.has_meta("mancha"): feitas[no.get_meta("mancha")] = feitas.get(no.get_meta("mancha"), 0) + 1
+	falha(feitas.size() >= 50, "dobras", "só %d manchas continuam na outra superfície" % feitas.size())
+	for no in game.world.find_children("*", "Decal", true, false):
+		if regra.familia(no) != "mofo": continue
+		for rumo in regra.rumos(regra.normal_de(no)):
+			var falta: float = regra.folga(no, rumo)
+			if falta > 0.0 and falta < regra.PERTO - 0.01: falha(regra.em_buraco(no) or regra.lados(no).size() > 0, "dobras", "%s em %s para a %.2f m da quina" % [no.texture_albedo.resource_path.get_file(), ponto(no.global_position), falta])
+		falha(regra.lados(no).is_empty() or feitas.has(no), "dobras", "%s em %s acaba na quina" % [no.texture_albedo.resource_path.get_file(), ponto(no.global_position)])
+
 # Nenhuma sala repete o mesmo modelo com o mesmo espelho; buraco não leva outra
 # mancha por cima (o decalque achataria a profundidade) e parede quebrada não
 # continua na folha da porta. Mofo pode escorrer até o batente.
 func variedade() -> void:
+	var regra := preload("res://scripts/abandono/dobras.gd").new()
 	for k in game.abandono:
 		var vistos := {}
 		var buracos: Array = []
@@ -87,7 +147,7 @@ func variedade() -> void:
 			fora_da_porta(str(k.raiz.name), buraco, AABB(Vector3(-0.5, -0.05, -0.5), Vector3(1.0, 0.1, 1.0)))
 			var vao: AABB = (buraco.transform * AABB(Vector3(-0.5, -0.05, -0.5), Vector3(1.0, 0.1, 1.0)))
 			for no in k.raiz.get_children():
-				if no is Decal: falha(not vao.intersects(no.transform * AABB(-no.size / 2, no.size)), str(k.raiz.name), "%s cobre %s" % [no.name, buraco.name])
+				if no is Decal: falha(not vao.intersects(regra.caixa_da_tinta(no)), str(k.raiz.name), "%s cobre %s" % [no.name, buraco.name])
 
 func fora_da_porta(sala: String, no: Node3D, caixa: AABB) -> void:
 	for id in game.world.doors:
@@ -215,12 +275,7 @@ func descreve(no: Node) -> String:
 	return "%s%s" % [str(id) if id != null else str(no.get_path()).get_slice("/ChapterWorld/", 1), caixa]
 
 func cameras() -> Array:
-	var research := preload("res://scripts/research_floor.gd")
-	var basement := preload("res://scripts/basement.gd")
-	return [
-		[Vector3(5.5, 2.7, 11.4), Vector3(-2, 1.1, 7.5)], [Vector3(1.7, 2.7, 3.4), Vector3(0, 1.1, -11)], [Vector3(7.6, 2.7, -9.5), Vector3(4, 0.8, -5.5)],
-		[Vector3(1.2, 6.8, -12), Vector3(0, 5.3, 3)], [Vector3(7.44, 6.9, 4), Vector3(4.4, 5.1, -2)],
-		research.CAM06, research.CAM07, basement.CAM08]
+	return range(8).map(func(i): return [game.computer.camera_positions[i], game.computer.camera_targets[i]])
 
 # Enche o chão com a cápsula do jogador, com e sem as peças novas: tudo que se
 # alcançava continua alcançável, e toda interação ainda é vista de algum lugar.

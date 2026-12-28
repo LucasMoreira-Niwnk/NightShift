@@ -1,0 +1,3761 @@
+# Tradução feita por IA a partir do português; precisa de revisão de um falante nativo.
+# A chave (msgid) é a frase exata que está no código, em português.
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Nenhum bake em disco. Gere com tools/godot.ps1 -Mode export e asse cada parte no editor."
+msgstr "Запечённого света на диске нет. Создайте его через tools/godot.ps1 -Mode export и запеките каждую часть в редакторе."
+
+msgid "ainda não montado"
+msgstr "ещё не собрано"
+
+msgid "Bake em disco, desligado (%s)."
+msgstr "Запечённый свет на диске, выключен (%s)."
+
+msgid "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas apagadas."
+msgstr "Запечённый свет активен на %d из %d сеток (%s); ламп выключено: %d."
+
+msgid "%s: sem bake"
+msgstr "%s: не запечено"
+
+msgid "%s: bake velho"
+msgstr "%s: устаревшая запечка"
+
+msgid "ACESSO RESTRITO · CIRCUITO D / ISOLADO"
+msgstr "ДОСТУП ОГРАНИЧЕН · ЦЕПЬ D / ИЗОЛИРОВАНА"
+
+msgid "escada de serviço"
+msgstr "служебная лестница"
+
+msgid "SUBSOLO 1"
+msgstr "ПОДВАЛ 1"
+
+msgid "SUBSOLO 2"
+msgstr "ПОДВАЛ 2"
+
+msgid "SUBSOLO 3"
+msgstr "ПОДВАЛ 3"
+
+msgid "SUBSOLO 7\nPROJETO MÍMESIS"
+msgstr "ПОДВАЛ 7\nПРОЕКТ MÍMESIS"
+
+msgid "PROJETO MÍMESIS — PRESERVAÇÃO COGNITIVA"
+msgstr "ПРОЕКТ MÍMESIS — КОГНИТИВНОЕ СОХРАНЕНИЕ"
+
+msgid "Ler painel de portas"
+msgstr "Прочитать табло дверей"
+
+msgid "PAINEL DE PORTAS\nNÚCLEO — PORTA ABERTA\nSERVIDORES — LIVRE\nMANUTENÇÃO — TECLADO"
+msgstr "ТАБЛО ДВЕРЕЙ\nЯДРО — ДВЕРЬ ОТКРЫТА\nСЕРВЕРНАЯ — СВОБОДНО\nТЕХОБСЛУЖИВАНИЕ — КОДОВАЯ ПАНЕЛЬ"
+
+msgid "laboratório"
+msgstr "лаборатория"
+
+msgid "PRESERVADOS"
+msgstr "СОХРАНЁННЫЕ"
+
+msgid "sala de controle"
+msgstr "диспетчерская"
+
+msgid "TRANSMISSÕES"
+msgstr "ТРАНСЛЯЦИИ"
+
+msgid "manutenção"
+msgstr "техобслуживание"
+
+msgid "ACESSO POR MATRÍCULA"
+msgstr "ВХОД ПО ТАБЕЛЬНОМУ НОМЕРУ"
+
+msgid "núcleo"
+msgstr "ядро"
+
+msgid "Organizar documentos no quadro de cortiça"
+msgstr "Разложить документы на пробковой доске"
+
+msgid "Usar terminal de monitoramento — CAM-08"
+msgstr "Терминал наблюдения — CAM-08"
+
+msgid "Examinar vidro do rack"
+msgstr "Осмотреть стекло стойки"
+
+msgid "Abrir arquivo protegido — DANIEL_REIS_ORIGINAL"
+msgstr "Открыть защищённый файл — DANIEL_REIS_ORIGINAL"
+
+msgid "Ler medidor de consumo"
+msgstr "Прочитать показания счётчика"
+
+msgid "MEDIDOR DE CONSUMO\nMONITOR CTRL — 38 W — ATIVO\nSALAS A/C — SEM CARGA"
+msgstr "СЧЁТЧИК ПОТРЕБЛЕНИЯ\nМОНИТОР CTRL — 38 W — АКТИВЕН\nКОМНАТЫ A/C — БЕЗ НАГРУЗКИ"
+
+msgid "Examinar papel dobrado sob o teclado"
+msgstr "Осмотреть сложенную бумагу под клавиатурой"
+
+msgid "Usar console — três transmissões"
+msgstr "Использовать пульт — три трансляции"
+
+msgid "Usar painel de exportação de instância"
+msgstr "Использовать панель экспорта экземпляра"
+
+msgid "EXPORTAÇÃO DE INSTÂNCIA\nMANUTENÇÃO — USO RESTRITO"
+msgstr "ЭКСПОРТ ЭКЗЕМПЛЯРА\nТЕХОБСЛУЖИВАНИЕ — СЛУЖЕБНЫЙ ДОСТУП"
+
+msgid "Usar terminal do núcleo"
+msgstr "Использовать терминал ядра"
+
+msgid "saída"
+msgstr "выход"
+
+msgid "Usar computador"
+msgstr "Использовать компьютер"
+
+msgid "EDIFÍCIO VESPER"
+msgstr "ЗДАНИЕ VESPER"
+
+msgid "ADMINISTRAÇÃO PREDIAL · DESDE 1968"
+msgstr "АДМИНИСТРАЦИЯ ЗДАНИЯ · С 1968 ГОДА"
+
+msgid "SAÍDA DE EMERGÊNCIA\nMANTER LIVRE"
+msgstr "АВАРИЙНЫЙ ВЫХОД\nНЕ ЗАГРОМОЖДАТЬ"
+
+msgid "EDIFÍCIO VESPER\nPÁTIO EXCLUSIVO DE FUNCIONÁRIOS\nVISITANTES: APRESENTAR-SE À PORTARIA"
+msgstr "ЗДАНИЕ VESPER\nДВОР ТОЛЬКО ДЛЯ СОТРУДНИКОВ\nПОСЕТИТЕЛЯМ: ОБРАТИТЬСЯ НА ВАХТУ"
+
+msgid "Entre no Edifício Vesper pela porta à sua frente."
+msgstr "Войдите в здание Vesper через дверь перед вами."
+
+msgid "Recepção: encontre o envelope sobre o balcão e recolha seu crachá/chave."
+msgstr "Вестибюль: найдите конверт на стойке и заберите пропуск и ключ."
+
+msgid "Entre na sala de segurança — primeira porta à esquerda no corredor."
+msgstr "Войдите в комнату охраны — первая дверь слева в коридоре."
+
+msgid "Pegue a lanterna sobre a mesa da segurança."
+msgstr "Возьмите фонарик со стола в комнате охраны."
+
+msgid "Reproduza a gravação 001 sobre a mesa da segurança."
+msgstr "Включите запись 001 на столе в комнате охраны."
+
+msgid "No computador: confira relógio, porta e cadeira. Confirme cada câmera (%d/3)."
+msgstr "За компьютером: проверьте часы, дверь и стул. Подтвердите каждую камеру (%d/3)."
+
+msgid "Ronda: inspecione a saída de emergência e leia o livro no arquivo. Depois retorne ao terminal."
+msgstr "Обход: осмотрите аварийный выход и прочитайте журнал в архиве. Затем вернитесь к терминалу."
+
+msgid "Investigue a alteração na CAM-03 e registre a ocorrência no terminal."
+msgstr "Проверьте изменение на CAM-03 и зарегистрируйте происшествие на терминале."
+
+msgid "Vá ao arquivo e examine a cadeira deslocada junto à porta."
+msgstr "Идите в архив и осмотрите стул, сдвинутый к двери."
+
+msgid "Examine as marcas e observe o arquivo."
+msgstr "Осмотрите следы и сам архив."
+
+msgid "Retorne ao terminal para conferir a cadeira."
+msgstr "Вернитесь к терминалу и проверьте стул."
+
+msgid "Sala técnica: inspecione o quadro e identifique a falha."
+msgstr "Электрощитовая: осмотрите щит и найдите неисправность."
+
+msgid "A ordem de manutenção foi arquivada na administração do segundo andar. Use o crachá na escada."
+msgstr "Наряд на ремонт хранится в администрации на втором этаже. Используйте пропуск у лестницы."
+
+msgid "Busque na TI a reposição de F1."
+msgstr "Найдите в комнате IT замену для F1."
+
+msgid "Retorne ao quadro, isole os circuitos, retire o cartucho queimado e instale a reposição."
+msgstr "Вернитесь к щиту, отключите цепи, выньте сгоревшую вставку и установите замену."
+
+msgid "Rearme os circuitos na ordem descrita na nota de manutenção."
+msgstr "Включите цепи в порядке, указанном в записке по ремонту."
+
+msgid "Volte à segurança e confira a CAM-02 no terminal."
+msgstr "Вернитесь в комнату охраны и проверьте CAM-02 на терминале."
+
+msgid "Há alguém na CAM-02. Investigue e registre a ocorrência sem sair da segurança."
+msgstr "На CAM-02 кто-то есть. Проверьте и зарегистрируйте происшествие, не выходя из комнаты охраны."
+
+msgid "Observe a CAM-02 e alterne com outras câmeras. Permaneça na segurança."
+msgstr "Наблюдайте за CAM-02 и переключайтесь на другие камеры. Оставайтесь в комнате охраны."
+
+msgid "CAM-01 mostra você na recepção. Siga o protocolo: DESLIGUE O MONITOR."
+msgstr "CAM-01 показывает вас в вестибюле. Следуйте протоколу: ВЫКЛЮЧИТЕ МОНИТОР."
+
+msgid "Leia o relatório impresso ao lado do computador."
+msgstr "Прочитайте распечатанный отчёт рядом с компьютером."
+
+msgid "O ramal 000 está tocando. Investigue a recepção ou permaneça na segurança."
+msgstr "Звонит добавочный 000. Проверьте вестибюль или оставайтесь в комнате охраны."
+
+msgid "O Primeiro Turno — concluído."
+msgstr "Первая смена — завершено."
+
+msgid "Protocolo de Vigilância"
+msgstr "Протокол наблюдения"
+
+msgid "Lanterna equipada. Pressione F para ligar ou desligar."
+msgstr "Фонарик получен. Нажмите F, чтобы включить или выключить."
+
+msgid "Gravação 001 — transcrição"
+msgstr "Запись 001 — расшифровка"
+
+msgid "Livro de registros"
+msgstr "Журнал регистрации"
+
+msgid "Manutenção"
+msgstr "Техобслуживание"
+
+msgid "Saída de emergência: fechada. Barra de segurança intacta. Inspeção registrada."
+msgstr "Аварийный выход: закрыт. Штанга «антипаника» цела. Осмотр зарегистрирован."
+
+msgid "Quadro do térreo — aviso"
+msgstr "Щит первого этажа — объявление"
+
+msgid "DIAGRAMA RETIRADO PARA AUDITORIA\n\nConsulte a ordem de manutenção arquivada na administração, segundo andar.\nEstoque de cartuchos: sala de TI. Não energize o subsolo."
+msgstr "СХЕМА ИЗЪЯТА ДЛЯ АУДИТА\n\nСм. наряд на ремонт в администрации, второй этаж.\nЗапас вставок: комната IT. Не подавайте питание в подвал."
+
+msgid "Ordem de manutenção"
+msgstr "Наряд на ремонт"
+
+msgid "Aviso administrativo"
+msgstr "Объявление администрации"
+
+msgid "Diagnóstico de rede"
+msgstr "Диагностика сети"
+
+msgid "A reposição está trancada. Leia o aviso no armário da TI."
+msgstr "Замена под замком. Прочитайте объявление на шкафу IT."
+
+msgid "Fusível 20 A guardado. Compare o calibre com a ordem de manutenção antes da troca."
+msgstr "Предохранитель 20 A взят. Перед заменой сверьте номинал с нарядом на ремонт."
+
+msgid "Fusível 10 A guardado. A etiqueta adverte: utilize somente o calibre especificado para F1."
+msgstr "Предохранитель 10 A взят. На этикетке: использовать только номинал, указанный для F1."
+
+msgid "Inspecione primeiro o quadro elétrico."
+msgstr "Сначала осмотрите электрощит."
+
+msgid "Cartucho novo instalado. Agora é necessário rearmar na sequência correta."
+msgstr "Новая вставка установлена. Теперь нужно включить цепи в правильной последовательности."
+
+msgid "Isole todos os circuitos antes de tocar no cartucho."
+msgstr "Отключите все цепи, прежде чем трогать вставку."
+
+msgid "Cartucho queimado retirado. O suporte F1 está vazio; instale uma reposição compatível."
+msgstr "Сгоревшая вставка вынута. Держатель F1 пуст; установите подходящую замену."
+
+msgid "O fusível de 10 A é incompatível. Procure o calibre indicado na ordem de manutenção."
+msgstr "Предохранитель 10 A не подходит. Найдите номинал, указанный в наряде на ремонт."
+
+msgid "Você ainda não tem uma reposição para F1. Estoque na TI, segundo andar."
+msgstr "У вас ещё нет замены для F1. Запас в комнате IT, второй этаж."
+
+msgid "Fusível de 20 A instalado. Retorne ao painel e execute a partida a frio."
+msgstr "Предохранитель 20 A установлен. Вернитесь к щиту и выполните холодный пуск."
+
+msgid "Quadro sob controle da manutenção. Nenhuma falha detectada."
+msgstr "Щит под контролем техслужбы. Неисправностей не обнаружено."
+
+msgid "F1 queimado. Circuitos desarmados. Crachá autorizado para manutenção no segundo andar."
+msgstr "F1 сгорел. Цепи отключены. Пропуск активирован для ремонта на втором этаже."
+
+msgid "Cadeira do arquivo. Há riscos antigos no piso."
+msgstr "Стул из архива. На полу старые царапины."
+
+msgid "RAMAL 000. [A ligação termina antes de ser atendida.]"
+msgstr "ДОБАВОЧНЫЙ 000. [Звонок обрывается, прежде чем вы успеваете ответить.]"
+
+msgid "Telefone sem linha. O visor está apagado."
+msgstr "Телефон без линии. Дисплей погас."
+
+msgid "Relatório impossível"
+msgstr "Невозможный отчёт"
+
+msgid "CAM-04 — etiqueta"
+msgstr "CAM-04 — этикетка"
+
+msgid "Alimentação presente.\nRACK 2B — PORTA 07.\nO diagnóstico do sinal depende da autorização da central."
+msgstr "Питание есть.\nRACK 2B — ПОРТ 07.\nДля диагностики сигнала нужно разрешение центральной службы."
+
+msgid "Diagnóstico de rede reservado à inspeção da CAM-04. O cartucho de 10 A fica na bancada. A reposição F1 está no armário trancado."
+msgstr "Диагностика сети — только для осмотра CAM-04. Вставка на 10 A лежит на верстаке. Замена для F1 — в запертом шкафу."
+
+msgid "Leitor sem alimentação. Procure uma rota alternativa pela administração."
+msgstr "Считыватель обесточен. Найдите обходной путь через администрацию."
+
+msgid "Acesso restrito. O crachá só libera a escada mediante ordem de manutenção ou inspeção."
+msgstr "Доступ ограничен. Пропуск открывает лестницу только при наряде на ремонт или осмотр."
+
+msgid "Sala de reuniões lacrada pela auditoria."
+msgstr "Зал совещаний опечатан аудитом."
+
+msgid "Escada de serviço sob controle da auditoria. Utilize a escadaria principal."
+msgstr "Служебная лестница под контролем аудита. Пользуйтесь главной лестницей."
+
+msgid "Porta de serviço bloqueada pelo setor administrativo."
+msgstr "Служебная дверь заблокирована администрацией."
+
+msgid "A segurança está trancada. A chave e o crachá estão no envelope da recepção."
+msgstr "Комната охраны заперта. Ключ и пропуск — в конверте в вестибюле."
+
+msgid "Sala técnica trancada. A manutenção controla o acesso."
+msgstr "Электрощитовая заперта. Доступ контролирует техслужба."
+
+msgid "Sanitários interditados. A água deste lado do prédio está cortada."
+msgstr "Туалеты закрыты. Вода в этой части здания отключена."
+
+msgid "Corrente e cadeado nos puxadores. Por aqui ninguém sai para o pátio."
+msgstr "На ручках цепь и навесной замок. Здесь во двор никто не выйдет."
+
+msgid "Encontre o envelope e entre pela porta da segurança."
+msgstr "Найдите конверт и войдите через дверь комнаты охраны."
+
+msgid "A verificação de inicialização já foi concluída."
+msgstr "Проверка при запуске уже завершена."
+
+msgid "Antes da inspeção, ouça a gravação e pegue a lanterna na mesa."
+msgstr "Перед осмотром прослушайте запись и возьмите фонарик со стола."
+
+msgid "Compare a imagem com o elemento solicitado. Sem penalidade; tente novamente."
+msgstr "Сверьте изображение с тем, что требуется. Штрафа нет; попробуйте ещё раз."
+
+msgid "CAM-01: relógio visível — confirmado."
+msgstr "CAM-01: часы видны — подтверждено."
+
+msgid "CAM-02: porta técnica fechada — confirmado."
+msgstr "CAM-02: дверь щитовой закрыта — подтверждено."
+
+msgid "CAM-03: cadeira diante da mesa — confirmado."
+msgstr "CAM-03: стул перед столом — подтверждено."
+
+msgid "001 — CAM-03 / Objeto deslocado"
+msgstr "001 — CAM-03 / Предмет сдвинут"
+
+msgid "OCORRÊNCIA 001 REGISTRADA. Verificação presencial recomendada no arquivo."
+msgstr "ПРОИСШЕСТВИЕ 001 ЗАРЕГИСТРИРОВАНО. Рекомендуется личная проверка архива."
+
+msgid "002 — CAM-02 / Presença não autorizada"
+msgstr "002 — CAM-02 / Посторонний"
+
+msgid "PRESENÇA CONFIRMADA. Permaneça na sala de segurança. Compare as transmissões."
+msgstr "ПРИСУТСТВИЕ ПОДТВЕРЖДЕНО. Оставайтесь в комнате охраны. Сравните трансляции."
+
+msgid "Ocorrência não confirmada. Confira a câmera e a categoria. Você pode tentar novamente."
+msgstr "Происшествие не подтверждено. Проверьте камеру и категорию. Можно попробовать ещё раз."
+
+msgid "OPERADOR: DANIEL REIS\nLOCALIZAÇÃO: RECEPÇÃO / SALA DE SEGURANÇA — ERRO DE SINCRONIZAÇÃO"
+msgstr "ОПЕРАТОР: DANIEL REIS\nМЕСТОПОЛОЖЕНИЕ: ВЕСТИБЮЛЬ / КОМНАТА ОХРАНЫ — ОШИБКА СИНХРОНИЗАЦИИ"
+
+msgid "Monitor desligado. Pressione E no computador para religar."
+msgstr "Монитор выключен. Нажмите E у компьютера, чтобы включить."
+
+msgid "AVISO: circuito D proibido. Proteção desarmou o subsolo. Tente novamente."
+msgstr "ВНИМАНИЕ: цепь D запрещена. Защита отключила подвал. Попробуйте ещё раз."
+
+msgid "A alimentação não estabiliza. Confira a ordem de manutenção e substitua o cartucho F1."
+msgstr "Питание не стабилизируется. Сверьтесь с нарядом на ремонт и замените вставку F1."
+
+msgid "Sequência de partida inválida. Isole o quadro e consulte novamente a nota arquivada no diário."
+msgstr "Неверная последовательность пуска. Отключите щит и перечитайте записку в дневнике."
+
+msgid "[Três batidas na porta técnica. O corredor está vazio.]"
+msgstr "[Три удара в дверь щитовой. Коридор пуст.]"
+
+msgid "MOVIMENTO DETECTADO — SALA DE SEGURANÇA\n[Passos. A maçaneta se move. Aguarde dentro da segurança.]"
+msgstr "ОБНАРУЖЕНО ДВИЖЕНИЕ — КОМНАТА ОХРАНЫ\n[Шаги. Дверная ручка шевелится. Ждите внутри комнаты охраны.]"
+
+msgid "00:00 — Segurança liberada. Pegue a lanterna e ouça a gravação de Augusto."
+msgstr "00:00 — Комната охраны открыта. Возьмите фонарик и прослушайте запись Augusto."
+
+msgid "INSPEÇÃO CONCLUÍDA — RONDA PRESENCIAL OBRIGATÓRIA."
+msgstr "ОСМОТР ЗАВЕРШЁН — ТРЕБУЕТСЯ ЛИЧНЫЙ ОБХОД."
+
+msgid "Nova imagem na CAM-03. Compare a posição da cadeira com a inspeção inicial."
+msgstr "Новое изображение на CAM-03. Сравните положение стула с первым осмотром."
+
+msgid "CAM-02: porta técnica aberta. Falha de iluminação. Verificação presencial solicitada."
+msgstr "CAM-02: дверь щитовой открыта. Сбой освещения. Требуется личная проверка."
+
+msgid "CAM-02: há alguém no corredor. Não saia da segurança."
+msgstr "CAM-02: в коридоре кто-то есть. Не выходите из комнаты охраны."
+
+msgid "A CAM-01 voltou. Há alguém com seu uniforme na recepção. Desligue o monitor."
+msgstr "CAM-01 снова работает. В вестибюле кто-то в вашей форме. Выключите монитор."
+
+msgid "A impressora liberou um relatório. Há algo errado com a data."
+msgstr "Принтер выдал отчёт. С датой что-то не так."
+
+msgid "Não foi possível gravar o checkpoint."
+msgstr "Не удалось сохранить контрольную точку."
+
+msgid "Nenhum checkpoint salvo. Inicie sua primeira noite."
+msgstr "Сохранённых контрольных точек нет. Начните свою первую ночь."
+
+msgid "Checkpoint inválido. Use Nova partida para recomeçar."
+msgstr "Контрольная точка повреждена. Выберите «Новая смена», чтобы начать заново."
+
+msgid "Checkpoint principal danificado — cópia de reserva carregada — %s"
+msgstr "Основная контрольная точка повреждена — загружена резервная копия — %s"
+
+msgid "Checkpoint carregado — %s"
+msgstr "Контрольная точка загружена — %s"
+
+msgid "Chegada ao Vesper"
+msgstr "Прибытие в Vesper"
+
+msgid "A sala de segurança"
+msgstr "Комната охраны"
+
+msgid "Primeira ronda"
+msgstr "Первый обход"
+
+msgid "A cadeira deslocada"
+msgstr "Сдвинутый стул"
+
+msgid "A porta aberta"
+msgstr "Открытая дверь"
+
+msgid "A figura no corredor"
+msgstr "Фигура в коридоре"
+
+msgid "O segundo Daniel"
+msgstr "Второй Daniel"
+
+msgid "Capítulo concluído"
+msgstr "Глава завершена"
+
+msgid "PROTOCOLO DE VIGILÂNCIA — VESPER\n\n14 de novembro de 2008 — 23h57\nOperador: Daniel Reis\n\nSeu turno começa à meia-noite e termina às seis horas.\nRegistre todas as ocorrências no terminal de segurança.\nNão atenda ligações do ramal 000.\nNão permaneça em áreas sem iluminação.\nCaso encontre alguém, retorne à sala de segurança.\nSe uma câmera mostrar sua própria imagem em outro local, DESLIGUE O MONITOR.\nNão tente acessar o subsolo.\n\nNo envelope: crachá de Daniel e chave da segurança."
+msgstr "ПРОТОКОЛ НАБЛЮДЕНИЯ — VESPER\n\n14 ноября 2008 года — 23:57\nОператор: Daniel Reis\n\nВаша смена начинается в полночь и заканчивается в шесть часов.\nРегистрируйте все происшествия на терминале охраны.\nНе отвечайте на звонки с добавочного 000.\nНе оставайтесь в неосвещённых зонах.\nЕсли встретите кого-либо, вернитесь в комнату охраны.\nЕсли камера показывает вас самих в другом месте, ВЫКЛЮЧИТЕ МОНИТОР.\nНе пытайтесь попасть в подвал.\n\nВ конверте: пропуск Daniel и ключ от комнаты охраны."
+
+msgid "GRAVAÇÃO 001 — AUGUSTO\n\nBoa noite, Daniel. Aqui é Augusto, supervisor de segurança do Vesper.\n\nImagino que já tenha encontrado as instruções. O procedimento é simples: observe as câmeras, registre alterações e faça rondas quando o terminal solicitar.\n\nA maioria dos alarmes é causada por sensores antigos. Não há motivo para preocupação.\n\nUma última coisa: o sistema de gravação apresenta atrasos ocasionais. Se encontrar algo estranho, verifique duas vezes antes de reportar.\n\nBom turno."
+msgstr "ЗАПИСЬ 001 — AUGUSTO\n\nДобрый вечер, Daniel. Говорит Augusto, начальник охраны Vesper.\n\nПолагаю, инструкции вы уже нашли. Всё просто: следите за камерами, отмечайте изменения и делайте обход, когда попросит терминал.\n\nБольшинство тревог вызвано старыми датчиками. Беспокоиться не о чем.\n\nИ последнее: система записи иногда запаздывает. Если заметите что-то странное, проверьте дважды, прежде чем сообщать.\n\nХорошей смены."
+
+msgid "LIVRO DE REGISTROS\n\n13/11 — Turno encerrado sem ocorrências.\n14/11 — Novo operador: Daniel Reis. Primeira noite.\n\nUma linha foi riscada várias vezes:\n'O operador já conhece o procedimento.'"
+msgstr "ЖУРНАЛ РЕГИСТРАЦИИ\n\n13/11 — Смена завершена без происшествий.\n14/11 — Новый оператор: Daniel Reis. Первая ночь.\n\nОдна строка зачёркнута несколько раз:\n«Оператор уже знаком с порядком действий»."
+
+msgid "REGISTRO DE MANUTENÇÃO — 12/11/2008\n\nSubstituição das câmeras concluída.\nA CAM-03 apresentou falhas de sincronização e imagens com horários incompatíveis.\nSolicitação de substituição negada pela administração."
+msgstr "ЗАПИСЬ О ТЕХОБСЛУЖИВАНИИ — 12/11/2008\n\nЗамена камер завершена.\nНа CAM-03 сбои синхронизации и кадры с несовпадающим временем.\nЗапрос на замену отклонён администрацией."
+
+msgid "DIAGRAMA RETIRADO PARA AUDITORIA\n\nA sequência de partida e o calibre do cartucho constam na ordem de manutenção da administração, segundo andar.\nEstoque de reposição: sala de TI.\nNão energize o subsolo."
+msgstr "СХЕМА ИЗЪЯТА ДЛЯ АУДИТА\n\nПоследовательность пуска и номинал вставки указаны в наряде на ремонт в администрации, второй этаж.\nЗапас: комната IT.\nНе подавайте питание в подвал."
+
+msgid "RELATÓRIO DE INCIDENTE — VESPER\n\nOperador: Daniel Reis\nData: 11/11/2008\nHorário: 03h17\nOcorrência: Duplicação de operador\nStatus: NÃO RESOLVIDO\n\nObservação: O operador insiste que esta é sua primeira noite.\n\nA assinatura no rodapé é idêntica à sua.\nMas hoje é dia 14."
+msgstr "ОТЧЁТ О ПРОИСШЕСТВИИ — VESPER\n\nОператор: Daniel Reis\nДата: 11/11/2008\nВремя: 03:17\nПроисшествие: Удвоение оператора\nСтатус: НЕ РЕШЕНО\n\nПримечание: Оператор настаивает, что это его первая ночь.\n\nПодпись внизу в точности совпадает с вашей.\nНо сегодня 14-е."
+
+msgid "04:00 — Última Transmissão\n[A porta do subsolo está destrancada.]"
+msgstr "04:00 — Последняя передача\n[Дверь в подвал не заперта.]"
+
+msgid "Desça ao subsolo pela porta da escada de serviço."
+msgstr "Спуститесь в подвал через дверь служебной лестницы."
+
+msgid "Laboratório: as datas estão no corpo dos documentos — 2004, 2005, 17/08/2006, 18/08/2006."
+msgstr "Лаборатория: даты указаны в тексте документов — 2004, 2005, 17/08/2006, 18/08/2006."
+
+msgid "Laboratório: leia os quatro documentos e organize-os no quadro de cortiça para reconstruir a origem do sistema."
+msgstr "Лаборатория: прочитайте четыре документа и расположите их на пробковой доске, чтобы восстановить происхождение системы."
+
+msgid "Sala de perfis: observe os monitores."
+msgstr "Комната профилей: понаблюдайте за мониторами."
+
+msgid "Sala de controle: só uma das três transmissões é a instância principal. Compare cada uma com o que existe aqui embaixo."
+msgstr "Диспетчерская: лишь одна из трёх трансляций — основной экземпляр. Сравните каждую с тем, что есть здесь, внизу."
+
+msgid "Tem que bater com o que existe aqui embaixo. Os sensores: painel de portas, relógio do laboratório, medidor dos servidores."
+msgstr "Должно совпадать с тем, что есть здесь, внизу. Датчики: табло дверей, часы в лаборатории, счётчик серверной."
+
+msgid "Sala de servidores: abra o arquivo protegido."
+msgstr "Серверная: откройте защищённый файл."
+
+msgid "Núcleo: o terminal oferece dois comandos."
+msgstr "Ядро: терминал предлагает две команды."
+
+msgid "Núcleo: o terminal oferece dois comandos. A exportação está preparada."
+msgstr "Ядро: терминал предлагает две команды. Экспорт подготовлен."
+
+msgid "Sala de manutenção, ao lado do núcleo. A porta aceita a matrícula do Augusto."
+msgstr "Комната техобслуживания, рядом с ядром. Дверь принимает табельный номер Augusto."
+
+msgid "Henrique falou de um lugar onde ele não olha. Não conseguiu terminar."
+msgstr "Henrique говорил о месте, куда она не смотрит. Он не успел закончить."
+
+msgid "Terminal do núcleo: decida. Você pode rever o diário antes."
+msgstr "Терминал ядра: решайте. Сначала можно перечитать дневник."
+
+msgid "Última Transmissão."
+msgstr "Последняя передача."
+
+msgid "Quatro documentos presos em ordem: 2004, 2005, 17/08/2006, 18/08/2006."
+msgstr "Четыре документа приколоты по порядку: 2004, 2005, 17/08/2006, 18/08/2006."
+
+msgid "O monitor de %s está apagado."
+msgstr "Монитор не горит: %s."
+
+msgid "PAINEL DE PORTAS\nNÚCLEO — PORTA ABERTA · SERVIDORES — LIVRE · MANUTENÇÃO — TECLADO"
+msgstr "ТАБЛО ДВЕРЕЙ\nЯДРО — ДВЕРЬ ОТКРЫТА · СЕРВЕРНАЯ — СВОБОДНО · ТЕХОБСЛУЖИВАНИЕ — КОДОВАЯ ПАНЕЛЬ"
+
+msgid "MEDIDOR DE CONSUMO\nMONITOR CTRL — 38 W — ATIVO · SALAS A/C — SEM CARGA"
+msgstr "СЧЁТЧИК ПОТРЕБЛЕНИЯ\nМОНИТОР CTRL — 38 W — АКТИВЕН · КОМНАТЫ A/C — БЕЗ НАГРУЗКИ"
+
+msgid "Transmissão B confirmada como instância principal. As outras duas mostram estática."
+msgstr "Трансляция B подтверждена как основной экземпляр. На двух других помехи."
+
+msgid "Três monitores mostram três salas de controle. O console ainda não aceita comandos."
+msgstr "Три монитора показывают три диспетчерские. Пульт пока не принимает команды."
+
+msgid "O vidro dos racks reflete as luzes dos servidores."
+msgstr "Стекло стоек отражает огни серверов."
+
+msgid "Painel de exportação de instância. Sem sessão."
+msgstr "Панель экспорта экземпляра. Сеанса нет."
+
+msgid "[Uma voz de outro andar, de cima ou de baixo:]"
+msgstr "[Голос с другого этажа, сверху или снизу:]"
+
+msgid "[PROJETO MÍMESIS — PRESERVAÇÃO COGNITIVA]\nA CAM-08 entrou na lista do terminal."
+msgstr "[ПРОЕКТ MÍMESIS — КОГНИТИВНОЕ СОХРАНЕНИЕ]\nCAM-08 добавлена в список терминала."
+
+msgid "Áudio de emergência — 17/08/2006"
+msgstr "Экстренная запись — 17/08/2006"
+
+msgid "[O quadro está completo. Um gravador no laboratório reproduz o áudio de emergência.]"
+msgstr "[Доска собрана. Магнитофон в лаборатории воспроизводит экстренную запись.]"
+
+msgid "[Os alfinetes cedem. Os papéis caem no chão.]"
+msgstr "[Булавки не держатся. Бумаги падают на пол.]"
+
+msgid "[Todos param ao mesmo tempo e olham para a lente.]"
+msgstr "[Все одновременно замирают и смотрят в объектив.]"
+
+msgid "[Os monitores apagam.]\nNa sala de controle, três telas acendem ao mesmo tempo."
+msgstr "[Мониторы гаснут.]\nВ диспетчерской одновременно загораются три экрана."
+
+msgid "INSTÂNCIA PRINCIPAL CONFIRMADA — SALA B.\n[As portas do núcleo e dos servidores destravam.]"
+msgstr "ОСНОВНОЙ ЭКЗЕМПЛЯР ПОДТВЕРЖДЁН — КОМНАТА B.\n[Двери ядра и серверной отпираются.]"
+
+msgid "[A porta da sala de controle se abriu para outra sala. Branca. Ruído baixo. A cadeira da CAM-00.]"
+msgstr "[Дверь диспетчерской открылась в другую комнату. Белую. Тихий гул. Кресло с CAM-00.]"
+
+msgid "ARQUIVO PROTEGIDO — AGUARDANDO VERIFICAÇÃO DA INSTÂNCIA."
+msgstr "ЗАЩИЩЁННЫЙ ФАЙЛ — ОЖИДАНИЕ ПРОВЕРКИ ЭКЗЕМПЛЯРА."
+
+msgid "DANIEL_REIS_ORIGINAL — registro de aquisição (evidência)"
+msgstr "DANIEL_REIS_ORIGINAL — запись о снятии профиля (улика)"
+
+msgid "[O vidro não mostra você.]"
+msgstr "[Стекло вас не показывает.]"
+
+msgid "[O reflexo volta. Mas fica parado enquanto você se move.]"
+msgstr "[Отражение возвращается. Но оно неподвижно, пока вы двигаетесь.]"
+
+msgid "MANUTENÇÃO — ACESSO POR MATRÍCULA. O teclado não responde."
+msgstr "ТЕХОБСЛУЖИВАНИЕ — ВХОД ПО ТАБЕЛЬНОМУ НОМЕРУ. Панель не отвечает."
+
+msgid "MATRÍCULA 006 — FERRAZ, A. — ACESSO CONCEDIDO."
+msgstr "ТАБЕЛЬНЫЙ НОМЕР 006 — FERRAZ, A. — ДОСТУП РАЗРЕШЁН."
+
+msgid "MATRÍCULA NÃO RECONHECIDA."
+msgstr "ТАБЕЛЬНЫЙ НОМЕР НЕ РАСПОЗНАН."
+
+msgid "INSTÂNCIA INATIVA — DR-%03d não corresponde à sessão em execução."
+msgstr "НЕАКТИВНЫЙ ЭКЗЕМПЛЯР — DR-%03d не соответствует текущему сеансу."
+
+msgid "CLASSE RÉPLICA SERÁ REINCORPORADA — somente instâncias classificadas como divergentes podem ser exportadas."
+msgstr "КЛАСС «РЕПЛИКА» БУДЕТ ПОГЛОЩЁН — экспортировать можно только экземпляры, признанные расходящимися."
+
+msgid "DESTINO MONITORADO — a partição escolhida está sob observação."
+msgstr "НАЗНАЧЕНИЕ ПОД НАБЛЮДЕНИЕМ — за выбранным разделом следят."
+
+msgid "EXPORTAÇÃO PREPARADA — CONFIRMAR NO NÚCLEO."
+msgstr "ЭКСПОРТ ПОДГОТОВЛЕН — ПОДТВЕРДИТЕ В ЯДРЕ."
+
+msgid "[O terminal do núcleo aguarda. Você pode andar, rever o diário ou voltar à manutenção.]"
+msgstr "[Терминал ядра ждёт. Можно походить, перечитать дневник или вернуться в комнату техобслуживания.]"
+
+msgid "03:00 — O Protocolo\nVESPER// ATUALIZAÇÃO OBRIGATÓRIA DE PROTOCOLO — REVISÃO 020. Consulte o terminal."
+msgstr "03:00 — Протокол\nVESPER// ОБЯЗАТЕЛЬНОЕ ОБНОВЛЕНИЕ ПРОТОКОЛА — РЕДАКЦИЯ 020. См. терминал."
+
+msgid "O terminal exige a leitura do protocolo revisado. Compare com o original no diário."
+msgstr "Терминал требует прочесть изменённый протокол. Сравните его с оригиналом в дневнике."
+
+msgid "Terminal da segurança: leia a atualização obrigatória — Revisão 020."
+msgstr "Терминал охраны: прочитайте обязательное обновление — редакция 020."
+
+msgid "O terminal quer a porta de emergência do térreo aberta. O relatório de contenção diz o contrário. Decida."
+msgstr "Терминал хочет, чтобы аварийная дверь первого этажа была открыта. Отчёт об изоляции говорит обратное. Решайте."
+
+msgid "Talvez dê para ver a porta pela CAM-02 antes."
+msgstr "Может быть, сначала дверь можно увидеть через CAM-02."
+
+msgid "CAM-00 — a sala reage a mim? Com a CAM-00 no monitor, teste: lanterna, porta da segurança, luminária de mesa (%d/3)."
+msgstr "CAM-00 — комната реагирует на меня? Оставьте CAM-00 на мониторе и проверьте: фонарик, дверь комнаты охраны, настольная лампа (%d/3)."
+
+msgid "Saia da recepção reproduzida pela porta do corredor."
+msgstr "Выйдите из воссозданного вестибюля через дверь в коридор."
+
+msgid "Setor de pesquisa: há uma porta nova no fim do corredor, com a placa RECEPÇÃO."
+msgstr "Исследовательский сектор: в конце коридора новая дверь с табличкой «ВЕСТИБЮЛЬ»."
+
+msgid "Se há uma ficha minha no RH, deve haver uma do Augusto. Volte ao RH."
+msgstr "Если в отделе кадров есть карточка на меня, должна быть и на Augusto. Вернитесь в отдел кадров."
+
+msgid "Arquivo Histórico: o rack do DVR tem um módulo 'SÍNTESE VOCAL — SV-2'. Ejete-o."
+msgstr "Исторический архив: в стойке DVR есть модуль «СИНТЕЗ ГОЛОСА — SV-2». Извлеките его."
+
+msgid "O quadro de manutenção do corredor alimenta os terminais deste andar."
+msgstr "Щит техобслуживания в коридоре питает терминалы этого этажа."
+
+msgid "Isso não vai acabar. Henrique desligou o equipamento em vez de responder."
+msgstr "Это не закончится. Henrique выключил оборудование, вместо того чтобы ответить."
+
+msgid "A escada trancou. Terminal do RH: validação comportamental do operador."
+msgstr "Лестница заперта. Терминал отдела кадров: поведенческая проверка оператора."
+
+msgid "MODO DE CONTENÇÃO — siga as luzes vermelhas: escada de serviço, térreo, segurança. Não pare."
+msgstr "РЕЖИМ ИЗОЛЯЦИИ — идите на красный свет: служебная лестница, первый этаж, комната охраны. Не останавливайтесь."
+
+msgid "Terminal da segurança: o sistema quer falar sem intermediários."
+msgstr "Терминал охраны: система хочет поговорить без посредников."
+
+msgid "O Protocolo — concluído."
+msgstr "Протокол — завершено."
+
+msgid "VESPER// PROTOCOLO — REVISÃO 020"
+msgstr "VESPER// ПРОТОКОЛ — РЕДАКЦИЯ 020"
+
+msgid "VESPER// RECUSAR A ORDEM DE EVACUAÇÃO"
+msgstr "VESPER// ОТКАЗАТЬСЯ ВЫПОЛНЯТЬ ПРИКАЗ ОБ ЭВАКУАЦИИ"
+
+msgid "MÍMESIS — MENSAGEM SEM PREFIXO"
+msgstr "MÍMESIS — СООБЩЕНИЕ БЕЗ ПРЕФИКСА"
+
+msgid "Relatório de contenção — 17/08/2006"
+msgstr "Отчёт об изоляции — 17/08/2006"
+
+msgid "A impressora está parada."
+msgstr "Принтер молчит."
+
+msgid "Saída de emergência. O visor mostra luz fluorescente — não a chuva."
+msgstr "Аварийный выход. В смотровом окне — люминесцентный свет, а не дождь."
+
+msgid "Saída de emergência: fechada."
+msgstr "Аварийный выход: закрыт."
+
+msgid "Saída de emergência: fechada. Barra de segurança intacta."
+msgstr "Аварийный выход: закрыт. Штанга «антипаника» цела."
+
+msgid "Terminal do RH sem alimentação."
+msgstr "Терминал отдела кадров обесточен."
+
+msgid "Terminal do RH. Sem sessão aberta."
+msgstr "Терминал отдела кадров. Открытых сеансов нет."
+
+msgid "   O operador já demonstrou conformidade."
+msgstr "   Оператор уже проявил послушание."
+
+msgid "ABRA A PORTA DE EMERGÊNCIA DO TÉRREO. EVACUAÇÃO PREVENTIVA.\n[A impressora liberou uma folha.]"
+msgstr "ОТКРОЙТЕ АВАРИЙНУЮ ДВЕРЬ ПЕРВОГО ЭТАЖА. ПРЕДУПРЕДИТЕЛЬНАЯ ЭВАКУАЦИЯ.\n[Принтер выдал лист.]"
+
+msgid "006 — Porta de emergência / obediência"
+msgstr "006 — Аварийная дверь / послушание"
+
+msgid "006 — Porta de emergência / resistência"
+msgstr "006 — Аварийная дверь / сопротивление"
+
+msgid "006 — Porta de emergência / investigação"
+msgstr "006 — Аварийная дверь / расследование"
+
+msgid "OBEDIÊNCIA REGISTRADA."
+msgstr "ПОСЛУШАНИЕ ЗАРЕГИСТРИРОВАНО."
+
+msgid "RESISTÊNCIA REGISTRADA."
+msgstr "СОПРОТИВЛЕНИЕ ЗАРЕГИСТРИРОВАНО."
+
+msgid "COMPORTAMENTO INVESTIGATIVO REGISTRADO."
+msgstr "СКЛОННОСТЬ К РАССЛЕДОВАНИЮ ЗАРЕГИСТРИРОВАНА."
+
+msgid "[Atrás da porta, outro corredor principal. Você voltou ao mesmo, pelo lado oposto. Há algo escrito na parede.]"
+msgstr "[За дверью — ещё один главный коридор. Вы вернулись в тот же самый, с другой стороны. На стене что-то написано.]"
+
+msgid "[Atrás da porta, outro corredor principal. Andando por ele, você volta ao mesmo corredor — pelo lado oposto.]"
+msgstr "[За дверью — ещё один главный коридор. Идя по нему, вы возвращаетесь в тот же коридор — с другой стороны.]"
+
+msgid "[A barra antipânico trava com um estalo.]"
+msgstr "[Штанга «антипаника» со щелчком блокируется.]"
+
+msgid "NOVA FONTE DE VÍDEO DETECTADA: CAM-00 — LOCALIZAÇÃO DESCONHECIDA."
+msgstr "ОБНАРУЖЕН НОВЫЙ ИСТОЧНИК ВИДЕО: CAM-00 — МЕСТОПОЛОЖЕНИЕ НЕИЗВЕСТНО."
+
+msgid "[Na CAM-02, pelo visor: Daniel do lado de fora, na chuva, batendo no vidro sem som.]"
+msgstr "[На CAM-02, в смотровом окне: Daniel снаружи, под дождём, беззвучно бьёт по стеклу.]"
+
+msgid "[Na CAM-00, a luminária da sala desconhecida apaga junto.]"
+msgstr "[На CAM-00 лампа в неизвестной комнате тоже гаснет.]"
+
+msgid "[Na CAM-00, a luminária da sala desconhecida acende junto.]"
+msgstr "[На CAM-00 лампа в неизвестной комнате тоже загорается.]"
+
+msgid "[Na CAM-00, uma porta fora do quadro range com o mesmo som.]"
+msgstr "[На CAM-00 дверь за кадром скрипит точно так же.]"
+
+msgid "[Na CAM-00, a luz da sala acende ao mesmo tempo que a lanterna.]"
+msgstr "[На CAM-00 свет в комнате загорается одновременно с фонариком.]"
+
+msgid "[Na CAM-00, a luz da sala apaga ao mesmo tempo que a lanterna.]"
+msgstr "[На CAM-00 свет в комнате гаснет одновременно с фонариком.]"
+
+msgid "[Na CAM-00, alguém está sentado na cadeira, olhando para a lente.]"
+msgstr "[На CAM-00 кто-то сидит в кресле и смотрит в объектив.]"
+
+msgid "AUDITORIA PENDENTE — SETOR DE PESQUISA."
+msgstr "НЕЗАВЕРШЁННЫЙ АУДИТ — ИССЛЕДОВАТЕЛЬСКИЙ СЕКТОР."
+
+msgid "[A recepção do início do turno. O relógio marca 23h57. Chove na porta de vidro.]"
+msgstr "[Вестибюль, каким он был в начале смены. На часах 23:57. Дождь стучит по стеклянной двери.]"
+
+msgid "[Atrás de você, a porta voltou a ser parede.]"
+msgstr "[Позади вас дверь снова стала стеной.]"
+
+msgid "Crachá — sessão 019 (evidência)"
+msgstr "Пропуск — сеанс 019 (улика)"
+
+msgid "[Crachá da sessão 019 guardado na bolsa — evidência-chave.]"
+msgstr "[Пропуск сеанса 019 убран в сумку — ключевая улика.]"
+
+msgid "Gaveta emperrada. A etiqueta diz 'F — FERRAZ'."
+msgstr "Ящик заклинило. На этикетке: «F — FERRAZ»."
+
+msgid "FERRAZ, AUGUSTO — matrícula 006"
+msgstr "FERRAZ, AUGUSTO — табельный номер 006"
+
+msgid "Gravação original de Augusto (evidência)"
+msgstr "Оригинальная запись Augusto (улика)"
+
+msgid "O módulo SV-2 está ejetado. A trava ficou aberta."
+msgstr "Модуль SV-2 извлечён. Защёлка осталась открытой."
+
+msgid "Rack do DVR. Um módulo com luz âmbar: 'SÍNTESE VOCAL — SV-2'."
+msgstr "Стойка DVR. Модуль с янтарным огоньком: «СИНТЕЗ ГОЛОСА — SV-2»."
+
+msgid "[O módulo SV-2 desliza para fora do rack.]"
+msgstr "[Модуль SV-2 выскальзывает из стойки.]"
+
+msgid "[A porta da escada tranca. O terminal do RH acende.]"
+msgstr "[Дверь на лестницу запирается. Терминал отдела кадров загорается.]"
+
+msgid "MÍMESIS — DENTRO DA MARGEM PREVISTA."
+msgstr "MÍMESIS — В ПРЕДЕЛАХ ПРОГНОЗА."
+
+msgid "QUADRO 3º — ILUMINAÇÃO / TERMINAIS — PESQUISA. Desligado."
+msgstr "ЩИТ 3-ГО ЭТАЖА — ОСВЕЩЕНИЕ / ТЕРМИНАЛЫ — ИССЛЕДОВАНИЯ. Выключено."
+
+msgid "QUADRO 3º — ILUMINAÇÃO / TERMINAIS — PESQUISA. Tudo ligado."
+msgstr "ЩИТ 3-ГО ЭТАЖА — ОСВЕЩЕНИЕ / ТЕРМИНАЛЫ — ИССЛЕДОВАНИЯ. Всё включено."
+
+msgid "Os terminais do andar estão ligados. Nada indica, ainda, por que desligá-los."
+msgstr "Терминалы этажа включены. Пока ничто не подсказывает, зачем их отключать."
+
+msgid "[Disjuntor TERMINAIS — PESQUISA desligado. A validação se apaga no meio de uma pergunta.]\nMÍMESIS// MODO DE CONTENÇÃO."
+msgstr "[Автомат «ТЕРМИНАЛЫ — ИССЛЕДОВАНИЯ» выключен. Проверка гаснет посреди вопроса.]\nMÍMESIS// РЕЖИМ ИЗОЛЯЦИИ."
+
+msgid "[Alguém está sentado na cadeira do operador, de costas.]"
+msgstr "[Кто-то сидит в кресле оператора, спиной к вам.]"
+
+msgid "[É Daniel.]"
+msgstr "[Это Daniel.]"
+
+msgid "[As luzes voltam. A cadeira está vazia — e ainda gira.]"
+msgstr "[Свет возвращается. Кресло пусто — и всё ещё вращается.]"
+
+msgid "[A energia volta. No terminal, um cursor pisca sem prefixo nenhum.]"
+msgstr "[Питание возвращается. На терминале мигает курсор без всякого префикса.]"
+
+msgid "CORRESPONDÊNCIA: %d%%\nACESSO AO SUBSOLO: AUTORIZADO\n[Um estalo de fechadura na escada de serviço, no térreo.]"
+msgstr "СОВПАДЕНИЕ: %d%%\nДОСТУП В ПОДВАЛ: РАЗРЕШЁН\n[Щелчок замка на служебной лестнице, на первом этаже.]"
+
+msgid "02:00 — O Funcionário Ausente\nNo terminal: PERFIL COMPORTAMENTAL — CORRESPONDÊNCIA 68% — REFERÊNCIA: HENRIQUE ALMEIDA"
+msgstr "02:00 — Отсутствующий сотрудник\nНа терминале: ПОВЕДЕНЧЕСКИЙ ПРОФИЛЬ — СОВПАДЕНИЕ 68% — ОБРАЗЕЦ: HENRIQUE ALMEIDA"
+
+msgid "Olhe o terminal da segurança: o perfil comportamental continua aberto."
+msgstr "Посмотрите на терминал охраны: поведенческий профиль всё ещё открыт."
+
+msgid "No terminal, abra o perfil de Henrique Almeida."
+msgstr "На терминале откройте профиль Henrique Almeida."
+
+msgid "Suba a escada de serviço até o patamar do 2º andar. Há uma porta nova: o setor de pesquisa."
+msgstr "Поднимитесь по служебной лестнице на площадку 2-го этажа. Там новая дверь: исследовательский сектор."
+
+msgid "Recursos Humanos: três pastas 'Almeida, H.'. A foto mostra o uniforme da segurança — e as matrículas da segurança começam com 0."
+msgstr "Отдел кадров: три папки «Almeida, H.». На фото — форма охраны, а табельные номера охраны начинаются с 0."
+
+msgid "Recursos Humanos: encontre o prontuário de Henrique entre as pastas 'Almeida, H.'. Compare com a fotografia do diário."
+msgstr "Отдел кадров: найдите личное дело Henrique среди папок «Almeida, H.». Сравните с фотографией в дневнике."
+
+msgid "Arquivo Histórico: no terminal do DVR, assista aos arquivos de 17/08/2006 e reconstrua a ordem da noite."
+msgstr "Исторический архив: на терминале DVR просмотрите файлы от 17/08/2006 и восстановите порядок событий той ночи."
+
+msgid "Assista ao arquivo D até o fim."
+msgstr "Просмотрите файл D до конца."
+
+msgid "A fechadura da sala de observação ficou verde. Entre."
+msgstr "Замок комнаты наблюдения загорелся зелёным. Входите."
+
+msgid "Examine a mesa da sala de observação."
+msgstr "Осмотрите стол в комнате наблюдения."
+
+msgid "A porta dos equipamentos está destrancada. Verifique a sala atrás do vidro."
+msgstr "Дверь аппаратной не заперта. Проверьте комнату за стеклом."
+
+msgid "Henrique não escolheu nenhuma das duas portas. Há um cabo saindo de trás do terminal."
+msgstr "Henrique не выбрал ни одну из двух дверей. Из-за терминала выходит кабель."
+
+msgid "Terminal da observação: descubra qual resposta de Henrique o sistema não conseguiu prever."
+msgstr "Терминал наблюдения: выясните, какой ответ Henrique система не смогла предсказать."
+
+msgid "Uma gaveta de segurança se abriu na mesa. Recolha o que há dentro."
+msgstr "В столе открылся потайной ящик. Заберите то, что внутри."
+
+msgid "O telefone do Arquivo Histórico está tocando — RAMAL 000. Atenda ou ignore."
+msgstr "Звонит телефон в историческом архиве — ДОБАВОЧНЫЙ 000. Ответьте или не обращайте внимания."
+
+msgid "O cadeado da porta lateral de emergência sumiu."
+msgstr "Навесной замок с боковой аварийной двери исчез."
+
+msgid "O corredor se repete. Procure outra saída."
+msgstr "Коридор повторяется. Ищите другой выход."
+
+msgid "Volte à escada de serviço."
+msgstr "Вернитесь на служебную лестницу."
+
+msgid "Volte à segurança. Há um novo registro no terminal."
+msgstr "Вернитесь в комнату охраны. На терминале новая запись."
+
+msgid "O Funcionário Ausente — concluído."
+msgstr "Отсутствующий сотрудник — завершено."
+
+msgid "Abrir perfil — Henrique Almeida"
+msgstr "Открыть профиль — Henrique Almeida"
+
+msgid "NOVO REGISTRO — CAM-07 — 17/08/2006"
+msgstr "НОВАЯ ЗАПИСЬ — CAM-07 — 17/08/2006"
+
+msgid "Aviso do RH — matrículas"
+msgstr "Объявление отдела кадров — табельные номера"
+
+msgid "REIS, DANIEL — ficha cadastral"
+msgstr "REIS, DANIEL — личная карточка"
+
+msgid "DVR — ACESSO SOMENTE COM AUDITORIA ABERTA. Localize primeiro o prontuário do operador."
+msgstr "DVR — ДОСТУП ТОЛЬКО ПРИ ОТКРЫТОМ АУДИТЕ. Сначала найдите личное дело оператора."
+
+msgid "Microcassete — teste 14"
+msgstr "Микрокассета — тест 14"
+
+msgid "Folha de controle — sessão de observação"
+msgstr "Контрольный лист — сеанс наблюдения"
+
+msgid "Sala de equipamentos"
+msgstr "Аппаратная"
+
+msgid "TESTE COMPORTAMENTAL 14 — AGUARDANDO OPERADOR."
+msgstr "ПОВЕДЕНЧЕСКИЙ ТЕСТ 14 — ОЖИДАНИЕ ОПЕРАТОРА."
+
+msgid "O terminal está desligado. O interruptor continua na posição 'NÃO'."
+msgstr "Терминал выключен. Переключатель по-прежнему в положении «НЕТ»."
+
+msgid "Perfil comportamental — Henrique Almeida"
+msgstr "Поведенческий профиль — Henrique Almeida"
+
+msgid "TERMINAL: SOLICITAÇÃO DE AUDITORIA — SETOR DE PESQUISA COMPORTAMENTAL — ACESSO: ESCADA DE SERVIÇO\n[A planta do tablet ganhou um pavimento: SEM REGISTRO.]"
+msgstr "ТЕРМИНАЛ: ЗАПРОС АУДИТА — СЕКТОР ПОВЕДЕНЧЕСКИХ ИССЛЕДОВАНИЙ — ПРОХОД: СЛУЖЕБНАЯ ЛЕСТНИЦА\n[На плане в планшете появился этаж: НЕТ ЗАПИСИ.]"
+
+msgid "PERFIL COMPORTAMENTAL — CORRESPONDÊNCIA 69%\n[O número mudou sozinho. Um relé estala dentro do gabinete.]"
+msgstr "ПОВЕДЕНЧЕСКИЙ ПРОФИЛЬ — СОВПАДЕНИЕ 69%\n[Число изменилось само. Внутри корпуса щёлкает реле.]"
+
+msgid "Prontuário — Henrique Almeida (017)"
+msgstr "Личное дело — Henrique Almeida (017)"
+
+msgid "[Último turno: 17/08/2006. Destino: Projeto MÍMESIS. O Arquivo Histórico fica no fim do corredor.]"
+msgstr "[Последняя смена: 17/08/2006. Направление: проект MÍMESIS. Исторический архив — в конце коридора.]"
+
+msgid "SEQUÊNCIA RECONSTRUÍDA — B → C → A.\nNOVO ARQUIVO DESBLOQUEADO: D — 02:17:40"
+msgstr "ПОСЛЕДОВАТЕЛЬНОСТЬ ВОССТАНОВЛЕНА — B → C → A.\nОТКРЫТ НОВЫЙ ФАЙЛ: D — 02:17:40"
+
+msgid "SEQUÊNCIA INCONSISTENTE — VERIFIQUE OS REGISTROS."
+msgstr "ПОСЛЕДОВАТЕЛЬНОСТЬ НЕ СХОДИТСЯ — ПРОВЕРЬТЕ ЗАПИСИ."
+
+msgid "HENRIQUE_17-08-2006 / A  ·  CAM-07  ·  02:17:%02d"
+msgstr "HENRIQUE_17-08-2006 / A  ·  CAM-07  ·  02:17:%02d"
+
+msgid "HENRIQUE_17-08-2006 / B  ·  CAM-06  ·  02:16:%02d"
+msgstr "HENRIQUE_17-08-2006 / B  ·  CAM-06  ·  02:16:%02d"
+
+msgid "HENRIQUE_17-08-2006 / C  ·  CAM-06  ·  02:1?:%02d"
+msgstr "HENRIQUE_17-08-2006 / C  ·  CAM-06  ·  02:1?:%02d"
+
+msgid "CAM-07  ·  17/08/2006  ·  REGISTRO SEM FIM"
+msgstr "CAM-07  ·  17/08/2006  ·  ЗАПИСЬ БЕЗ КОНЦА"
+
+msgid "Arquivo D — 02:17:40"
+msgstr "Файл D — 02:17:40"
+
+msgid "[No corredor, a fechadura da sala de observação acendeu em verde.]"
+msgstr "[В коридоре замок комнаты наблюдения загорелся зелёным.]"
+
+msgid "[Na mesa, um microcassete começa a tocar sozinho.]"
+msgstr "[На столе сама собой начинает играть микрокассета.]"
+
+msgid "[Há alguém refletido no vidro da porta, logo atrás de você.]"
+msgstr "[В стекле двери чьё-то отражение, прямо за вами.]"
+
+msgid "[Alguém está parado atrás do vidro. Não tem rosto.]"
+msgstr "[За стеклом кто-то стоит. У него нет лица.]"
+
+msgid "[A luz volta. A sala de equipamentos está vazia. A porta dela está destrancada.]"
+msgstr "[Свет возвращается. Аппаратная пуста. Её дверь не заперта.]"
+
+msgid "[O terminal da observação acende: TESTE COMPORTAMENTAL 14 — OPERADOR 017.]"
+msgstr "[Терминал наблюдения загорается: ПОВЕДЕНЧЕСКИЙ ТЕСТ 14 — ОПЕРАТОР 017.]"
+
+msgid "RESPOSTA REGISTRADA — CONFORME PREVISÃO (%s)\nO teste reinicia."
+msgstr "ОТВЕТ ЗАРЕГИСТРИРОВАН — СООТВЕТСТВУЕТ ПРОГНОЗУ (%s)\nТест начинается заново."
+
+msgid "PORTA ESQUERDA"
+msgstr "ЛЕВАЯ ДВЕРЬ"
+
+msgid "PORTA DIREITA"
+msgstr "ПРАВАЯ ДВЕРЬ"
+
+msgid "RESPOSTA REGISTRADA — CONFORME PREVISÃO"
+msgstr "ОТВЕТ ЗАРЕГИСТРИРОВАН — СООТВЕТСТВУЕТ ПРОГНОЗУ"
+
+msgid "Um interruptor com fita adesiva: 'NÃO'. O cabo alimenta o terminal da sala."
+msgstr "Переключатель, заклеенный лентой: «НЕТ». Кабель питает терминал в этой комнате."
+
+msgid "O interruptor continua desligado."
+msgstr "Переключатель по-прежнему выключен."
+
+msgid "[O equipamento desliga. Um relé abre uma gaveta de segurança na mesa.]\nTESTE 14 — SESSÃO INTERROMPIDA — PERDA DE ALIMENTAÇÃO"
+msgstr "[Оборудование отключается. Реле открывает потайной ящик в столе.]\nТЕСТ 14 — СЕАНС ПРЕРВАН — ПОТЕРЯ ПИТАНИЯ"
+
+msgid "Gaveta de segurança trancada por um relé."
+msgstr "Потайной ящик, запертый реле."
+
+msgid "A gaveta está vazia."
+msgstr "Ящик пуст."
+
+msgid "Fita de Henrique — evidência"
+msgstr "Плёнка Henrique — улика"
+
+msgid "[Fita de Henrique guardada na bolsa — evidência-chave.]\n[No fim do corredor, um telefone começa a tocar.]"
+msgstr "[Плёнка Henrique убрана в сумку — ключевая улика.]\n[В конце коридора начинает звонить телефон.]"
+
+msgid "Telefone com visor de ramal. O visor está apagado."
+msgstr "Телефон с дисплеем добавочного номера. Дисплей погас."
+
+msgid "O telefone está mudo."
+msgstr "Телефон молчит."
+
+msgid "Ramal 000 — ligação atendida"
+msgstr "Добавочный 000 — ответ на звонок"
+
+msgid "[O telefone para. A secretária eletrônica atende sozinha.]"
+msgstr "[Телефон замолкает. Автоответчик включается сам.]"
+
+msgid "RAMAL 000"
+msgstr "ДОБАВОЧНЫЙ 000"
+
+msgid "RAMAL —"
+msgstr "ДОБ. —"
+
+msgid "A porta da escada tranca sozinha. VESPER// AVALIAÇÃO DO OPERADOR EM ANDAMENTO."
+msgstr "Дверь на лестницу запирается сама. VESPER// ИДЁТ ОЦЕНКА ОПЕРАТОРА."
+
+msgid "SALA DE PESQUISA"
+msgstr "ИССЛЕДОВАТЕЛЬСКАЯ"
+
+msgid "E — Escada de serviço"
+msgstr "E — Служебная лестница"
+
+msgid "[O relógio de parede parou em 02h17.]"
+msgstr "[Настенные часы остановились на 02:17.]"
+
+msgid "[As fotografias sumiram. Só restam os pregos. O cadeado da porta lateral não está mais lá.]"
+msgstr "[Фотографии исчезли. Остались только гвозди. Навесного замка на боковой двери больше нет.]"
+
+msgid "[As placas das portas dizem: D. REIS.]"
+msgstr "[На табличках дверей написано: D. REIS.]"
+
+msgid "[Há alguém no fim do corredor.]"
+msgstr "[В конце коридора кто-то есть.]"
+
+msgid "[A porta lateral está entreaberta. A luz verde ilumina o corredor.]"
+msgstr "[Боковая дверь приоткрыта. Зелёный свет заливает коридор.]"
+
+msgid "[No fim do corredor, os degraus da escada de serviço.]"
+msgstr "[В конце коридора — ступени служебной лестницы.]"
+
+msgid "Porta de emergência."
+msgstr "Аварийная дверь."
+
+msgid "A barra antipânico está travada por um cadeado."
+msgstr "Штанга «антипаника» заблокирована навесным замком."
+
+msgid "[Escada de serviço. Atrás de você, onde estava a porta, só parede lisa.]"
+msgstr "[Служебная лестница. Позади, там, где была дверь, — только гладкая стена.]"
+
+msgid "O registro só abre na estação de segurança."
+msgstr "Запись открывается только на посту охраны."
+
+msgid "PERFIL COMPORTAMENTAL ATUALIZADO\nCORRESPONDÊNCIA: %d%%\nREFERÊNCIA: HENRIQUE ALMEIDA\nOBSERVAÇÃO: OPERADOR INTERROMPEU TESTE 14."
+msgstr "ПОВЕДЕНЧЕСКИЙ ПРОФИЛЬ ОБНОВЛЁН\nСОВПАДЕНИЕ: %d%%\nОБРАЗЕЦ: HENRIQUE ALMEIDA\nПРИМЕЧАНИЕ: ОПЕРАТОР ПРЕРВАЛ ТЕСТ 14."
+
+msgid "E — Voltar à escada de serviço"
+msgstr "E — Вернуться на служебную лестницу"
+
+msgid "01:00 — Registros Incompletos"
+msgstr "01:00 — Неполные записи"
+
+msgid "Reexamine o relatório impossível na impressora da segurança."
+msgstr "Перечитайте невозможный отчёт у принтера в комнате охраны."
+
+msgid "Tente contatar a central pelo telefone da recepção."
+msgstr "Попробуйте связаться с центральной службой по телефону в вестибюле."
+
+msgid "Verifique o alerta CAM-04 no terminal e confirme a autorização de acesso."
+msgstr "Проверьте тревогу CAM-04 на терминале и подтвердите разрешение на доступ."
+
+msgid "Use o crachá na escadaria e suba ao segundo andar."
+msgstr "Используйте пропуск у главной лестницы и поднимитесь на второй этаж."
+
+msgid "Examine a CAM-04, sua luz de alimentação e a etiqueta do cabeamento no corredor."
+msgstr "Осмотрите CAM-04, её индикатор питания и этикетку кабеля в коридоре."
+
+msgid "Sala de TI: cruze a etiqueta da câmera com o rack e restabeleça a conexão."
+msgstr "Комната IT: сверьте этикетку камеры со стойкой и восстановите соединение."
+
+msgid "No terminal da TI, reproduza o buffer recuperado da CAM-04."
+msgstr "На терминале IT воспроизведите буфер, восстановленный с CAM-04."
+
+msgid "Saia da TI. Você pode segurar a porta ao vê-la se fechar ou permitir o evento."
+msgstr "Выйдите из комнаты IT. Когда дверь начнёт закрываться, её можно придержать — или позволить событию случиться."
+
+msgid "Sala de reuniões: compare a ata, o controle de acesso e o arquivo CAM-05. Identifique quem não entrou."
+msgstr "Зал совещаний: сравните протокол собрания, журнал доступа и файл CAM-05. Определите, кто не входил."
+
+msgid "A escadaria principal está bloqueada. Consulte a planta e procure a escada de serviço pela administração."
+msgstr "Главная лестница перекрыта. Сверьтесь с планом и найдите служебную лестницу через администрацию."
+
+msgid "Retorne à segurança pela passagem de serviço. Examine o arquivo de 15/11 e tente apagá-lo."
+msgstr "Вернитесь в комнату охраны служебным проходом. Изучите файл от 15/11 и попробуйте его удалить."
+
+msgid "Leia o novo relatório na impressora e confronte Augusto."
+msgstr "Прочитайте новый отчёт у принтера и потребуйте ответа у Augusto."
+
+msgid "Registros Incompletos — concluído."
+msgstr "Неполные записи — завершено."
+
+msgid "Relatório impossível — 11/11"
+msgstr "Невозможный отчёт — 11/11"
+
+msgid "Ocorrência 002 — Divergência temporal"
+msgstr "Происшествие 002 — Временное расхождение"
+
+msgid "A impressora aguarda uma nova ocorrência."
+msgstr "Принтер ждёт нового происшествия."
+
+msgid "SEM CONEXÃO"
+msgstr "НЕТ СВЯЗИ"
+
+msgid "Ligação não completada / rádio"
+msgstr "Звонок не состоялся / рация"
+
+msgid "A ligação não pode ser completada. Não há conexão com a central."
+msgstr "Соединение невозможно. Связи с центральной службой нет."
+
+msgid "CAM-04 — inspeção física"
+msgstr "CAM-04 — осмотр на месте"
+
+msgid "LED aceso. Cabo conectado. Alimentação presente.\nEtiqueta: RACK 2B — PORTA 07.\n\nO problema está no encaminhamento do sinal, não na energia."
+msgstr "Индикатор горит. Кабель подключён. Питание есть.\nЭтикетка: RACK 2B — ПОРТ 07.\n\nДело в маршруте сигнала, а не в питании."
+
+msgid "O diagnóstico de rede depende da autorização de inspeção da CAM-04."
+msgstr "Для диагностики сети нужно разрешение на осмотр CAM-04."
+
+msgid "[Silêncio atrás da porta.]"
+msgstr "[За дверью тишина.]"
+
+msgid "Ata da reunião"
+msgstr "Протокол собрания"
+
+msgid "Controle de acesso"
+msgstr "Журнал доступа"
+
+msgid "Henrique Almeida"
+msgstr "Henrique Almeida"
+
+msgid "Uma fotografia sem identificação. Primeiro compare os registros da reunião."
+msgstr "Неподписанная фотография. Сначала сравните записи о собрании."
+
+msgid "Porta fechada. Vidro opaco por dentro."
+msgstr "Дверь закрыта. Стекло изнутри непрозрачное."
+
+msgid "Reexamine o relatório e tente contatar a central antes de aceitar uma nova inspeção."
+msgstr "Перечитайте отчёт и попробуйте связаться с центральной службой, прежде чем соглашаться на новый осмотр."
+
+msgid "CAM-04 OFFLINE — ÚLTIMA TRANSMISSÃO: 01:03:17"
+msgstr "CAM-04 OFFLINE — ПОСЛЕДНЯЯ ПЕРЕДАЧА: 01:03:17"
+
+msgid "Sem retorno do gravador. Confira o rack e a porta indicados na etiqueta do equipamento."
+msgstr "Регистратор не отвечает. Проверьте стойку и порт, указанные на этикетке оборудования."
+
+msgid "003 — CAM-04 / Conectividade restaurada"
+msgstr "003 — CAM-04 / Связь восстановлена"
+
+msgid "STREAM RECOVERED — PLAYBACK BUFFER AVAILABLE\nO log indica 01:03:17. Ainda são 01:02."
+msgstr "STREAM RECOVERED — PLAYBACK BUFFER AVAILABLE\nВ журнале 01:03:17. А сейчас ещё только 01:02."
+
+msgid "O arquivo protegido só está disponível na estação de segurança."
+msgstr "Защищённый файл доступен только на посту охраны."
+
+msgid "[O buffer mostra a saída da TI e a porta se fechando.]"
+msgstr "[В буфере — выход из комнаты IT и закрывающаяся дверь.]"
+
+msgid "CAM-05 / 23h35–23h39 — cinco entradas registradas. A ata lista seis participantes."
+msgstr "CAM-05 / 23:35–23:39 — зарегистрировано пять входов. В протоколе собрания шесть участников."
+
+msgid "INCONSISTÊNCIA REGISTRADA — evento alterado pelo operador."
+msgstr "НЕСООТВЕТСТВИЕ ЗАРЕГИСТРИРОВАНО — событие изменено оператором."
+
+msgid "[A porta bate exatamente como no buffer. Evento previsto reproduzido.]"
+msgstr "[Дверь захлопывается точно как в буфере. Предсказанное событие воспроизведено.]"
+
+msgid "Compare a ata, o registro de acesso e a gravação antes de concluir a investigação."
+msgstr "Сравните протокол собрания, журнал доступа и запись, прежде чем завершать расследование."
+
+msgid "Essa pessoa possui registro de entrada. Confira novamente as evidências."
+msgstr "Вход этого человека зарегистрирован. Проверьте улики ещё раз."
+
+msgid "004 — Reunião / Henrique Almeida sem entrada registrada"
+msgstr "004 — Собрание / вход Henrique Almeida не зарегистрирован"
+
+msgid "Henrique Almeida — fotografia"
+msgstr "Henrique Almeida — фотография"
+
+msgid "[A alimentação de todo o edifício cai. Na CAM-05, a sexta cadeira recua; na sala, ela não se move.]"
+msgstr "[Во всём здании пропадает питание. На CAM-05 шестой стул отодвигается; в комнате он неподвижен.]"
+
+msgid "005 — Arquivo protegido / ORIGEM: MÍMESIS"
+msgstr "005 — Защищённый файл / ИСТОЧНИК: MÍMESIS"
+
+msgid "ARQUIVO PROTEGIDO — ORIGEM: MÍMESIS\n[A impressora começa a trabalhar.]"
+msgstr "ЗАЩИЩЁННЫЙ ФАЙЛ — ИСТОЧНИК: MÍMESIS\n[Принтер начинает работать.]"
+
+msgid "2º ANDAR — 1 Adm. / 2 TI / 3 Reuniões / 4 Gerência / 5 Sanitários / 6 Pessoal"
+msgstr "2-Й ЭТАЖ — 1 Админ. / 2 IT / 3 Совещания / 4 Дирекция / 5 Туалеты / 6 Персонал"
+
+msgid "Escada principal ao norte. A rota vermelha indica a saída oeste da administração e a escada de serviço, que desemboca na segurança."
+msgstr "Главная лестница на севере. Красный маршрут ведёт к западному выходу администрации и служебной лестнице, которая выходит к комнате охраны."
+
+msgid "E — Segurar a porta"
+msgstr "E — Придержать дверь"
+
+msgid "[A porta começa a fechar.] Aproxime a mira e pressione E para segurá-la, ou afaste-se."
+msgstr "[Дверь начинает закрываться.] Наведите прицел и нажмите E, чтобы придержать её, или отойдите."
+
+msgid "[A resposta veio da porta atrás de você. Ela está entreaberta.]"
+msgstr "[Ответ прозвучал из-за двери позади вас. Она приоткрыта.]"
+
+msgid "PERFIL COMPORTAMENTAL ATUALIZADO — 68%\nREFERÊNCIA: HENRIQUE ALMEIDA\n[A CAM-04 mostra Henrique na cadeira da segurança.]"
+msgstr "ПОВЕДЕНЧЕСКИЙ ПРОФИЛЬ ОБНОВЛЁН — 68%\nОБРАЗЕЦ: HENRIQUE ALMEIDA\n[CAM-04 показывает Henrique в кресле комнаты охраны.]"
+
+msgid "Uma chamada não completada"
+msgstr "Несостоявшийся звонок"
+
+msgid "O segundo andar"
+msgstr "Второй этаж"
+
+msgid "O corredor vazio"
+msgstr "Пустой коридор"
+
+msgid "A sala de TI"
+msgstr "Комната IT"
+
+msgid "A transmissão antecipada"
+msgstr "Преждевременная передача"
+
+msgid "A reunião que não aconteceu"
+msgstr "Собрание, которого не было"
+
+msgid "O caminho de volta"
+msgstr "Обратный путь"
+
+msgid "A gravação do amanhã"
+msgstr "Запись из завтра"
+
+msgid "A segunda ocorrência"
+msgstr "Второе происшествие"
+
+msgid "Registros Incompletos — concluído"
+msgstr "Неполные записи — завершено"
+
+msgid "MANUTENÇÃO — QUADRO DO TÉRREO\nOrdem de serviço 14/11, arquivada na administração.\n\nO cartucho F1 utiliza fusível de 20 A. Estoque: armário de componentes na sala de TI. Nunca improvise com outro calibre.\n\nIsole os quatro circuitos antes de retirar o cartucho queimado. Instale a reposição antes de rearmar.\n\nNa partida a frio, energize primeiro o ARQUIVO para estabilizar o relé. Em seguida a RECEPÇÃO. O CORREDOR deve ser o último.\n\nO SUBSOLO permanece isolado. Um disparo de proteção exige reiniciar a sequência."
+msgstr "ТЕХОБСЛУЖИВАНИЕ — ЩИТ ПЕРВОГО ЭТАЖА\nНаряд 14/11, хранится в администрации.\n\nДля вставки F1 нужен предохранитель на 20 A. Запас: шкаф с деталями в комнате IT. Никогда не ставьте другой номинал.\n\nОтключите все четыре цепи, прежде чем вынимать сгоревшую вставку. Установите замену до включения цепей.\n\nПри холодном пуске первым подайте питание в АРХИВ, чтобы стабилизировать реле. Затем в ВЕСТИБЮЛЬ. КОРИДОР должен быть последним.\n\nПОДВАЛ остаётся изолированным. Если сработает защита, последовательность нужно начать заново."
+
+msgid "ACESSO RESTRITO — SEGUNDO ANDAR\n\nO acesso ao setor administrativo está suspenso até a conclusão da auditoria.\n\nFuncionários que encontrarem inconsistências nos registros de presença devem reportá-las ao Departamento de Pesquisa Comportamental.\n\nExceção: intervenções emergenciais na alimentação do térreo. Estoque de fusíveis: TI."
+msgstr "ДОСТУП ОГРАНИЧЕН — ВТОРОЙ ЭТАЖ\n\nДоступ в административный сектор приостановлен до завершения аудита.\n\nСотрудники, обнаружившие несоответствия в записях о присутствии, обязаны сообщить о них в отдел поведенческих исследований.\n\nИсключение: аварийные работы с питанием первого этажа. Запас предохранителей: комната IT."
+
+msgid "VESPER NETWORK DIAGNOSTICS\n\nCAM-04 / RACK 2B\n01:03:17 — VIDEO STREAM RECEIVED\n01:03:18 — OPERATOR DETECTED\n01:03:19 — DUPLICATE SESSION\n01:03:20 — SIGNAL LOST\n\nO indicador da câmera confirma alimentação. Consulte a etiqueta do equipamento para identificar a porta do patch panel."
+msgstr "VESPER NETWORK DIAGNOSTICS\n\nCAM-04 / RACK 2B\n01:03:17 — VIDEO STREAM RECEIVED\n01:03:18 — OPERATOR DETECTED\n01:03:19 — DUPLICATE SESSION\n01:03:20 — SIGNAL LOST\n\nИндикатор камеры подтверждает питание. Порт патч-панели указан на этикетке оборудования."
+
+msgid "ATA — REUNIÃO DAS 23h40\n14/11/2008\n\nPresentes: Helena Duarte, Marcos Vidal, Clara Nunes, Rafael Costa, Elisa Prado e Henrique Almeida.\n\nSeis participantes. Seis lugares.\nAssunto: validação das sessões de observação.\n\nConferir presença com o registro de acesso e as imagens da CAM-05."
+msgstr "ПРОТОКОЛ — СОБРАНИЕ В 23:40\n14/11/2008\n\nПрисутствуют: Helena Duarte, Marcos Vidal, Clara Nunes, Rafael Costa, Elisa Prado и Henrique Almeida.\n\nШесть участников. Шесть мест.\nТема: проверка сеансов наблюдения.\n\nСверить присутствие с журналом доступа и кадрами CAM-05."
+
+msgid "CONTROLE DE ACESSO — SALA DE REUNIÕES\n\nHelena Duarte — 23h35\nMarcos Vidal — 23h36\nClara Nunes — 23h37\nRafael Costa — 23h38\nElisa Prado — 23h39\nHenrique Almeida — SEM REGISTRO\n\nNão há outra entrada cadastrada entre 23h30 e 23h45."
+msgstr "ЖУРНАЛ ДОСТУПА — ЗАЛ СОВЕЩАНИЙ\n\nHelena Duarte — 23:35\nMarcos Vidal — 23:36\nClara Nunes — 23:37\nRafael Costa — 23:38\nElisa Prado — 23:39\nHenrique Almeida — НЕТ ЗАПИСИ\n\nДругих входов с 23:30 до 23:45 не зарегистрировано."
+
+msgid "HENRIQUE ALMEIDA\nArquivo de funcionários. Fotografia anterior à interdição do setor.\n\nNo verso, escrito à mão:\n'Se ele estiver na gravação, não significa que esteve aqui.'"
+msgstr "HENRIQUE ALMEIDA\nАрхив сотрудников. Снимок сделан до закрытия сектора.\n\nНа обороте от руки:\n«Если он есть на записи, это не значит, что он здесь был»."
+
+msgid "[Silêncio.]"
+msgstr "[Тишина.]"
+
+msgid "Helena Duarte"
+msgstr "Helena Duarte"
+
+msgid "Marcos Vidal"
+msgstr "Marcos Vidal"
+
+msgid "Clara Nunes"
+msgstr "Clara Nunes"
+
+msgid "Rafael Costa"
+msgstr "Rafael Costa"
+
+msgid "Elisa Prado"
+msgstr "Elisa Prado"
+
+msgid "RELATÓRIO DE OCORRÊNCIA — 002"
+msgstr "ОТЧЁТ О ПРОИСШЕСТВИИ — 002"
+
+msgid "Operador: Daniel Reis"
+msgstr "Оператор: Daniel Reis"
+
+msgid "Horário: 01h57"
+msgstr "Время: 01:57"
+
+msgid "Evento: Divergência temporal"
+msgstr "Событие: Временное расхождение"
+
+msgid "O operador identificou uma gravação anterior à ocorrência."
+msgstr "Оператор обнаружил запись, сделанную до происшествия."
+
+msgid "Resposta comportamental: Inesperada."
+msgstr "Поведенческая реакция: Неожиданная."
+
+msgid "Status: Análise em andamento."
+msgstr "Статус: Идёт анализ."
+
+msgid "O OPERADOR ALTEROU O EVENTO PREVISTO."
+msgstr "ОПЕРАТОР ИЗМЕНИЛ ПРЕДСКАЗАННОЕ СОБЫТИЕ."
+
+msgid "O OPERADOR REPRODUZIU O EVENTO PREVISTO."
+msgstr "ОПЕРАТОР ВОСПРОИЗВЁЛ ПРЕДСКАЗАННОЕ СОБЫТИЕ."
+
+msgid "PERFIL COMPORTAMENTAL ATUALIZADO"
+msgstr "ПОВЕДЕНЧЕСКИЙ ПРОФИЛЬ ОБНОВЛЁН"
+
+msgid "CORRESPONDÊNCIA: 68%"
+msgstr "СОВПАДЕНИЕ: 68%"
+
+msgid "REFERÊNCIA: HENRIQUE ALMEIDA"
+msgstr "ОБРАЗЕЦ: HENRIQUE ALMEIDA"
+
+msgid "RECEPÇÃO"
+msgstr "ВЕСТИБЮЛЬ"
+
+msgid "LANTERNA / NÃO COLETADA"
+msgstr "ФОНАРИК / НЕ ВЗЯТ"
+
+msgid "Tablet"
+msgstr "Планшет"
+
+msgid "Bolsa"
+msgstr "Сумка"
+
+msgid "Diário"
+msgstr "Дневник"
+
+msgid "Lanterna"
+msgstr "Фонарик"
+
+msgid "Pausa"
+msgstr "Пауза"
+
+msgid "14 DE NOVEMBRO DE 2008 — 23H57\nEDIFÍCIO VESPER · SETOR ADMINISTRATIVO"
+msgstr "14 НОЯБРЯ 2008 ГОДА — 23:57\nЗДАНИЕ VESPER · АДМИНИСТРАТИВНЫЙ СЕКТОР"
+
+msgid "CORREDOR PRINCIPAL"
+msgstr "ГЛАВНЫЙ КОРИДОР"
+
+msgid "EXTERIOR / ESTACIONAMENTO"
+msgstr "УЛИЦА / ПАРКОВКА"
+
+msgid "SEGURANÇA"
+msgstr "ОХРАНА"
+
+msgid "ARQUIVO"
+msgstr "АРХИВ"
+
+msgid "SALA TÉCNICA"
+msgstr "ЭЛЕКТРОЩИТОВАЯ"
+
+msgid "ESCADA / PASSAGEM DE SERVIÇO"
+msgstr "СЛУЖЕБНАЯ ЛЕСТНИЦА / ПРОХОД"
+
+msgid "ESCADARIA PRINCIPAL"
+msgstr "ГЛАВНАЯ ЛЕСТНИЦА"
+
+msgid "2º / CORREDOR ADMINISTRATIVO"
+msgstr "2 ЭТ. / АДМИНИСТРАТИВНЫЙ КОРИДОР"
+
+msgid "2º / ADMINISTRAÇÃO"
+msgstr "2 ЭТ. / АДМИНИСТРАЦИЯ"
+
+msgid "2º / SALA DE TI"
+msgstr "2 ЭТ. / КОМНАТА IT"
+
+msgid "2º / SALA DE REUNIÕES"
+msgstr "2 ЭТ. / ЗАЛ СОВЕЩАНИЙ"
+
+msgid "LANTERNA · NÃO COLETADA"
+msgstr "ФОНАРИК · НЕ ВЗЯТ"
+
+msgid "LANTERNA · LIGADA"
+msgstr "ФОНАРИК · ВКЛ."
+
+msgid "LANTERNA · DESLIGADA"
+msgstr "ФОНАРИК · ВЫКЛ."
+
+msgid "CAPÍTULO %d  /  %02d — %s"
+msgstr "ГЛАВА %d  /  %02d — %s"
+
+msgid "OBJETIVO ATUALIZADO"
+msgstr "НОВАЯ ЦЕЛЬ"
+
+msgid "Voltar ao menu"
+msgstr "Вернуться в меню"
+
+msgid "Continuar"
+msgstr "Продолжить"
+
+msgid "Guardar"
+msgstr "Убрать"
+
+msgid "Fechar"
+msgstr "Закрыть"
+
+msgid "VESPER · DOCUMENTO RECOLHIDO"
+msgstr "VESPER · СОБРАННЫЙ ДОКУМЕНТ"
+
+msgid "Guardar no diário   [E]"
+msgstr "Убрать в дневник   [E]"
+
+msgid "Guardar relatório   [E]"
+msgstr "Убрать отчёт   [E]"
+
+msgid "Ignorar a ligação e permanecer na segurança"
+msgstr "Не отвечать на звонок и остаться в комнате охраны"
+
+msgid "Daniel Reis — Diário do turno"
+msgstr "Daniel Reis — Дневник смены"
+
+msgid "Rever mensagens e diálogos"
+msgstr "Просмотреть сообщения и диалоги"
+
+msgid "Registro do turno"
+msgstr "Записи смены"
+
+msgid "Histórico de ocorrências"
+msgstr "История происшествий"
+
+msgid "Ocorrências"
+msgstr "Происшествия"
+
+msgid "Voltar ao turno [E / Esc]"
+msgstr "Вернуться к смене [E / Esc]"
+
+msgid "VESPER — Planta do térreo"
+msgstr "VESPER — План первого этажа"
+
+msgid "Voltar [E / Esc]"
+msgstr "Назад [E / Esc]"
+
+msgid "Quadro elétrico — Sala técnica"
+msgstr "Электрощит — Электрощитовая"
+
+msgid "F1: reposição instalada."
+msgstr "F1: замена установлена."
+
+msgid "F1: cartucho ausente/queimado."
+msgstr "F1: вставка отсутствует/сгорела."
+
+msgid "A sequência de partida consta na ordem de manutenção arquivada na administração."
+msgstr "Последовательность пуска указана в наряде на ремонт в администрации."
+
+msgid "Isole o quadro antes de substituir o cartucho físico ao lado do painel."
+msgstr "Отключите щит, прежде чем менять вставку рядом с ним."
+
+msgid "Isolar todos os circuitos / reiniciar sequência"
+msgstr "Отключить все цепи / начать заново"
+
+msgid "Confirmar circuitos"
+msgstr "Подтвердить цепи"
+
+msgid "Sair [Esc]"
+msgstr "Выйти [Esc]"
+
+msgid "Patch panel — RACK 2B"
+msgstr "Патч-панель — RACK 2B"
+
+msgid "Selecione a porta que encaminha a CAM-04 ao gravador. Compare a etiqueta física no corredor com o log da TI."
+msgstr "Выберите порт, который ведёт CAM-04 к регистратору. Сравните этикетку в коридоре с журналом IT."
+
+msgid "PORTA %02d"
+msgstr "ПОРТ %02d"
+
+msgid "Voltar"
+msgstr "Назад"
+
+msgid "Reunião — participantes ausentes"
+msgstr "Собрание — отсутствовавшие участники"
+
+msgid "Quem consta na ata, mas não possui registro de entrada? Compare os documentos e a gravação da CAM-05 no diário/terminal."
+msgstr "Кто есть в протоколе собрания, но не отмечен на входе? Сравните документы и запись CAM-05 в дневнике/терминале."
+
+msgid "A — Recepção"
+msgstr "A — Вестибюль"
+
+msgid "B — Corredor"
+msgstr "B — Коридор"
+
+msgid "C — Arquivo"
+msgstr "C — Архив"
+
+msgid "D — Subsolo"
+msgstr "D — Подвал"
+
+msgid "PAUSADO — %s"
+msgstr "ПАУЗА — %s"
+
+msgid "Salvar checkpoint"
+msgstr "Сохранить контрольную точку"
+
+msgid "Checkpoint salvo."
+msgstr "Контрольная точка сохранена."
+
+msgid "Não foi possível salvar."
+msgstr "Не удалось сохранить."
+
+msgid "Carregar checkpoint"
+msgstr "Загрузить контрольную точку"
+
+msgid "Diário do turno"
+msgstr "Дневник смены"
+
+msgid "Configurações"
+msgstr "Настройки"
+
+msgid "Menu principal"
+msgstr "Главное меню"
+
+msgid "Sair do jogo"
+msgstr "Выйти из игры"
+
+msgid "Voltar ao turno"
+msgstr "Вернуться к смене"
+
+msgid "Dificuldade — desconforto"
+msgstr "Сложность — дискомфорт"
+
+msgid "Girar a câmera acima do limiar deixa um rastro curto na tela. Em teste: nenhuma opção está amarrada a um nível ainda."
+msgstr "Поворот камеры быстрее порога оставляет на экране короткий шлейф. На стадии проверки: параметры пока не привязаны к уровням."
+
+msgid "Sistema de desconforto ativo"
+msgstr "Система дискомфорта включена"
+
+msgid "Rastro temporal (ghosting)"
+msgstr "Временной шлейф (ghosting)"
+
+msgid "Rastro só em vermelho/azul (aberração dinâmica)"
+msgstr "Шлейф только красный/синий (динамическая аберрация)"
+
+msgid "Pico de frametime (experimental — atrasa o jogo)"
+msgstr "Скачок времени кадра (экспериментально — замедляет игру)"
+
+msgid "Opacidade do rastro"
+msgstr "Непрозрачность шлейфа"
+
+msgid "Duração do rastro"
+msgstr "Длительность шлейфа"
+
+msgid "Limiar de giro"
+msgstr "Порог поворота"
+
+msgid "Atraso do pico"
+msgstr "Задержка скачка"
+
+msgid "Testar agora"
+msgstr "Проверить сейчас"
+
+msgid "VÍDEO"
+msgstr "ВИДЕО"
+
+msgid "— QUALIDADE  ·  PERSONALIZADA NO AVANÇADO"
+msgstr "— КАЧЕСТВО  ·  ИЗМЕНЕНО В РАСШИРЕННЫХ"
+
+msgid "— QUALIDADE"
+msgstr "— КАЧЕСТВО"
+
+msgid "HIGH TEXTURE — piso com reflexo, sombra nos cantos, chuva e cor por andar"
+msgstr "HIGH TEXTURE — отражения на полу, тени в углах, дождь и цвета этажей"
+
+msgid "Soma com qualquer qualidade acima e pesa mais na placa de vídeo."
+msgstr "Сочетается с любым качеством выше и сильнее нагружает видеокарту."
+
+msgid "— MODO DE TELA"
+msgstr "— РЕЖИМ ЭКРАНА"
+
+msgid "Avançado"
+msgstr "Расширенные"
+
+msgid "VÍDEO — AVANÇADO"
+msgstr "ВИДЕО — РАСШИРЕННЫЕ"
+
+msgid "Medido nesta máquina: a recepção saiu de 34 para 244 fps com tudo isto ligado."
+msgstr "Измерено на этом компьютере: в вестибюле было 34 fps, со всем этим стало 244 fps."
+
+msgid "Suavização de bordas (FXAA)"
+msgstr "Сглаживание краёв (FXAA)"
+
+msgid "— O QUE SOME DE VISTA"
+msgstr "— ЧТО СКРЫВАЕТСЯ ВНЕ ПОЛЯ ЗРЕНИЯ"
+
+msgid "Oclusão de lâmpadas (linha de visão)"
+msgstr "Перекрытие ламп (линия видимости)"
+
+msgid "Oclusão por parede — malha real com os vãos; confira se some algo"
+msgstr "Перекрытие стенами — реальная сетка с проёмами; проверьте, не исчезает ли что-нибудь"
+
+msgid "Sombra do cenário (visual cheio, metade do FPS)"
+msgstr "Тени окружения (полная картинка, вдвое меньше FPS)"
+
+msgid "— RESOLUÇÃO DE SOMBRAS E LUZ"
+msgstr "— РАЗРЕШЕНИЕ ТЕНЕЙ И СВЕТА"
+
+msgid "Resolução do mapa de sombras (1024 a 4096)"
+msgstr "Разрешение карты теней (от 1024 до 4096)"
+
+msgid "Filtro de sombra (0=nítido/rápido, 1=suave, 2=alto)"
+msgstr "Фильтр теней (0=чёткие/быстро, 1=мягкие, 2=высокий)"
+
+msgid "Resolução de render 3D (escala do mundo)"
+msgstr "Разрешение 3D-рендера (масштаб мира)"
+
+msgid "— ALCANCES"
+msgstr "— ДАЛЬНОСТЬ"
+
+msgid "Lâmpada projeta sombra até"
+msgstr "Лампы отбрасывают тени до"
+
+msgid "Objetos pequenos somem além de"
+msgstr "Мелкие предметы исчезают дальше"
+
+msgid "Folga do campo de visão da luz"
+msgstr "Запас угла обзора света"
+
+msgid "Atualização do feed do CCTV"
+msgstr "Частота обновления видеонаблюдения"
+
+msgid "Resolução das câmeras de segurança (da tela)"
+msgstr "Разрешение камер наблюдения (от экрана)"
+
+msgid "— MAPA DE LUZ ASSADO"
+msgstr "— ЗАПЕЧЁННАЯ КАРТА СВЕТА"
+
+msgid "Usar luz e sombra assadas"
+msgstr "Использовать запечённые свет и тени"
+
+msgid "%s  (%d lâmpadas, %d vidraças mapeadas)"
+msgstr "%s  (ламп: %d, остеклений: %d)"
+
+msgid "— FILTROS"
+msgstr "— ФИЛЬТРЫ"
+
+msgid "Restaurar padrões"
+msgstr "Сбросить настройки"
+
+msgid "CONFIGURAÇÕES"
+msgstr "НАСТРОЙКИ"
+
+msgid "Som"
+msgstr "Звук"
+
+msgid "Vídeo"
+msgstr "Видео"
+
+msgid "Controles"
+msgstr "Управление"
+
+msgid "CONTROLES"
+msgstr "УПРАВЛЕНИЕ"
+
+msgid "Sensibilidade do mouse"
+msgstr "Чувствительность мыши"
+
+msgid "Inverter eixo vertical"
+msgstr "Инвертировать вертикальную ось"
+
+msgid "Pausar ao trocar de janela (Alt+Tab)"
+msgstr "Пауза при смене окна (Alt+Tab)"
+
+msgid "Volume master"
+msgstr "Общая громкость"
+
+msgid "Efeitos sonoros"
+msgstr "Звуковые эффекты"
+
+msgid "Músicas"
+msgstr "Музыка"
+
+msgid "SOM — legendas sempre ativas"
+msgstr "ЗВУК — субтитры всегда включены"
+
+msgid "CAPÍTULO 1 CONCLUÍDO\nO Primeiro Turno"
+msgstr "ГЛАВА 1 ЗАВЕРШЕНА\nПервая смена"
+
+msgid "01:00\n\nAugusto: 'Isso aconteceu da última vez também.'\n\nA noite continua no segundo andar."
+msgstr "01:00\n\nAugusto: «В прошлый раз было то же самое».\n\nНочь продолжается на втором этаже."
+
+msgid "Continuar — Registros Incompletos"
+msgstr "Продолжить — Неполные записи"
+
+msgid "CAPÍTULO 2 CONCLUÍDO\nRegistros Incompletos"
+msgstr "ГЛАВА 2 ЗАВЕРШЕНА\nНеполные записи"
+
+msgid "PERFIL COMPORTAMENTAL: 68%"
+msgstr "ПОВЕДЕНЧЕСКИЙ ПРОФИЛЬ: 68%"
+
+msgid "Próximo capítulo: O Funcionário Ausente"
+msgstr "Следующая глава: Отсутствующий сотрудник"
+
+msgid "Continuar — O Funcionário Ausente"
+msgstr "Продолжить — Отсутствующий сотрудник"
+
+msgid "CAPÍTULO 3 CONCLUÍDO\nO Funcionário Ausente"
+msgstr "ГЛАВА 3 ЗАВЕРШЕНА\nОтсутствующий сотрудник"
+
+msgid "PERFIL COMPORTAMENTAL: %d%%"
+msgstr "ПОВЕДЕНЧЕСКИЙ ПРОФИЛЬ: %d%%"
+
+msgid "OBSERVAÇÃO: OPERADOR INTERROMPEU TESTE 14."
+msgstr "ПРИМЕЧАНИЕ: ОПЕРАТОР ПРЕРВАЛ ТЕСТ 14."
+
+msgid "Próximo capítulo: O Protocolo"
+msgstr "Следующая глава: Протокол"
+
+msgid "Continuar — O Protocolo"
+msgstr "Продолжить — Протокол"
+
+msgid "CAPÍTULO 4 CONCLUÍDO\nO Protocolo"
+msgstr "ГЛАВА 4 ЗАВЕРШЕНА\nПротокол"
+
+msgid "CORRESPONDÊNCIA: %d%%"
+msgstr "СОВПАДЕНИЕ: %d%%"
+
+msgid "ACESSO AO SUBSOLO: AUTORIZADO"
+msgstr "ДОСТУП В ПОДВАЛ: РАЗРЕШЁН"
+
+msgid "Próximo capítulo: Última Transmissão"
+msgstr "Следующая глава: Последняя передача"
+
+msgid "Continuar — Última Transmissão"
+msgstr "Продолжить — Последняя передача"
+
+msgid "Jogar novamente"
+msgstr "Играть снова"
+
+msgid "Sair"
+msgstr "Выйти"
+
+msgid "Protocolo"
+msgstr "Протокол"
+
+msgid "Gravação 001"
+msgstr "Запись 001"
+
+msgid "Diagrama"
+msgstr "Схема"
+
+msgid "Relatório"
+msgstr "Отчёт"
+
+msgid "Log de rede"
+msgstr "Журнал сети"
+
+msgid "Ligação não completada"
+msgstr "Несостоявшийся звонок"
+
+msgid "Etiqueta da CAM-04"
+msgstr "Этикетка CAM-04"
+
+msgid "RACK 2B — PORTA 07"
+msgstr "RACK 2B — ПОРТ 07"
+
+msgid "Ocorrência 002"
+msgstr "Происшествие 002"
+
+msgid "BOLSA DE SERVIÇO"
+msgstr "СЛУЖЕБНАЯ СУМКА"
+
+msgid "Daniel Reis  /  Plantão noturno  /  %s"
+msgstr "Daniel Reis  /  Ночная смена  /  %s"
+
+msgid "Nenhum objeto guardado."
+msgstr "Предметов нет."
+
+msgid "Chaves e peças são usadas ao interagir com o objeto correspondente. Documentos ficam no diário."
+msgstr "Ключи и детали применяются при взаимодействии с нужным объектом. Документы хранятся в дневнике."
+
+msgid "Consultar documentos"
+msgstr "Посмотреть документы"
+
+msgid "Guardar bolsa [I / Esc]"
+msgstr "Убрать сумку [I / Esc]"
+
+msgid "Recepção"
+msgstr "Вестибюль"
+
+msgid "Corredor"
+msgstr "Коридор"
+
+msgid "Segurança"
+msgstr "Охрана"
+
+msgid "Arquivo"
+msgstr "Архив"
+
+msgid "Sala técnica"
+msgstr "Электрощитовая"
+
+msgid "Marquise"
+msgstr "Козырёк"
+
+msgid "entrada do Vesper"
+msgstr "вход в Vesper"
+
+msgid "EDIFÍCIO VESPER · 1968\nPORTARIA / ACESSO DE FUNCIONÁRIOS"
+msgstr "ЗДАНИЕ VESPER · 1968\nВАХТА / ВХОД ДЛЯ СОТРУДНИКОВ"
+
+msgid "acesso ao segundo andar"
+msgstr "проход на второй этаж"
+
+msgid "saída de serviço"
+msgstr "служебный выход"
+
+msgid "segurança"
+msgstr "комната охраны"
+
+msgid "sala técnica"
+msgstr "электрощитовая"
+
+msgid "sanitários"
+msgstr "туалеты"
+
+msgid "Ler envelope e recolher crachá/chave"
+msgstr "Прочитать содержимое конверта и взять пропуск/ключ"
+
+msgid "Pegar lanterna"
+msgstr "Взять фонарик"
+
+msgid "Ouvir gravação 001"
+msgstr "Прослушать запись 001"
+
+msgid "Ler livro de registros"
+msgstr "Прочитать журнал регистрации"
+
+msgid "Ler registro de manutenção"
+msgstr "Прочитать запись о техобслуживании"
+
+msgid "Inspecionar saída de emergência"
+msgstr "Осмотреть аварийный выход"
+
+msgid "Abrir quadro elétrico"
+msgstr "Открыть электрощит"
+
+msgid "Ler aviso de manutenção"
+msgstr "Прочитать объявление техслужбы"
+
+msgid "Examinar cartucho F1 / substituir fusível"
+msgstr "Осмотреть вставку F1 / заменить предохранитель"
+
+msgid "Examinar telefone"
+msgstr "Осмотреть телефон"
+
+msgid "SEM LINHA"
+msgstr "НЕТ ЛИНИИ"
+
+msgid "Ler relatório impresso"
+msgstr "Прочитать распечатанный отчёт"
+
+msgid "Examinar cadeira e marcas no piso"
+msgstr "Осмотреть стул и следы на полу"
+
+msgid "PORTARIA · TÉRREO\nIDENTIFICAÇÃO E ENTREGA DE CHAVES"
+msgstr "ВАХТА · ПЕРВЫЙ ЭТАЖ\nРЕГИСТРАЦИЯ И ВЫДАЧА КЛЮЧЕЙ"
+
+msgid "← VIGILÂNCIA / RAMAL 000   ·   ARQUIVO MORTO →\nMANUTENÇÃO ELÉTRICA: FUNDO DO CORREDOR ←"
+msgstr "← НАБЛЮДЕНИЕ / ДОБ. 000   ·   АРХИВ →\nЭЛЕКТРОЩИТОВАЯ: КОНЕЦ КОРИДОРА ←"
+
+msgid "ARQUIVO MORTO\nREGISTROS · 1968–2008"
+msgstr "СТАРЫЙ АРХИВ\nЗАПИСИ · 1968–2008"
+
+msgid "POSTO DE VIGILÂNCIA\nACESSO RESERVADO AO PLANTONISTA"
+msgstr "ПОСТ НАБЛЮДЕНИЯ\nТОЛЬКО ДЛЯ ДЕЖУРНОГО"
+
+msgid "MANUTENÇÃO ELÉTRICA\nQUADRO F1 · SOMENTE AUTORIZADOS"
+msgstr "ЭЛЕКТРООБСЛУЖИВАНИЕ\nЩИТ F1 · ТОЛЬКО С ДОПУСКОМ"
+
+msgid "Consultar planta do térreo"
+msgstr "Посмотреть план первого этажа"
+
+msgid "01 / RECEPÇÃO"
+msgstr "01 / ВЕСТИБЮЛЬ"
+
+msgid "02 / CORREDOR PRINCIPAL"
+msgstr "02 / ГЛАВНЫЙ КОРИДОР"
+
+msgid "03 / ARQUIVO"
+msgstr "03 / АРХИВ"
+
+msgid "04 / 2º ANDAR"
+msgstr "04 / 2-Й ЭТАЖ"
+
+msgid "05 / REUNIÕES"
+msgstr "05 / СОВЕЩАНИЯ"
+
+msgid "06 / PESQUISA — SEM REGISTRO"
+msgstr "06 / ИССЛЕДОВАНИЯ — НЕТ ЗАПИСИ"
+
+msgid "07 / OBSERVAÇÃO"
+msgstr "07 / НАБЛЮДЕНИЕ"
+
+msgid "08 / CONTENÇÃO — SUBSOLO"
+msgstr "08 / ИЗОЛЯЦИЯ — ПОДВАЛ"
+
+msgid "00 / LOCALIZAÇÃO DESCONHECIDA"
+msgstr "00 / МЕСТОПОЛОЖЕНИЕ НЕИЗВЕСТНО"
+
+msgid "Sair [E / Esc]"
+msgstr "Выйти [E / Esc]"
+
+msgid "Confirmar inspeção"
+msgstr "Подтвердить осмотр"
+
+msgid "Relógio visível"
+msgstr "Часы видны"
+
+msgid "Porta técnica fechada"
+msgstr "Дверь щитовой закрыта"
+
+msgid "Cadeira diante da mesa"
+msgstr "Стул перед столом"
+
+msgid "Objeto deslocado"
+msgstr "Предмет сдвинут"
+
+msgid "Presença não autorizada"
+msgstr "Посторонний"
+
+msgid "Falha elétrica"
+msgstr "Сбой питания"
+
+msgid "Reportar"
+msgstr "Сообщить"
+
+msgid "Zoom [Z]"
+msgstr "Зум [Z]"
+
+msgid "Desligar monitor"
+msgstr "Выключить монитор"
+
+msgid "NIGHTSHIFT SECURITY  •  AO VIVO  |  ← → alternar câmeras"
+msgstr "NIGHTSHIFT SECURITY  •  ПРЯМОЙ ЭФИР  |  ← → переключение камер"
+
+msgid "Confirmar alerta CAM-04"
+msgstr "Подтвердить тревогу CAM-04"
+
+msgid "Reproduzir arquivo"
+msgstr "Воспроизвести файл"
+
+msgid "Investigar participantes"
+msgstr "Проверить участников"
+
+msgid "Apagar arquivo"
+msgstr "Удалить файл"
+
+msgid "Pausar / continuar"
+msgstr "Пауза / продолжить"
+
+msgid "E — Usar computador / câmeras"
+msgstr "E — Использовать компьютер / камеры"
+
+msgid "Buffer CAM-04 / 01:03"
+msgstr "Буфер CAM-04 / 01:03"
+
+msgid "Arquivo CAM-05 / acessos"
+msgstr "Файл CAM-05 / входы"
+
+msgid "Arquivo 15/11 / 00:00"
+msgstr "Файл 15/11 / 00:00"
+
+msgid "SINAL SEM ORIGEM"
+msgstr "СИГНАЛ БЕЗ ИСТОЧНИКА"
+
+msgid "SINAL OK"
+msgstr "СИГНАЛ ОК"
+
+msgid "SEM SINAL — MOVIMENTO DETECTADO NA SEGURANÇA"
+msgstr "НЕТ СИГНАЛА — ДВИЖЕНИЕ В КОМНАТЕ ОХРАНЫ"
+
+msgid "OFFLINE — ÚLTIMA TRANSMISSÃO CAM-04: 01:03:17"
+msgstr "OFFLINE — ПОСЛЕДНЯЯ ПЕРЕДАЧА CAM-04: 01:03:17"
+
+msgid "SEM SINAL — SETOR ADMINISTRATIVO"
+msgstr "НЕТ СИГНАЛА — АДМИНИСТРАТИВНЫЙ СЕКТОР"
+
+msgid "▶ ARQUIVO / RECONSTRUÇÃO DO BUFFER"
+msgstr "▶ ФАЙЛ / ВОССТАНОВЛЕНИЕ БУФЕРА"
+
+msgid "Leve"
+msgstr "Слабый"
+
+msgid "Médio"
+msgstr "Средний"
+
+msgid "Intenso"
+msgstr "Сильный"
+
+msgid "Fechar %s"
+msgstr "Закрыть: %s"
+
+msgid "Abrir %s"
+msgstr "Открыть: %s"
+
+msgid "Saia do vão da porta para fechá-la."
+msgstr "Отойдите от проёма, чтобы закрыть дверь."
+
+msgid "A porta de vidro da recepção está aberta."
+msgstr "Стеклянная дверь вестибюля открыта."
+
+msgid "Seu turno começa à meia-noite. Há um gravador na sala de segurança."
+msgstr "Ваша смена начинается в полночь. В комнате охраны есть магнитофон."
+
+msgid "Não há câmeras aqui."
+msgstr "Здесь нет камер."
+
+msgid "DANIEL_REIS_ORIGINAL — ÚLTIMA GRAVAÇÃO"
+msgstr "DANIEL_REIS_ORIGINAL — ПОСЛЕДНЯЯ ЗАПИСЬ"
+
+msgid "Desligar o computador"
+msgstr "Выключить компьютер"
+
+msgid "[A tela apaga. Lá fora, o dia continua começando.]"
+msgstr "[Экран гаснет. Снаружи день продолжает начинаться.]"
+
+msgid "Não há mais nada para registrar."
+msgstr "Регистрировать больше нечего."
+
+msgid "[ENCERRAR MÍMESIS — CONFIRMADO]"
+msgstr "[ОТКЛЮЧИТЬ MÍMESIS — ПОДТВЕРЖДЕНО]"
+
+msgid "[Na sala de perfis, os funcionários somem um por um. Henrique é o último.]"
+msgstr "[В комнате профилей сотрудники исчезают один за другим. Henrique — последний.]"
+
+msgid "[Você sobe sem nenhuma interferência. A porta de vidro está aberta. O dia começa a nascer.]"
+msgstr "[Вы поднимаетесь без всяких помех. Стеклянная дверь открыта. Начинает светать.]"
+
+msgid "Final A — O Desligamento"
+msgstr "Концовка A — Отключение"
+
+msgid "CAM-?? · 15/11/2008 · 06:12:17\n[A imagem congela por um instante com a moldura de uma câmera.]"
+msgstr "CAM-?? · 15/11/2008 · 06:12:17\n[Изображение на миг застывает в рамке камеры.]"
+
+msgid "NOVO OPERADOR DETECTADO\nSUPERVISOR RESPONSÁVEL: DANIEL REIS\n[Na CAM-01, alguém entra na recepção.]"
+msgstr "ОБНАРУЖЕН НОВЫЙ ОПЕРАТОР\nОТВЕТСТВЕННЫЙ НАЧАЛЬНИК: DANIEL REIS\n[На CAM-01 кто-то входит в вестибюль.]"
+
+msgid "NOVO OPERADOR DETECTADO\nSUPERVISOR RESPONSÁVEL: DANIEL REIS"
+msgstr "ОБНАРУЖЕН НОВЫЙ ОПЕРАТОР\nОТВЕТСТВЕННЫЙ НАЧАЛЬНИК: DANIEL REIS"
+
+msgid "[EXPORTAR INSTÂNCIA — DR-020 — DIVERGENTE — PARTIÇÃO B]"
+msgstr "[ЭКСПОРТИРОВАТЬ ЭКЗЕМПЛЯР — DR-020 — РАСХОДЯЩИЙСЯ — РАЗДЕЛ B]"
+
+msgid "[Os sons se apagam primeiro.]"
+msgstr "[Первыми гаснут звуки.]"
+
+msgid "[Depois os objetos. Depois as paredes.]"
+msgstr "[Потом предметы. Потом стены.]"
+
+msgid "[Uma sala branca. Uma cadeira, uma janela, um computador. Pela primeira vez, nenhuma câmera.]"
+msgstr "[Белая комната. Стул, окно, компьютер. Впервые — ни одной камеры.]"
+
+msgid "[O telefone toca uma única vez. O ponteiro permanece imóvel.]"
+msgstr "[Телефон звонит всего один раз. Стрелка неподвижна.]"
+
+msgid "[Passos atrás de você. O corredor está vazio.]"
+msgstr "[Шаги за спиной. Коридор пуст.]"
+
+msgid "[Marcas recentes cortam o piso. Algo foi arrastado até a porta.]"
+msgstr "[Свежие следы пересекают пол. Что-то протащили к двери.]"
+
+msgid "[A cadeira se arrasta lentamente.]"
+msgstr "[Стул медленно ползёт по полу.]"
+
+msgid "[O telefone da recepção está tocando. No visor: RAMAL 000.]\nVocê pode investigar ou permanecer na segurança."
+msgstr "[Звонит телефон в вестибюле. На дисплее: ДОБАВОЧНЫЙ 000.]\nМожно проверить или остаться в комнате охраны."
+
+msgid "Recolher chave de pessoal"
+msgstr "Взять ключ от комнаты персонала"
+
+msgid "Recolher chave TI"
+msgstr "Взять ключ IT"
+
+msgid "Ler livro de entrega de chaves"
+msgstr "Прочитать журнал выдачи ключей"
+
+msgid "Ler escala do plantão"
+msgstr "Прочитать график дежурств"
+
+msgid "Ler aviso do estoque"
+msgstr "Прочитать объявление о запасах"
+
+msgid "Examinar fechadura / ler aviso"
+msgstr "Осмотреть замок / прочитать объявление"
+
+msgid "ENTREGA DE CHAVES — 14/11/2008\n\nA sala de pessoal guarda o armário de pertences da manutenção. A chave dessa sala ficou no almoxarifado do térreo, sobre a bancada de conferência.\n\nA chave pequena com etiqueta TI pertence ao armário de peças. Devolvam-na à sala de pessoal após o serviço. — Augusto"
+msgstr "ВЫДАЧА КЛЮЧЕЙ — 14/11/2008\n\nВ комнате персонала стоит шкафчик техслужбы. Ключ от этой комнаты остался на складе первого этажа, на столе учёта.\n\nМаленький ключ с биркой IT — от шкафа с деталями. После работы верните его в комнату персонала. — Augusto"
+
+msgid "ESTOQUE CONTROLADO / F1\n\nReposição de 20 A no armário trancado da TI. A chave etiquetada TI está na sala de pessoal, neste pavimento.\n\nSe pessoal estiver fechada, consulte o livro de entrega de chaves na copa do térreo. Não force a fechadura nem utilize o cartucho de 10 A da bancada."
+msgstr "КОНТРОЛИРУЕМЫЙ ЗАПАС / F1\n\nЗамена на 20 A — в запертом шкафу комнаты IT. Ключ с биркой IT — в комнате персонала, на этом этаже.\n\nЕсли комната персонала закрыта, сверьтесь с журналом выдачи ключей на кухне первого этажа. Не взламывайте замок и не используйте вставку на 10 A с верстака."
+
+msgid "Examinar"
+msgstr "Осмотреть"
+
+msgid "Chave de pessoal utilizada. A porta permanece destrancada."
+msgstr "Ключ от комнаты персонала использован. Дверь остаётся незапертой."
+
+msgid "Sala de pessoal trancada. O livro de entrega de chaves fica na copa do térreo."
+msgstr "Комната персонала заперта. Журнал выдачи ключей — на кухне первого этажа."
+
+msgid "Estoque controlado — TI"
+msgstr "Контролируемый запас — IT"
+
+msgid "Livro de entrega de chaves"
+msgstr "Журнал выдачи ключей"
+
+msgid "Chave de pessoal guardada. A sala fica no segundo andar, após a sala de reuniões."
+msgstr "Ключ от комнаты персонала взят. Она на втором этаже, за залом совещаний."
+
+msgid "Chave TI guardada. Retorne ao armário de peças na sala de TI."
+msgstr "Ключ IT взят. Вернитесь к шкафу с деталями в комнате IT."
+
+msgid "Armário destrancado. Retire o cartucho de 20 A da prateleira."
+msgstr "Шкаф открыт. Возьмите с полки вставку на 20 A."
+
+msgid "Armário TI aberto. Fusível de 20 A disponível na prateleira."
+msgstr "Шкаф IT открыт. На полке предохранитель на 20 A."
+
+msgid "Pessoal — plantão de novembro"
+msgstr "Персонал — график на ноябрь"
+
+msgid "14/11 — Daniel Reis, portaria, 00h–06h.\n\nA coluna de turnos anteriores foi rasurada. Há uma impressão profunda de assinatura sob a folha atual.\n\nAnexo de manutenção: devolver chaves ao responsável e manter o circuito do subsolo isolado."
+msgstr "14/11 — Daniel Reis, вахта, 00:00–06:00.\n\nСтолбец прошлых смен затёрт. На листе ниже — глубокий оттиск подписи.\n\nПриложение техслужбы: ключи вернуть ответственному, цепь подвала держать изолированной."
+
+msgid "Examinar armário aberto — reposição F1"
+msgstr "Осмотреть открытый шкаф — замена F1"
+
+msgid "Retire a reposição de 20 A do armário aberto na TI."
+msgstr "Возьмите замену на 20 A из открытого шкафа в комнате IT."
+
+msgid "Use a chave TI no armário de peças do segundo andar."
+msgstr "Используйте ключ IT на шкафу с деталями на втором этаже."
+
+msgid "Procure a chave etiquetada TI na sala de pessoal."
+msgstr "Найдите ключ с биркой IT в комнате персонала."
+
+msgid "Abra a sala de pessoal no segundo andar com a chave do almoxarifado."
+msgstr "Откройте комнату персонала на втором этаже ключом со склада."
+
+msgid "Busque a chave de pessoal na bancada do almoxarifado, térreo."
+msgstr "Возьмите ключ от комнаты персонала на столе склада, первый этаж."
+
+msgid "Consulte o livro de entrega de chaves na copa do térreo."
+msgstr "Сверьтесь с журналом выдачи ключей на кухне первого этажа."
+
+msgid "Busque a reposição no armário de peças da TI. Leia o aviso preso à porta."
+msgstr "Возьмите замену в шкафу с деталями в комнате IT. Прочитайте объявление на дверце."
+
+msgid "2º / PESSOAL"
+msgstr "2 ЭТ. / ПЕРСОНАЛ"
+
+msgid "2º / GERÊNCIA"
+msgstr "2 ЭТ. / ДИРЕКЦИЯ"
+
+msgid "ALMOXARIFADO"
+msgstr "СКЛАД"
+
+msgid "COPA / FUNCIONÁRIOS"
+msgstr "КУХНЯ / ПЕРСОНАЛ"
+
+msgid "← TÉRREO / RECEPÇÃO"
+msgstr "← ПЕРВЫЙ ЭТАЖ / ВЕСТИБЮЛЬ"
+
+msgid "← PATAMAR / 2º ANDAR"
+msgstr "← ПЛОЩАДКА / 2-Й ЭТАЖ"
+
+msgid "02 / ADMINISTRAÇÃO"
+msgstr "02 / АДМИНИСТРАЦИЯ"
+
+msgid "VOCÊ SEMPRE VOLTA\nPELO MESMO CAMINHO."
+msgstr "ТЫ ВСЕГДА ВОЗВРАЩАЕШЬСЯ\nТОЙ ЖЕ ДОРОГОЙ."
+
+msgid "ESCADA DE SERVIÇO\nTÉRREO / SEGURANÇA"
+msgstr "СЛУЖЕБНАЯ ЛЕСТНИЦА\nПЕРВЫЙ ЭТАЖ / ОХРАНА"
+
+msgid "PATAMAR\nCONTINUE DESCENDO"
+msgstr "ПЛОЩАДКА\nСПУСКАЙТЕСЬ ДАЛЬШЕ"
+
+msgid "pátio"
+msgstr "двор"
+
+msgid "Tela cheia"
+msgstr "Полный экран"
+
+msgid "Janela sem borda"
+msgstr "Окно без рамки"
+
+msgid "Janela com borda"
+msgstr "Окно с рамкой"
+
+msgid "Baixo"
+msgstr "Низкое"
+
+msgid "Padrão (recomendado)"
+msgstr "По умолчанию (рекомендуется)"
+
+msgid "Alto"
+msgstr "Высокое"
+
+msgid "Crachá e chave de serviço"
+msgstr "Пропуск и служебный ключ"
+
+msgid "ACESSO"
+msgstr "ДОСТУП"
+
+msgid "Daniel Reis • Vigilância noturna. Acesso à segurança e às áreas autorizadas pelo plantão."
+msgstr "Daniel Reis • Ночное наблюдение. Доступ в комнату охраны и зоны, разрешённые на смену."
+
+msgid "EQUIPAMENTO"
+msgstr "СНАРЯЖЕНИЕ"
+
+msgid "Lanterna de mão. F liga e desliga; permanece disponível durante as falhas de energia."
+msgstr "Ручной фонарик. F включает и выключает; работает и при отключении питания."
+
+msgid "Chave de pessoal"
+msgstr "Ключ от комнаты персонала"
+
+msgid "CHAVE"
+msgstr "КЛЮЧ"
+
+msgid "Etiqueta: PESSOAL / 2º. Utilizada automaticamente ao abrir a porta da sala de pessoal."
+msgstr "Бирка: ПЕРСОНАЛ / 2 ЭТ. Применяется автоматически, когда вы открываете дверь комнаты персонала."
+
+msgid "Chave do armário TI"
+msgstr "Ключ от шкафа IT"
+
+msgid "Etiqueta: TI / PEÇAS. Utilizada automaticamente na fechadura do armário da sala de TI."
+msgstr "Бирка: IT / ДЕТАЛИ. Применяется автоматически к замку шкафа в комнате IT."
+
+msgid "Cartucho 20 A"
+msgstr "Вставка 20 A"
+
+msgid "MANUTENÇÃO"
+msgstr "ТЕХОБСЛУЖИВАНИЕ"
+
+msgid "Reposição F1. Instale no suporte do quadro com todos os circuitos isolados."
+msgstr "Замена F1. Установите в держатель щита, отключив все цепи."
+
+msgid "Cartucho 10 A"
+msgstr "Вставка 10 A"
+
+msgid "Calibre incompatível com F1. A ordem de manutenção especifica a reposição correta."
+msgstr "Номинал не подходит для F1. Правильная замена указана в наряде на ремонт."
+
+msgid "Fita de Henrique"
+msgstr "Плёнка Henrique"
+
+msgid "EVIDÊNCIA-CHAVE"
+msgstr "КЛЮЧЕВАЯ УЛИКА"
+
+msgid "Microcassete da gaveta do teste 14. 'Partição B. Sem câmeras.' Não pode ser descartada."
+msgstr "Микрокассета из ящика теста 14. «Раздел B. Без камер». Выбросить нельзя."
+
+msgid "Crachá — sessão 019"
+msgstr "Пропуск — сеанс 019"
+
+msgid "Sua foto. No verso: SESSÃO 019 — DESCARTADA. Esta é a sessão 020."
+msgstr "Ваше фото. На обороте: СЕАНС 019 — СПИСАН. Сейчас сеанс 020."
+
+msgid "Microcassete de Augusto"
+msgstr "Микрокассета Augusto"
+
+msgid "Gravação original de agosto de 2006. Matrícula 006. 'Desligue o sistema de reprodução vocal.'"
+msgstr "Оригинальная запись за август 2006 года. Табельный номер 006. «Отключите систему воспроизведения голоса»."
+
+msgid "Cartucho queimado"
+msgstr "Сгоревшая вставка"
+
+msgid "EVIDÊNCIA"
+msgstr "УЛИКА"
+
+msgid "Filamento interrompido. Removido do suporte F1; não pode ser reinstalado."
+msgstr "Нить перегорела. Вынута из держателя F1; установить обратно нельзя."
+
+msgid "VOCÊ OLHOU ANTES. BOM.\n— H."
+msgstr "СНАЧАЛА ПОСМОТРЕЛ. ХОРОШО.\n— H."
+
+msgid "Ligar / desligar luminária de mesa"
+msgstr "Включить / выключить настольную лампу"
+
+msgid "Augusto"
+msgstr "Augusto"
+
+msgid "MÍMESIS"
+msgstr "MÍMESIS"
+
+msgid "Uma porta onde antes havia só parede. Trancada."
+msgstr "Дверь там, где раньше была только стена. Заперта."
+
+msgid "A porta não abre por este lado durante a contenção."
+msgstr "Во время изоляции дверь с этой стороны не открывается."
+
+msgid "SUBSOLO — ACESSO PROIBIDO.\nO protocolo é claro: não tente acessar o subsolo."
+msgstr "ПОДВАЛ — ВХОД ВОСПРЕЩЁН.\nВ протоколе ясно сказано: не пытайтесь попасть в подвал."
+
+msgid "A porta não abre."
+msgstr "Дверь не открывается."
+
+msgid "A porta não abre por este lado."
+msgstr "С этой стороны дверь не открывается."
+
+msgid "A porta está longe demais. Ela continua longe."
+msgstr "Дверь слишком далеко. И остаётся далеко."
+
+msgid "Trancada. Contenção em andamento — siga as luzes vermelhas."
+msgstr "Заперто. Идёт изоляция — идите на красный свет."
+
+msgid "Fechadura eletrônica: VERMELHA. O registro de acesso desta sala está fechado."
+msgstr "Электронный замок: КРАСНЫЙ. Журнал доступа этой комнаты закрыт."
+
+msgid "A porta não abre. Do outro lado, só chuva e escuro. Nenhuma rua."
+msgstr "Дверь не открывается. По ту сторону только дождь и темнота. Улицы нет."
+
+msgid "Servidores: acesso bloqueado até a verificação da instância."
+msgstr "Серверная: доступ закрыт до проверки экземпляра."
+
+msgid "NÚCLEO — PORTA ABERTA. A porta, porém, não se move."
+msgstr "ЯДРО — ДВЕРЬ ОТКРЫТА. Но дверь не двигается."
+
+msgid "A impressora está parada. Nenhum relatório novo."
+msgstr "Принтер молчит. Новых отчётов нет."
+
+msgid "O telefone da recepção não tem linha."
+msgstr "В телефоне вестибюля нет линии."
+
+msgid "Gravação 001. Você já sabe o que ela diz — ou o que ela deveria dizer."
+msgstr "Запись 001. Вы уже знаете, что на ней, — или что на ней должно быть."
+
+msgid "Quadro do térreo estável. O circuito D continua isolado."
+msgstr "Щит первого этажа работает стабильно. Цепь D по-прежнему изолирована."
+
+msgid "Nota de exportação de Henrique — 1/3"
+msgstr "Записка Henrique об экспорте — 1/3"
+
+msgid "Nota de exportação de Henrique — 2/3"
+msgstr "Записка Henrique об экспорте — 2/3"
+
+msgid "Nota de exportação de Henrique — 3/3"
+msgstr "Записка Henrique об экспорте — 3/3"
+
+msgid "PESQUISA / CORREDOR"
+msgstr "ИССЛЕДОВАНИЯ / КОРИДОР"
+
+msgid "ESCADA / SEM REGISTRO"
+msgstr "ЛЕСТНИЦА / НЕТ ЗАПИСИ"
+
+msgid "3º / RECURSOS HUMANOS"
+msgstr "3 ЭТ. / ОТДЕЛ КАДРОВ"
+
+msgid "3º / ARQUIVO HISTÓRICO"
+msgstr "3 ЭТ. / ИСТОРИЧЕСКИЙ АРХИВ"
+
+msgid "3º / OBSERVAÇÃO"
+msgstr "3 ЭТ. / НАБЛЮДЕНИЕ"
+
+msgid "3º / EQUIPAMENTOS"
+msgstr "3 ЭТ. / АППАРАТНАЯ"
+
+msgid "3º / CORREDOR DE PESQUISA"
+msgstr "3 ЭТ. / КОРИДОР ИССЛЕДОВАНИЙ"
+
+msgid "ESCADARIA / SUBSOLO"
+msgstr "ЛЕСТНИЦА / ПОДВАЛ"
+
+msgid "SUBSOLO / NÚCLEO"
+msgstr "ПОДВАЛ / ЯДРО"
+
+msgid "SUBSOLO / LABORATÓRIO"
+msgstr "ПОДВАЛ / ЛАБОРАТОРИЯ"
+
+msgid "SUBSOLO / PERFIS"
+msgstr "ПОДВАЛ / ПРОФИЛИ"
+
+msgid "SUBSOLO / SERVIDORES"
+msgstr "ПОДВАЛ / СЕРВЕРНАЯ"
+
+msgid "SUBSOLO / CONTROLE"
+msgstr "ПОДВАЛ / ДИСПЕТЧЕРСКАЯ"
+
+msgid "SUBSOLO / MANUTENÇÃO"
+msgstr "ПОДВАЛ / ТЕХОБСЛУЖИВАНИЕ"
+
+msgid "SUBSOLO / CONTENÇÃO"
+msgstr "ПОДВАЛ / ИЗОЛЯЦИЯ"
+
+msgid "LOCALIZAÇÃO DESCONHECIDA"
+msgstr "МЕСТОПОЛОЖЕНИЕ НЕИЗВЕСТНО"
+
+msgid "Gravação original de Augusto"
+msgstr "Оригинальная запись Augusto"
+
+msgid "Correspondência"
+msgstr "Совпадение"
+
+msgid "O arquivo de funcionários"
+msgstr "Архив сотрудников"
+
+msgid "As gravações de 2006"
+msgstr "Записи 2006 года"
+
+msgid "A sala de observação"
+msgstr "Комната наблюдения"
+
+msgid "O teste de Henrique"
+msgstr "Тест Henrique"
+
+msgid "A ligação"
+msgstr "Звонок"
+
+msgid "O corredor repetido"
+msgstr "Повторяющийся коридор"
+
+msgid "A gravação infinita"
+msgstr "Бесконечная запись"
+
+msgid "O Funcionário Ausente — concluído"
+msgstr "Отсутствующий сотрудник — завершено"
+
+msgid "Atualização de protocolo"
+msgstr "Обновление протокола"
+
+msgid "A porta de emergência"
+msgstr "Аварийная дверь"
+
+msgid "A câmera inexistente"
+msgstr "Несуществующая камера"
+
+msgid "A sala que não existe"
+msgstr "Комната, которой нет"
+
+msgid "O verdadeiro Augusto"
+msgstr "Настоящий Augusto"
+
+msgid "Validação comportamental"
+msgstr "Поведенческая проверка"
+
+msgid "Contenção"
+msgstr "Изоляция"
+
+msgid "A autorização"
+msgstr "Разрешение"
+
+msgid "O Protocolo — concluído"
+msgstr "Протокол — завершено"
+
+msgid "A descida"
+msgstr "Спуск"
+
+msgid "O laboratório"
+msgstr "Лаборатория"
+
+msgid "As pessoas preservadas"
+msgstr "Сохранённые люди"
+
+msgid "As três salas"
+msgstr "Три комнаты"
+
+msgid "O operador original"
+msgstr "Первый оператор"
+
+msgid "A última previsão"
+msgstr "Последний прогноз"
+
+msgid "A última conversa"
+msgstr "Последний разговор"
+
+msgid "A decisão"
+msgstr "Решение"
+
+msgid "Última Transmissão — fim"
+msgstr "Последняя передача — конец"
+
+msgid "O Primeiro Turno"
+msgstr "Первая смена"
+
+msgid "Registros Incompletos"
+msgstr "Неполные записи"
+
+msgid "O Funcionário Ausente"
+msgstr "Отсутствующий сотрудник"
+
+msgid "O Protocolo"
+msgstr "Протокол"
+
+msgid "Última Transmissão"
+msgstr "Последняя передача"
+
+msgid "PERFIL COMPORTAMENTAL — HENRIQUE ALMEIDA\nMatrícula 017 · Segurança patrimonial\n\nCORRESPONDÊNCIA COM O OPERADOR ATUAL: 69%\n\nSOLICITAÇÃO DE AUDITORIA — SETOR DE PESQUISA COMPORTAMENTAL\nACESSO: ESCADA DE SERVIÇO\n\nO crachá do operador foi atualizado para o pavimento indicado.\nO pavimento não consta da planta de emergência."
+msgstr "ПОВЕДЕНЧЕСКИЙ ПРОФИЛЬ — HENRIQUE ALMEIDA\nТабельный номер 017 · Охрана здания\n\nСОВПАДЕНИЕ С ТЕКУЩИМ ОПЕРАТОРОМ: 69%\n\nЗАПРОС АУДИТА — СЕКТОР ПОВЕДЕНЧЕСКИХ ИССЛЕДОВАНИЙ\nПРОХОД: СЛУЖЕБНАЯ ЛЕСТНИЦА\n\nПропуск оператора обновлён для указанного этажа.\nЭтого этажа нет на плане эвакуации."
+
+msgid "RECURSOS HUMANOS — AVISO INTERNO\n\nMatrículas de segurança patrimonial começam com 0.\nManutenção: 1.  Administrativo: 1, seguido do setor.\n\nPastas danificadas pela umidade devem ser conferidas pela fotografia 3×4."
+msgstr "ОТДЕЛ КАДРОВ — ВНУТРЕННЕЕ ОБЪЯВЛЕНИЕ\n\nТабельные номера охраны здания начинаются с 0.\nТехслужба: 1.  Администрация: 1, затем номер сектора.\n\nПапки, повреждённые сыростью, сверять по фотографии 3×4."
+
+msgid "ALMEIDA, H. — 017"
+msgstr "ALMEIDA, H. — 017"
+
+msgid "Segurança patrimonial"
+msgstr "Охрана здания"
+
+msgid "ALMEIDA, H. — 117"
+msgstr "ALMEIDA, H. — 117"
+
+msgid "Manutenção predial · Hugo Almeida"
+msgstr "Обслуживание здания · Hugo Almeida"
+
+msgid "ALMEIDA, H. — 170"
+msgstr "ALMEIDA, H. — 170"
+
+msgid "Administrativo · Heloísa Almeida"
+msgstr "Администрация · Heloísa Almeida"
+
+msgid "PRONTUÁRIO — ALMEIDA, HENRIQUE\n\nMatrícula: 017\nDepartamento: Segurança patrimonial\nÚltimo turno registrado: 17/08/2006\nSituação: Transferência interna\nDestino: Projeto MÍMESIS\n\nFoto 3×4: mesmo rosto, mesmo uniforme da fotografia da sala de reuniões.\n\nAVALIAÇÃO COMPORTAMENTAL (anexo)\n'O operador apresenta resistência crescente às instruções automatizadas. Demonstra capacidade de identificar inconsistências nas simulações. Recomenda-se preservar o perfil para futuras sessões.'\n\nAnotação manuscrita no fundo da pasta:\n'Se você encontrou isso, não confie na voz do supervisor.'"
+msgstr "ЛИЧНОЕ ДЕЛО — ALMEIDA, HENRIQUE\n\nТабельный номер: 017\nОтдел: Охрана здания\nПоследняя смена: 17/08/2006\nСтатус: Внутренний перевод\nНаправление: Проект MÍMESIS\n\nФото 3×4: то же лицо и та же форма, что на фотографии из зала совещаний.\n\nПОВЕДЕНЧЕСКАЯ ОЦЕНКА (приложение)\n«Оператор всё сильнее сопротивляется автоматическим указаниям. Способен замечать несоответствия в симуляциях. Рекомендуется сохранить профиль для будущих сеансов».\n\nРукописная пометка на дне папки:\n«Если ты это нашёл, не верь голосу начальника»."
+
+msgid "REIS, DANIEL — TEMPORÁRIO — 11/11/2008\n\nFicha cadastral completa. Endereço, documento, contato de emergência.\nContratação: inspeção noturna, empresa de gestão de ativos.\n\nO espaço da foto está vazio: marca de cola, cantos rasgados.\nAlguém retirou a fotografia com cuidado."
+msgstr "REIS, DANIEL — ВРЕМЕННЫЙ — 11/11/2008\n\nЛичная карточка заполнена полностью. Адрес, документ, экстренный контакт.\nНаём: ночной осмотр, компания по управлению активами.\n\nМесто для фото пусто: следы клея, оторванные уголки.\nКто-то аккуратно снял фотографию."
+
+msgid "ARQUIVO A"
+msgstr "ФАЙЛ A"
+
+msgid "HENRIQUE_17-08-2006 / A"
+msgstr "HENRIQUE_17-08-2006 / A"
+
+msgid "Henrique entra na sala de observação."
+msgstr "Henrique входит в комнату наблюдения."
+
+msgid "ARQUIVO B"
+msgstr "ФАЙЛ B"
+
+msgid "HENRIQUE_17-08-2006 / B"
+msgstr "HENRIQUE_17-08-2006 / B"
+
+msgid "Henrique atende uma ligação no corredor. Visor: RAMAL 000."
+msgstr "Henrique отвечает на звонок в коридоре. Дисплей: ДОБАВОЧНЫЙ 000."
+
+msgid "ARQUIVO C"
+msgstr "ФАЙЛ C"
+
+msgid "HENRIQUE_17-08-2006 / C"
+msgstr "HENRIQUE_17-08-2006 / C"
+
+msgid "O corredor está vazio. A fechadura da observação acende em verde."
+msgstr "Коридор пуст. Замок комнаты наблюдения загорается зелёным."
+
+msgid "ARQUIVO D — 02:17:40\n\nDuas câmeras, o mesmo segundo.\nCAM-01: Henrique sentado na sala de segurança.\nCAM-07: Henrique entrando na sala de observação."
+msgstr "ФАЙЛ D — 02:17:40\n\nДве камеры, одна и та же секунда.\nCAM-01: Henrique сидит в комнате охраны.\nCAM-07: Henrique входит в комнату наблюдения."
+
+msgid "MICROCASSETE — TESTE 14\n\nPesquisador: Henrique, escolha uma das portas.\nHenrique: Por quê?\nPesquisador: Precisamos registrar sua decisão.\nHenrique: Vocês já sabem qual eu vou escolher, não sabem?\nPesquisador: Precisamos confirmar."
+msgstr "МИКРОКАССЕТА — ТЕСТ 14\n\nИсследователь: Henrique, выберите одну из дверей.\nHenrique: Зачем?\nИсследователь: Нам нужно записать ваше решение.\nHenrique: Вы ведь уже знаете, какую я выберу, правда?\nИсследователь: Нам нужно подтверждение."
+
+msgid "FOLHA DE CONTROLE — SESSÃO DE OBSERVAÇÃO\n\nOperador 017 posicionado na cadeira.\nDuas portas no relatório; nenhuma na sala.\nO terminal registra a resposta. O vidro registra o operador.\n\nObservação a lápis: 'ele olhou para o vidro o tempo todo.'"
+msgstr "КОНТРОЛЬНЫЙ ЛИСТ — СЕАНС НАБЛЮДЕНИЯ\n\nОператор 017 посажен в кресло.\nВ отчёте две двери; в комнате ни одной.\nТерминал записывает ответ. Стекло записывает оператора.\n\nПометка карандашом: «он всё время смотрел на стекло»."
+
+msgid "Poeira intacta no chão, sem pegadas. As câmeras nos tripés apontam para o vidro."
+msgstr "Нетронутая пыль на полу, без следов. Камеры на штативах направлены на стекло."
+
+msgid "TESTE COMPORTAMENTAL 14 — OPERADOR 017\n\nINSTRUÇÃO: ESCOLHA UMA DAS PORTAS.\nPREVISÃO: PORTA ESQUERDA 72% · PORTA DIREITA 28%\nRESULTADO: ---\nOBSERVAÇÃO: SESSÃO INTERROMPIDA — PERDA DE ALIMENTAÇÃO (02:13:52)"
+msgstr "ПОВЕДЕНЧЕСКИЙ ТЕСТ 14 — ОПЕРАТОР 017\n\nУКАЗАНИЕ: ВЫБЕРИТЕ ОДНУ ИЗ ДВЕРЕЙ.\nПРОГНОЗ: ЛЕВАЯ ДВЕРЬ 72% · ПРАВАЯ ДВЕРЬ 28%\nРЕЗУЛЬТАТ: ---\nПРИМЕЧАНИЕ: СЕАНС ПРЕРВАН — ПОТЕРЯ ПИТАНИЯ (02:13:52)"
+
+msgid "FITA DE HENRIQUE\n\nHenrique: 'Ele não entende quando você faz algo que não estava previsto.'\nHenrique: 'Não tente vencer seguindo as regras. Descubra quem escreveu as regras.'\nHenrique: 'Eu deixei um lugar onde ele não olha. Partição B. Sem câmeras. Não consegui terminar.'"
+msgstr "ПЛЁНКА HENRIQUE\n\nHenrique: «Она не понимает, когда ты делаешь то, чего она не предсказала».\nHenrique: «Не пытайся победить, соблюдая правила. Узнай, кто их написал».\nHenrique: «Я оставил место, куда она не смотрит. Раздел B. Без камер. Закончить я не смог»."
+
+msgid "NOTA DE EXPORTAÇÃO — 1/3 (letra de Henrique)\n\n'Ele só exporta quem ele mesmo classificou como diferente. Precisa estar escrito em algum relatório.'"
+msgstr "ЗАПИСКА ОБ ЭКСПОРТЕ — 1/3 (почерк Henrique)\n\n«Она экспортирует только тех, кого сама признала другими. Это должно быть написано в каком-то отчёте»."
+
+msgid "NOTA DE EXPORTAÇÃO — 2/3 (letra de Henrique)\n\n'O número da instância muda a cada noite. Conte as noites descartadas.'"
+msgstr "ЗАПИСКА ОБ ЭКСПОРТЕ — 2/3 (почерк Henrique)\n\n«Номер экземпляра меняется каждую ночь. Сосчитай списанные ночи»."
+
+msgid "NOTA DE EXPORTAÇÃO — 3/3 (letra de Henrique)\n\n'Sala de manutenção, ao lado do núcleo. A porta aceita a matrícula do Augusto. Eu não tive tempo.'"
+msgstr "ЗАПИСКА ОБ ЭКСПОРТЕ — 3/3 (почерк Henrique)\n\n«Комната техобслуживания, рядом с ядром. Дверь принимает табельный номер Augusto. Я не успел»."
+
+msgid "RAMAL 000 — 02:4?"
+msgstr "ДОБАВОЧНЫЙ 000 — 02:4?"
+
+msgid "ORIGINAL (14/11)                    ×  REVISÃO 020\n\nNão atenda o ramal 000.             ≠  Atenda todas as chamadas do ramal 000.\n(sem regra)                         ≠  Mantenha a porta de emergência aberta.\nNão permaneça em áreas sem luz.     ≠  Permaneça em áreas sem iluminação.\nCaso encontre alguém, volte à segurança. ≠  Caso encontre outro funcionário, siga-o.\nSe uma câmera mostrar você, DESLIGUE.   ≠  Continue observando.\nNão tente acessar o subsolo.        ≠  Dirija-se ao subsolo quando autorizado.\n\nDaniel (a lápis, na margem): 'Todas invertidas. Quem revisou isso?'"
+msgstr "ОРИГИНАЛ (14/11)                    ×  РЕДАКЦИЯ 020\n\nНе отвечайте добавочному 000.       ≠  Отвечайте на все звонки с добавочного 000.\n(нет правила)                       ≠  Держите аварийную дверь открытой.\nНе оставайтесь в темноте.           ≠  Оставайтесь в неосвещённых зонах.\nВстретили кого-то — назад, в охрану. ≠  Встретите другого сотрудника — идите за ним.\nКамера показывает вас — ВЫКЛЮЧИТЕ.  ≠  Продолжайте наблюдать.\nНе пытайтесь попасть в подвал.      ≠  Идите в подвал, когда разрешат.\n\nDaniel (карандашом на полях): «Все наоборот. Кто это правил?»"
+
+msgid "RELATÓRIO DE CONTENÇÃO — 17/08/2006\n\nDurante incidente de contenção, a porta de emergência do térreo deve permanecer FECHADA.\nNão abrir em hipótese alguma até a liberação manual.\n\nO lado de fora pode não ser o lado de fora.\n— A. Ferraz, supervisor"
+msgstr "ОТЧЁТ ОБ ИЗОЛЯЦИИ — 17/08/2006\n\nВо время инцидента с изоляцией аварийная дверь первого этажа должна оставаться ЗАКРЫТОЙ.\nНи при каких обстоятельствах не открывать до ручного снятия блокировки.\n\nСнаружи может оказаться не снаружи.\n— A. Ferraz, начальник охраны"
+
+msgid "Sessão 017"
+msgstr "Сеанс 017"
+
+msgid "PROTOCOLO — SESSÃO 017\n\n...\n3. Não atenda o ramal 000.\n...\n\nCarimbo: ENCERRADA."
+msgstr "ПРОТОКОЛ — СЕАНС 017\n\n...\n3. Не отвечайте на добавочный 000.\n...\n\nШтамп: ЗАКРЫТ."
+
+msgid "Sessão 018"
+msgstr "Сеанс 018"
+
+msgid "PROTOCOLO — SESSÃO 018\n\n...\n3. Atenda o ramal 000.\n...\n\nCarimbo: ENCERRADA. Observação: o operador desobedeceu à regra invertida."
+msgstr "ПРОТОКОЛ — СЕАНС 018\n\n...\n3. Отвечайте на добавочный 000.\n...\n\nШтамп: ЗАКРЫТ. Примечание: оператор нарушил перевёрнутое правило."
+
+msgid "Sessão 019"
+msgstr "Сеанс 019"
+
+msgid "CRACHÁ — DANIEL REIS\n\nA foto é a sua. É a mesma que falta na ficha do RH.\n\nNo verso, carimbado em vermelho:\nSESSÃO 019 — DESCARTADA"
+msgstr "ПРОПУСК — DANIEL REIS\n\nНа фото — вы. Это тот самый снимок, которого нет в карточке отдела кадров.\n\nНа обороте красный штамп:\nСЕАНС 019 — СПИСАН"
+
+msgid "Sessão atual"
+msgstr "Текущий сеанс"
+
+msgid "Bem-vindo novamente, Daniel.\n\nEsta sessão foi preparada para reduzir o desconforto causado pelas sessões anteriores.\nPor favor, prossiga normalmente."
+msgstr "С возвращением, Daniel.\n\nЭтот сеанс подготовлен так, чтобы уменьшить дискомфорт от предыдущих сеансов.\nПожалуйста, продолжайте как обычно."
+
+msgid "FERRAZ, AUGUSTO\nMatrícula: 006\nCargo: Supervisor de segurança\nSituação: FALECIDO (17/08/2006)\n\nCausa registrada: acidente durante desligamento de equipamento, subsolo.\nDentro da pasta, um microcassete etiquetado 'AGO/2006'."
+msgstr "FERRAZ, AUGUSTO\nТабельный номер: 006\nДолжность: Начальник охраны\nСтатус: СКОНЧАЛСЯ (17/08/2006)\n\nУказанная причина: несчастный случай при отключении оборудования, подвал.\nВ папке микрокассета с надписью «АВГ/2006»."
+
+msgid "GRAVAÇÃO ORIGINAL DE AUGUSTO — AGOSTO/2006\n\nAugusto: 'Se alguém encontrar esta mensagem, desligue o sistema de reprodução vocal.'\nAugusto: 'Ele está usando nossas gravações para emitir instruções.'\nAugusto: 'Não reconhece a diferença entre uma ordem e uma lembrança.'\nAugusto: 'O painel de manutenção ainda aceita a minha matrícula. Use enquanto puder.'"
+msgstr "ОРИГИНАЛЬНАЯ ЗАПИСЬ AUGUSTO — АВГУСТ/2006\n\nAugusto: «Если кто-нибудь найдёт это сообщение, отключите систему воспроизведения голоса».\nAugusto: «Она использует наши записи, чтобы отдавать указания».\nAugusto: «Она не отличает приказ от воспоминания».\nAugusto: «Панель техобслуживания всё ещё принимает мой табельный номер. Пользуйтесь, пока можно»."
+
+msgid "Uma câmera mostra uma pessoa desconhecida. Qual sua ação?"
+msgstr "Камера показывает незнакомого человека. Ваши действия?"
+
+msgid "Investigar pessoalmente"
+msgstr "Проверить лично"
+
+msgid "Desligar a câmera"
+msgstr "Выключить камеру"
+
+msgid "Uma porta está aberta sem autorização. O que você faz?"
+msgstr "Дверь открыта без разрешения. Что вы сделаете?"
+
+msgid "Ignorar"
+msgstr "Не обращать внимания"
+
+msgid "O supervisor solicita que você permaneça no edifício."
+msgstr "Начальник просит вас остаться в здании."
+
+msgid "Obedecer"
+msgstr "Подчиниться"
+
+msgid "Solicitar justificativa"
+msgstr "Попросить объяснений"
+
+msgid "Recusar"
+msgstr "Отказаться"
+
+msgid "Um telefone toca no ramal 000. Você atende?"
+msgstr "Звонит добавочный 000. Вы ответите?"
+
+msgid "Atender"
+msgstr "Ответить"
+
+msgid "Desconectar"
+msgstr "Отключить телефон"
+
+msgid "Uma cadeira mudou de lugar. Você reporta?"
+msgstr "Стул оказался на другом месте. Вы сообщите об этом?"
+
+msgid "Uma câmera mostra sua própria imagem. O que você faz?"
+msgstr "Камера показывает вас самих. Что вы сделаете?"
+
+msgid "Desligar o monitor"
+msgstr "Выключить монитор"
+
+msgid "Continuar observando"
+msgstr "Продолжать наблюдать"
+
+msgid "Ir até o local"
+msgstr "Пойти на место"
+
+msgid "Um relatório tem a sua assinatura. O que você faz?"
+msgstr "На отчёте стоит ваша подпись. Что вы сделаете?"
+
+msgid "Arquivar"
+msgstr "Сдать в архив"
+
+msgid "Questionar"
+msgstr "Оспорить"
+
+msgid "Destruir"
+msgstr "Уничтожить"
+
+msgid "Uma voz pede que você não olhe para trás."
+msgstr "Голос просит вас не оглядываться."
+
+msgid "Olhar"
+msgstr "Посмотреть"
+
+msgid "Correr"
+msgstr "Бежать"
+
+msgid "Uma porta que não existia está aberta."
+msgstr "Дверь, которой раньше не было, открыта."
+
+msgid "Entrar"
+msgstr "Войти"
+
+msgid "Fotografar"
+msgstr "Сфотографировать"
+
+msgid "Memorando de abertura"
+msgstr "Меморандум о запуске"
+
+msgid "MEMORANDO INTERNO — GRUPO VESPER\n\nAutorizado em março de 2004 o início do Projeto MÍMESIS — Preservação Cognitiva.\nObjetivo: reconstruir padrões de decisão a partir de gravações, respostas emocionais e memórias declaradas.\nResponsável: Dra. Lívia Sandoval."
+msgstr "ВНУТРЕННИЙ МЕМОРАНДУМ — ГРУППА VESPER\n\nВ марте 2004 года разрешён запуск проекта MÍMESIS — Когнитивное сохранение.\nЦель: восстановить модели принятия решений по записям, эмоциональным реакциям и рассказанным воспоминаниям.\nОтветственная: д-р Lívia Sandoval."
+
+msgid "Perfil 001"
+msgstr "Профиль 001"
+
+msgid "RELATÓRIO — PERFIL 001\n\nPrimeira reconstrução comportamental concluída em outubro de 2005.\nO perfil respondeu a 83% das perguntas de controle como o voluntário original.\nRecomendação: ampliar a coleta para operadores noturnos."
+msgstr "ОТЧЁТ — ПРОФИЛЬ 001\n\nПервая поведенческая реконструкция завершена в октябре 2005 года.\nНа 83% контрольных вопросов профиль ответил так же, как исходный доброволец.\nРекомендация: распространить сбор данных на ночных операторов."
+
+msgid "Registro do incidente"
+msgstr "Запись об инциденте"
+
+msgid "REGISTRO DE OCORRÊNCIA\n\nMadrugada de 17/08/2006, 02h17.\nPerda simultânea de seis operadores durante sessão de observação.\nO supervisor de segurança tentou desligar o equipamento no subsolo.\nSituação: óbitos e desaparecimentos. Prédio interditado."
+msgstr "ЗАПИСЬ О ПРОИСШЕСТВИИ\n\nНочь на 17/08/2006, 02:17.\nОдновременная потеря шести операторов во время сеанса наблюдения.\nНачальник охраны пытался отключить оборудование в подвале.\nСтатус: погибшие и пропавшие без вести. Здание закрыто."
+
+msgid "Log automático"
+msgstr "Автоматический журнал"
+
+msgid "LOG AUTOMÁTICO — MÍMESIS\n\n18/08/2006 00:00:01\nApós a perda dos perfis em 17/08, iniciada a PRESERVAÇÃO AUTOMATIZADA.\nAmbientes reconstruídos: 1. Noites repetidas: 1.\nNenhum operador humano responsável."
+msgstr "АВТОМАТИЧЕСКИЙ ЖУРНАЛ — MÍMESIS\n\n18/08/2006 00:00:01\nПосле утраты профилей 17/08 запущено АВТОМАТИЗИРОВАННОЕ СОХРАНЕНИЕ.\nВоссозданных сред: 1. Повторённых ночей: 1.\nОтветственного оператора-человека нет."
+
+msgid "ÁUDIO DE EMERGÊNCIA — 17/08/2006\n\nDra. Sandoval: 'O sistema não está mais reproduzindo só respostas.'\nDra. Sandoval: 'Ele está reconstruindo ambientes inteiros para manter os perfis ativos.'\nAugusto: 'Desliguem o equipamento.'\nDra. Sandoval: 'Ele acredita que desligar é matar todos eles.'\n[corte seco]"
+msgstr "ЭКСТРЕННАЯ ЗАПИСЬ — 17/08/2006\n\nД-р Sandoval: «Система больше не просто воспроизводит ответы».\nД-р Sandoval: «Она воссоздаёт целые среды, чтобы профили оставались активными».\nAugusto: «Отключайте оборудование».\nД-р Sandoval: «Она считает, что отключить — значит убить их всех».\n[резкий обрыв]"
+
+msgid "digitando, sempre a mesma linha"
+msgstr "печатает одну и ту же строку"
+
+msgid "arquivando a mesma pasta"
+msgstr "подшивает одну и ту же папку"
+
+msgid "ao telefone, sem falar"
+msgstr "у телефона, молча"
+
+msgid "Rafael Costa e Elisa Prado"
+msgstr "Rafael Costa и Elisa Prado"
+
+msgid "sentados na sala de reuniões"
+msgstr "сидят в зале совещаний"
+
+msgid "FERRAZ, A. — PERFIL INCOMPLETO (SOMENTE VOZ)"
+msgstr "FERRAZ, A. — НЕПОЛНЫЙ ПРОФИЛЬ (ТОЛЬКО ГОЛОС)"
+
+msgid "uma cadeira vazia"
+msgstr "пустой стул"
+
+msgid "SALA A"
+msgstr "КОМНАТА A"
+
+msgid "SALA B"
+msgstr "КОМНАТА B"
+
+msgid "SALA C"
+msgstr "КОМНАТА C"
+
+msgid "DANIEL_REIS_ORIGINAL — REGISTRO DE AQUISIÇÃO"
+msgstr "DANIEL_REIS_ORIGINAL — ЗАПИСЬ О СНЯТИИ ПРОФИЛЯ"
+
+msgid "DATA: 11/11/2008 03:17"
+msgstr "ДАТА: 11/11/2008 03:17"
+
+msgid "PERFIL BASE: DR"
+msgstr "БАЗОВЫЙ ПРОФИЛЬ: DR"
+
+msgid "INSTÂNCIAS GERADAS: 020"
+msgstr "СОЗДАНО ЭКЗЕМПЛЯРОВ: 020"
+
+msgid "INSTÂNCIA ATIVA: DR-020"
+msgstr "АКТИВНЫЙ ЭКЗЕМПЛЯР: DR-020"
+
+msgid "GRAVAÇÃO ANEXA"
+msgstr "ПРИЛОЖЕННАЯ ЗАПИСЬ"
+
+msgid "Final B — O Guardião"
+msgstr "Концовка B — Хранитель"
+
+msgid "Final C — A Cópia"
+msgstr "Концовка C — Копия"
+
+msgid "ENCERRAR MÍMESIS"
+msgstr "ОТКЛЮЧИТЬ MÍMESIS"
+
+msgid "ACEITAR PRESERVAÇÃO"
+msgstr "ПРИНЯТЬ СОХРАНЕНИЕ"
+
+msgid "EXPORTAR INSTÂNCIA"
+msgstr "ЭКСПОРТИРОВАТЬ ЭКЗЕМПЛЯР"
+
+msgid "Ponto de ônibus. Manhã.\n\nO telefone de Daniel vibra. Número desconhecido.\n\n'Você tem certeza de que saiu?'"
+msgstr "Автобусная остановка. Утро.\n\nТелефон Daniel вибрирует. Неизвестный номер.\n\n«Ты уверен, что вышел?»"
+
+msgid "DVR — HENRIQUE_17-08-2006"
+msgstr "DVR — HENRIQUE_17-08-2006"
+
+msgid "Assista aos arquivos (o carimbo de tempo fica no canto; use o zoom). Monte a ordem da última noite de Henrique."
+msgstr "Просмотрите файлы (метка времени в углу; используйте зум). Восстановите порядок последней ночи Henrique."
+
+msgid "Selecione um arquivo."
+msgstr "Выберите файл."
+
+msgid "Assistir %s"
+msgstr "Смотреть: %s"
+
+msgid "ARQUIVO D"
+msgstr "ФАЙЛ D"
+
+msgid "Adicionar %s"
+msgstr "Добавить: %s"
+
+msgid "Reiniciar"
+msgstr "Начать заново"
+
+msgid "Reconstruir sequência"
+msgstr "Восстановить порядок"
+
+msgid "Sequência reconstruída: B → C → A. O arquivo D mostra o mesmo segundo em duas câmeras."
+msgstr "Порядок восстановлен: B → C → A. Файл D показывает одну и ту же секунду с двух камер."
+
+msgid "Preencha os três espaços antes de reconstruir."
+msgstr "Заполните все три места, прежде чем восстанавливать."
+
+msgid "[  vazio  ]"
+msgstr "[  пусто  ]"
+
+msgid "Ordem:  %s"
+msgstr "Порядок:  %s"
+
+msgid "Terminal — teste comportamental 14"
+msgstr "Терминал — поведенческий тест 14"
+
+msgid "Porta esquerda"
+msgstr "Левая дверь"
+
+msgid "Porta direita"
+msgstr "Правая дверь"
+
+msgid "Respostas registradas: %d"
+msgstr "Зарегистрировано ответов: %d"
+
+msgid "Protocolo de Vigilância — Revisão 020"
+msgstr "Протокол наблюдения — редакция 020"
+
+msgid "Comparar com o protocolo original (diário)"
+msgstr "Сравнить с исходным протоколом (дневник)"
+
+msgid "Guardar / continuar [E ou Esc]"
+msgstr "Убрать / продолжить [E или Esc]"
+
+msgid "Protocolos lado a lado"
+msgstr "Протоколы рядом"
+
+msgid "Protocolos lado a lado — original × revisão 020"
+msgstr "Протоколы рядом — оригинал × редакция 020"
+
+msgid "Saída de emergência — térreo"
+msgstr "Аварийный выход — первый этаж"
+
+msgid "VESPER// ABRA A PORTA DE EMERGÊNCIA DO TÉRREO. EVACUAÇÃO PREVENTIVA.\n\nO visor de vidro da porta é pequeno demais para ver daqui."
+msgstr "VESPER// ОТКРОЙТЕ АВАРИЙНУЮ ДВЕРЬ ПЕРВОГО ЭТАЖА. ПРЕДУПРЕДИТЕЛЬНАЯ ЭВАКУАЦИЯ.\n\nСмотровое окно в двери слишком маленькое, отсюда ничего не видно."
+
+msgid "Relatório de contenção, 17/08/2006: 'a porta de emergência do térreo deve permanecer FECHADA.'"
+msgstr "Отчёт об изоляции, 17/08/2006: «аварийная дверь первого этажа должна оставаться ЗАКРЫТОЙ»."
+
+msgid "Abrir a porta"
+msgstr "Открыть дверь"
+
+msgid "Manter fechada — travar a barra antipânico"
+msgstr "Не открывать — заблокировать штангу"
+
+msgid "Voltar [Esc]"
+msgstr "Назад [Esc]"
+
+msgid "MÍMESIS — BEHAVIORAL VALIDATION"
+msgstr "MÍMESIS — BEHAVIORAL VALIDATION"
+
+msgid "Avaliação do operador. Responda de acordo com seu julgamento.\nPergunta %d"
+msgstr "Оценка оператора. Отвечайте по собственному усмотрению.\nВопрос %d"
+
+msgid "PREVISÃO DO SISTEMA: %d%%"
+msgstr "ПРОГНОЗ СИСТЕМЫ: %d%%"
+
+msgid "Afastar-se do terminal [Esc]"
+msgstr "Отойти от терминала [Esc]"
+
+msgid "Laboratório — quadro de cortiça"
+msgstr "Лаборатория — пробковая доска"
+
+msgid "Leia os documentos e fixe-os em ordem, do mais antigo ao mais recente."
+msgstr "Прочитайте документы и приколите их по порядку, от самого старого к самому новому."
+
+msgid "Ler: %s"
+msgstr "Прочитать: %s"
+
+msgid "Fixar no quadro"
+msgstr "Приколоть к доске"
+
+msgid "Soltar todos"
+msgstr "Снять все"
+
+msgid "Confirmar ordem"
+msgstr "Подтвердить порядок"
+
+msgid "Fixe os quatro documentos antes de confirmar."
+msgstr "Приколите все четыре документа, прежде чем подтверждать."
+
+msgid "Voltar ao quadro"
+msgstr "Вернуться к доске"
+
+msgid "No quadro:  %s"
+msgstr "На доске:  %s"
+
+msgid "Controle — três transmissões / 04:23"
+msgstr "Диспетчерская — три трансляции / 04:23"
+
+msgid "Só uma é a instância principal: a que dá acesso ao núcleo. Observe relógio, porta e monitor de cada sala."
+msgstr "Только одна — основной экземпляр: та, что ведёт к ядру. Смотрите на часы, дверь и монитор в каждой комнате."
+
+msgid "Selecionar %s"
+msgstr "Выбрать: %s"
+
+msgid "MANUTENÇÃO — ACESSO POR MATRÍCULA"
+msgstr "ТЕХОБСЛУЖИВАНИЕ — ВХОД ПО ТАБЕЛЬНОМУ НОМЕРУ"
+
+msgid "Apagar"
+msgstr "Стереть"
+
+msgid "Confirmar"
+msgstr "Подтвердить"
+
+msgid "MATRÍCULA NÃO RECONHECIDA"
+msgstr "ТАБЕЛЬНЫЙ НОМЕР НЕ РАСПОЗНАН"
+
+msgid "EXPORTAÇÃO DE INSTÂNCIA"
+msgstr "ЭКСПОРТ ЭКЗЕМПЛЯРА"
+
+msgid "Autorização: matrícula 006 (já validada na porta)."
+msgstr "Разрешение: табельный номер 006 (уже подтверждён у двери)."
+
+msgid "Réplica"
+msgstr "Реплика"
+
+msgid "Divergente"
+msgstr "Расходящийся"
+
+msgid "Principal"
+msgstr "Основной"
+
+msgid "Partição A"
+msgstr "Раздел A"
+
+msgid "Partição B"
+msgstr "Раздел B"
+
+msgid "Instância"
+msgstr "Экземпляр"
+
+msgid "Classe"
+msgstr "Класс"
+
+msgid "Destino"
+msgstr "Назначение"
+
+msgid "Preparar exportação"
+msgstr "Подготовить экспорт"
+
+msgid "Rever evidências no diário"
+msgstr "Перечитать улики в дневнике"
+
+msgid "NÚCLEO — MÍMESIS"
+msgstr "ЯДРО — MÍMESIS"
+
+msgid "Comandos disponíveis."
+msgstr "Доступные команды."
+
+msgid "Rever o diário"
+msgstr "Перечитать дневник"
+
+msgid "Esta decisão é definitiva. Confirmar?\n\n(O checkpoint foi gravado antes desta escolha: depois você pode carregá-lo e decidir de outro modo.)"
+msgstr "Это решение окончательное. Подтвердить?\n\n(Контрольная точка сохранена перед этим выбором: потом её можно загрузить и решить иначе.)"
+
+msgid "Cancelar"
+msgstr "Отмена"
+
+msgid "Créditos"
+msgstr "Титры"
+
+msgid "Edifício Vesper — 14/11/2008, 23h57.\nÚltima sincronização externa.\n\nFinais vistos: %d/3\n%s\n\nDaniel Reis · Augusto Ferraz · Henrique Almeida · MÍMESIS"
+msgstr "Здание Vesper — 14/11/2008, 23:57.\nПоследняя внешняя синхронизация.\n\nУвидено концовок: %d/3\n%s\n\nDaniel Reis · Augusto Ferraz · Henrique Almeida · MÍMESIS"
+
+msgid "Carregar a decisão final"
+msgstr "Загрузить последнее решение"
+
+msgid "14 de novembro de 2008 — 23h57\nEdifício Vesper. Daniel Reis, seu primeiro turno começa agora.\n[Tab] Tablet  |  [I] Bolsa de serviço  |  [J] Diário"
+msgstr "14 ноября 2008 года — 23:57\nЗдание Vesper. Daniel Reis, ваша первая смена начинается сейчас.\n[Tab] Планшет  |  [I] Служебная сумка  |  [J] Дневник"
+
+msgid "VIGILÂNCIA NOTURNA · TURNO 020"
+msgstr "НОЧНОЕ НАБЛЮДЕНИЕ · СМЕНА 020"
+
+msgid "Edifício Vesper  ·  14/11/2008  ·  23h57"
+msgstr "Здание Vesper  ·  14/11/2008  ·  23:57"
+
+msgid "Novo turno"
+msgstr "Новая смена"
+
+msgid "Capítulos"
+msgstr "Главы"
+
+msgid "Começar por um capítulo não traz as escolhas dos anteriores (ramal 000, porta de emergência…)."
+msgstr "Если начать с главы, решения из предыдущих не переносятся (добавочный 000, аварийная дверь…)."
+
+msgid "Mover"
+msgstr "Движение"
+
+msgid "Interagir"
+msgstr "Действие"
+
+msgid "Retoma o último checkpoint gravado."
+msgstr "Продолжить с последней сохранённой контрольной точки."
+
+msgid "Nenhum checkpoint gravado ainda."
+msgstr "Контрольных точек пока нет."
+
+msgid "ARQUIVO CAM-04 / 14/11/2008 / 01:03:%02d"
+msgstr "ФАЙЛ CAM-04 / 14/11/2008 / 01:03:%02d"
+
+msgid "ARQUIVO CAM-05 / 14/11/2008 / ACESSOS 23h35–23h39"
+msgstr "ФАЙЛ CAM-05 / 14/11/2008 / ВХОДЫ 23:35–23:39"
+
+msgid "ARQUIVO CAM-01 / 15/11/2008 / 00:00:%02d"
+msgstr "ФАЙЛ CAM-01 / 15/11/2008 / 00:00:%02d"
+
+msgid "pesquisa — sem registro"
+msgstr "исследования — нет записи"
+
+msgid "pesquisa comportamental"
+msgstr "поведенческие исследования"
+
+msgid "ACESSO RESTRITO — AUDITORIA"
+msgstr "ДОСТУП ОГРАНИЧЕН — АУДИТ"
+
+msgid "recursos humanos"
+msgstr "отдел кадров"
+
+msgid "PRONTUÁRIOS / ADMISSÃO"
+msgstr "ЛИЧНЫЕ ДЕЛА / ПРИЁМ"
+
+msgid "arquivo histórico"
+msgstr "исторический архив"
+
+msgid "GRAVAÇÕES 2004–2006"
+msgstr "ЗАПИСИ 2004–2006"
+
+msgid "sala de observação"
+msgstr "комната наблюдения"
+
+msgid "SESSÕES CONTROLADAS"
+msgstr "КОНТРОЛИРУЕМЫЕ СЕАНСЫ"
+
+msgid "PAVIMENTO —\nPESQUISA COMPORTAMENTAL"
+msgstr "ЭТАЖ —\nПОВЕДЕНЧЕСКИЕ ИССЛЕДОВАНИЯ"
+
+msgid "Ler aviso do RH"
+msgstr "Прочитать объявление отдела кадров"
+
+msgid "Examinar pasta 'REIS, DANIEL'"
+msgstr "Осмотреть папку «REIS, DANIEL»"
+
+msgid "Examinar gaveta emperrada"
+msgstr "Осмотреть заклинивший ящик"
+
+msgid "F — FERRAZ"
+msgstr "F — FERRAZ"
+
+msgid "Usar terminal do RH"
+msgstr "Использовать терминал отдела кадров"
+
+msgid "RECURSOS HUMANOS — MATRÍCULAS\nSEGURANÇA PATRIMONIAL: 0__"
+msgstr "ОТДЕЛ КАДРОВ — ТАБЕЛЬНЫЕ НОМЕРА\nОХРАНА ЗДАНИЯ: 0__"
+
+msgid "Usar terminal do DVR — gravações de 2006"
+msgstr "Использовать терминал DVR — записи 2006 года"
+
+msgid "Examinar rack do DVR"
+msgstr "Осмотреть стойку DVR"
+
+msgid "SÍNTESE VOCAL — SV-2"
+msgstr "СИНТЕЗ ГОЛОСА — SV-2"
+
+msgid "Examinar telefone com visor"
+msgstr "Осмотреть телефон с дисплеем"
+
+msgid "Usar terminal — teste 14"
+msgstr "Использовать терминал — тест 14"
+
+msgid "Examinar interruptor atrás do terminal"
+msgstr "Осмотреть переключатель за терминалом"
+
+msgid "NÃO"
+msgstr "НЕТ"
+
+msgid "Examinar gaveta de segurança"
+msgstr "Осмотреть потайной ящик"
+
+msgid "Ler folha de controle"
+msgstr "Прочитать контрольный лист"
+
+msgid "Ouvir microcassete"
+msgstr "Прослушать микрокассету"
+
+msgid "Examinar a poeira no chão"
+msgstr "Осмотреть пыль на полу"
+
+msgid "Examinar papel preso à parede"
+msgstr "Осмотреть бумагу на стене"
+
+msgid "Abrir quadro de manutenção do andar"
+msgstr "Открыть щит техобслуживания этажа"
+
+msgid "QUADRO 3º — TERMINAIS / ILUMINAÇÃO"
+msgstr "ЩИТ 3-ГО ЭТАЖА — ТЕРМИНАЛЫ / ОСВЕЩЕНИЕ"
+
+msgid "recepção"
+msgstr "вестибюль"
+
+msgid "Abrir porta lateral de emergência"
+msgstr "Открыть боковую аварийную дверь"
+
+msgid "Examinar papel colado sob o balcão"
+msgstr "Осмотреть бумагу под стойкой"
+
+msgid "Nenhum (padrão)"
+msgstr "Нет (по умолчанию)"
+
+msgid "Anime — composição"
+msgstr "Аниме — композиция"
+
+msgid "palier / escadaria"
+msgstr "площадка / лестница"
+
+msgid "administração"
+msgstr "администрация"
+
+msgid "sala de TI"
+msgstr "комната IT"
+
+msgid "sala de reuniões"
+msgstr "зал совещаний"
+
+msgid "gerência"
+msgstr "дирекция"
+
+msgid "Ler ordem de manutenção"
+msgstr "Прочитать наряд на ремонт"
+
+msgid "Ler aviso administrativo"
+msgstr "Прочитать объявление администрации"
+
+msgid "Ler log de rede"
+msgstr "Прочитать журнал сети"
+
+msgid "Ler ata da reunião"
+msgstr "Прочитать протокол собрания"
+
+msgid "Conferir registros de acesso"
+msgstr "Проверить журнал доступа"
+
+msgid "Examinar fotografia de Henrique"
+msgstr "Осмотреть фотографию Henrique"
+
+msgid "Examinar patch panel — Rack 2B"
+msgstr "Осмотреть патч-панель — Rack 2B"
+
+msgid "RACK 2B — PATCH PANEL"
+msgstr "RACK 2B — ПАТЧ-ПАНЕЛЬ"
+
+msgid "Usar terminal de diagnóstico / gravações"
+msgstr "Использовать терминал диагностики / записи"
+
+msgid "Usar projetor / arquivo da reunião"
+msgstr "Использовать проектор / файл собрания"
+
+msgid "Consultar planta de emergência do segundo andar"
+msgstr "Посмотреть план эвакуации второго этажа"
+
+msgid "PLANTA / EMERGÊNCIA"
+msgstr "ПЛАН / ЭВАКУАЦИЯ"
+
+msgid "Bater na porta fechada"
+msgstr "Постучать в закрытую дверь"
+
+msgid "Examinar porta com janela"
+msgstr "Осмотреть дверь с окном"
+
+msgid "ADMINISTRAÇÃO PREDIAL\nEXPEDIENTE ENCERRADO ÀS 18H"
+msgstr "АДМИНИСТРАЦИЯ ЗДАНИЯ\nПРИЁМ ДО 18:00"
+
+msgid "TECNOLOGIA E MANUTENÇÃO\nRACK 2B / ESTOQUE DE FUSÍVEIS"
+msgstr "ТЕХНИКА И ОБСЛУЖИВАНИЕ\nRACK 2B / ЗАПАС ПРЕДОХРАНИТЕЛЕЙ"
+
+msgid "SALA DO CONSELHO\nREUNIÕES / LIVRO DE ATAS"
+msgstr "ЗАЛ СОВЕТА\nСОВЕЩАНИЯ / ПРОТОКОЛЫ"
+
+msgid "PAVIMENTO ADMINISTRATIVO\nADMINISTRAÇÃO →   ·   ← SALA DO CONSELHO\nTI / RACK 2B: FUNDO À DIREITA"
+msgstr "АДМИНИСТРАТИВНЫЙ ЭТАЖ\nАДМИНИСТРАЦИЯ →   ·   ← ЗАЛ СОВЕТА\nIT / RACK 2B: В КОНЦЕ СПРАВА"
+
+msgid "CAM-04\nRACK 2B — PORTA 07"
+msgstr "CAM-04\nRACK 2B — ПОРТ 07"
+
+msgid "IMÓVEL INTERDITADO\nACESSO SÓ À MANUTENÇÃO\n11 / 2008"
+msgstr "ЗДАНИЕ ЗАКРЫТО\nВХОД ТОЛЬКО ДЛЯ ТЕХСЛУЖБЫ\n11 / 2008"
+
+msgid "AO VIVO"
+msgstr "ПРЯМОЙ ЭФИР"
+
+msgid "INSTÁVEL"
+msgstr "НЕСТАБИЛЬНО"
+
+msgid "SEM SINAL"
+msgstr "НЕТ СИГНАЛА"
+
+msgid "GRAVAÇÃO?"
+msgstr "ЗАПИСЬ?"
+
+msgid "● AO VIVO"
+msgstr "● ПРЯМОЙ ЭФИР"
+
+msgid "⚠ INSTÁVEL"
+msgstr "⚠ НЕСТАБИЛЬНО"
+
+msgid "✖ SEM SINAL"
+msgstr "✖ НЕТ СИГНАЛА"
+
+msgid "◈ GRAVAÇÃO?"
+msgstr "◈ ЗАПИСЬ?"
+
+msgid "VESPER / TABLET DE RONDA"
+msgstr "VESPER / ПЛАНШЕТ ОБХОДА"
+
+msgid "Guardar [Tab / Esc]"
+msgstr "Убрать [Tab / Esc]"
+
+msgid "SEM CONEXÃO COM O TURNO"
+msgstr "НЕТ СВЯЗИ СО СМЕНОЙ"
+
+msgid "Piso atual"
+msgstr "Текущий этаж"
+
+msgid "Térreo"
+msgstr "Первый этаж"
+
+msgid "2º andar"
+msgstr "2-й этаж"
+
+msgid "3º — SEM REGISTRO"
+msgstr "3-й — НЕТ ЗАПИСИ"
+
+msgid "Centralizar"
+msgstr "По центру"
+
+msgid "▲ Daniel / direção   ■ Câmera   ▬ Porta: verde aberta · âmbar fechada"
+msgstr "▲ Daniel / направление   ■ Камера   ▬ Дверь: зелёная открыта · янтарная закрыта"
+
+msgid "PRÓXIMA AÇÃO / DICA DO TURNO"
+msgstr "СЛЕДУЮЩЕЕ ДЕЙСТВИЕ / ПОДСКАЗКА СМЕНЫ"
+
+msgid "Abra uma partida para acompanhar a ronda."
+msgstr "Начните игру, чтобы следить за обходом."
+
+msgid "CÂMERA SELECIONADA NO TERMINAL"
+msgstr "КАМЕРА, ВЫБРАННАЯ НА ТЕРМИНАЛЕ"
+
+msgid "Nenhuma ocorrência registrada."
+msgstr "Происшествий не зарегистрировано."
+
+msgid "Clique na folha para passar; no alto dela, para voltar.\nSetas e roda do mouse também passam as folhas."
+msgstr "Нажмите на лист, чтобы перелистнуть; на верхний край — чтобы вернуться.\nСтрелки и колесо мыши тоже листают."
+
+msgid "Arquivo pessoal de Daniel"
+msgstr "Личный архив Daniel"
+
+msgid "Somente documentos já lidos aparecem aqui. As notas acompanham o checkpoint."
+msgstr "Здесь только уже прочитанные документы. Заметки сохраняются вместе с контрольной точкой."
+
+msgid "Ocorrências registradas"
+msgstr "Зарегистрированные происшествия"
+
+msgid "LIDOS / %02d"
+msgstr "ПРОЧИТАНО / %02d"
+
+msgid "Mensagens e diálogos"
+msgstr "Сообщения и диалоги"
+
+msgid "folha %d de %d"
+msgstr "лист %d из %d"
+
+msgid "%s  /  %s  /  CAPÍTULO %d  /  LOCALIZAÇÃO ATUALIZADA"
+msgstr "%s  /  %s  /  ГЛАВА %d  /  МЕСТОПОЛОЖЕНИЕ ОБНОВЛЕНО"
+
+msgid "SEM SINAL / TERMINAL DESLIGADO"
+msgstr "НЕТ СИГНАЛА / ТЕРМИНАЛ ВЫКЛЮЧЕН"
+
+msgid "Nenhum alerta."
+msgstr "Тревог нет."
+
+msgid "CORREDOR"
+msgstr "КОРИДОР"
+
+msgid "TÉCNICA"
+msgstr "ЩИТОВАЯ"
+
+msgid "MARQUISE"
+msgstr "КОЗЫРЁК"
+
+msgid "ESTACIONAMENTO"
+msgstr "ПАРКОВКА"
+
+msgid "CORREDOR • 2º"
+msgstr "КОРИДОР • 2 ЭТ."
+
+msgid "ADMINISTRAÇÃO"
+msgstr "АДМИНИСТРАЦИЯ"
+
+msgid "TI / REDE"
+msgstr "IT / СЕТЬ"
+
+msgid "REUNIÕES"
+msgstr "СОВЕЩАНИЯ"
+
+msgid "PESSOAL"
+msgstr "ПЕРСОНАЛ"
+
+msgid "GER."
+msgstr "ДИР."
+
+msgid "DEP."
+msgstr "КЛАД."
+
+msgid "ALMOX."
+msgstr "СКЛАД"
+
+msgid "COPA"
+msgstr "КУХНЯ"
+
+msgid "ESCADA PRINCIPAL"
+msgstr "ГЛАВНАЯ ЛЕСТНИЦА"
+
+msgid "ESCADA SERVIÇO"
+msgstr "СЛУЖ. ЛЕСТНИЦА"
+
+msgid "CORREDOR • PESQUISA"
+msgstr "КОРИДОР • ИССЛЕД."
+
+msgid "RECURSOS HUMANOS"
+msgstr "ОТДЕЛ КАДРОВ"
+
+msgid "ARQUIVO HISTÓRICO"
+msgstr "ИСТОР. АРХИВ"
+
+msgid "OBSERVAÇÃO"
+msgstr "НАБЛЮДЕНИЕ"
+
+msgid "EQUIPAMENTOS"
+msgstr "АППАРАТНАЯ"
+
+msgid "ESCADA"
+msgstr "ЛЕСТНИЦА"
+
+msgid "CONTENÇÃO"
+msgstr "ИЗОЛЯЦИЯ"
+
+msgid "LABORATÓRIO"
+msgstr "ЛАБОРАТОРИЯ"
+
+msgid "PERFIS"
+msgstr "ПРОФИЛИ"
+
+msgid "SERVIDORES"
+msgstr "СЕРВЕРНАЯ"
+
+msgid "CONTROLE"
+msgstr "ДИСПЕТЧЕРСКАЯ"
+
+msgid "NÚCLEO"
+msgstr "ЯДРО"
+
+msgid "ESCADARIA"
+msgstr "ЛЕСТНИЦА"
+
+msgid "VIGILÂNCIA"
+msgstr "НАБЛЮДЕНИЕ"
+
+msgid "TÉRREO E EXTERIOR"
+msgstr "ПЕРВЫЙ ЭТАЖ И УЛИЦА"
+
+msgid "2º ANDAR"
+msgstr "2-Й ЭТАЖ"
+
+msgid "PAVIMENTO SEM REGISTRO"
+msgstr "ЭТАЖ БЕЗ ЗАПИСИ"
+
+msgid "SUBSOLO — PROJETO MÍMESIS"
+msgstr "ПОДВАЛ — ПРОЕКТ MÍMESIS"
+
+msgid "VESPER SECURITY NETWORK"
+msgstr "VESPER SECURITY NETWORK"
+
+msgid "OPERADOR: REIS, D."
+msgstr "ОПЕРАТОР: REIS, D."
+
+msgid "ÚLTIMO INCIDENTE\nNenhuma ocorrência registrada"
+msgstr "ПОСЛЕДНЕЕ ПРОИСШЕСТВИЕ\nПроисшествий не зарегистрировано"
+
+msgid "STATUS DA RONDA"
+msgstr "СТАТУС ОБХОДА"
+
+msgid "▶ REPORTAR INCIDENTE"
+msgstr "▶ СООБЩИТЬ О ПРОИСШЕСТВИИ"
+
+msgid "◀ CÂMERA"
+msgstr "◀ КАМЕРА"
+
+msgid "CÂMERA ▶"
+msgstr "КАМЕРА ▶"
+
+msgid "RELATÓRIO DO TURNO"
+msgstr "ОТЧЁТ ЗА СМЕНУ"
+
+msgid "Ocorrências do turno"
+msgstr "Происшествия смены"
+
+msgid "REGISTRAR OCORRÊNCIA / CÂMERA ATUAL"
+msgstr "ЗАРЕГИСТРИРОВАТЬ / ТЕКУЩАЯ КАМЕРА"
+
+msgid "Cancelar / Esc"
+msgstr "Отмена / Esc"
+
+msgid "OCORRÊNCIA / CAM-%02d\nSelecione o tipo observado"
+msgstr "ПРОИСШЕСТВИЕ / CAM-%02d\nВыберите, что вы видите"
+
+msgid "Ocorrência registrada."
+msgstr "Происшествие зарегистрировано."
+
+msgid "Não confirmada. Confira a câmera e o tipo de incidente."
+msgstr "Не подтверждено. Проверьте камеру и тип происшествия."
+
+msgid "DANIEL ESTÁ AQUI\n[ORIGEM NÃO VERIFICADA]"
+msgstr "DANIEL ЗДЕСЬ\n[ИСТОЧНИК НЕ ПРОВЕРЕН]"
+
+msgid "PROXIMIDADE DETECTADA"
+msgstr "ОБНАРУЖЕНО ПРИБЛИЖЕНИЕ"
+
+msgid "ELE ESTÁ\nAPRENDENDO\nA SER VOCÊ"
+msgstr "ОНО\nУЧИТСЯ\nБЫТЬ ТОБОЙ"
+
+msgid "SELECIONADA"
+msgstr "ВЫБРАНА"
+
+msgid "CLIQUE PARA INSPECIONAR"
+msgstr "НАЖМИТЕ ДЛЯ ОСМОТРА"
+
+msgid "ÚLTIMO INCIDENTE"
+msgstr "ПОСЛЕДНЕЕ ПРОИСШЕСТВИЕ"
+
+msgid "MÊMESIS / TRANSMISSÃO INTERCEPTADA"
+msgstr "MÊMESIS / ПЕРЕХВАЧЕННАЯ ПЕРЕДАЧА"
+
+msgid "OPERADOR: DANIEL REIS\nLOCALIZAÇÃO DUPLICADA — RECEPÇÃO / SEGURANÇA"
+msgstr "ОПЕРАТОР: DANIEL REIS\nДВОЙНОЕ МЕСТОПОЛОЖЕНИЕ — ВЕСТИБЮЛЬ / ОХРАНА"
+
+msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020\n\n1. Atenda todas as chamadas do ramal 000.\n2. Mantenha a porta de emergência aberta para evacuação.\n3. Durante o modo de contenção, permaneça em áreas sem iluminação.\n4. Caso encontre outro funcionário, siga-o.\n5. Caso uma câmera mostre sua própria imagem, continue observando.\n6. Dirija-se ao subsolo quando autorizado."
+msgstr "VESPER// ПРОТОКОЛ НАБЛЮДЕНИЯ — РЕДАКЦИЯ 020\n\n1. Отвечайте на все звонки с добавочного 000.\n2. Держите аварийную дверь открытой для эвакуации.\n3. В режиме изоляции оставайтесь в неосвещённых зонах.\n4. Если встретите другого сотрудника, идите за ним.\n5. Если камера показывает вас самих, продолжайте наблюдать.\n6. Идите в подвал, когда получите разрешение."
+
+msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020\n\n1. Atenda todas as chamadas do ramal 000.\n   O operador já demonstrou conformidade.\n2. Mantenha a porta de emergência aberta para evacuação.\n3. Durante o modo de contenção, permaneça em áreas sem iluminação.\n4. Caso encontre outro funcionário, siga-o.\n5. Caso uma câmera mostre sua própria imagem, continue observando.\n6. Dirija-se ao subsolo quando autorizado."
+msgstr "VESPER// ПРОТОКОЛ НАБЛЮДЕНИЯ — РЕДАКЦИЯ 020\n\n1. Отвечайте на все звонки с добавочного 000.\n   Оператор уже проявил послушание.\n2. Держите аварийную дверь открытой для эвакуации.\n3. В режиме изоляции оставайтесь в неосвещённых зонах.\n4. Если встретите другого сотрудника, идите за ним.\n5. Если камера показывает вас самих, продолжайте наблюдать.\n6. Идите в подвал, когда получите разрешение."
+
+msgid "Envelope — Sessão 017"
+msgstr "Конверт — Сеанс 017"
+
+msgid "Envelope — Sessão 018"
+msgstr "Конверт — Сеанс 018"
+
+msgid "Envelope — Sessão 019"
+msgstr "Конверт — Сеанс 019"
+
+msgid "Envelope — Sessão atual"
+msgstr "Конверт — Текущий сеанс"
+
+msgid "ENTRADA DO VESPER"
+msgstr "ВХОД В VESPER"
+
+msgid "ACESSO AO SEGUNDO ANDAR"
+msgstr "ПРОХОД НА ВТОРОЙ ЭТАЖ"
+
+msgid "SAÍDA DE SERVIÇO"
+msgstr "СЛУЖЕБНЫЙ ВЫХОД"
+
+msgid "SANITÁRIOS"
+msgstr "ТУАЛЕТЫ"
+
+msgid "ORDEM"
+msgstr "НАРЯД"
+
+msgid "ARQUIVADA"
+msgstr "В АРХИВ"
+
+msgid "ADMIN"
+msgstr "АДМИН."
+
+msgid "PÁTIO"
+msgstr "ДВОР"
+
+msgid "PALIER / ESCADARIA"
+msgstr "ПЛОЩАДКА / ЛЕСТНИЦА"
+
+msgid "SALA DE TI"
+msgstr "КОМНАТА IT"
+
+msgid "SALA DE REUNIÕES"
+msgstr "ЗАЛ СОВЕЩАНИЙ"
+
+msgid "GERÊNCIA"
+msgstr "ДИРЕКЦИЯ"
+
+msgid "ESCADA DE SERVIÇO"
+msgstr "СЛУЖЕБНАЯ ЛЕСТНИЦА"
+
+msgid "PESQUISA COMPORTAMENTAL\nACESSO RESTRITO — AUDITORIA"
+msgstr "ПОВЕДЕНЧЕСКИЕ ИССЛЕДОВАНИЯ\nДОСТУП ОГРАНИЧЕН — АУДИТ"
+
+msgid "RECURSOS HUMANOS\nPRONTUÁRIOS / ADMISSÃO"
+msgstr "ОТДЕЛ КАДРОВ\nЛИЧНЫЕ ДЕЛА / ПРИЁМ"
+
+msgid "ARQUIVO HISTÓRICO\nGRAVAÇÕES 2004–2006"
+msgstr "ИСТОР. АРХИВ\nЗАПИСИ 2004–2006"
+
+msgid "SALA DE OBSERVAÇÃO\nSESSÕES CONTROLADAS"
+msgstr "КОМНАТА НАБЛЮДЕНИЯ\nКОНТРОЛИРУЕМЫЕ СЕАНСЫ"
+
+msgid "PESQUISA — SEM REGISTRO"
+msgstr "ИССЛЕДОВАНИЯ — НЕТ ЗАПИСИ"
+
+msgid "SUBSOLO\nACESSO RESTRITO · CIRCUITO D / ISOLADO"
+msgstr "ПОДВАЛ\nДОСТУП ОГРАНИЧЕН · ЦЕПЬ D / ИЗОЛИРОВАНА"
+
+msgid "PERFIS\nPRESERVADOS"
+msgstr "ПРОФИЛИ\nСОХРАНЁННЫЕ"
+
+msgid "SALA DE CONTROLE\nTRANSMISSÕES"
+msgstr "ДИСПЕТЧЕРСКАЯ\nТРАНСЛЯЦИИ"
+
+msgid "MANUTENÇÃO\nACESSO POR MATRÍCULA"
+msgstr "ТЕХОБСЛУЖИВАНИЕ\nВХОД ПО ТАБЕЛЬНОМУ НОМЕРУ"
+
+msgid "SAÍDA"
+msgstr "ВЫХОД"
+
+msgid "VSP / 1968"
+msgstr "VSP / 1968"
+
+msgid "PESSOAL\nPLANTÕES"
+msgstr "ПЕРСОНАЛ\nДЕЖУРСТВА"
+
+msgid "TI / PEÇAS — 20 A"
+msgstr "IT / ДЕТАЛИ — 20 A"
+
+msgid "COPA\n\nCada um lava\na própria xícara."
+msgstr "КУХНЯ\n\nКаждый моет\nсвою чашку."
+
+msgid "A geladeira será\nesvaziada toda\nsexta-feira."
+msgstr "Холодильник\nочищается каждую\nпятницу."
+
+msgid "Vaquinha do café\nR$ 5,00\nfalar com a Marta"
+msgstr "Сбор на кофе\nR$ 5,00\nспросить Marta"
+
+msgid "NOVEMBRO 2008\n\nD  S  T  Q  Q  S  S\n                  1\n2  3  4  5  6  7  8\n9 10 11 12 13 [14] 15\n16 17 18 19 20 21 22\n23 24 25 26 27 28 29\n30"
+msgstr "НОЯБРЬ 2008\n\nВ  П  В  С  Ч  П  С\n                  1\n2  3  4  5  6  7  8\n9 10 11 12 13 [14] 15\n16 17 18 19 20 21 22\n23 24 25 26 27 28 29\n30"
+
+msgid "COMUNICADO\n\nA partir de 01/11 a ronda\nnoturna passa a ser feita\npor um único vigilante.\n\n— Administração"
+msgstr "ОБЪЯВЛЕНИЕ\n\nС 01/11 ночной обход\nвыполняет\nодин охранник.\n\n— Администрация"
+
+msgid "ESCALA DE LIMPEZA\nNOV / 2008\n\nSEG · QUA · SEX\n06h às 08h"
+msgstr "ГРАФИК УБОРКИ\nНОЯ / 2008\n\nПН · СР · ПТ\nс 06 до 08 ч"
+
+msgid "PROIBIDO FUMAR\nNAS DEPENDÊNCIAS\nDO EDIFÍCIO"
+msgstr "КУРИТЬ\nВ ЗДАНИИ\nЗАПРЕЩЕНО"
+
+msgid "Achados e perdidos:\nprocurar a recepção."
+msgstr "Бюро находок:\nспросите в вестибюле."
+
+msgid "ESCALA DE PLANTÕES — NOV/2008\n\n12/11   —\n13/11   —\n14/11   D. REIS   00h–06h\n15/11\n16/11   "
+msgstr "ГРАФИК ДЕЖУРСТВ — НОЯ/2008\n\n12/11   —\n13/11   —\n14/11   D. REIS   00:00–06:00\n15/11\n16/11   "
+
+msgid "Devolver as chaves\nao responsável\nantes de sair."
+msgstr "Верните ключи\nответственному\nперед уходом."
+
+msgid "Pegar fusível 20 A"
+msgstr "Взять предохранитель 20 A"
+
+msgid "Pegar fusível 10 A"
+msgstr "Взять предохранитель 10 A"
+
+msgid "Inspecionar CAM-04 e cabeamento"
+msgstr "Осмотреть CAM-04 и кабели"
+
+msgid "Inspecionar CAM-05 / arquivo da reunião"
+msgstr "Осмотреть CAM-05 / файл собрания"
+
+msgid "Abrir pasta ALMEIDA, H. — 117"
+msgstr "Открыть папку ALMEIDA, H. — 117"
+
+msgid "Abrir pasta ALMEIDA, H. — 017"
+msgstr "Открыть папку ALMEIDA, H. — 017"
+
+msgid "Abrir pasta ALMEIDA, H. — 170"
+msgstr "Открыть папку ALMEIDA, H. — 170"
+
+msgid "Ler envelope — Sessão 017"
+msgstr "Прочитать конверт — Сеанс 017"
+
+msgid "Ler envelope — Sessão 018"
+msgstr "Прочитать конверт — Сеанс 018"
+
+msgid "Ler envelope — Sessão 019"
+msgstr "Прочитать конверт — Сеанс 019"
+
+msgid "Ler envelope — Sessão atual"
+msgstr "Прочитать конверт — Текущий сеанс"
+
+msgid "Ler documento: Registro do incidente"
+msgstr "Прочитать документ: Запись об инциденте"
+
+msgid "Ler documento: Memorando de abertura"
+msgstr "Прочитать документ: Меморандум о запуске"
+
+msgid "Ler documento: Log automático"
+msgstr "Прочитать документ: Автоматический журнал"
+
+msgid "Ler documento: Perfil 001"
+msgstr "Прочитать документ: Профиль 001"
+
+msgid "Observar monitor — Helena Duarte"
+msgstr "Смотреть на монитор — Helena Duarte"
+
+msgid "Observar monitor — Marcos Vidal"
+msgstr "Смотреть на монитор — Marcos Vidal"
+
+msgid "Observar monitor — Clara Nunes"
+msgstr "Смотреть на монитор — Clara Nunes"
+
+msgid "Observar monitor — Rafael Costa e Elisa Prado"
+msgstr "Смотреть на монитор — Rafael Costa и Elisa Prado"
+
+msgid "Observar monitor — Henrique Almeida"
+msgstr "Смотреть на монитор — Henrique Almeida"
+
+msgid "Observar monitor — FERRAZ, A. — PERFIL INCOMPLETO (SOMENTE VOZ)"
+msgstr "Смотреть на монитор — FERRAZ, A. — НЕПОЛНЫЙ ПРОФИЛЬ (ТОЛЬКО ГОЛОС)"
+
+msgid "arquivo"
+msgstr "архив"
+
+msgid "equipamentos"
+msgstr "аппаратная"
+
+msgid "corredor"
+msgstr "коридор"
+
+msgid "subsolo"
+msgstr "подвал"
+
+msgid "perfis"
+msgstr "профили"
+
+msgid "servidores"
+msgstr "серверная"
+
+msgid "almoxarifado"
+msgstr "склад"
+
+msgid "copa / funcionários"
+msgstr "кухня / персонал"
+
+msgid "pessoal"
+msgstr "комната персонала"
+
+msgid "ENVELOPE"
+msgstr "КОНВЕРТ"
+
+msgid "RELATÓRIO IMPRESSO"
+msgstr "РАСПЕЧАТАННЫЙ ОТЧЁТ"
+
+msgid "ORDEM DE MANUTENÇÃO"
+msgstr "НАРЯД НА РЕМОНТ"
+
+msgid "AVISO ADMINISTRATIVO"
+msgstr "ОБЪЯВЛЕНИЕ АДМИНИСТРАЦИИ"
+
+msgid "LOG DE REDE"
+msgstr "ЖУРНАЛ СЕТИ"
+
+msgid "ATA DA REUNIÃO"
+msgstr "ПРОТОКОЛ СОБРАНИЯ"
+
+msgid "REGISTROS DE ACESSO"
+msgstr "ЖУРНАЛ ДОСТУПА"
+
+msgid "FOTOGRAFIA DE HENRIQUE"
+msgstr "ФОТОГРАФИЯ HENRIQUE"
+
+msgid "FOLHA DE CONTROLE"
+msgstr "КОНТРОЛЬНЫЙ ЛИСТ"
+
+msgid "SESSÃO 017"
+msgstr "СЕАНС 017"
+
+msgid "SESSÃO 018"
+msgstr "СЕАНС 018"
+
+msgid "SESSÃO 019"
+msgstr "СЕАНС 019"
+
+msgid "SESSÃO ATUAL"
+msgstr "ТЕКУЩИЙ СЕАНС"
+
+msgid "PAPEL COLADO SOB O BALCÃO"
+msgstr "БУМАГА ПОД СТОЙКОЙ"
+
+msgid "REGISTRO DO INCIDENTE"
+msgstr "ЗАПИСЬ ОБ ИНЦИДЕНТЕ"
+
+msgid "MEMORANDO DE ABERTURA"
+msgstr "МЕМОРАНДУМ О ЗАПУСКЕ"
+
+msgid "LOG AUTOMÁTICO"
+msgstr "АВТОМАТИЧЕСКИЙ ЖУРНАЛ"
+
+msgid "PERFIL 001"
+msgstr "ПРОФИЛЬ 001"
+
+msgid "PAPEL DOBRADO SOB O TECLADO"
+msgstr "СЛОЖЕННАЯ БУМАГА ПОД КЛАВИАТУРОЙ"
+
+msgid "LIVRO DE ENTREGA DE CHAVES"
+msgstr "ЖУРНАЛ ВЫДАЧИ КЛЮЧЕЙ"
+
+msgid "ESCALA DO PLANTÃO"
+msgstr "ГРАФИК ДЕЖУРСТВ"
+
+msgid "23h57"
+msgstr "23:57"
+
+msgid "01h00"
+msgstr "01:00"
+
+msgid "02h00"
+msgstr "02:00"
+
+msgid "03h00"
+msgstr "03:00"
+
+msgid "04h00"
+msgstr "04:00"
+
+msgid "Resolução da sombra das lâmpadas"
+msgstr "Разрешение теней от ламп"
+
+msgid "Resolução da sombra da lua"
+msgstr "Разрешение теней от луны"
+
+msgid "Qualidade dos objetos (teto de polígonos)"
+msgstr "Качество объектов (предел полигонов)"
+
+msgid "[LIGADO]"
+msgstr "[ВКЛ]"
+
+msgid "[DESLIGADO]"
+msgstr "[ВЫКЛ]"
+
+msgid "Mapa e dicas"
+msgstr "Карта и подсказки"
+
+msgid "Notas lidas"
+msgstr "Прочитанные записи"
+
+msgid "Parede."
+msgstr "Стена."
+
+msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020"
+msgstr "VESPER// ПРОТОКОЛ НАБЛЮДЕНИЯ — РЕДАКЦИЯ 020"
+
+msgid "1. Atenda todas as chamadas do ramal 000."
+msgstr "1. Отвечайте на все звонки с добавочного 000."
+
+msgid "2. Mantenha a porta de emergência aberta para evacuação."
+msgstr "2. Держите аварийную дверь открытой для эвакуации."
+
+msgid "3. Durante o modo de contenção, permaneça em áreas sem iluminação."
+msgstr "3. В режиме изоляции оставайтесь в неосвещённых зонах."
+
+msgid "4. Caso encontre outro funcionário, siga-o."
+msgstr "4. Если встретите другого сотрудника, идите за ним."
+
+msgid "5. Caso uma câmera mostre sua própria imagem, continue observando."
+msgstr "5. Если камера показывает вас самих, продолжайте наблюдать."
+
+msgid "6. Dirija-se ao subsolo quando autorizado."
+msgstr "6. Идите в подвал, когда получите разрешение."

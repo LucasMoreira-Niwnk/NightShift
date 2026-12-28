@@ -45,7 +45,7 @@ func objective() -> String:
 		1:
 			if not has_flag("flashlight"): return "Pegue a lanterna sobre a mesa da segurança."
 			if not has_flag("recording"): return "Reproduza a gravação 001 sobre a mesa da segurança."
-			return "No computador: confira relógio, porta e cadeira. Confirme cada câmera (%d/3)." % verified.size()
+			return tr("No computador: confira relógio, porta e cadeira. Confirme cada câmera (%d/3).") % verified.size()
 		2: return "Ronda: inspecione a saída de emergência e leia o livro no arquivo. Depois retorne ao terminal."
 		3:
 			if not has_flag("chair_report"): return "Investigue a alteração na CAM-03 e registre a ocorrência no terminal."
@@ -545,7 +545,7 @@ func load_game() -> bool:
 	for id in game.world.doors:
 		game.world.doors[id].restore_open(bool(data.get("doors", {}).get(id, false)))
 	refresh()
-	say(("Checkpoint principal danificado — cópia de reserva carregada — " if from_backup else "Checkpoint carregado — ") + checkpoint_title())
+	say(tr("Checkpoint principal danificado — cópia de reserva carregada — %s" if from_backup else "Checkpoint carregado — %s") % tr(checkpoint_title()))
 	late.on_load()
 	if stage == 8: game.ui.show_ending()
 	if stage == 18: game.ui.show_ending(2)

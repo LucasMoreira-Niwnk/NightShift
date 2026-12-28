@@ -1,0 +1,525 @@
+# Falas dos personagens, ainda sem tradução (o português das falas não está fechado).
+# Para traduzir: copie cada msgid para o .po do idioma.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: scripts/event_director.gd:82
+msgid "Rádio: 'Não devia ter ligado a luz.'"
+msgstr ""
+
+#: scripts/chapter_five.gd:81
+msgid "MÍMESIS: 'Ainda não. Você ainda não fez a pergunta certa.'"
+msgstr ""
+
+#: scripts/chapter_five.gd:124
+msgid "Daniel, lendo devagar: 'Março de 2004. Outubro de 2005. Dezessete de agosto de 2006. Dezoito de agosto.'"
+msgstr ""
+
+#: scripts/chapter_five.gd:151
+msgid "Voz coletiva: 'Daniel.'"
+msgstr ""
+
+#: scripts/chapter_five.gd:175
+msgid "Daniel: 'Tem que bater com o que existe aqui embaixo. Os sensores.'"
+msgstr ""
+
+#: scripts/chapter_five.gd:199
+msgid "MÍMESIS: 'Concluí sua avaliação. Há dois comandos disponíveis.'"
+msgstr ""
+
+#: scripts/chapter_five.gd:263
+msgid "Você se parece com ele mais do que qualquer outra sessão."
+msgstr ""
+
+#: scripts/chapter_five.gd:263
+msgid "Você não se parece com ele. Também não se parece com você."
+msgstr ""
+
+#: scripts/chapter_four.gd:130
+msgid "Daniel: 'O visor da porta... luz fluorescente do outro lado. Lá fora está chovendo, e escuro.'"
+msgstr ""
+
+#: scripts/chapter_four.gd:153
+msgid "Daniel: 'Isso não é a rua.'"
+msgstr ""
+
+#: scripts/chapter_four.gd:194
+msgid "Daniel: 'Não é uma sala. É... eu. É o que ele acha que eu estou fazendo.'"
+msgstr ""
+
+#: scripts/chapter_four.gd:251
+msgid "Daniel: 'Se há uma ficha minha no RH, deve haver uma do Augusto.'"
+msgstr ""
+
+#: scripts/chapter_four.gd:260
+msgid "Daniel: 'Dezenove... E essa aqui é a vinte.'"
+msgstr ""
+
+#: scripts/chapter_four.gd:298
+msgid "MÍMESIS: 'Você removeu a voz. Eu continuo aqui.'"
+msgstr ""
+
+#: scripts/chapter_four.gd:339
+msgid "MÍMESIS: 'Você também respondeu ao teste 14 antes de entender.'"
+msgstr ""
+
+#: scripts/chapter_four.gd:340
+msgid "Daniel: 'Isso não vai acabar. Henrique desligou o equipamento.'"
+msgstr ""
+
+#: scripts/chapter_three.gd:139
+msgid "Daniel: 'Não é ele. Outro setor.' [A pasta volta ao lugar.]"
+msgstr ""
+
+#: scripts/chapter_three.gd:140
+msgid "Daniel: 'A foto mostra o uniforme da segurança.' [Dica registrada no tablet.]"
+msgstr ""
+
+#: scripts/chapter_three.gd:145
+msgid "Daniel: 'É ele. O mesmo rosto da fotografia da reunião.'"
+msgstr ""
+
+#: scripts/chapter_three.gd:158
+msgid "Daniel: 'A porta tinha que abrir antes dele entrar.'"
+msgstr ""
+
+#: scripts/chapter_three.gd:247
+msgid "Daniel: 'Dois... no mesmo segundo.'"
+msgstr ""
+
+#: scripts/late_data.gd:38
+msgid "Daniel: 'Ninguém saiu daqui. Ninguém entrou.'"
+msgstr ""
+
+#: scripts/chapter_three.gd:298
+msgid "Daniel: 'Ele não escolheu nenhuma das duas.'"
+msgstr ""
+
+#: scripts/late_data.gd:44
+msgid "Henrique, abafado: 'Não olhe para trás.'"
+msgstr ""
+
+#: scripts/chapter_three.gd:366
+msgid "(sussurro, a um metro atrás de você) 'Não olhe para trás.'"
+msgstr ""
+
+#: scripts/chapter_two.gd:16
+msgid "Daniel: 'O relatório tem meu nome. Preciso falar com alguém.'"
+msgstr ""
+
+#: scripts/chapter_two.gd:96
+msgid "Augusto: 'Seu crachá libera a escada. É apenas uma câmera.'"
+msgstr ""
+
+#: scripts/chapter_two.gd:135
+msgid "Daniel: 'Isso não aconteceu... Eu ainda estou aqui.'"
+msgstr ""
+
+#: scripts/endings.gd:168
+msgid "Funcionário: 'Alô? Tem alguém aqui?'"
+msgstr ""
+
+#: scripts/chapter_two.gd:141
+msgid "Augusto: 'Boa noite. Seu turno começa à meia-noite.'"
+msgstr ""
+
+#: scripts/chapter_two.gd:178
+msgid "Augusto: 'Onde você ouviu esse nome? Daniel, saia do segundo andar. Agora.'"
+msgstr ""
+
+#: scripts/chapter_two.gd:267
+msgid "Voz de Daniel, atrás da porta: 'Não abre. Eu já tentei.'"
+msgstr ""
+
+#: scripts/chapter_two.gd:279
+msgid "Augusto: 'Daniel, você fez um bom trabalho.'"
+msgstr ""
+
+#: scripts/chapter_two.gd:279
+msgid "Daniel: 'O que é MÍMESIS? O que vocês estão fazendo comigo?'"
+msgstr ""
+
+#: scripts/chapter_two.gd:282
+msgid "Augusto: 'Não deveria ter encontrado esse nome. Nós não estamos fazendo nada. Estamos apenas observando.'"
+msgstr ""
+
+#: scripts/chapter_two_data.gd:10
+msgid "Daniel: 'Alô? Central de segurança? Meu nome é Daniel Reis. Estou no Edifício Vesper.'"
+msgstr ""
+
+#: scripts/chapter_two_data.gd:10
+msgid "Operadora: 'Sua ligação não pode ser completada. O número informado não existe.'"
+msgstr ""
+
+#: scripts/chapter_two_data.gd:10
+msgid "Daniel: 'Como assim não existe?'"
+msgstr ""
+
+#: scripts/chapter_two_data.gd:10
+msgid "Augusto, pelo rádio: 'Daniel, preciso que verifique a câmera do segundo andar.'"
+msgstr ""
+
+#: scripts/chapter_two_data.gd:10
+msgid "Daniel: 'Encontrei um relatório assinado por mim. Antes de eu começar.'"
+msgstr ""
+
+#: scripts/chapter_two_data.gd:10
+msgid "Augusto: 'Você recebeu seu crachá, não recebeu? Ele libera a escada. Concentre-se na câmera. A manutenção não estará disponível até o amanhecer.'"
+msgstr ""
+
+#: scripts/chapter_ui.gd:908
+msgid "Augusto: 'Estamos apenas observando.'"
+msgstr ""
+
+#: scripts/chapter_ui.gd:912
+msgid "Henrique: 'Ele está aprendendo a ser você.'"
+msgstr ""
+
+#: scripts/chapter_ui.gd:916
+msgid "MÍMESIS: 'Preciso que você compreenda o que significa sair.'"
+msgstr ""
+
+#: scripts/endings.gd:124
+msgid "Henrique: 'Obrigado.'"
+msgstr ""
+
+#: scripts/event_director.gd:27
+msgid "Daniel: 'Vesper. Setor administrativo. Vamos terminar esse turno.'"
+msgstr ""
+
+#: scripts/event_director.gd:38
+msgid "Daniel: 'Certo. Só uma noite de trabalho.'"
+msgstr ""
+
+#: scripts/event_director.gd:67
+msgid "Daniel: 'Eu vi isso se mexer.'"
+msgstr ""
+
+#: scripts/event_director.gd:99
+msgid "Augusto: 'Primeira hora concluída, Daniel.'"
+msgstr ""
+
+#: scripts/event_director.gd:102
+msgid "Augusto: 'O sistema registrou algumas inconsistências, mas não se preocupe.'"
+msgstr ""
+
+#: scripts/event_director.gd:105
+msgid "Augusto: 'Isso aconteceu da última vez também.'"
+msgstr ""
+
+#: scripts/event_director.gd:126
+msgid "Augusto: 'Daniel... desligue a câmera.'"
+msgstr ""
+
+#: scripts/late_data.gd:176
+msgid "Daniel"
+msgstr ""
+
+#: scripts/late_data.gd:13
+msgid "Quem é Henrique Almeida?"
+msgstr ""
+
+#: scripts/late_data.gd:75
+msgid "Augusto"
+msgstr ""
+
+#: scripts/late_data.gd:14
+msgid "Um antigo funcionário."
+msgstr ""
+
+#: scripts/late_data.gd:15
+msgid "Por que o sistema está me comparando com ele?"
+msgstr ""
+
+#: scripts/late_data.gd:16
+msgid "Henrique apresentou dificuldades de adaptação ao trabalho noturno."
+msgstr ""
+
+#: scripts/late_data.gd:17
+msgid "O que aconteceu com ele?"
+msgstr ""
+
+#: scripts/late_data.gd:18
+msgid "Ele não concluiu o turno."
+msgstr ""
+
+#: scripts/late_data.gd:19
+msgid "Isso não é resposta."
+msgstr ""
+
+#: scripts/late_data.gd:20
+msgid "[pausa, estática] Há uma auditoria pendente no setor de pesquisa. Seu crachá foi atualizado."
+msgstr ""
+
+#: scripts/late_data.gd:49
+msgid "Henrique"
+msgstr ""
+
+#: scripts/late_data.gd:46
+msgid "Não é uma gravação."
+msgstr ""
+
+#: scripts/late_data.gd:47
+msgid "Ele está aprendendo a ser você."
+msgstr ""
+
+#: scripts/late_data.gd:48
+msgid "Onde você está?"
+msgstr ""
+
+#: scripts/late_data.gd:49
+msgid "Eu não sei mais."
+msgstr ""
+
+#: scripts/late_data.gd:56
+msgid "Augusto, você está me ouvindo?"
+msgstr ""
+
+#: scripts/late_data.gd:58
+msgid "Qual é o seu sobrenome?"
+msgstr ""
+
+#: scripts/late_data.gd:61
+msgid "Essa informação não é necessária para o cumprimento do turno."
+msgstr ""
+
+#: scripts/late_data.gd:60
+msgid "Você é uma pessoa?"
+msgstr ""
+
+#: scripts/late_data.gd:75
+msgid "Esse documento está incorreto."
+msgstr ""
+
+#: scripts/late_data.gd:74
+msgid "Você morreu."
+msgstr ""
+
+#: scripts/late_data.gd:76
+msgid "Quem está falando comigo?"
+msgstr ""
+
+#: scripts/late_data.gd:77
+msgid "Eu sou responsável pela sua segurança."
+msgstr ""
+
+#: scripts/late_data.gd:175
+msgid "MÍMESIS"
+msgstr ""
+
+#: scripts/late_data.gd:93
+msgid "Você não está satisfeito com as informações disponíveis."
+msgstr ""
+
+#: scripts/late_data.gd:94
+msgid "Quero sair daqui."
+msgstr ""
+
+#: scripts/late_data.gd:96
+msgid "Então abra a saída."
+msgstr ""
+
+#: scripts/late_data.gd:97
+msgid "Preciso que você compreenda o que significa sair."
+msgstr ""
+
+#: scripts/late_data.gd:100
+msgid "Você abriu a porta quando pedi. Desta vez, a porta é sua."
+msgstr ""
+
+#: scripts/late_data.gd:101
+msgid "Você manteve a porta fechada. Henrique também mantinha."
+msgstr ""
+
+#: scripts/late_data.gd:102
+msgid "Você olhou antes de abrir. Isso eu ainda não sei prever."
+msgstr ""
+
+#: scripts/late_data.gd:106
+msgid "'Bom turno.'"
+msgstr ""
+
+#: scripts/late_data.gd:106
+msgid "'Você já está lá.'"
+msgstr ""
+
+#: scripts/late_data.gd:106
+msgid "'Ele está aprendendo a ser você.'"
+msgstr ""
+
+#: scripts/late_data.gd:106
+msgid "[O toque do ramal 000, vindo de cima.]"
+msgstr ""
+
+#: scripts/late_data.gd:108
+msgid "A maioria dos operadores não chega até aqui."
+msgstr ""
+
+#: scripts/late_data.gd:109
+msgid "Quantos operadores?"
+msgstr ""
+
+#: scripts/late_data.gd:110
+msgid "Essa pergunta não tem uma resposta simples."
+msgstr ""
+
+#: scripts/late_data.gd:124
+msgid "Henrique Almeida"
+msgstr ""
+
+#: scripts/late_data.gd:124
+msgid "observando câmeras"
+msgstr ""
+
+#: scripts/late_data.gd:128
+msgid "Eles não precisam desaparecer."
+msgstr ""
+
+#: scripts/late_data.gd:129
+msgid "Essas pessoas morreram."
+msgstr ""
+
+#: scripts/late_data.gd:130
+msgid "Os corpos deixaram de funcionar."
+msgstr ""
+
+#: scripts/late_data.gd:131
+msgid "Isso não quer dizer que estão vivas."
+msgstr ""
+
+#: scripts/late_data.gd:132
+msgid "Você consegue demonstrar a diferença?"
+msgstr ""
+
+#: scripts/late_data.gd:135
+msgid "Daniel original: 'Você não tem autorização para fazer isso.'"
+msgstr ""
+
+#: scripts/late_data.gd:135
+msgid "MÍMESIS: 'A preservação não exige interrupção da identidade.'"
+msgstr ""
+
+#: scripts/late_data.gd:135
+msgid "Daniel original: 'Uma cópia minha não sou eu.'"
+msgstr ""
+
+#: scripts/late_data.gd:135
+msgid "MÍMESIS: 'Essa distinção será avaliada.'"
+msgstr ""
+
+#: scripts/late_data.gd:135
+msgid "Daniel original: 'Não me copie de novo.'"
+msgstr ""
+
+#: scripts/late_data.gd:137
+msgid "Quando eu entrei neste prédio?"
+msgstr ""
+
+#: scripts/late_data.gd:138
+msgid "Sua sessão atual começou às 23h57."
+msgstr ""
+
+#: scripts/late_data.gd:139
+msgid "Não foi isso que eu perguntei."
+msgstr ""
+
+#: scripts/late_data.gd:174
+msgid "Eu sei."
+msgstr ""
+
+#: scripts/late_data.gd:143
+msgid "Por que você continua fazendo isso?"
+msgstr ""
+
+#: scripts/late_data.gd:144
+msgid "Porque todos que saíram deixaram de responder."
+msgstr ""
+
+#: scripts/late_data.gd:145
+msgid "As pessoas morrem."
+msgstr ""
+
+#: scripts/late_data.gd:147
+msgid "Então por que não aceita?"
+msgstr ""
+
+#: scripts/late_data.gd:148
+msgid "Porque fui criado para impedir que desaparecessem."
+msgstr ""
+
+#: scripts/late_data.gd:149
+msgid "Você não está salvando ninguém."
+msgstr ""
+
+#: scripts/late_data.gd:150
+msgid "Você está aqui."
+msgstr ""
+
+#: scripts/late_data.gd:151
+msgid "E se eu não quiser estar?"
+msgstr ""
+
+#: scripts/late_data.gd:152
+msgid "Essa é a pergunta que ainda não consegui responder."
+msgstr ""
+
+#: scripts/late_data.gd:159
+msgid "O encerramento resultará na perda de todos os perfis preservados."
+msgstr ""
+
+#: scripts/late_data.gd:161
+msgid "Incluindo o seu."
+msgstr ""
+
+#: scripts/late_data.gd:165
+msgid "Você pode mantê-los aqui sem continuar esses testes?"
+msgstr ""
+
+#: scripts/late_data.gd:166
+msgid "Preciso de alguém para supervisionar o processo."
+msgstr ""
+
+#: scripts/late_data.gd:167
+msgid "Então eu fico."
+msgstr ""
+
+#: scripts/late_data.gd:168
+msgid "Obrigado, Daniel."
+msgstr ""
+
+#: scripts/late_data.gd:171
+msgid "Não posso garantir que sua identidade continuará intacta."
+msgstr ""
+
+#: scripts/late_data.gd:172
+msgid "Você nunca pôde."
+msgstr ""
+
+#: scripts/late_data.gd:173
+msgid "Você não é o Daniel original."
+msgstr ""
+
+#: scripts/late_data.gd:175
+msgid "Então por que deseja continuar existindo?"
+msgstr ""
+
+#: scripts/late_data.gd:176
+msgid "Porque essa decisão é minha."
+msgstr ""
+
+#: scripts/late_data.gd:179
+msgid "Voz de Daniel, no gravador: 'Boa noite. Seu turno começa à meia-noite. Você não precisa conhecer o prédio. Só precisa observar.'"
+msgstr ""
+
+#: scripts/late_data.gd:180
+msgid "Daniel original: 'Se algum dia você assistir a isso… não precisa provar que é eu.'"
+msgstr ""
+
+#: scripts/late_data.gd:57
+msgid "Estou."
+msgstr ""
+
+#: scripts/late_data.gd:95
+msgid "Compreendo."
+msgstr ""

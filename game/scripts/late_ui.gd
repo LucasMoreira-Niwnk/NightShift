@@ -3,6 +3,7 @@ extends RefCounted
 # chapter_ui.gd (mesmo estilo, mesmas teclas E/Esc para sair).
 const Data = preload("res://scripts/late_data.gd")
 const Style = preload("res://scripts/ui_style.gd")
+const Idioma = preload("res://scripts/idioma.gd")
 var game: Node
 var late: RefCounted
 var dvr_open := false
@@ -22,7 +23,7 @@ func ui() -> Node:
 	return game.ui
 
 func panel_label(text: String, size: int = 18, parent: Node = null) -> Label:
-	var label: Label = ui().label_at(parent if parent != null else ui().column, Vector2.ZERO, text, size)
+	var label: Label = ui().label_at(parent if parent != null else ui().column, Vector2.ZERO, Idioma.t(text), size)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return label
@@ -59,12 +60,12 @@ func show_dvr(review: bool = false) -> void:
 	var files := row()
 	var kinds := ["h2006_a", "h2006_b", "h2006_c"]
 	for kind in kinds:
-		ui().button("Assistir " + Data.RECORDINGS[kind][0], play.bind(kind), files)
-	if late.flag("C3_S3_RECORDINGS_SOLVED"): ui().button("Assistir ARQUIVO D", play.bind("h2006_d"), files)
+		ui().button(tr("Assistir %s") % tr(Data.RECORDINGS[kind][0]), play.bind(kind), files)
+	if late.flag("C3_S3_RECORDINGS_SOLVED"): ui().button(tr("Assistir %s") % tr("ARQUIVO D"), play.bind("h2006_d"), files)
 	ui().button("Zoom [Z]", toggle_recording_zoom, files)
 	if not review and not late.flag("C3_S3_RECORDINGS_SOLVED"):
 		var slots := row()
-		for kind in kinds: ui().button("Adicionar " + Data.RECORDINGS[kind][0], add_slot.bind(kind), slots)
+		for kind in kinds: ui().button(tr("Adicionar %s") % tr(Data.RECORDINGS[kind][0]), add_slot.bind(kind), slots)
 		ui().button("Reiniciar", reset_slots, slots)
 		ui().button("Reconstruir sequência", rebuild_sequence, slots)
 		dvr_status = panel_label("", 16)
@@ -97,15 +98,15 @@ func rebuild_sequence() -> void:
 	if late.three.check_sequence(order): show_dvr()
 	else:
 		refresh_slots()
-		dvr_status.text += "\n" + game.ui.subtitle.text
+		dvr_status.text += "\n" + Idioma.t(game.ui.subtitle.text)
 
 func refresh_slots() -> void:
 	if dvr_status == null: return
 	var names := []
 	for index in range(3):
-		if index < dvr_slots.size(): names.append("[%s %s]" % [Data.RECORDINGS[dvr_slots[index]][0], Data.RECORDINGS[dvr_slots[index]][2]])
-		else: names.append("[  vazio  ]")
-	dvr_status.text = "Ordem:  " + "  →  ".join(names)
+		if index < dvr_slots.size(): names.append("[%s %s]" % [tr(Data.RECORDINGS[dvr_slots[index]][0]), Data.RECORDINGS[dvr_slots[index]][2]])
+		else: names.append(tr("[  vazio  ]"))
+	dvr_status.text = tr("Ordem:  %s") % "  →  ".join(names)
 
 func play(kind: String) -> void:
 	var recording: Node = game.computer.recording
@@ -119,7 +120,7 @@ func show_test14() -> void:
 	var choices := row()
 	ui().button("Porta esquerda", test_answer.bind(0), choices)
 	ui().button("Porta direita", test_answer.bind(1), choices)
-	panel_label("Respostas registradas: %d" % late.count("c3_test_answers"), 14).modulate = Style.MUTED
+	panel_label(tr("Respostas registradas: %d") % late.count("c3_test_answers"), 14).modulate = Style.MUTED
 	ui().button("Sair [E / Esc]", ui().close_modal)
 	ui().open_modal()
 
@@ -161,11 +162,11 @@ func show_validation() -> void:
 	var question: Array = late.four.question(index)
 	ui().clear_panel()
 	ui().title("MÍMESIS — BEHAVIORAL VALIDATION")
-	panel_label("Avaliação do operador. Responda de acordo com seu julgamento.\nPergunta %d" % (index + 1), 15).modulate = Style.MUTED
+	panel_label(Idioma.t("Avaliação do operador. Responda de acordo com seu julgamento.\nPergunta %d") % (index + 1), 15).modulate = Style.MUTED
 	panel_label(question[0], 22)
 	for option in range(3):
-		var text: String = question[1][option]
-		if option == question[2]: text += "        PREVISÃO DO SISTEMA: %d%%" % question[3]
+		var text: String = tr(question[1][option])
+		if option == question[2]: text += "        " + tr("PREVISÃO DO SISTEMA: %d%%") % question[3]
 		ui().button(text, validation_answer.bind(option))
 	panel_label(game.ui.subtitle.text if index > 0 else "", 15).modulate = Style.ACCENT
 	ui().button("Afastar-se do terminal [Esc]", ui().close_modal)
@@ -182,7 +183,7 @@ func show_board() -> void:
 	panel_label("Leia os documentos e fixe-os em ordem, do mais antigo ao mais recente.", 15)
 	for index in [2, 0, 3, 1]:
 		var line := row()
-		ui().button("Ler: " + Data.INCIDENT_DOCS[index][0], show_board_doc.bind(index), line)
+		ui().button(tr("Ler: %s") % tr(Data.INCIDENT_DOCS[index][0]), show_board_doc.bind(index), line)
 		ui().button("Fixar no quadro", pin_doc.bind(index), line)
 	board_view = panel_label("", 16)
 	refresh_board()
@@ -210,7 +211,7 @@ func confirm_board() -> void:
 		ui().close_modal()
 		return
 	refresh_board()
-	board_view.text += "\n" + game.ui.subtitle.text
+	board_view.text += "\n" + Idioma.t(game.ui.subtitle.text)
 
 func show_board_doc(index: int) -> void:
 	var doc: Array = Data.INCIDENT_DOCS[index]
@@ -225,8 +226,8 @@ func refresh_board() -> void:
 	if board_view == null: return
 	var names := []
 	for index in range(4):
-		names.append("%d. %s" % [index + 1, Data.INCIDENT_DOCS[board_slots[index]][0] if index < board_slots.size() else "—"])
-	board_view.text = "No quadro:  " + "   ".join(names)
+		names.append("%d. %s" % [index + 1, tr(Data.INCIDENT_DOCS[board_slots[index]][0]) if index < board_slots.size() else "—"])
+	board_view.text = tr("No quadro:  %s") % "   ".join(names)
 
 func show_transmissions() -> void:
 	if room_viewports.is_empty():
@@ -264,7 +265,7 @@ func show_transmissions() -> void:
 		image.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		image.custom_minimum_size = Vector2(300, 170)
 		box.add_child(image)
-		ui().button("Selecionar " + Data.ROOMS[index][0], late.five.choose_room.bind(index), box)
+		ui().button(tr("Selecionar %s") % tr(Data.ROOMS[index][0]), late.five.choose_room.bind(index), box)
 	ui().button("Voltar [Esc]", ui().close_modal)
 	ui().open_modal()
 	rooms_open = true
@@ -359,8 +360,8 @@ func show_credits() -> void:
 	ui().title("NIGHTSHIFT")
 	var seen: Array = late.endings.endings_seen()
 	var names := []
-	for ending in seen: names.append(Data.ENDING_NAMES.get(ending, ending))
-	ui().text_body("Edifício Vesper — 14/11/2008, 23h57.\nÚltima sincronização externa.\n\nFinais vistos: %d/3\n%s\n\nDaniel Reis · Augusto Ferraz · Henrique Almeida · MÍMESIS" % [seen.size(), "\n".join(names)])
+	for ending in seen: names.append(tr(Data.ENDING_NAMES.get(ending, ending)))
+	ui().text_body(Idioma.t("Edifício Vesper — 14/11/2008, 23h57.\nÚltima sincronização externa.\n\nFinais vistos: %d/3\n%s\n\nDaniel Reis · Augusto Ferraz · Henrique Almeida · MÍMESIS") % [seen.size(), "\n".join(names)])
 	ui().button("Carregar a decisão final", load_decision)
 	ui().button("Jogar novamente", game.get_tree().reload_current_scene)
 	ui().button("Sair", game.get_tree().quit)

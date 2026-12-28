@@ -34,7 +34,7 @@ func objective() -> String:
 		41: return "Sala de servidores: abra o arquivo protegido."
 		42, 43:
 			var text := "Núcleo: o terminal oferece dois comandos."
-			if late.flag("C5_S6_EXPORT_UNLOCKED"): text += " A exportação está preparada."
+			if late.flag("C5_S6_EXPORT_UNLOCKED"): text = "Núcleo: o terminal oferece dois comandos. A exportação está preparada."
 			elif late.export_fragments() >= 3: text += "\nSala de manutenção, ao lado do núcleo. A porta aceita a matrícula do Augusto."
 			elif late.flag("C3_S5_TAPE_COLLECTED"): text += "\nHenrique falou de um lugar onde ele não olha. Não conseguiu terminar."
 			return text
@@ -62,7 +62,7 @@ func interact(id: String) -> bool:
 		"profile_0", "profile_1", "profile_2", "profile_3", "profile_4", "profile_5":
 			var index := int(id.substr(8))
 			late.mark("c5_profile_seen_%d" % index)
-			late.say("%s — %s." % [Data.PROFILES[index][0], Data.PROFILES[index][1]] if not late.flag("scare_c5_recognition_done") else "O monitor de %s está apagado." % Data.PROFILES[index][0])
+			late.say("%s — %s." % [tr(Data.PROFILES[index][0]), tr(Data.PROFILES[index][1])] if not late.flag("scare_c5_recognition_done") else tr("O monitor de %s está apagado.") % tr(Data.PROFILES[index][0]))
 		"door_panel": late.say("PAINEL DE PORTAS\nNÚCLEO — PORTA ABERTA · SERVIDORES — LIVRE · MANUTENÇÃO — TECLADO")
 		"power_meter": late.say("MEDIDOR DE CONSUMO\nMONITOR CTRL — 38 W — ATIVO · SALAS A/C — SEM CARGA")
 		"control_console":
@@ -93,7 +93,7 @@ func descent_tick() -> void:
 		late.bump("c5_echoes")
 		var source: Vector3 = late.basement.echo_points[echoes]
 		game.sound.play("ring" if echoes == 3 else "static", source, -18)
-		late.say("[Uma voz de outro andar, de cima ou de baixo:] " + Data.DESCENT_ECHOES[echoes])
+		late.say(tr("[Uma voz de outro andar, de cima ou de baixo:]") + " " + tr(Data.DESCENT_ECHOES[echoes]))
 		if echoes == 1: descent_dialogue()
 	if local.z < 7.6 and local.y < 0.6:
 		late.mark("C5_S1_BASEMENT_ENTER")
@@ -243,7 +243,7 @@ func enter_code(code: String) -> bool:
 	return false
 
 func check_export(instance: int, kind: int, destination: int) -> String:
-	if instance != 20: return "INSTÂNCIA INATIVA — DR-%03d não corresponde à sessão em execução." % instance
+	if instance != 20: return tr("INSTÂNCIA INATIVA — DR-%03d não corresponde à sessão em execução.") % instance
 	if kind != 1: return "CLASSE RÉPLICA SERÁ REINCORPORADA — somente instâncias classificadas como divergentes podem ser exportadas."
 	if destination != 2: return "DESTINO MONITORADO — a partição escolhida está sob observação."
 	late.mark("export_prepared")
@@ -260,7 +260,7 @@ func conversation() -> void:
 	if not finished or token != game.chapter.event_generation:
 		conversation_running = false
 		return
-	late.say("MÍMESIS: '%s'" % ("Você se parece com ele mais do que qualquer outra sessão." if late.correspondence() >= 72 else "Você não se parece com ele. Também não se parece com você."))
+	late.say("MÍMESIS: '%s'" % tr("Você se parece com ele mais do que qualquer outra sessão." if late.correspondence() >= 72 else "Você não se parece com ele. Também não se parece com você."))
 	await late.timer(0.1 if OS.get_cmdline_user_args().has("--smoke-test") else 4.0)
 	conversation_running = false
 	if token != game.chapter.event_generation: return

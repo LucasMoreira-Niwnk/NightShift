@@ -16,12 +16,28 @@ Não achei estatística pública só de "terror indie barato por país". Os caso
 
 Em [21 jogos com dados reais](https://www.trapster.gg/blog/game-localization-steam) (gêneros variados), as listas de desejos vieram de: EUA 28,6%, Alemanha 8,6%, Rússia 7,1%, China 6,5%, Brasil 2,9%.
 
+## O que jogos parecidos traduziram
+
+Loja do Steam, 28/12/2026: 18 jogos de terror indie de até US$ 15, escolhidos à mão pela semelhança (The Exit 8, Iron Lung, Buckshot Roulette, Mouthwashing, Chilla's Art e outros). É uma amostra pequena, só de jogos que deram certo.
+
+| Idioma | Quantos dos 18 |
+|---|---|
+| Inglês | 18 |
+| Japonês, coreano | 13 |
+| Chinês simplificado, russo | 12 |
+| Alemão | 11 |
+| Francês, português do Brasil, chinês tradicional | 10 |
+| Espanhol da Espanha, italiano | 9 |
+| Espanhol da América Latina, turco | 8 |
+
+Voz: quase todos têm em um idioma só ou não marcam nenhum; o resto é legenda. O Steam não mostra vendas por país de outros jogos. A contagem de análises por idioma, que ajudaria, recusou as consultas neste dia.
+
 ## Ordem sugerida
 
 1. **Inglês**: abre EUA, Canadá e Reino Unido, e serve de base para os outros.
 2. **Chinês simplificado e russo**: muita gente e, nos dois, pouca alternativa em inglês.
 3. **Espanhol da América Latina**: próximo do português e fácil de revisar.
-4. **Alemão e japonês**: depois, se a página do Steam mostrar interesse desses países.
+4. **Japonês, coreano e alemão**: comuns nesse gênero; depois, se a página do Steam mostrar interesse desses países.
 
 Traduzir primeiro a **página do Steam**; os países que mais colocarem o jogo na lista de desejos decidem a ordem final. Vozes: português e inglês; o resto só com legenda.
 

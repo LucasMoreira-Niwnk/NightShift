@@ -2,6 +2,7 @@ extends CanvasLayer
 
 const Style = preload("res://scripts/ui_style.gd")
 const Settings = preload("res://scripts/game_settings.gd")
+const Idioma = preload("res://scripts/idioma.gd")
 var chapter_label: Label
 var zone_label: Label
 var time_label: Label
@@ -265,8 +266,11 @@ func keycap_row(parent: Control, keys: Array) -> HBoxContainer:
 	parent.add_child(row)
 	for entry in keys:
 		row.add_child(keycap(entry[0]))
-		var text := label_at(row, Vector2.ZERO, entry[1] + "   ", 15)
+		var text := label_at(row, Vector2.ZERO, entry[1], 15)
 		text.modulate = Style.MUTED
+		var gap := Control.new()
+		gap.custom_minimum_size.x = 2
+		row.add_child(gap)
 	return row
 
 func _process(delta: float) -> void:
@@ -298,13 +302,13 @@ func _process(delta: float) -> void:
 	time_label.text = game.world.clocks[0].displayed_time
 	light_label.text = "LANTERNA · NÃO COLETADA"
 	if game.player.has_flashlight and game.player.flashlight:
-		light_label.text = "LANTERNA · " + ("LIGADA" if game.player.flashlight.visible else "DESLIGADA")
+		light_label.text = "LANTERNA · LIGADA" if game.player.flashlight.visible else "LANTERNA · DESLIGADA"
 	inventory_card.hide()
 	var free_view: bool = not modal and not paused and not ending
 	controls_hint.visible = free_view and game.chapter.elapsed < 40
 	if subtitle.text != caption_source:
 		caption_source = subtitle.text
-		caption_text.text = caption_bbcode(caption_source)
+		caption_text.text = caption_bbcode(Idioma.t(caption_source))
 	if free_view:
 		reticle.hovering = not hint.text.is_empty()
 		prompt_card.visible = reticle.hovering and game.player.controls_enabled
@@ -353,7 +357,7 @@ func label_at(parent: Node, location: Vector2, text: String, font_size: int) -> 
 
 func show_banner(kicker: String, body: String, seconds: float = 6.0) -> void:
 	banner_kicker.text = kicker
-	banner_body.text = body
+	banner_body.text = Idioma.t(body)
 	banner_hold = seconds
 	banner_age = 0.0
 
@@ -384,8 +388,8 @@ func update_objective(stage: int, text: String) -> void:
 		scene = stage - 9
 		scenes = 9
 		titles = preload("res://scripts/chapter_two_data.gd").TITLES
-	chapter_label.text = "CAPÍTULO %d  /  %02d — %s" % [number, mini(scene + 1, scenes), titles[mini(scene, titles.size() - 1)].to_upper()]
-	objective_label.text = text
+	chapter_label.text = tr("CAPÍTULO %d  /  %02d — %s") % [number, mini(scene + 1, scenes), tr(titles[mini(scene, titles.size() - 1)]).to_upper()]
+	objective_label.text = Idioma.t(text)
 	for index in range(progress_segments.size()):
 		progress_segments[index].visible = index < scenes
 		progress_segments[index].color = Style.ACCENT if index <= scene else Color(0.14, 0.2, 0.18)
@@ -417,7 +421,7 @@ func clear_panel() -> void:
 		child.queue_free()
 
 func title(text: String) -> void:
-	var head := label_at(column, Vector2.ZERO, text, 30)
+	var head := label_at(column, Vector2.ZERO, Idioma.t(text), 30)
 	head.add_theme_font_override("font", display)
 	# Folga no topo: a rolagem cortava o acento das maiúsculas.
 	var room := StyleBoxEmpty.new()
@@ -449,7 +453,7 @@ func menu_button(text: String, callback: Callable, parent: Node = null) -> Butto
 
 func text_body(text: String) -> void:
 	var label := Label.new()
-	label.text = text
+	label.text = Idioma.t(text)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.add_theme_font_size_override("font_size", 20)
@@ -475,7 +479,7 @@ func resume_button() -> Button:
 
 func paper_label(text: String, size: int, color: Color, bold: bool = false) -> Label:
 	var label := Label.new()
-	label.text = text
+	label.text = Idioma.t(text)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.add_theme_font_override("font", mono_bold if bold else mono)
@@ -506,7 +510,7 @@ func document(heading: String, content: String, final: bool = false) -> void:
 	column.remove_child(stamp)
 	top.add_child(stamp)
 	stamp.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	paper_label(heading.to_upper(), 25, Style.PAPER_INK, true)
+	paper_label(tr(heading).to_upper(), 25, Style.PAPER_INK, true)
 	var rule := ColorRect.new()
 	rule.color = Style.PAPER_EDGE
 	rule.custom_minimum_size = Vector2(0, 2)
@@ -585,7 +589,7 @@ func show_breakers() -> void:
 	panel.anchor_top = 0.05
 	panel.anchor_bottom = 0.95
 	title("Quadro elétrico — Sala técnica")
-	text_body("F1: " + ("reposição instalada" if game.chapter.has_flag("fuse_replaced") else "cartucho ausente/queimado") + ".\nA sequência de partida consta na ordem de manutenção arquivada na administração.\nIsole o quadro antes de substituir o cartucho físico ao lado do painel.")
+	text_body(("F1: reposição instalada." if game.chapter.has_flag("fuse_replaced") else "F1: cartucho ausente/queimado.") + "\nA sequência de partida consta na ordem de manutenção arquivada na administração.\nIsole o quadro antes de substituir o cartucho físico ao lado do painel.")
 	breaker_buttons.clear()
 	for index in range(4):
 		var control := button("", func():
@@ -611,7 +615,7 @@ func show_network_patch() -> void:
 	grid.columns = 4
 	column.add_child(grid)
 	for port in range(1, 9):
-		button("PORTA %02d" % port, func(): game.chapter.act_two.restore_network(port), grid)
+		button(tr("PORTA %02d") % port, func(): game.chapter.act_two.restore_network(port), grid)
 	button("Voltar", close_modal)
 	open_modal()
 
@@ -630,7 +634,7 @@ func show_participants() -> void:
 func update_breakers() -> void:
 	var names := ["A — Recepção", "B — Corredor", "C — Arquivo", "D — Subsolo"]
 	for index in range(4):
-		breaker_buttons[index].text = names[index] + ("  [LIGADO]" if game.chapter.breakers[index] else "  [DESLIGADO]")
+		breaker_buttons[index].text = tr(names[index]) + "  " + tr("[LIGADO]" if game.chapter.breakers[index] else "[DESLIGADO]")
 
 func toggle_pause() -> void:
 	if ending: return
@@ -671,10 +675,10 @@ func show_pause_menu(notice: String = "") -> void:
 	panel.add_theme_stylebox_override("panel", side)
 	var logo := label_at(column, Vector2.ZERO, "NIGHTSHIFT", 40)
 	logo.add_theme_font_override("font", Style.display_font(8, 0.8))
-	var chapter_name := label_at(column, Vector2.ZERO, "PAUSADO — " + preload("res://scripts/late_data.gd").CHAPTER_NAMES[game.chapter.chapter_number() - 1], 16)
+	var chapter_name := label_at(column, Vector2.ZERO, tr("PAUSADO — %s") % tr(preload("res://scripts/late_data.gd").CHAPTER_NAMES[game.chapter.chapter_number() - 1]), 16)
 	chapter_name.add_theme_font_override("font", Style.display_font(2, 0.3))
 	chapter_name.modulate = Style.ACCENT
-	var where := label_at(column, Vector2.ZERO, "%s  ·  %s" % [time_label.text, zone_label.text], 15)
+	var where := label_at(column, Vector2.ZERO, "%s  ·  %s" % [time_label.text, tr(zone_label.text)], 15)
 	where.modulate = Style.MUTED
 	var gap := Control.new()
 	gap.custom_minimum_size.y = 8
@@ -718,14 +722,14 @@ func choice_row(options: Dictionary, selected: String, callback: Callable) -> HB
 	return row
 
 func slider_row(text: String, value: float, minimum: float, maximum: float, step: float, suffix: String, callback: Callable) -> HSlider:
-	var caption := label_at(column, Vector2.ZERO, "%s: %s%s" % [text, snappedf(value, step), suffix], 18)
+	var caption := label_at(column, Vector2.ZERO, "%s: %s%s" % [tr(text), snappedf(value, step), suffix], 18)
 	var slider := HSlider.new()
 	slider.min_value = minimum
 	slider.max_value = maximum
 	slider.step = step
 	slider.value = value
 	slider.value_changed.connect(func(changed: float):
-		caption.text = "%s: %s%s" % [text, snappedf(changed, step), suffix]
+		caption.text = "%s: %s%s" % [tr(text), snappedf(changed, step), suffix]
 		callback.call(changed))
 	column.add_child(slider)
 	return slider
@@ -760,7 +764,7 @@ func show_video_settings() -> void:
 	title("VÍDEO")
 	var values: Dictionary = game.settings
 	var quality := Settings.preset_of(values)
-	label_at(column, Vector2.ZERO, "— QUALIDADE" + ("  ·  PERSONALIZADA NO AVANÇADO" if quality.is_empty() else ""), 16).modulate = Style.ACCENT
+	label_at(column, Vector2.ZERO, "— QUALIDADE  ·  PERSONALIZADA NO AVANÇADO" if quality.is_empty() else "— QUALIDADE", 16).modulate = Style.ACCENT
 	choice_row(Settings.PRESET_NAMES, quality, func(id: String):
 		game.update_settings(Settings.preset(id))
 		show_video_settings())
@@ -805,7 +809,7 @@ func show_light_settings() -> void:
 	label_at(column, Vector2.ZERO, "— MAPA DE LUZ ASSADO", 16).modulate = Style.ACCENT
 	var assada = game.world.baked_light
 	toggle_row("Usar luz e sombra assadas", bool(values.get("baked_light", false)), func(on: bool): game.update_setting("baked_light", on))
-	label_at(column, Vector2.ZERO, "%s  (%d lâmpadas, %d vidraças mapeadas)" % [assada.estado(), culling.lamps.size(), culling.panes.size()], 16)
+	label_at(column, Vector2.ZERO, tr("%s  (%d lâmpadas, %d vidraças mapeadas)") % [assada.estado(), culling.lamps.size(), culling.panes.size()], 16)
 
 	label_at(column, Vector2.ZERO, "— FILTROS", 16).modulate = Style.ACCENT
 	choice_row(game.world.filters.NOMES, String(values.get("filtro", "nenhum")), func(id: String):
@@ -825,6 +829,20 @@ func show_settings() -> void:
 	button("Vídeo", show_video_settings)
 	button("Controles", show_control_settings)
 	button("Dificuldade — desconforto", show_discomfort_settings)
+	button("Idioma / Language", show_language_settings)
+	resume_button()
+
+func show_language_settings() -> void:
+	clear_panel()
+	title("Idioma / Language")
+	for id in Idioma.NOMES:
+		var option := button(Idioma.NOMES[id], func():
+			game.update_setting("idioma", id)
+			game.chapter.refresh()
+			show_language_settings())
+		option.toggle_mode = true
+		option.set_pressed_no_signal(id == String(game.settings.get("idioma", Idioma.PADRAO)))
+	button("Voltar", show_settings)
 	resume_button()
 
 func show_control_settings() -> void:
@@ -893,11 +911,11 @@ func show_ending(chapter_number: int = 1) -> void:
 		button("Continuar — O Funcionário Ausente", func(): game.chapter.late.three.begin())
 	elif chapter_number == 3:
 		title("CAPÍTULO 3 CONCLUÍDO\nO Funcionário Ausente")
-		text_body("03:00\nPERFIL COMPORTAMENTAL: %d%%\nREFERÊNCIA: HENRIQUE ALMEIDA\nOBSERVAÇÃO: OPERADOR INTERROMPEU TESTE 14.\n\nHenrique: 'Ele está aprendendo a ser você.'\n\nPróximo capítulo: O Protocolo" % game.chapter.late.correspondence())
+		text_body(Idioma.t("03:00\nPERFIL COMPORTAMENTAL: %d%%\nREFERÊNCIA: HENRIQUE ALMEIDA\nOBSERVAÇÃO: OPERADOR INTERROMPEU TESTE 14.\n\nHenrique: 'Ele está aprendendo a ser você.'\n\nPróximo capítulo: O Protocolo") % game.chapter.late.correspondence())
 		button("Continuar — O Protocolo", func(): game.chapter.late.four.begin())
 	else:
 		title("CAPÍTULO 4 CONCLUÍDO\nO Protocolo")
-		text_body("04:00\nCORRESPONDÊNCIA: %d%%\nACESSO AO SUBSOLO: AUTORIZADO\n\nMÍMESIS: 'Preciso que você compreenda o que significa sair.'\n\nPróximo capítulo: Última Transmissão" % game.chapter.late.correspondence())
+		text_body(Idioma.t("04:00\nCORRESPONDÊNCIA: %d%%\nACESSO AO SUBSOLO: AUTORIZADO\n\nMÍMESIS: 'Preciso que você compreenda o que significa sair.'\n\nPróximo capítulo: Última Transmissão") % game.chapter.late.correspondence())
 		button("Continuar — Última Transmissão", func(): game.chapter.late.five.begin())
 	button("Jogar novamente", func(): get_tree().reload_current_scene())
 	button("Sair", func(): get_tree().quit())
@@ -917,7 +935,7 @@ func show_inventory(selected: String = "") -> void:
 	clear_panel()
 	inventory_open = true
 	title("BOLSA DE SERVIÇO")
-	var summary := label_at(column, Vector2.ZERO, "Daniel Reis  /  Plantão noturno  /  " + game.world.clocks[0].displayed_time, 14)
+	var summary := label_at(column, Vector2.ZERO, tr("Daniel Reis  /  Plantão noturno  /  %s") % game.world.clocks[0].displayed_time, 14)
 	summary.modulate = Style.MUTED
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 28)

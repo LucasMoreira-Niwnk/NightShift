@@ -46,9 +46,9 @@ func disponivel() -> bool:
 
 func estado() -> String:
 	if not disponivel(): return "Nenhum bake em disco. Gere com tools/godot.ps1 -Mode export e asse cada parte no editor."
-	var partes := ", ".join(por_parte.values()) if not por_parte.is_empty() else "ainda não montado"
-	if not aplicado: return "Bake em disco, desligado (%s)." % partes
-	return "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas apagadas." % [casadas, total, partes, apagadas]
+	var partes := ", ".join(por_parte.values()) if not por_parte.is_empty() else tr("ainda não montado")
+	if not aplicado: return tr("Bake em disco, desligado (%s).") % partes
+	return tr("Luz assada ativa em %d de %d malhas (%s); %d lâmpadas apagadas.") % [casadas, total, partes, apagadas]
 
 # Pedido de ligar que espera o cenario ficar pronto: o predio so termina de
 # trocar camadas e malhas na ultima etiquetagem (RETAG_AT). Montar antes disso

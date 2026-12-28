@@ -97,6 +97,7 @@ func _draw() -> void:
 		var box := Rect2(origin + Vector2(rect.position.y,-rect.end.x) * scale_unit,Vector2(rect.size.y,rect.size.x) * scale_unit)
 		var title: String = room[0]
 		if title == "SEGURANÇA": title = "VIGILÂNCIA"
+		title = tr(title)
 		var font_size := 11 if box.size.x < 100 else 13
 		var width := font.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x
 		text_at(box.get_center()+Vector2(-width/2,4),title,font_size,Color("e4eef0"))
@@ -123,7 +124,7 @@ func _draw() -> void:
 		draw_colored_polygon(PackedVector2Array([dot+forward*18,dot-forward*8+side*7,dot-forward*8-side*7]),Color("59f3af"))
 		draw_arc(dot,12,0,TAU,32,Color(0.35,0.95,0.68,0.5),1.0)
 		text_at(dot+Vector2(14,19),"DANIEL",12,Color("59f3af"))
-	text_at(Vector2(14,22),"N ←  /  VESPER / " + ["TÉRREO E EXTERIOR", "2º ANDAR", "PAVIMENTO SEM REGISTRO", "SUBSOLO — PROJETO MÍMESIS"][sector],15,Color("9fd0ee"))
+	text_at(Vector2(14,22),"N ←  /  VESPER / " + tr(["TÉRREO E EXTERIOR", "2º ANDAR", "PAVIMENTO SEM REGISTRO", "SUBSOLO — PROJETO MÍMESIS"][sector]),15,Color("9fd0ee"))
 
 # Letra com contorno escuro: a foto por baixo é cheia de detalhe.
 func text_at(point: Vector2, text: String, font_size: int, color: Color) -> void:

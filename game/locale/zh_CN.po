@@ -1,0 +1,3761 @@
+# Tradução feita por IA a partir do português; precisa de revisão de um falante nativo.
+# A chave (msgid) é a frase exata que está no código, em português.
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Nenhum bake em disco. Gere com tools/godot.ps1 -Mode export e asse cada parte no editor."
+msgstr "磁盘上没有烘焙光照。请用 tools/godot.ps1 -Mode export 生成，并在编辑器中烘焙各部分。"
+
+msgid "ainda não montado"
+msgstr "尚未构建"
+
+msgid "Bake em disco, desligado (%s)."
+msgstr "磁盘上有烘焙光照，未启用（%s）。"
+
+msgid "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas apagadas."
+msgstr "烘焙光照已应用于 %d / %d 个网格（%s）；关闭了 %d 盏灯。"
+
+msgid "%s: sem bake"
+msgstr "%s：无烘焙"
+
+msgid "%s: bake velho"
+msgstr "%s：烘焙已过期"
+
+msgid "ACESSO RESTRITO · CIRCUITO D / ISOLADO"
+msgstr "限制进入 · D 回路 / 已隔离"
+
+msgid "escada de serviço"
+msgstr "员工楼梯"
+
+msgid "SUBSOLO 1"
+msgstr "地下 1 层"
+
+msgid "SUBSOLO 2"
+msgstr "地下 2 层"
+
+msgid "SUBSOLO 3"
+msgstr "地下 3 层"
+
+msgid "SUBSOLO 7\nPROJETO MÍMESIS"
+msgstr "地下 7 层\nMÍMESIS 计划"
+
+msgid "PROJETO MÍMESIS — PRESERVAÇÃO COGNITIVA"
+msgstr "MÍMESIS 计划 — 认知保存"
+
+msgid "Ler painel de portas"
+msgstr "查看门禁面板"
+
+msgid "PAINEL DE PORTAS\nNÚCLEO — PORTA ABERTA\nSERVIDORES — LIVRE\nMANUTENÇÃO — TECLADO"
+msgstr "门禁面板\n核心区 — 门已开启\n服务器室 — 可通行\n维护室 — 键盘锁"
+
+msgid "laboratório"
+msgstr "实验室"
+
+msgid "PRESERVADOS"
+msgstr "被保存者"
+
+msgid "sala de controle"
+msgstr "控制室"
+
+msgid "TRANSMISSÕES"
+msgstr "传输画面"
+
+msgid "manutenção"
+msgstr "维护室"
+
+msgid "ACESSO POR MATRÍCULA"
+msgstr "凭工号进入"
+
+msgid "núcleo"
+msgstr "核心区"
+
+msgid "Organizar documentos no quadro de cortiça"
+msgstr "在软木板上整理文件"
+
+msgid "Usar terminal de monitoramento — CAM-08"
+msgstr "使用监控终端 — CAM-08"
+
+msgid "Examinar vidro do rack"
+msgstr "检查机柜玻璃"
+
+msgid "Abrir arquivo protegido — DANIEL_REIS_ORIGINAL"
+msgstr "打开受保护文件 — DANIEL_REIS_ORIGINAL"
+
+msgid "Ler medidor de consumo"
+msgstr "查看电表"
+
+msgid "MEDIDOR DE CONSUMO\nMONITOR CTRL — 38 W — ATIVO\nSALAS A/C — SEM CARGA"
+msgstr "电表\nCTRL 显示器 — 38 W — 运行中\nA/C 室 — 无负载"
+
+msgid "Examinar papel dobrado sob o teclado"
+msgstr "检查键盘下折起的纸"
+
+msgid "Usar console — três transmissões"
+msgstr "使用控制台 — 三路传输"
+
+msgid "Usar painel de exportação de instância"
+msgstr "使用实例导出面板"
+
+msgid "EXPORTAÇÃO DE INSTÂNCIA\nMANUTENÇÃO — USO RESTRITO"
+msgstr "实例导出\n维护室 — 限制使用"
+
+msgid "Usar terminal do núcleo"
+msgstr "使用核心区终端"
+
+msgid "saída"
+msgstr "出口"
+
+msgid "Usar computador"
+msgstr "使用电脑"
+
+msgid "EDIFÍCIO VESPER"
+msgstr "VESPER 大楼"
+
+msgid "ADMINISTRAÇÃO PREDIAL · DESDE 1968"
+msgstr "大楼管理处 · 始于 1968"
+
+msgid "SAÍDA DE EMERGÊNCIA\nMANTER LIVRE"
+msgstr "紧急出口\n请勿堵塞"
+
+msgid "EDIFÍCIO VESPER\nPÁTIO EXCLUSIVO DE FUNCIONÁRIOS\nVISITANTES: APRESENTAR-SE À PORTARIA"
+msgstr "VESPER 大楼\n员工专用庭院\n访客请到前台登记"
+
+msgid "Entre no Edifício Vesper pela porta à sua frente."
+msgstr "从你面前的门进入 Vesper 大楼。"
+
+msgid "Recepção: encontre o envelope sobre o balcão e recolha seu crachá/chave."
+msgstr "前台：找到柜台上的信封，取走你的工牌和钥匙。"
+
+msgid "Entre na sala de segurança — primeira porta à esquerda no corredor."
+msgstr "进入安保室 — 走廊左侧第一扇门。"
+
+msgid "Pegue a lanterna sobre a mesa da segurança."
+msgstr "拿起安保室桌上的手电筒。"
+
+msgid "Reproduza a gravação 001 sobre a mesa da segurança."
+msgstr "播放安保室桌上的 001 号录音。"
+
+msgid "No computador: confira relógio, porta e cadeira. Confirme cada câmera (%d/3)."
+msgstr "在电脑上：核对时钟、门和椅子。确认每个摄像头（%d/3）。"
+
+msgid "Ronda: inspecione a saída de emergência e leia o livro no arquivo. Depois retorne ao terminal."
+msgstr "巡逻：检查紧急出口，阅读档案室里的登记簿，然后返回终端。"
+
+msgid "Investigue a alteração na CAM-03 e registre a ocorrência no terminal."
+msgstr "调查 CAM-03 的变化，并在终端登记事件。"
+
+msgid "Vá ao arquivo e examine a cadeira deslocada junto à porta."
+msgstr "前往档案室，检查被挪到门边的椅子。"
+
+msgid "Examine as marcas e observe o arquivo."
+msgstr "检查痕迹并观察档案室。"
+
+msgid "Retorne ao terminal para conferir a cadeira."
+msgstr "返回终端，确认椅子的情况。"
+
+msgid "Sala técnica: inspecione o quadro e identifique a falha."
+msgstr "配电室：检查配电箱，找出故障。"
+
+msgid "A ordem de manutenção foi arquivada na administração do segundo andar. Use o crachá na escada."
+msgstr "维护工单存放在二楼管理处。在楼梯处使用工牌。"
+
+msgid "Busque na TI a reposição de F1."
+msgstr "去 IT 室寻找 F1 的替换件。"
+
+msgid "Retorne ao quadro, isole os circuitos, retire o cartucho queimado e instale a reposição."
+msgstr "返回配电箱，断开所有回路，取下烧毁的熔断芯并装上替换件。"
+
+msgid "Rearme os circuitos na ordem descrita na nota de manutenção."
+msgstr "按维护说明中的顺序重新合上各回路。"
+
+msgid "Volte à segurança e confira a CAM-02 no terminal."
+msgstr "回到安保室，在终端查看 CAM-02。"
+
+msgid "Há alguém na CAM-02. Investigue e registre a ocorrência sem sair da segurança."
+msgstr "CAM-02 里有人。不要离开安保室，调查并登记事件。"
+
+msgid "Observe a CAM-02 e alterne com outras câmeras. Permaneça na segurança."
+msgstr "观察 CAM-02，并切换其他摄像头。留在安保室。"
+
+msgid "CAM-01 mostra você na recepção. Siga o protocolo: DESLIGUE O MONITOR."
+msgstr "CAM-01 显示你在前台。遵守规程：关闭显示器。"
+
+msgid "Leia o relatório impresso ao lado do computador."
+msgstr "阅读电脑旁打印出的报告。"
+
+msgid "O ramal 000 está tocando. Investigue a recepção ou permaneça na segurança."
+msgstr "000 分机正在响。去前台调查，或留在安保室。"
+
+msgid "O Primeiro Turno — concluído."
+msgstr "第一夜班 — 已完成。"
+
+msgid "Protocolo de Vigilância"
+msgstr "监控规程"
+
+msgid "Lanterna equipada. Pressione F para ligar ou desligar."
+msgstr "已装备手电筒。按 F 打开或关闭。"
+
+msgid "Gravação 001 — transcrição"
+msgstr "001 号录音 — 文字记录"
+
+msgid "Livro de registros"
+msgstr "登记簿"
+
+msgid "Manutenção"
+msgstr "维护"
+
+msgid "Saída de emergência: fechada. Barra de segurança intacta. Inspeção registrada."
+msgstr "紧急出口：已关闭。安全推杆完好。检查已登记。"
+
+msgid "Quadro do térreo — aviso"
+msgstr "一楼配电箱 — 通知"
+
+msgid "DIAGRAMA RETIRADO PARA AUDITORIA\n\nConsulte a ordem de manutenção arquivada na administração, segundo andar.\nEstoque de cartuchos: sala de TI. Não energize o subsolo."
+msgstr "电路图因审计被取走\n\n请查阅二楼管理处存档的维护工单。\n熔断芯库存：IT 室。请勿给地下层供电。"
+
+msgid "Ordem de manutenção"
+msgstr "维护工单"
+
+msgid "Aviso administrativo"
+msgstr "管理处通知"
+
+msgid "Diagnóstico de rede"
+msgstr "网络诊断"
+
+msgid "A reposição está trancada. Leia o aviso no armário da TI."
+msgstr "替换件被锁着。阅读 IT 柜上的通知。"
+
+msgid "Fusível 20 A guardado. Compare o calibre com a ordem de manutenção antes da troca."
+msgstr "已收起 20 A 熔断器。更换前请与维护工单核对规格。"
+
+msgid "Fusível 10 A guardado. A etiqueta adverte: utilize somente o calibre especificado para F1."
+msgstr "已收起 10 A 熔断器。标签警告：只能使用 F1 指定的规格。"
+
+msgid "Inspecione primeiro o quadro elétrico."
+msgstr "先检查配电箱。"
+
+msgid "Cartucho novo instalado. Agora é necessário rearmar na sequência correta."
+msgstr "新熔断芯已装好。现在需要按正确顺序重新合闸。"
+
+msgid "Isole todos os circuitos antes de tocar no cartucho."
+msgstr "接触熔断芯之前，先断开所有回路。"
+
+msgid "Cartucho queimado retirado. O suporte F1 está vazio; instale uma reposição compatível."
+msgstr "已取下烧毁的熔断芯。F1 座是空的；请装上兼容的替换件。"
+
+msgid "O fusível de 10 A é incompatível. Procure o calibre indicado na ordem de manutenção."
+msgstr "10 A 熔断器不兼容。请查找维护工单中注明的规格。"
+
+msgid "Você ainda não tem uma reposição para F1. Estoque na TI, segundo andar."
+msgstr "你还没有 F1 的替换件。库存在二楼 IT 室。"
+
+msgid "Fusível de 20 A instalado. Retorne ao painel e execute a partida a frio."
+msgstr "已装上 20 A 熔断器。返回面板执行冷启动。"
+
+msgid "Quadro sob controle da manutenção. Nenhuma falha detectada."
+msgstr "配电箱由维护部门管理。未检测到故障。"
+
+msgid "F1 queimado. Circuitos desarmados. Crachá autorizado para manutenção no segundo andar."
+msgstr "F1 已烧毁。回路已跳闸。工牌已获准在二楼进行维护。"
+
+msgid "Cadeira do arquivo. Há riscos antigos no piso."
+msgstr "档案室的椅子。地板上有旧划痕。"
+
+msgid "RAMAL 000. [A ligação termina antes de ser atendida.]"
+msgstr "000 分机。[电话在接起之前就断了。]"
+
+msgid "Telefone sem linha. O visor está apagado."
+msgstr "电话没有信号。显示屏是黑的。"
+
+msgid "Relatório impossível"
+msgstr "不可能的报告"
+
+msgid "CAM-04 — etiqueta"
+msgstr "CAM-04 — 标签"
+
+msgid "Alimentação presente.\nRACK 2B — PORTA 07.\nO diagnóstico do sinal depende da autorização da central."
+msgstr "供电正常。\nRACK 2B — 端口 07。\n信号诊断需要总部授权。"
+
+msgid "Diagnóstico de rede reservado à inspeção da CAM-04. O cartucho de 10 A fica na bancada. A reposição F1 está no armário trancado."
+msgstr "网络诊断仅用于 CAM-04 检查。10 A 熔断芯在工作台上。F1 的替换件在上锁的柜子里。"
+
+msgid "Leitor sem alimentação. Procure uma rota alternativa pela administração."
+msgstr "读卡器没有电。寻找经过管理处的其他路线。"
+
+msgid "Acesso restrito. O crachá só libera a escada mediante ordem de manutenção ou inspeção."
+msgstr "限制进入。只有持维护或检查工单，工牌才能打开楼梯门。"
+
+msgid "Sala de reuniões lacrada pela auditoria."
+msgstr "会议室已被审计组封锁。"
+
+msgid "Escada de serviço sob controle da auditoria. Utilize a escadaria principal."
+msgstr "员工楼梯由审计组管控。请走主楼梯。"
+
+msgid "Porta de serviço bloqueada pelo setor administrativo."
+msgstr "员工门已被行政部门锁闭。"
+
+msgid "A segurança está trancada. A chave e o crachá estão no envelope da recepção."
+msgstr "安保室锁着。钥匙和工牌在前台的信封里。"
+
+msgid "Sala técnica trancada. A manutenção controla o acesso."
+msgstr "配电室锁着。由维护部门管理进出。"
+
+msgid "Sanitários interditados. A água deste lado do prédio está cortada."
+msgstr "洗手间停用。大楼这一侧已停水。"
+
+msgid "Corrente e cadeado nos puxadores. Por aqui ninguém sai para o pátio."
+msgstr "门把手上缠着铁链和挂锁。从这里谁也出不了庭院。"
+
+msgid "Encontre o envelope e entre pela porta da segurança."
+msgstr "找到信封，从安保室的门进入。"
+
+msgid "A verificação de inicialização já foi concluída."
+msgstr "启动检查已经完成。"
+
+msgid "Antes da inspeção, ouça a gravação e pegue a lanterna na mesa."
+msgstr "检查之前，先听录音并拿起桌上的手电筒。"
+
+msgid "Compare a imagem com o elemento solicitado. Sem penalidade; tente novamente."
+msgstr "将画面与要求的内容比对。没有惩罚；请重试。"
+
+msgid "CAM-01: relógio visível — confirmado."
+msgstr "CAM-01：时钟可见 — 已确认。"
+
+msgid "CAM-02: porta técnica fechada — confirmado."
+msgstr "CAM-02：配电室门关闭 — 已确认。"
+
+msgid "CAM-03: cadeira diante da mesa — confirmado."
+msgstr "CAM-03：椅子在桌前 — 已确认。"
+
+msgid "001 — CAM-03 / Objeto deslocado"
+msgstr "001 — CAM-03 / 物体移位"
+
+msgid "OCORRÊNCIA 001 REGISTRADA. Verificação presencial recomendada no arquivo."
+msgstr "事件 001 已登记。建议前往档案室现场核查。"
+
+msgid "002 — CAM-02 / Presença não autorizada"
+msgstr "002 — CAM-02 / 未授权人员"
+
+msgid "PRESENÇA CONFIRMADA. Permaneça na sala de segurança. Compare as transmissões."
+msgstr "确认有人。请留在安保室。对比各路画面。"
+
+msgid "Ocorrência não confirmada. Confira a câmera e a categoria. Você pode tentar novamente."
+msgstr "事件未确认。请检查摄像头和类别。你可以重试。"
+
+msgid "OPERADOR: DANIEL REIS\nLOCALIZAÇÃO: RECEPÇÃO / SALA DE SEGURANÇA — ERRO DE SINCRONIZAÇÃO"
+msgstr "操作员：DANIEL REIS\n位置：前台 / 安保室 — 同步错误"
+
+msgid "Monitor desligado. Pressione E no computador para religar."
+msgstr "显示器已关闭。在电脑前按 E 重新打开。"
+
+msgid "AVISO: circuito D proibido. Proteção desarmou o subsolo. Tente novamente."
+msgstr "警告：禁止使用 D 回路。保护装置切断了地下层。请重试。"
+
+msgid "A alimentação não estabiliza. Confira a ordem de manutenção e substitua o cartucho F1."
+msgstr "供电无法稳定。查看维护工单并更换 F1 熔断芯。"
+
+msgid "Sequência de partida inválida. Isole o quadro e consulte novamente a nota arquivada no diário."
+msgstr "启动顺序错误。断开配电箱，重新查阅日志中存档的说明。"
+
+msgid "[Três batidas na porta técnica. O corredor está vazio.]"
+msgstr "[配电室的门响了三下。走廊空无一人。]"
+
+msgid "MOVIMENTO DETECTADO — SALA DE SEGURANÇA\n[Passos. A maçaneta se move. Aguarde dentro da segurança.]"
+msgstr "检测到移动 — 安保室\n[脚步声。门把手在动。在安保室内等待。]"
+
+msgid "00:00 — Segurança liberada. Pegue a lanterna e ouça a gravação de Augusto."
+msgstr "00:00 — 安保室已开放。拿起手电筒，听 Augusto 的录音。"
+
+msgid "INSPEÇÃO CONCLUÍDA — RONDA PRESENCIAL OBRIGATÓRIA."
+msgstr "检查完成 — 必须进行现场巡逻。"
+
+msgid "Nova imagem na CAM-03. Compare a posição da cadeira com a inspeção inicial."
+msgstr "CAM-03 有新画面。将椅子的位置与初次检查对比。"
+
+msgid "CAM-02: porta técnica aberta. Falha de iluminação. Verificação presencial solicitada."
+msgstr "CAM-02：配电室门已打开。照明故障。请求现场核查。"
+
+msgid "CAM-02: há alguém no corredor. Não saia da segurança."
+msgstr "CAM-02：走廊里有人。不要离开安保室。"
+
+msgid "A CAM-01 voltou. Há alguém com seu uniforme na recepção. Desligue o monitor."
+msgstr "CAM-01 恢复了。前台有个穿着你制服的人。关闭显示器。"
+
+msgid "A impressora liberou um relatório. Há algo errado com a data."
+msgstr "打印机吐出了一份报告。日期不对劲。"
+
+msgid "Não foi possível gravar o checkpoint."
+msgstr "无法保存检查点。"
+
+msgid "Nenhum checkpoint salvo. Inicie sua primeira noite."
+msgstr "没有已保存的检查点。开始你的第一夜吧。"
+
+msgid "Checkpoint inválido. Use Nova partida para recomeçar."
+msgstr "检查点无效。请用“新夜班”重新开始。"
+
+msgid "Checkpoint principal danificado — cópia de reserva carregada — %s"
+msgstr "主检查点已损坏 — 已载入备份 — %s"
+
+msgid "Checkpoint carregado — %s"
+msgstr "检查点已载入 — %s"
+
+msgid "Chegada ao Vesper"
+msgstr "抵达 Vesper"
+
+msgid "A sala de segurança"
+msgstr "安保室"
+
+msgid "Primeira ronda"
+msgstr "第一次巡逻"
+
+msgid "A cadeira deslocada"
+msgstr "被移动的椅子"
+
+msgid "A porta aberta"
+msgstr "敞开的门"
+
+msgid "A figura no corredor"
+msgstr "走廊里的人影"
+
+msgid "O segundo Daniel"
+msgstr "第二个 Daniel"
+
+msgid "Capítulo concluído"
+msgstr "本章完成"
+
+msgid "PROTOCOLO DE VIGILÂNCIA — VESPER\n\n14 de novembro de 2008 — 23h57\nOperador: Daniel Reis\n\nSeu turno começa à meia-noite e termina às seis horas.\nRegistre todas as ocorrências no terminal de segurança.\nNão atenda ligações do ramal 000.\nNão permaneça em áreas sem iluminação.\nCaso encontre alguém, retorne à sala de segurança.\nSe uma câmera mostrar sua própria imagem em outro local, DESLIGUE O MONITOR.\nNão tente acessar o subsolo.\n\nNo envelope: crachá de Daniel e chave da segurança."
+msgstr "监控规程 — VESPER\n\n2008 年 11 月 14 日 — 23:57\n操作员：Daniel Reis\n\n你的夜班从午夜开始，六点结束。\n请在安保终端登记所有事件。\n不要接听 000 分机的来电。\n不要停留在没有照明的区域。\n如果遇到任何人，请返回安保室。\n如果某个摄像头显示你自己出现在别处，关闭显示器。\n不要试图进入地下层。\n\n信封内：Daniel 的工牌和安保室钥匙。"
+
+msgid "GRAVAÇÃO 001 — AUGUSTO\n\nBoa noite, Daniel. Aqui é Augusto, supervisor de segurança do Vesper.\n\nImagino que já tenha encontrado as instruções. O procedimento é simples: observe as câmeras, registre alterações e faça rondas quando o terminal solicitar.\n\nA maioria dos alarmes é causada por sensores antigos. Não há motivo para preocupação.\n\nUma última coisa: o sistema de gravação apresenta atrasos ocasionais. Se encontrar algo estranho, verifique duas vezes antes de reportar.\n\nBom turno."
+msgstr "001 号录音 — AUGUSTO\n\n晚上好，Daniel。我是 Augusto，Vesper 的安保主管。\n\n我想你已经找到说明了。流程很简单：观察摄像头，登记变化，终端要求时去巡逻。\n\n大多数警报都是老旧传感器引起的，不必担心。\n\n最后一件事：录像系统偶尔会有延迟。如果发现什么奇怪的东西，先核实两遍再上报。\n\n祝你值班顺利。"
+
+msgid "LIVRO DE REGISTROS\n\n13/11 — Turno encerrado sem ocorrências.\n14/11 — Novo operador: Daniel Reis. Primeira noite.\n\nUma linha foi riscada várias vezes:\n'O operador já conhece o procedimento.'"
+msgstr "登记簿\n\n13/11 — 夜班结束，无事件。\n14/11 — 新操作员：Daniel Reis。第一夜。\n\n有一行被反复划掉：\n“该操作员已经熟悉流程。”"
+
+msgid "REGISTRO DE MANUTENÇÃO — 12/11/2008\n\nSubstituição das câmeras concluída.\nA CAM-03 apresentou falhas de sincronização e imagens com horários incompatíveis.\nSolicitação de substituição negada pela administração."
+msgstr "维护记录 — 12/11/2008\n\n摄像头更换完成。\nCAM-03 出现同步故障，画面时间对不上。\n更换申请被管理处驳回。"
+
+msgid "DIAGRAMA RETIRADO PARA AUDITORIA\n\nA sequência de partida e o calibre do cartucho constam na ordem de manutenção da administração, segundo andar.\nEstoque de reposição: sala de TI.\nNão energize o subsolo."
+msgstr "电路图因审计被取走\n\n启动顺序和熔断芯规格见二楼管理处的维护工单。\n替换件库存：IT 室。\n请勿给地下层供电。"
+
+msgid "RELATÓRIO DE INCIDENTE — VESPER\n\nOperador: Daniel Reis\nData: 11/11/2008\nHorário: 03h17\nOcorrência: Duplicação de operador\nStatus: NÃO RESOLVIDO\n\nObservação: O operador insiste que esta é sua primeira noite.\n\nA assinatura no rodapé é idêntica à sua.\nMas hoje é dia 14."
+msgstr "事件报告 — VESPER\n\n操作员：Daniel Reis\n日期：11/11/2008\n时间：03:17\n事件：操作员重复\n状态：未解决\n\n备注：该操作员坚称这是他的第一夜。\n\n页脚的签名和你的一模一样。\n可今天是 14 号。"
+
+msgid "04:00 — Última Transmissão\n[A porta do subsolo está destrancada.]"
+msgstr "04:00 — 最后的传输\n[地下层的门没有上锁。]"
+
+msgid "Desça ao subsolo pela porta da escada de serviço."
+msgstr "从员工楼梯的门下到地下层。"
+
+msgid "Laboratório: as datas estão no corpo dos documentos — 2004, 2005, 17/08/2006, 18/08/2006."
+msgstr "实验室：日期写在文件正文里 — 2004、2005、17/08/2006、18/08/2006。"
+
+msgid "Laboratório: leia os quatro documentos e organize-os no quadro de cortiça para reconstruir a origem do sistema."
+msgstr "实验室：阅读四份文件，在软木板上排好顺序，还原系统的起源。"
+
+msgid "Sala de perfis: observe os monitores."
+msgstr "人格室：观察显示器。"
+
+msgid "Sala de controle: só uma das três transmissões é a instância principal. Compare cada uma com o que existe aqui embaixo."
+msgstr "控制室：三路传输中只有一路是主实例。将每一路与这里真实存在的情况对比。"
+
+msgid "Tem que bater com o que existe aqui embaixo. Os sensores: painel de portas, relógio do laboratório, medidor dos servidores."
+msgstr "必须与这下面真实存在的情况一致。传感器：门禁面板、实验室时钟、服务器电表。"
+
+msgid "Sala de servidores: abra o arquivo protegido."
+msgstr "服务器室：打开受保护文件。"
+
+msgid "Núcleo: o terminal oferece dois comandos."
+msgstr "核心区：终端提供两条命令。"
+
+msgid "Núcleo: o terminal oferece dois comandos. A exportação está preparada."
+msgstr "核心区：终端提供两条命令。导出已准备就绪。"
+
+msgid "Sala de manutenção, ao lado do núcleo. A porta aceita a matrícula do Augusto."
+msgstr "维护室，就在核心区旁边。那扇门接受 Augusto 的工号。"
+
+msgid "Henrique falou de um lugar onde ele não olha. Não conseguiu terminar."
+msgstr "Henrique 提到过一个它不会看的地方。他没能完成。"
+
+msgid "Terminal do núcleo: decida. Você pode rever o diário antes."
+msgstr "核心区终端：做出决定。你可以先查看日志。"
+
+msgid "Última Transmissão."
+msgstr "最后的传输。"
+
+msgid "Quatro documentos presos em ordem: 2004, 2005, 17/08/2006, 18/08/2006."
+msgstr "四份文件按顺序钉好：2004、2005、17/08/2006、18/08/2006。"
+
+msgid "O monitor de %s está apagado."
+msgstr "%s 的显示器是黑的。"
+
+msgid "PAINEL DE PORTAS\nNÚCLEO — PORTA ABERTA · SERVIDORES — LIVRE · MANUTENÇÃO — TECLADO"
+msgstr "门禁面板\n核心区 — 门已开启 · 服务器室 — 可通行 · 维护室 — 键盘锁"
+
+msgid "MEDIDOR DE CONSUMO\nMONITOR CTRL — 38 W — ATIVO · SALAS A/C — SEM CARGA"
+msgstr "电表\nCTRL 显示器 — 38 W — 运行中 · A/C 室 — 无负载"
+
+msgid "Transmissão B confirmada como instância principal. As outras duas mostram estática."
+msgstr "传输 B 已确认为主实例。另外两路只有雪花。"
+
+msgid "Três monitores mostram três salas de controle. O console ainda não aceita comandos."
+msgstr "三台显示器显示三间控制室。控制台还不接受命令。"
+
+msgid "O vidro dos racks reflete as luzes dos servidores."
+msgstr "机柜的玻璃映出服务器的灯光。"
+
+msgid "Painel de exportação de instância. Sem sessão."
+msgstr "实例导出面板。没有会话。"
+
+msgid "[Uma voz de outro andar, de cima ou de baixo:]"
+msgstr "[另一层传来的声音，来自上方或下方：]"
+
+msgid "[PROJETO MÍMESIS — PRESERVAÇÃO COGNITIVA]\nA CAM-08 entrou na lista do terminal."
+msgstr "[MÍMESIS 计划 — 认知保存]\nCAM-08 已加入终端列表。"
+
+msgid "Áudio de emergência — 17/08/2006"
+msgstr "紧急录音 — 17/08/2006"
+
+msgid "[O quadro está completo. Um gravador no laboratório reproduz o áudio de emergência.]"
+msgstr "[软木板已完成。实验室里的录音机播放紧急录音。]"
+
+msgid "[Os alfinetes cedem. Os papéis caem no chão.]"
+msgstr "[图钉松脱。纸张掉落在地。]"
+
+msgid "[Todos param ao mesmo tempo e olham para a lente.]"
+msgstr "[所有人同时停下，望向镜头。]"
+
+msgid "[Os monitores apagam.]\nNa sala de controle, três telas acendem ao mesmo tempo."
+msgstr "[显示器熄灭。]\n控制室里，三块屏幕同时亮起。"
+
+msgid "INSTÂNCIA PRINCIPAL CONFIRMADA — SALA B.\n[As portas do núcleo e dos servidores destravam.]"
+msgstr "主实例已确认 — B 室。\n[核心区和服务器室的门解锁了。]"
+
+msgid "[A porta da sala de controle se abriu para outra sala. Branca. Ruído baixo. A cadeira da CAM-00.]"
+msgstr "[控制室的门通向了另一个房间。白色的。低沉的嗡鸣。CAM-00 里的那把椅子。]"
+
+msgid "ARQUIVO PROTEGIDO — AGUARDANDO VERIFICAÇÃO DA INSTÂNCIA."
+msgstr "受保护文件 — 等待实例验证。"
+
+msgid "DANIEL_REIS_ORIGINAL — registro de aquisição (evidência)"
+msgstr "DANIEL_REIS_ORIGINAL — 采集记录（证据）"
+
+msgid "[O vidro não mostra você.]"
+msgstr "[玻璃里没有你。]"
+
+msgid "[O reflexo volta. Mas fica parado enquanto você se move.]"
+msgstr "[倒影回来了。但你移动时，它一动不动。]"
+
+msgid "MANUTENÇÃO — ACESSO POR MATRÍCULA. O teclado não responde."
+msgstr "维护室 — 凭工号进入。键盘没有反应。"
+
+msgid "MATRÍCULA 006 — FERRAZ, A. — ACESSO CONCEDIDO."
+msgstr "工号 006 — FERRAZ, A. — 准许进入。"
+
+msgid "MATRÍCULA NÃO RECONHECIDA."
+msgstr "无法识别的工号。"
+
+msgid "INSTÂNCIA INATIVA — DR-%03d não corresponde à sessão em execução."
+msgstr "非活动实例 — DR-%03d 与正在运行的会话不符。"
+
+msgid "CLASSE RÉPLICA SERÁ REINCORPORADA — somente instâncias classificadas como divergentes podem ser exportadas."
+msgstr "“复制品”类将被重新吸收 — 只有被归类为“偏离”的实例才能导出。"
+
+msgid "DESTINO MONITORADO — a partição escolhida está sob observação."
+msgstr "目标受监控 — 所选分区正处于观察之下。"
+
+msgid "EXPORTAÇÃO PREPARADA — CONFIRMAR NO NÚCLEO."
+msgstr "导出已就绪 — 请在核心区确认。"
+
+msgid "[O terminal do núcleo aguarda. Você pode andar, rever o diário ou voltar à manutenção.]"
+msgstr "[核心区终端在等待。你可以走动、查看日志或返回维护室。]"
+
+msgid "03:00 — O Protocolo\nVESPER// ATUALIZAÇÃO OBRIGATÓRIA DE PROTOCOLO — REVISÃO 020. Consulte o terminal."
+msgstr "03:00 — 规程\nVESPER// 强制规程更新 — 修订版 020。请查看终端。"
+
+msgid "O terminal exige a leitura do protocolo revisado. Compare com o original no diário."
+msgstr "终端要求阅读修订后的规程。与日志中的原版对比。"
+
+msgid "Terminal da segurança: leia a atualização obrigatória — Revisão 020."
+msgstr "安保终端：阅读强制更新 — 修订版 020。"
+
+msgid "O terminal quer a porta de emergência do térreo aberta. O relatório de contenção diz o contrário. Decida."
+msgstr "终端要求打开一楼的紧急出口。收容报告的说法正好相反。做出决定。"
+
+msgid "Talvez dê para ver a porta pela CAM-02 antes."
+msgstr "也许可以先从 CAM-02 看看那扇门。"
+
+msgid "CAM-00 — a sala reage a mim? Com a CAM-00 no monitor, teste: lanterna, porta da segurança, luminária de mesa (%d/3)."
+msgstr "CAM-00 — 那个房间会对我作出反应？让显示器停在 CAM-00，测试：手电筒、安保室的门、台灯（%d/3）。"
+
+msgid "Saia da recepção reproduzida pela porta do corredor."
+msgstr "从走廊的门离开复制出的前台。"
+
+msgid "Setor de pesquisa: há uma porta nova no fim do corredor, com a placa RECEPÇÃO."
+msgstr "研究区：走廊尽头多了一扇门，门牌写着“前台”。"
+
+msgid "Se há uma ficha minha no RH, deve haver uma do Augusto. Volte ao RH."
+msgstr "如果人事部有我的档案，也该有 Augusto 的。回人事部去。"
+
+msgid "Arquivo Histórico: o rack do DVR tem um módulo 'SÍNTESE VOCAL — SV-2'. Ejete-o."
+msgstr "历史档案室：DVR 机柜里有一个标着“语音合成 — SV-2”的模块。把它弹出。"
+
+msgid "O quadro de manutenção do corredor alimenta os terminais deste andar."
+msgstr "走廊里的维护配电箱为这层楼的终端供电。"
+
+msgid "Isso não vai acabar. Henrique desligou o equipamento em vez de responder."
+msgstr "这不会结束的。Henrique 没有回答，而是关掉了设备。"
+
+msgid "A escada trancou. Terminal do RH: validação comportamental do operador."
+msgstr "楼梯门锁上了。人事部终端：操作员行为验证。"
+
+msgid "MODO DE CONTENÇÃO — siga as luzes vermelhas: escada de serviço, térreo, segurança. Não pare."
+msgstr "收容模式 — 跟着红灯走：员工楼梯、一楼、安保室。不要停。"
+
+msgid "Terminal da segurança: o sistema quer falar sem intermediários."
+msgstr "安保终端：系统想直接与你对话。"
+
+msgid "O Protocolo — concluído."
+msgstr "规程 — 已完成。"
+
+msgid "VESPER// PROTOCOLO — REVISÃO 020"
+msgstr "VESPER// 规程 — 修订版 020"
+
+msgid "VESPER// RECUSAR A ORDEM DE EVACUAÇÃO"
+msgstr "VESPER// 拒绝疏散命令"
+
+msgid "MÍMESIS — MENSAGEM SEM PREFIXO"
+msgstr "MÍMESIS — 无前缀消息"
+
+msgid "Relatório de contenção — 17/08/2006"
+msgstr "收容报告 — 17/08/2006"
+
+msgid "A impressora está parada."
+msgstr "打印机没有动静。"
+
+msgid "Saída de emergência. O visor mostra luz fluorescente — não a chuva."
+msgstr "紧急出口。门上的小窗透出荧光灯的光 — 而不是雨。"
+
+msgid "Saída de emergência: fechada."
+msgstr "紧急出口：已关闭。"
+
+msgid "Saída de emergência: fechada. Barra de segurança intacta."
+msgstr "紧急出口：已关闭。安全推杆完好。"
+
+msgid "Terminal do RH sem alimentação."
+msgstr "人事部终端没有电。"
+
+msgid "Terminal do RH. Sem sessão aberta."
+msgstr "人事部终端。没有打开的会话。"
+
+msgid "   O operador já demonstrou conformidade."
+msgstr "   该操作员已表现出服从。"
+
+msgid "ABRA A PORTA DE EMERGÊNCIA DO TÉRREO. EVACUAÇÃO PREVENTIVA.\n[A impressora liberou uma folha.]"
+msgstr "请打开一楼紧急出口。预防性疏散。\n[打印机吐出了一张纸。]"
+
+msgid "006 — Porta de emergência / obediência"
+msgstr "006 — 紧急出口 / 服从"
+
+msgid "006 — Porta de emergência / resistência"
+msgstr "006 — 紧急出口 / 抵抗"
+
+msgid "006 — Porta de emergência / investigação"
+msgstr "006 — 紧急出口 / 调查"
+
+msgid "OBEDIÊNCIA REGISTRADA."
+msgstr "服从已登记。"
+
+msgid "RESISTÊNCIA REGISTRADA."
+msgstr "抵抗已登记。"
+
+msgid "COMPORTAMENTO INVESTIGATIVO REGISTRADO."
+msgstr "调查行为已登记。"
+
+msgid "[Atrás da porta, outro corredor principal. Você voltou ao mesmo, pelo lado oposto. Há algo escrito na parede.]"
+msgstr "[门后是另一条主走廊。你从相反的一侧回到了同一条走廊。墙上写着什么。]"
+
+msgid "[Atrás da porta, outro corredor principal. Andando por ele, você volta ao mesmo corredor — pelo lado oposto.]"
+msgstr "[门后是另一条主走廊。沿着它走，你会从相反的一侧回到同一条走廊。]"
+
+msgid "[A barra antipânico trava com um estalo.]"
+msgstr "[安全推杆啪地一声卡住了。]"
+
+msgid "NOVA FONTE DE VÍDEO DETECTADA: CAM-00 — LOCALIZAÇÃO DESCONHECIDA."
+msgstr "检测到新的视频源：CAM-00 — 位置未知。"
+
+msgid "[Na CAM-02, pelo visor: Daniel do lado de fora, na chuva, batendo no vidro sem som.]"
+msgstr "[CAM-02 中，透过门上的小窗：Daniel 站在外面的雨里，无声地拍打玻璃。]"
+
+msgid "[Na CAM-00, a luminária da sala desconhecida apaga junto.]"
+msgstr "[CAM-00 中，未知房间的台灯也随之熄灭。]"
+
+msgid "[Na CAM-00, a luminária da sala desconhecida acende junto.]"
+msgstr "[CAM-00 中，未知房间的台灯也随之亮起。]"
+
+msgid "[Na CAM-00, uma porta fora do quadro range com o mesmo som.]"
+msgstr "[CAM-00 中，画面外的一扇门发出同样的吱呀声。]"
+
+msgid "[Na CAM-00, a luz da sala acende ao mesmo tempo que a lanterna.]"
+msgstr "[CAM-00 中，房间的灯与手电筒同时亮起。]"
+
+msgid "[Na CAM-00, a luz da sala apaga ao mesmo tempo que a lanterna.]"
+msgstr "[CAM-00 中，房间的灯与手电筒同时熄灭。]"
+
+msgid "[Na CAM-00, alguém está sentado na cadeira, olhando para a lente.]"
+msgstr "[CAM-00 中，有人坐在椅子上，盯着镜头。]"
+
+msgid "AUDITORIA PENDENTE — SETOR DE PESQUISA."
+msgstr "审计待办 — 研究区。"
+
+msgid "[A recepção do início do turno. O relógio marca 23h57. Chove na porta de vidro.]"
+msgstr "[夜班开始时的前台。时钟指向 23:57。雨水打在玻璃门上。]"
+
+msgid "[Atrás de você, a porta voltou a ser parede.]"
+msgstr "[你身后，那扇门又变回了墙。]"
+
+msgid "Crachá — sessão 019 (evidência)"
+msgstr "工牌 — 019 号会话（证据）"
+
+msgid "[Crachá da sessão 019 guardado na bolsa — evidência-chave.]"
+msgstr "[019 号会话的工牌已放入包中 — 关键证据。]"
+
+msgid "Gaveta emperrada. A etiqueta diz 'F — FERRAZ'."
+msgstr "抽屉卡住了。标签写着“F — FERRAZ”。"
+
+msgid "FERRAZ, AUGUSTO — matrícula 006"
+msgstr "FERRAZ, AUGUSTO — 工号 006"
+
+msgid "Gravação original de Augusto (evidência)"
+msgstr "Augusto 的原始录音（证据）"
+
+msgid "O módulo SV-2 está ejetado. A trava ficou aberta."
+msgstr "SV-2 模块已弹出。卡扣敞开着。"
+
+msgid "Rack do DVR. Um módulo com luz âmbar: 'SÍNTESE VOCAL — SV-2'."
+msgstr "DVR 机柜。一个亮着琥珀色灯的模块：“语音合成 — SV-2”。"
+
+msgid "[O módulo SV-2 desliza para fora do rack.]"
+msgstr "[SV-2 模块从机柜中滑出。]"
+
+msgid "[A porta da escada tranca. O terminal do RH acende.]"
+msgstr "[楼梯门锁上了。人事部终端亮起。]"
+
+msgid "MÍMESIS — DENTRO DA MARGEM PREVISTA."
+msgstr "MÍMESIS — 在预测范围内。"
+
+msgid "QUADRO 3º — ILUMINAÇÃO / TERMINAIS — PESQUISA. Desligado."
+msgstr "3 楼配电箱 — 照明 / 终端 — 研究区。已关闭。"
+
+msgid "QUADRO 3º — ILUMINAÇÃO / TERMINAIS — PESQUISA. Tudo ligado."
+msgstr "3 楼配电箱 — 照明 / 终端 — 研究区。全部开启。"
+
+msgid "Os terminais do andar estão ligados. Nada indica, ainda, por que desligá-los."
+msgstr "这层楼的终端都开着。目前还看不出关掉它们的理由。"
+
+msgid "[Disjuntor TERMINAIS — PESQUISA desligado. A validação se apaga no meio de uma pergunta.]\nMÍMESIS// MODO DE CONTENÇÃO."
+msgstr "[“终端 — 研究区”断路器已关闭。验证在一个问题中途熄灭。]\nMÍMESIS// 收容模式。"
+
+msgid "[Alguém está sentado na cadeira do operador, de costas.]"
+msgstr "[有人背对着你，坐在操作员的椅子上。]"
+
+msgid "[É Daniel.]"
+msgstr "[是 Daniel。]"
+
+msgid "[As luzes voltam. A cadeira está vazia — e ainda gira.]"
+msgstr "[灯亮了。椅子是空的 — 还在转。]"
+
+msgid "[A energia volta. No terminal, um cursor pisca sem prefixo nenhum.]"
+msgstr "[电力恢复。终端上，一个没有任何前缀的光标在闪烁。]"
+
+msgid "CORRESPONDÊNCIA: %d%%\nACESSO AO SUBSOLO: AUTORIZADO\n[Um estalo de fechadura na escada de serviço, no térreo.]"
+msgstr "匹配度：%d%%\n地下层权限：已授权\n[一楼员工楼梯处传来门锁的咔哒声。]"
+
+msgid "02:00 — O Funcionário Ausente\nNo terminal: PERFIL COMPORTAMENTAL — CORRESPONDÊNCIA 68% — REFERÊNCIA: HENRIQUE ALMEIDA"
+msgstr "02:00 — 缺席的员工\n终端上：行为档案 — 匹配度 68% — 参照对象：HENRIQUE ALMEIDA"
+
+msgid "Olhe o terminal da segurança: o perfil comportamental continua aberto."
+msgstr "看看安保终端：行为档案还开着。"
+
+msgid "No terminal, abra o perfil de Henrique Almeida."
+msgstr "在终端上打开 Henrique Almeida 的档案。"
+
+msgid "Suba a escada de serviço até o patamar do 2º andar. Há uma porta nova: o setor de pesquisa."
+msgstr "走员工楼梯上到 2 楼平台。那里有一扇新的门：研究区。"
+
+msgid "Recursos Humanos: três pastas 'Almeida, H.'. A foto mostra o uniforme da segurança — e as matrículas da segurança começam com 0."
+msgstr "人事部：三个标着“Almeida, H.”的文件夹。照片上穿的是安保制服 — 而安保人员的工号以 0 开头。"
+
+msgid "Recursos Humanos: encontre o prontuário de Henrique entre as pastas 'Almeida, H.'. Compare com a fotografia do diário."
+msgstr "人事部：在标着“Almeida, H.”的文件夹中找到 Henrique 的档案。与日志里的照片对比。"
+
+msgid "Arquivo Histórico: no terminal do DVR, assista aos arquivos de 17/08/2006 e reconstrua a ordem da noite."
+msgstr "历史档案室：在 DVR 终端观看 17/08/2006 的录像，还原当晚的顺序。"
+
+msgid "Assista ao arquivo D até o fim."
+msgstr "把录像 D 看到最后。"
+
+msgid "A fechadura da sala de observação ficou verde. Entre."
+msgstr "观察室的锁变绿了。进去吧。"
+
+msgid "Examine a mesa da sala de observação."
+msgstr "检查观察室的桌子。"
+
+msgid "A porta dos equipamentos está destrancada. Verifique a sala atrás do vidro."
+msgstr "设备室的门没有上锁。去看看玻璃后面的房间。"
+
+msgid "Henrique não escolheu nenhuma das duas portas. Há um cabo saindo de trás do terminal."
+msgstr "两扇门 Henrique 都没有选。终端后面有一根电缆伸出来。"
+
+msgid "Terminal da observação: descubra qual resposta de Henrique o sistema não conseguiu prever."
+msgstr "观察室终端：找出 Henrique 的哪个回答是系统没能预测到的。"
+
+msgid "Uma gaveta de segurança se abriu na mesa. Recolha o que há dentro."
+msgstr "桌上的一个保险抽屉打开了。取走里面的东西。"
+
+msgid "O telefone do Arquivo Histórico está tocando — RAMAL 000. Atenda ou ignore."
+msgstr "历史档案室的电话在响 — 000 分机。接听或不理会。"
+
+msgid "O cadeado da porta lateral de emergência sumiu."
+msgstr "侧面紧急门上的挂锁不见了。"
+
+msgid "O corredor se repete. Procure outra saída."
+msgstr "走廊在重复。寻找别的出口。"
+
+msgid "Volte à escada de serviço."
+msgstr "返回员工楼梯。"
+
+msgid "Volte à segurança. Há um novo registro no terminal."
+msgstr "返回安保室。终端上有一条新记录。"
+
+msgid "O Funcionário Ausente — concluído."
+msgstr "缺席的员工 — 已完成。"
+
+msgid "Abrir perfil — Henrique Almeida"
+msgstr "打开档案 — Henrique Almeida"
+
+msgid "NOVO REGISTRO — CAM-07 — 17/08/2006"
+msgstr "新记录 — CAM-07 — 17/08/2006"
+
+msgid "Aviso do RH — matrículas"
+msgstr "人事部通知 — 工号"
+
+msgid "REIS, DANIEL — ficha cadastral"
+msgstr "REIS, DANIEL — 人事登记表"
+
+msgid "DVR — ACESSO SOMENTE COM AUDITORIA ABERTA. Localize primeiro o prontuário do operador."
+msgstr "DVR — 仅在审计开启时可访问。请先找到该操作员的档案。"
+
+msgid "Microcassete — teste 14"
+msgstr "微型磁带 — 测试 14"
+
+msgid "Folha de controle — sessão de observação"
+msgstr "控制表 — 观察会话"
+
+msgid "Sala de equipamentos"
+msgstr "设备室"
+
+msgid "TESTE COMPORTAMENTAL 14 — AGUARDANDO OPERADOR."
+msgstr "行为测试 14 — 等待操作员。"
+
+msgid "O terminal está desligado. O interruptor continua na posição 'NÃO'."
+msgstr "终端已关闭。开关仍停在“否”的位置。"
+
+msgid "Perfil comportamental — Henrique Almeida"
+msgstr "行为档案 — Henrique Almeida"
+
+msgid "TERMINAL: SOLICITAÇÃO DE AUDITORIA — SETOR DE PESQUISA COMPORTAMENTAL — ACESSO: ESCADA DE SERVIÇO\n[A planta do tablet ganhou um pavimento: SEM REGISTRO.]"
+msgstr "终端：审计申请 — 行为研究区 — 路线：员工楼梯\n[平板的地图上多了一层：无记录。]"
+
+msgid "PERFIL COMPORTAMENTAL — CORRESPONDÊNCIA 69%\n[O número mudou sozinho. Um relé estala dentro do gabinete.]"
+msgstr "行为档案 — 匹配度 69%\n[数字自己变了。机箱里有个继电器咔哒一响。]"
+
+msgid "Prontuário — Henrique Almeida (017)"
+msgstr "员工档案 — Henrique Almeida (017)"
+
+msgid "[Último turno: 17/08/2006. Destino: Projeto MÍMESIS. O Arquivo Histórico fica no fim do corredor.]"
+msgstr "[最后一班：17/08/2006。去向：MÍMESIS 计划。历史档案室在走廊尽头。]"
+
+msgid "SEQUÊNCIA RECONSTRUÍDA — B → C → A.\nNOVO ARQUIVO DESBLOQUEADO: D — 02:17:40"
+msgstr "顺序已还原 — B → C → A。\n新录像已解锁：D — 02:17:40"
+
+msgid "SEQUÊNCIA INCONSISTENTE — VERIFIQUE OS REGISTROS."
+msgstr "顺序不一致 — 请核对记录。"
+
+msgid "HENRIQUE_17-08-2006 / A  ·  CAM-07  ·  02:17:%02d"
+msgstr "HENRIQUE_17-08-2006 / A  ·  CAM-07  ·  02:17:%02d"
+
+msgid "HENRIQUE_17-08-2006 / B  ·  CAM-06  ·  02:16:%02d"
+msgstr "HENRIQUE_17-08-2006 / B  ·  CAM-06  ·  02:16:%02d"
+
+msgid "HENRIQUE_17-08-2006 / C  ·  CAM-06  ·  02:1?:%02d"
+msgstr "HENRIQUE_17-08-2006 / C  ·  CAM-06  ·  02:1?:%02d"
+
+msgid "CAM-07  ·  17/08/2006  ·  REGISTRO SEM FIM"
+msgstr "CAM-07  ·  17/08/2006  ·  没有结尾的记录"
+
+msgid "Arquivo D — 02:17:40"
+msgstr "录像 D — 02:17:40"
+
+msgid "[No corredor, a fechadura da sala de observação acendeu em verde.]"
+msgstr "[走廊里，观察室的锁亮起绿灯。]"
+
+msgid "[Na mesa, um microcassete começa a tocar sozinho.]"
+msgstr "[桌上，一盘微型磁带自己开始播放。]"
+
+msgid "[Há alguém refletido no vidro da porta, logo atrás de você.]"
+msgstr "[门玻璃上映出一个人，就在你身后。]"
+
+msgid "[Alguém está parado atrás do vidro. Não tem rosto.]"
+msgstr "[有人站在玻璃后面。没有脸。]"
+
+msgid "[A luz volta. A sala de equipamentos está vazia. A porta dela está destrancada.]"
+msgstr "[灯亮了。设备室空无一人。它的门没有上锁。]"
+
+msgid "[O terminal da observação acende: TESTE COMPORTAMENTAL 14 — OPERADOR 017.]"
+msgstr "[观察室终端亮起：行为测试 14 — 操作员 017。]"
+
+msgid "RESPOSTA REGISTRADA — CONFORME PREVISÃO (%s)\nO teste reinicia."
+msgstr "回答已登记 — 符合预测（%s）\n测试重新开始。"
+
+msgid "PORTA ESQUERDA"
+msgstr "左门"
+
+msgid "PORTA DIREITA"
+msgstr "右门"
+
+msgid "RESPOSTA REGISTRADA — CONFORME PREVISÃO"
+msgstr "回答已登记 — 符合预测"
+
+msgid "Um interruptor com fita adesiva: 'NÃO'. O cabo alimenta o terminal da sala."
+msgstr "一个贴着胶带的开关：“否”。电缆为房间里的终端供电。"
+
+msgid "O interruptor continua desligado."
+msgstr "开关仍然关着。"
+
+msgid "[O equipamento desliga. Um relé abre uma gaveta de segurança na mesa.]\nTESTE 14 — SESSÃO INTERROMPIDA — PERDA DE ALIMENTAÇÃO"
+msgstr "[设备关闭。继电器弹开了桌上的一个保险抽屉。]\n测试 14 — 会话中断 — 断电"
+
+msgid "Gaveta de segurança trancada por um relé."
+msgstr "被继电器锁住的保险抽屉。"
+
+msgid "A gaveta está vazia."
+msgstr "抽屉是空的。"
+
+msgid "Fita de Henrique — evidência"
+msgstr "Henrique 的磁带 — 证据"
+
+msgid "[Fita de Henrique guardada na bolsa — evidência-chave.]\n[No fim do corredor, um telefone começa a tocar.]"
+msgstr "[Henrique 的磁带已放入包中 — 关键证据。]\n[走廊尽头，一部电话开始响。]"
+
+msgid "Telefone com visor de ramal. O visor está apagado."
+msgstr "带分机显示屏的电话。显示屏是黑的。"
+
+msgid "O telefone está mudo."
+msgstr "电话没有声音。"
+
+msgid "Ramal 000 — ligação atendida"
+msgstr "000 分机 — 已接听"
+
+msgid "[O telefone para. A secretária eletrônica atende sozinha.]"
+msgstr "[电话停了。答录机自动接听。]"
+
+msgid "RAMAL 000"
+msgstr "000 分机"
+
+msgid "RAMAL —"
+msgstr "分机 —"
+
+msgid "A porta da escada tranca sozinha. VESPER// AVALIAÇÃO DO OPERADOR EM ANDAMENTO."
+msgstr "楼梯门自己锁上了。VESPER// 操作员评估进行中。"
+
+msgid "SALA DE PESQUISA"
+msgstr "研究室"
+
+msgid "E — Escada de serviço"
+msgstr "E — 员工楼梯"
+
+msgid "[O relógio de parede parou em 02h17.]"
+msgstr "[墙上的时钟停在了 02:17。]"
+
+msgid "[As fotografias sumiram. Só restam os pregos. O cadeado da porta lateral não está mais lá.]"
+msgstr "[照片都不见了，只剩下钉子。侧门上的挂锁也没了。]"
+
+msgid "[As placas das portas dizem: D. REIS.]"
+msgstr "[门牌上写着：D. REIS。]"
+
+msgid "[Há alguém no fim do corredor.]"
+msgstr "[走廊尽头有人。]"
+
+msgid "[A porta lateral está entreaberta. A luz verde ilumina o corredor.]"
+msgstr "[侧门半开着。绿光照亮走廊。]"
+
+msgid "[No fim do corredor, os degraus da escada de serviço.]"
+msgstr "[走廊尽头，是员工楼梯的台阶。]"
+
+msgid "Porta de emergência."
+msgstr "紧急门。"
+
+msgid "A barra antipânico está travada por um cadeado."
+msgstr "安全推杆被挂锁锁住。"
+
+msgid "[Escada de serviço. Atrás de você, onde estava a porta, só parede lisa.]"
+msgstr "[员工楼梯。你身后原本有门的地方，只剩一面光滑的墙。]"
+
+msgid "O registro só abre na estação de segurança."
+msgstr "这条记录只能在安保工作站打开。"
+
+msgid "PERFIL COMPORTAMENTAL ATUALIZADO\nCORRESPONDÊNCIA: %d%%\nREFERÊNCIA: HENRIQUE ALMEIDA\nOBSERVAÇÃO: OPERADOR INTERROMPEU TESTE 14."
+msgstr "行为档案已更新\n匹配度：%d%%\n参照对象：HENRIQUE ALMEIDA\n备注：操作员中断了测试 14。"
+
+msgid "E — Voltar à escada de serviço"
+msgstr "E — 返回员工楼梯"
+
+msgid "01:00 — Registros Incompletos"
+msgstr "01:00 — 残缺的记录"
+
+msgid "Reexamine o relatório impossível na impressora da segurança."
+msgstr "到安保室的打印机旁重新检查那份不可能的报告。"
+
+msgid "Tente contatar a central pelo telefone da recepção."
+msgstr "试着用前台的电话联系总部。"
+
+msgid "Verifique o alerta CAM-04 no terminal e confirme a autorização de acesso."
+msgstr "在终端查看 CAM-04 警报，并确认进入授权。"
+
+msgid "Use o crachá na escadaria e suba ao segundo andar."
+msgstr "在主楼梯使用工牌，上到二楼。"
+
+msgid "Examine a CAM-04, sua luz de alimentação e a etiqueta do cabeamento no corredor."
+msgstr "在走廊检查 CAM-04、它的电源灯和线缆标签。"
+
+msgid "Sala de TI: cruze a etiqueta da câmera com o rack e restabeleça a conexão."
+msgstr "IT 室：将摄像头标签与机柜对应，恢复连接。"
+
+msgid "No terminal da TI, reproduza o buffer recuperado da CAM-04."
+msgstr "在 IT 室的终端播放从 CAM-04 恢复的缓冲录像。"
+
+msgid "Saia da TI. Você pode segurar a porta ao vê-la se fechar ou permitir o evento."
+msgstr "离开 IT 室。看到门要关上时，你可以挡住它，也可以任其发生。"
+
+msgid "Sala de reuniões: compare a ata, o controle de acesso e o arquivo CAM-05. Identifique quem não entrou."
+msgstr "会议室：对比会议纪要、门禁记录和 CAM-05 录像。找出谁没有进来。"
+
+msgid "A escadaria principal está bloqueada. Consulte a planta e procure a escada de serviço pela administração."
+msgstr "主楼梯被堵住了。查看平面图，经管理处找到员工楼梯。"
+
+msgid "Retorne à segurança pela passagem de serviço. Examine o arquivo de 15/11 e tente apagá-lo."
+msgstr "经员工通道返回安保室。检查 15/11 的录像并尝试删除它。"
+
+msgid "Leia o novo relatório na impressora e confronte Augusto."
+msgstr "阅读打印机上的新报告，并质问 Augusto。"
+
+msgid "Registros Incompletos — concluído."
+msgstr "残缺的记录 — 已完成。"
+
+msgid "Relatório impossível — 11/11"
+msgstr "不可能的报告 — 11/11"
+
+msgid "Ocorrência 002 — Divergência temporal"
+msgstr "事件 002 — 时间偏差"
+
+msgid "A impressora aguarda uma nova ocorrência."
+msgstr "打印机在等待新的事件。"
+
+msgid "SEM CONEXÃO"
+msgstr "无连接"
+
+msgid "Ligação não completada / rádio"
+msgstr "通话未接通 / 无线电"
+
+msgid "A ligação não pode ser completada. Não há conexão com a central."
+msgstr "通话无法接通。与总部没有连接。"
+
+msgid "CAM-04 — inspeção física"
+msgstr "CAM-04 — 实物检查"
+
+msgid "LED aceso. Cabo conectado. Alimentação presente.\nEtiqueta: RACK 2B — PORTA 07.\n\nO problema está no encaminhamento do sinal, não na energia."
+msgstr "LED 亮着。线缆已连接。供电正常。\n标签：RACK 2B — 端口 07。\n\n问题出在信号线路，而不是供电。"
+
+msgid "O diagnóstico de rede depende da autorização de inspeção da CAM-04."
+msgstr "网络诊断需要先获得 CAM-04 的检查授权。"
+
+msgid "[Silêncio atrás da porta.]"
+msgstr "[门后一片寂静。]"
+
+msgid "Ata da reunião"
+msgstr "会议纪要"
+
+msgid "Controle de acesso"
+msgstr "门禁记录"
+
+msgid "Henrique Almeida"
+msgstr "Henrique Almeida"
+
+msgid "Uma fotografia sem identificação. Primeiro compare os registros da reunião."
+msgstr "一张没有标注身份的照片。先对比会议的记录。"
+
+msgid "Porta fechada. Vidro opaco por dentro."
+msgstr "门关着。玻璃从里面被遮住了。"
+
+msgid "Reexamine o relatório e tente contatar a central antes de aceitar uma nova inspeção."
+msgstr "在接受新的检查之前，重新检查报告并尝试联系总部。"
+
+msgid "CAM-04 OFFLINE — ÚLTIMA TRANSMISSÃO: 01:03:17"
+msgstr "CAM-04 OFFLINE — 最后传输：01:03:17"
+
+msgid "Sem retorno do gravador. Confira o rack e a porta indicados na etiqueta do equipamento."
+msgstr "录像机没有响应。核对设备标签上注明的机柜和端口。"
+
+msgid "003 — CAM-04 / Conectividade restaurada"
+msgstr "003 — CAM-04 / 连接已恢复"
+
+msgid "STREAM RECOVERED — PLAYBACK BUFFER AVAILABLE\nO log indica 01:03:17. Ainda são 01:02."
+msgstr "STREAM RECOVERED — PLAYBACK BUFFER AVAILABLE\n日志显示 01:03:17。现在才 01:02。"
+
+msgid "O arquivo protegido só está disponível na estação de segurança."
+msgstr "受保护文件只能在安保工作站查看。"
+
+msgid "[O buffer mostra a saída da TI e a porta se fechando.]"
+msgstr "[缓冲录像显示 IT 室的出口，门正在关上。]"
+
+msgid "CAM-05 / 23h35–23h39 — cinco entradas registradas. A ata lista seis participantes."
+msgstr "CAM-05 / 23:35–23:39 — 登记了五次进入。会议纪要列出六名参与者。"
+
+msgid "INCONSISTÊNCIA REGISTRADA — evento alterado pelo operador."
+msgstr "不一致已登记 — 事件被操作员改变。"
+
+msgid "[A porta bate exatamente como no buffer. Evento previsto reproduzido.]"
+msgstr "[门砰地关上，和缓冲录像里一模一样。预测事件已重现。]"
+
+msgid "Compare a ata, o registro de acesso e a gravação antes de concluir a investigação."
+msgstr "结束调查前，对比会议纪要、门禁记录和录像。"
+
+msgid "Essa pessoa possui registro de entrada. Confira novamente as evidências."
+msgstr "这个人有进入记录。请重新核对证据。"
+
+msgid "004 — Reunião / Henrique Almeida sem entrada registrada"
+msgstr "004 — 会议 / Henrique Almeida 没有进入记录"
+
+msgid "Henrique Almeida — fotografia"
+msgstr "Henrique Almeida — 照片"
+
+msgid "[A alimentação de todo o edifício cai. Na CAM-05, a sexta cadeira recua; na sala, ela não se move.]"
+msgstr "[整栋大楼断电。CAM-05 中，第六把椅子向后移动；而在房间里，它一动不动。]"
+
+msgid "005 — Arquivo protegido / ORIGEM: MÍMESIS"
+msgstr "005 — 受保护文件 / 来源：MÍMESIS"
+
+msgid "ARQUIVO PROTEGIDO — ORIGEM: MÍMESIS\n[A impressora começa a trabalhar.]"
+msgstr "受保护文件 — 来源：MÍMESIS\n[打印机开始工作。]"
+
+msgid "2º ANDAR — 1 Adm. / 2 TI / 3 Reuniões / 4 Gerência / 5 Sanitários / 6 Pessoal"
+msgstr "2 楼 — 1 管理处 / 2 IT / 3 会议 / 4 经理室 / 5 洗手间 / 6 员工室"
+
+msgid "Escada principal ao norte. A rota vermelha indica a saída oeste da administração e a escada de serviço, que desemboca na segurança."
+msgstr "主楼梯在北侧。红色路线标出管理处的西侧出口和员工楼梯，后者通往安保室。"
+
+msgid "E — Segurar a porta"
+msgstr "E — 挡住门"
+
+msgid "[A porta começa a fechar.] Aproxime a mira e pressione E para segurá-la, ou afaste-se."
+msgstr "[门开始关上。] 将准星靠近并按 E 挡住门，或者走开。"
+
+msgid "[A resposta veio da porta atrás de você. Ela está entreaberta.]"
+msgstr "[回答来自你身后的门。它半开着。]"
+
+msgid "PERFIL COMPORTAMENTAL ATUALIZADO — 68%\nREFERÊNCIA: HENRIQUE ALMEIDA\n[A CAM-04 mostra Henrique na cadeira da segurança.]"
+msgstr "行为档案已更新 — 68%\n参照对象：HENRIQUE ALMEIDA\n[CAM-04 显示 Henrique 坐在安保室的椅子上。]"
+
+msgid "Uma chamada não completada"
+msgstr "未接通的电话"
+
+msgid "O segundo andar"
+msgstr "二楼"
+
+msgid "O corredor vazio"
+msgstr "空荡的走廊"
+
+msgid "A sala de TI"
+msgstr "IT 室"
+
+msgid "A transmissão antecipada"
+msgstr "提前的传输"
+
+msgid "A reunião que não aconteceu"
+msgstr "从未发生的会议"
+
+msgid "O caminho de volta"
+msgstr "返回的路"
+
+msgid "A gravação do amanhã"
+msgstr "明天的录像"
+
+msgid "A segunda ocorrência"
+msgstr "第二起事件"
+
+msgid "Registros Incompletos — concluído"
+msgstr "残缺的记录 — 已完成"
+
+msgid "MANUTENÇÃO — QUADRO DO TÉRREO\nOrdem de serviço 14/11, arquivada na administração.\n\nO cartucho F1 utiliza fusível de 20 A. Estoque: armário de componentes na sala de TI. Nunca improvise com outro calibre.\n\nIsole os quatro circuitos antes de retirar o cartucho queimado. Instale a reposição antes de rearmar.\n\nNa partida a frio, energize primeiro o ARQUIVO para estabilizar o relé. Em seguida a RECEPÇÃO. O CORREDOR deve ser o último.\n\nO SUBSOLO permanece isolado. Um disparo de proteção exige reiniciar a sequência."
+msgstr "维护 — 一楼配电箱\n工单 14/11，存档于管理处。\n\nF1 熔断芯使用 20 A 熔断器。库存：IT 室的元件柜。切勿用其他规格代替。\n\n取下烧毁的熔断芯之前，先断开四条回路。重新合闸之前，先装上替换件。\n\n冷启动时，先给“档案室”供电以稳定继电器，然后是“前台”。“走廊”必须最后。\n\n“地下层”保持隔离。保护装置一旦跳闸，必须重新开始整个顺序。"
+
+msgid "ACESSO RESTRITO — SEGUNDO ANDAR\n\nO acesso ao setor administrativo está suspenso até a conclusão da auditoria.\n\nFuncionários que encontrarem inconsistências nos registros de presença devem reportá-las ao Departamento de Pesquisa Comportamental.\n\nExceção: intervenções emergenciais na alimentação do térreo. Estoque de fusíveis: TI."
+msgstr "限制进入 — 二楼\n\n审计结束之前，暂停进入行政区域。\n\n员工若发现出勤记录有不一致之处，须上报行为研究部。\n\n例外：一楼供电的紧急维修。熔断器库存：IT 室。"
+
+msgid "VESPER NETWORK DIAGNOSTICS\n\nCAM-04 / RACK 2B\n01:03:17 — VIDEO STREAM RECEIVED\n01:03:18 — OPERATOR DETECTED\n01:03:19 — DUPLICATE SESSION\n01:03:20 — SIGNAL LOST\n\nO indicador da câmera confirma alimentação. Consulte a etiqueta do equipamento para identificar a porta do patch panel."
+msgstr "VESPER NETWORK DIAGNOSTICS\n\nCAM-04 / RACK 2B\n01:03:17 — VIDEO STREAM RECEIVED\n01:03:18 — OPERATOR DETECTED\n01:03:19 — DUPLICATE SESSION\n01:03:20 — SIGNAL LOST\n\n摄像头指示灯确认供电正常。请查看设备标签，确定配线架的端口。"
+
+msgid "ATA — REUNIÃO DAS 23h40\n14/11/2008\n\nPresentes: Helena Duarte, Marcos Vidal, Clara Nunes, Rafael Costa, Elisa Prado e Henrique Almeida.\n\nSeis participantes. Seis lugares.\nAssunto: validação das sessões de observação.\n\nConferir presença com o registro de acesso e as imagens da CAM-05."
+msgstr "会议纪要 — 23:40 会议\n14/11/2008\n\n出席者：Helena Duarte、Marcos Vidal、Clara Nunes、Rafael Costa、Elisa Prado 和 Henrique Almeida。\n\n六名参与者。六个座位。\n议题：观察会话的验证。\n\n请用门禁记录和 CAM-05 画面核对出席情况。"
+
+msgid "CONTROLE DE ACESSO — SALA DE REUNIÕES\n\nHelena Duarte — 23h35\nMarcos Vidal — 23h36\nClara Nunes — 23h37\nRafael Costa — 23h38\nElisa Prado — 23h39\nHenrique Almeida — SEM REGISTRO\n\nNão há outra entrada cadastrada entre 23h30 e 23h45."
+msgstr "门禁记录 — 会议室\n\nHelena Duarte — 23:35\nMarcos Vidal — 23:36\nClara Nunes — 23:37\nRafael Costa — 23:38\nElisa Prado — 23:39\nHenrique Almeida — 无记录\n\n23:30 至 23:45 之间没有其他进入登记。"
+
+msgid "HENRIQUE ALMEIDA\nArquivo de funcionários. Fotografia anterior à interdição do setor.\n\nNo verso, escrito à mão:\n'Se ele estiver na gravação, não significa que esteve aqui.'"
+msgstr "HENRIQUE ALMEIDA\n员工档案。照片拍摄于该区域封闭之前。\n\n背面有手写字迹：\n“如果他出现在录像里，并不代表他来过这里。”"
+
+msgid "[Silêncio.]"
+msgstr "[寂静。]"
+
+msgid "Helena Duarte"
+msgstr "Helena Duarte"
+
+msgid "Marcos Vidal"
+msgstr "Marcos Vidal"
+
+msgid "Clara Nunes"
+msgstr "Clara Nunes"
+
+msgid "Rafael Costa"
+msgstr "Rafael Costa"
+
+msgid "Elisa Prado"
+msgstr "Elisa Prado"
+
+msgid "RELATÓRIO DE OCORRÊNCIA — 002"
+msgstr "事件报告 — 002"
+
+msgid "Operador: Daniel Reis"
+msgstr "操作员：Daniel Reis"
+
+msgid "Horário: 01h57"
+msgstr "时间：01:57"
+
+msgid "Evento: Divergência temporal"
+msgstr "事件：时间偏差"
+
+msgid "O operador identificou uma gravação anterior à ocorrência."
+msgstr "操作员发现了一段早于事件发生的录像。"
+
+msgid "Resposta comportamental: Inesperada."
+msgstr "行为反应：出乎预料。"
+
+msgid "Status: Análise em andamento."
+msgstr "状态：分析中。"
+
+msgid "O OPERADOR ALTEROU O EVENTO PREVISTO."
+msgstr "操作员改变了预测事件。"
+
+msgid "O OPERADOR REPRODUZIU O EVENTO PREVISTO."
+msgstr "操作员重现了预测事件。"
+
+msgid "PERFIL COMPORTAMENTAL ATUALIZADO"
+msgstr "行为档案已更新"
+
+msgid "CORRESPONDÊNCIA: 68%"
+msgstr "匹配度：68%"
+
+msgid "REFERÊNCIA: HENRIQUE ALMEIDA"
+msgstr "参照对象：HENRIQUE ALMEIDA"
+
+msgid "RECEPÇÃO"
+msgstr "前台"
+
+msgid "LANTERNA / NÃO COLETADA"
+msgstr "手电筒 / 未拾取"
+
+msgid "Tablet"
+msgstr "平板"
+
+msgid "Bolsa"
+msgstr "背包"
+
+msgid "Diário"
+msgstr "日志"
+
+msgid "Lanterna"
+msgstr "手电筒"
+
+msgid "Pausa"
+msgstr "暂停"
+
+msgid "14 DE NOVEMBRO DE 2008 — 23H57\nEDIFÍCIO VESPER · SETOR ADMINISTRATIVO"
+msgstr "2008 年 11 月 14 日 — 23:57\nVESPER 大楼 · 行政区"
+
+msgid "CORREDOR PRINCIPAL"
+msgstr "主走廊"
+
+msgid "EXTERIOR / ESTACIONAMENTO"
+msgstr "室外 / 停车场"
+
+msgid "SEGURANÇA"
+msgstr "安保室"
+
+msgid "ARQUIVO"
+msgstr "档案室"
+
+msgid "SALA TÉCNICA"
+msgstr "配电室"
+
+msgid "ESCADA / PASSAGEM DE SERVIÇO"
+msgstr "员工楼梯 / 通道"
+
+msgid "ESCADARIA PRINCIPAL"
+msgstr "主楼梯"
+
+msgid "2º / CORREDOR ADMINISTRATIVO"
+msgstr "2 楼 / 行政走廊"
+
+msgid "2º / ADMINISTRAÇÃO"
+msgstr "2 楼 / 管理处"
+
+msgid "2º / SALA DE TI"
+msgstr "2 楼 / IT 室"
+
+msgid "2º / SALA DE REUNIÕES"
+msgstr "2 楼 / 会议室"
+
+msgid "LANTERNA · NÃO COLETADA"
+msgstr "手电筒 · 未拾取"
+
+msgid "LANTERNA · LIGADA"
+msgstr "手电筒 · 开"
+
+msgid "LANTERNA · DESLIGADA"
+msgstr "手电筒 · 关"
+
+msgid "CAPÍTULO %d  /  %02d — %s"
+msgstr "第 %d 章  /  %02d — %s"
+
+msgid "OBJETIVO ATUALIZADO"
+msgstr "目标已更新"
+
+msgid "Voltar ao menu"
+msgstr "返回菜单"
+
+msgid "Continuar"
+msgstr "继续"
+
+msgid "Guardar"
+msgstr "收起"
+
+msgid "Fechar"
+msgstr "关闭"
+
+msgid "VESPER · DOCUMENTO RECOLHIDO"
+msgstr "VESPER · 已收集文件"
+
+msgid "Guardar no diário   [E]"
+msgstr "存入日志   [E]"
+
+msgid "Guardar relatório   [E]"
+msgstr "收起报告   [E]"
+
+msgid "Ignorar a ligação e permanecer na segurança"
+msgstr "不理会电话，留在安保室"
+
+msgid "Daniel Reis — Diário do turno"
+msgstr "Daniel Reis — 夜班日志"
+
+msgid "Rever mensagens e diálogos"
+msgstr "回顾消息和对话"
+
+msgid "Registro do turno"
+msgstr "夜班记录"
+
+msgid "Histórico de ocorrências"
+msgstr "事件历史"
+
+msgid "Ocorrências"
+msgstr "事件"
+
+msgid "Voltar ao turno [E / Esc]"
+msgstr "返回夜班 [E / Esc]"
+
+msgid "VESPER — Planta do térreo"
+msgstr "VESPER — 一楼平面图"
+
+msgid "Voltar [E / Esc]"
+msgstr "返回 [E / Esc]"
+
+msgid "Quadro elétrico — Sala técnica"
+msgstr "配电箱 — 配电室"
+
+msgid "F1: reposição instalada."
+msgstr "F1：替换件已安装。"
+
+msgid "F1: cartucho ausente/queimado."
+msgstr "F1：熔断芯缺失/烧毁。"
+
+msgid "A sequência de partida consta na ordem de manutenção arquivada na administração."
+msgstr "启动顺序见管理处存档的维护工单。"
+
+msgid "Isole o quadro antes de substituir o cartucho físico ao lado do painel."
+msgstr "更换面板旁的熔断芯之前，先断开配电箱。"
+
+msgid "Isolar todos os circuitos / reiniciar sequência"
+msgstr "断开所有回路 / 重新开始顺序"
+
+msgid "Confirmar circuitos"
+msgstr "确认回路"
+
+msgid "Sair [Esc]"
+msgstr "退出 [Esc]"
+
+msgid "Patch panel — RACK 2B"
+msgstr "配线架 — RACK 2B"
+
+msgid "Selecione a porta que encaminha a CAM-04 ao gravador. Compare a etiqueta física no corredor com o log da TI."
+msgstr "选择将 CAM-04 接到录像机的端口。将走廊里的实物标签与 IT 日志对比。"
+
+msgid "PORTA %02d"
+msgstr "端口 %02d"
+
+msgid "Voltar"
+msgstr "返回"
+
+msgid "Reunião — participantes ausentes"
+msgstr "会议 — 缺席的参与者"
+
+msgid "Quem consta na ata, mas não possui registro de entrada? Compare os documentos e a gravação da CAM-05 no diário/terminal."
+msgstr "谁出现在会议纪要里，却没有进入记录？对比日志/终端中的文件和 CAM-05 录像。"
+
+msgid "A — Recepção"
+msgstr "A — 前台"
+
+msgid "B — Corredor"
+msgstr "B — 走廊"
+
+msgid "C — Arquivo"
+msgstr "C — 档案室"
+
+msgid "D — Subsolo"
+msgstr "D — 地下层"
+
+msgid "PAUSADO — %s"
+msgstr "已暂停 — %s"
+
+msgid "Salvar checkpoint"
+msgstr "保存检查点"
+
+msgid "Checkpoint salvo."
+msgstr "检查点已保存。"
+
+msgid "Não foi possível salvar."
+msgstr "无法保存。"
+
+msgid "Carregar checkpoint"
+msgstr "载入检查点"
+
+msgid "Diário do turno"
+msgstr "夜班日志"
+
+msgid "Configurações"
+msgstr "设置"
+
+msgid "Menu principal"
+msgstr "主菜单"
+
+msgid "Sair do jogo"
+msgstr "退出游戏"
+
+msgid "Voltar ao turno"
+msgstr "返回夜班"
+
+msgid "Dificuldade — desconforto"
+msgstr "难度 — 不适感"
+
+msgid "Girar a câmera acima do limiar deixa um rastro curto na tela. Em teste: nenhuma opção está amarrada a um nível ainda."
+msgstr "镜头转动超过阈值时，屏幕上会留下短暂拖影。测试中：尚无选项与难度等级绑定。"
+
+msgid "Sistema de desconforto ativo"
+msgstr "启用不适感系统"
+
+msgid "Rastro temporal (ghosting)"
+msgstr "时间拖影（ghosting）"
+
+msgid "Rastro só em vermelho/azul (aberração dinâmica)"
+msgstr "仅红/蓝拖影（动态色差）"
+
+msgid "Pico de frametime (experimental — atrasa o jogo)"
+msgstr "帧时间尖峰（实验性 — 会拖慢游戏）"
+
+msgid "Opacidade do rastro"
+msgstr "拖影不透明度"
+
+msgid "Duração do rastro"
+msgstr "拖影时长"
+
+msgid "Limiar de giro"
+msgstr "转动阈值"
+
+msgid "Atraso do pico"
+msgstr "尖峰延迟"
+
+msgid "Testar agora"
+msgstr "立即测试"
+
+msgid "VÍDEO"
+msgstr "画面"
+
+msgid "— QUALIDADE  ·  PERSONALIZADA NO AVANÇADO"
+msgstr "— 画质  ·  已在高级中自定义"
+
+msgid "— QUALIDADE"
+msgstr "— 画质"
+
+msgid "HIGH TEXTURE — piso com reflexo, sombra nos cantos, chuva e cor por andar"
+msgstr "HIGH TEXTURE — 地面反射、墙角阴影、雨水与各楼层配色"
+
+msgid "Soma com qualquer qualidade acima e pesa mais na placa de vídeo."
+msgstr "可与上方任意画质叠加，会加重显卡负担。"
+
+msgid "— MODO DE TELA"
+msgstr "— 显示模式"
+
+msgid "Avançado"
+msgstr "高级"
+
+msgid "VÍDEO — AVANÇADO"
+msgstr "画面 — 高级"
+
+msgid "Medido nesta máquina: a recepção saiu de 34 para 244 fps com tudo isto ligado."
+msgstr "在本机实测：全部开启后，前台从 34 fps 提升到 244 fps。"
+
+msgid "Suavização de bordas (FXAA)"
+msgstr "边缘平滑（FXAA）"
+
+msgid "— O QUE SOME DE VISTA"
+msgstr "— 视野外隐藏的内容"
+
+msgid "Oclusão de lâmpadas (linha de visão)"
+msgstr "灯光遮挡（视线）"
+
+msgid "Oclusão por parede — malha real com os vãos; confira se some algo"
+msgstr "墙体遮挡 — 带开口的真实网格；请检查是否有东西消失"
+
+msgid "Sombra do cenário (visual cheio, metade do FPS)"
+msgstr "场景阴影（完整效果，帧数减半）"
+
+msgid "— RESOLUÇÃO DE SOMBRAS E LUZ"
+msgstr "— 阴影与光照分辨率"
+
+msgid "Resolução do mapa de sombras (1024 a 4096)"
+msgstr "阴影贴图分辨率（1024 至 4096）"
+
+msgid "Filtro de sombra (0=nítido/rápido, 1=suave, 2=alto)"
+msgstr "阴影过滤（0=锐利/快速，1=柔和，2=高）"
+
+msgid "Resolução de render 3D (escala do mundo)"
+msgstr "3D 渲染分辨率（世界缩放）"
+
+msgid "— ALCANCES"
+msgstr "— 距离"
+
+msgid "Lâmpada projeta sombra até"
+msgstr "灯光投射阴影的最远距离"
+
+msgid "Objetos pequenos somem além de"
+msgstr "小物体超过此距离后消失"
+
+msgid "Folga do campo de visão da luz"
+msgstr "灯光视野余量"
+
+msgid "Atualização do feed do CCTV"
+msgstr "监控画面刷新率"
+
+msgid "Resolução das câmeras de segurança (da tela)"
+msgstr "监控摄像头分辨率（相对屏幕）"
+
+msgid "— MAPA DE LUZ ASSADO"
+msgstr "— 烘焙光照贴图"
+
+msgid "Usar luz e sombra assadas"
+msgstr "使用烘焙的光照与阴影"
+
+msgid "%s  (%d lâmpadas, %d vidraças mapeadas)"
+msgstr "%s  （已映射 %d 盏灯、%d 扇玻璃窗）"
+
+msgid "— FILTROS"
+msgstr "— 滤镜"
+
+msgid "Restaurar padrões"
+msgstr "恢复默认"
+
+msgid "CONFIGURAÇÕES"
+msgstr "设置"
+
+msgid "Som"
+msgstr "声音"
+
+msgid "Vídeo"
+msgstr "画面"
+
+msgid "Controles"
+msgstr "控制"
+
+msgid "CONTROLES"
+msgstr "控制"
+
+msgid "Sensibilidade do mouse"
+msgstr "鼠标灵敏度"
+
+msgid "Inverter eixo vertical"
+msgstr "反转垂直轴"
+
+msgid "Pausar ao trocar de janela (Alt+Tab)"
+msgstr "切换窗口时暂停（Alt+Tab）"
+
+msgid "Volume master"
+msgstr "主音量"
+
+msgid "Efeitos sonoros"
+msgstr "音效"
+
+msgid "Músicas"
+msgstr "音乐"
+
+msgid "SOM — legendas sempre ativas"
+msgstr "声音 — 字幕始终开启"
+
+msgid "CAPÍTULO 1 CONCLUÍDO\nO Primeiro Turno"
+msgstr "第 1 章完成\n第一夜班"
+
+msgid "01:00\n\nAugusto: 'Isso aconteceu da última vez também.'\n\nA noite continua no segundo andar."
+msgstr "01:00\n\nAugusto：“上次也发生过这种事。”\n\n夜晚在二楼继续。"
+
+msgid "Continuar — Registros Incompletos"
+msgstr "继续 — 残缺的记录"
+
+msgid "CAPÍTULO 2 CONCLUÍDO\nRegistros Incompletos"
+msgstr "第 2 章完成\n残缺的记录"
+
+msgid "PERFIL COMPORTAMENTAL: 68%"
+msgstr "行为档案：68%"
+
+msgid "Próximo capítulo: O Funcionário Ausente"
+msgstr "下一章：缺席的员工"
+
+msgid "Continuar — O Funcionário Ausente"
+msgstr "继续 — 缺席的员工"
+
+msgid "CAPÍTULO 3 CONCLUÍDO\nO Funcionário Ausente"
+msgstr "第 3 章完成\n缺席的员工"
+
+msgid "PERFIL COMPORTAMENTAL: %d%%"
+msgstr "行为档案：%d%%"
+
+msgid "OBSERVAÇÃO: OPERADOR INTERROMPEU TESTE 14."
+msgstr "备注：操作员中断了测试 14。"
+
+msgid "Próximo capítulo: O Protocolo"
+msgstr "下一章：规程"
+
+msgid "Continuar — O Protocolo"
+msgstr "继续 — 规程"
+
+msgid "CAPÍTULO 4 CONCLUÍDO\nO Protocolo"
+msgstr "第 4 章完成\n规程"
+
+msgid "CORRESPONDÊNCIA: %d%%"
+msgstr "匹配度：%d%%"
+
+msgid "ACESSO AO SUBSOLO: AUTORIZADO"
+msgstr "地下层权限：已授权"
+
+msgid "Próximo capítulo: Última Transmissão"
+msgstr "下一章：最后的传输"
+
+msgid "Continuar — Última Transmissão"
+msgstr "继续 — 最后的传输"
+
+msgid "Jogar novamente"
+msgstr "再玩一次"
+
+msgid "Sair"
+msgstr "退出"
+
+msgid "Protocolo"
+msgstr "规程"
+
+msgid "Gravação 001"
+msgstr "001 号录音"
+
+msgid "Diagrama"
+msgstr "电路图"
+
+msgid "Relatório"
+msgstr "报告"
+
+msgid "Log de rede"
+msgstr "网络日志"
+
+msgid "Ligação não completada"
+msgstr "未接通的通话"
+
+msgid "Etiqueta da CAM-04"
+msgstr "CAM-04 标签"
+
+msgid "RACK 2B — PORTA 07"
+msgstr "RACK 2B — 端口 07"
+
+msgid "Ocorrência 002"
+msgstr "事件 002"
+
+msgid "BOLSA DE SERVIÇO"
+msgstr "工作包"
+
+msgid "Daniel Reis  /  Plantão noturno  /  %s"
+msgstr "Daniel Reis  /  夜班  /  %s"
+
+msgid "Nenhum objeto guardado."
+msgstr "没有收纳任何物品。"
+
+msgid "Chaves e peças são usadas ao interagir com o objeto correspondente. Documentos ficam no diário."
+msgstr "钥匙和零件会在与对应物体互动时使用。文件保存在日志中。"
+
+msgid "Consultar documentos"
+msgstr "查看文件"
+
+msgid "Guardar bolsa [I / Esc]"
+msgstr "收起背包 [I / Esc]"
+
+msgid "Recepção"
+msgstr "前台"
+
+msgid "Corredor"
+msgstr "走廊"
+
+msgid "Segurança"
+msgstr "安保室"
+
+msgid "Arquivo"
+msgstr "档案室"
+
+msgid "Sala técnica"
+msgstr "配电室"
+
+msgid "Marquise"
+msgstr "雨棚"
+
+msgid "entrada do Vesper"
+msgstr "Vesper 入口"
+
+msgid "EDIFÍCIO VESPER · 1968\nPORTARIA / ACESSO DE FUNCIONÁRIOS"
+msgstr "VESPER 大楼 · 1968\n前台 / 员工入口"
+
+msgid "acesso ao segundo andar"
+msgstr "通往二楼"
+
+msgid "saída de serviço"
+msgstr "员工出口"
+
+msgid "segurança"
+msgstr "安保室"
+
+msgid "sala técnica"
+msgstr "配电室"
+
+msgid "sanitários"
+msgstr "洗手间"
+
+msgid "Ler envelope e recolher crachá/chave"
+msgstr "阅读信封并取走工牌/钥匙"
+
+msgid "Pegar lanterna"
+msgstr "拿起手电筒"
+
+msgid "Ouvir gravação 001"
+msgstr "听 001 号录音"
+
+msgid "Ler livro de registros"
+msgstr "阅读登记簿"
+
+msgid "Ler registro de manutenção"
+msgstr "阅读维护记录"
+
+msgid "Inspecionar saída de emergência"
+msgstr "检查紧急出口"
+
+msgid "Abrir quadro elétrico"
+msgstr "打开配电箱"
+
+msgid "Ler aviso de manutenção"
+msgstr "阅读维护通知"
+
+msgid "Examinar cartucho F1 / substituir fusível"
+msgstr "检查 F1 熔断芯 / 更换熔断器"
+
+msgid "Examinar telefone"
+msgstr "检查电话"
+
+msgid "SEM LINHA"
+msgstr "无信号"
+
+msgid "Ler relatório impresso"
+msgstr "阅读打印的报告"
+
+msgid "Examinar cadeira e marcas no piso"
+msgstr "检查椅子和地板痕迹"
+
+msgid "PORTARIA · TÉRREO\nIDENTIFICAÇÃO E ENTREGA DE CHAVES"
+msgstr "前台 · 一楼\n身份登记与钥匙领取"
+
+msgid "← VIGILÂNCIA / RAMAL 000   ·   ARQUIVO MORTO →\nMANUTENÇÃO ELÉTRICA: FUNDO DO CORREDOR ←"
+msgstr "← 监控 / 000 分机   ·   档案室 →\n电气维护：走廊尽头 ←"
+
+msgid "ARQUIVO MORTO\nREGISTROS · 1968–2008"
+msgstr "旧档案室\n记录 · 1968–2008"
+
+msgid "POSTO DE VIGILÂNCIA\nACESSO RESERVADO AO PLANTONISTA"
+msgstr "监控岗\n仅限值班人员"
+
+msgid "MANUTENÇÃO ELÉTRICA\nQUADRO F1 · SOMENTE AUTORIZADOS"
+msgstr "电气维护\nF1 配电箱 · 仅限授权人员"
+
+msgid "Consultar planta do térreo"
+msgstr "查看一楼平面图"
+
+msgid "01 / RECEPÇÃO"
+msgstr "01 / 前台"
+
+msgid "02 / CORREDOR PRINCIPAL"
+msgstr "02 / 主走廊"
+
+msgid "03 / ARQUIVO"
+msgstr "03 / 档案室"
+
+msgid "04 / 2º ANDAR"
+msgstr "04 / 2 楼"
+
+msgid "05 / REUNIÕES"
+msgstr "05 / 会议室"
+
+msgid "06 / PESQUISA — SEM REGISTRO"
+msgstr "06 / 研究区 — 无记录"
+
+msgid "07 / OBSERVAÇÃO"
+msgstr "07 / 观察室"
+
+msgid "08 / CONTENÇÃO — SUBSOLO"
+msgstr "08 / 收容区 — 地下层"
+
+msgid "00 / LOCALIZAÇÃO DESCONHECIDA"
+msgstr "00 / 位置未知"
+
+msgid "Sair [E / Esc]"
+msgstr "退出 [E / Esc]"
+
+msgid "Confirmar inspeção"
+msgstr "确认检查"
+
+msgid "Relógio visível"
+msgstr "时钟可见"
+
+msgid "Porta técnica fechada"
+msgstr "配电室门关闭"
+
+msgid "Cadeira diante da mesa"
+msgstr "椅子在桌前"
+
+msgid "Objeto deslocado"
+msgstr "物体移位"
+
+msgid "Presença não autorizada"
+msgstr "未授权人员"
+
+msgid "Falha elétrica"
+msgstr "电气故障"
+
+msgid "Reportar"
+msgstr "上报"
+
+msgid "Zoom [Z]"
+msgstr "缩放 [Z]"
+
+msgid "Desligar monitor"
+msgstr "关闭显示器"
+
+msgid "NIGHTSHIFT SECURITY  •  AO VIVO  |  ← → alternar câmeras"
+msgstr "NIGHTSHIFT SECURITY  •  实时  |  ← → 切换摄像头"
+
+msgid "Confirmar alerta CAM-04"
+msgstr "确认 CAM-04 警报"
+
+msgid "Reproduzir arquivo"
+msgstr "播放录像"
+
+msgid "Investigar participantes"
+msgstr "调查参与者"
+
+msgid "Apagar arquivo"
+msgstr "删除录像"
+
+msgid "Pausar / continuar"
+msgstr "暂停 / 继续"
+
+msgid "E — Usar computador / câmeras"
+msgstr "E — 使用电脑 / 摄像头"
+
+msgid "Buffer CAM-04 / 01:03"
+msgstr "CAM-04 缓冲 / 01:03"
+
+msgid "Arquivo CAM-05 / acessos"
+msgstr "CAM-05 录像 / 进入记录"
+
+msgid "Arquivo 15/11 / 00:00"
+msgstr "15/11 录像 / 00:00"
+
+msgid "SINAL SEM ORIGEM"
+msgstr "信号来源不明"
+
+msgid "SINAL OK"
+msgstr "信号正常"
+
+msgid "SEM SINAL — MOVIMENTO DETECTADO NA SEGURANÇA"
+msgstr "无信号 — 安保室检测到移动"
+
+msgid "OFFLINE — ÚLTIMA TRANSMISSÃO CAM-04: 01:03:17"
+msgstr "OFFLINE — CAM-04 最后传输：01:03:17"
+
+msgid "SEM SINAL — SETOR ADMINISTRATIVO"
+msgstr "无信号 — 行政区"
+
+msgid "▶ ARQUIVO / RECONSTRUÇÃO DO BUFFER"
+msgstr "▶ 录像 / 缓冲重建"
+
+msgid "Leve"
+msgstr "轻微"
+
+msgid "Médio"
+msgstr "中等"
+
+msgid "Intenso"
+msgstr "强烈"
+
+msgid "Fechar %s"
+msgstr "关闭 %s"
+
+msgid "Abrir %s"
+msgstr "打开 %s"
+
+msgid "Saia do vão da porta para fechá-la."
+msgstr "离开门口才能关门。"
+
+msgid "A porta de vidro da recepção está aberta."
+msgstr "前台的玻璃门开着。"
+
+msgid "Seu turno começa à meia-noite. Há um gravador na sala de segurança."
+msgstr "你的夜班从午夜开始。安保室里有一台录音机。"
+
+msgid "Não há câmeras aqui."
+msgstr "这里没有摄像头。"
+
+msgid "DANIEL_REIS_ORIGINAL — ÚLTIMA GRAVAÇÃO"
+msgstr "DANIEL_REIS_ORIGINAL — 最后的录像"
+
+msgid "Desligar o computador"
+msgstr "关闭电脑"
+
+msgid "[A tela apaga. Lá fora, o dia continua começando.]"
+msgstr "[屏幕熄灭。外面，天色仍在渐渐亮起。]"
+
+msgid "Não há mais nada para registrar."
+msgstr "没有什么需要登记的了。"
+
+msgid "[ENCERRAR MÍMESIS — CONFIRMADO]"
+msgstr "[终止 MÍMESIS — 已确认]"
+
+msgid "[Na sala de perfis, os funcionários somem um por um. Henrique é o último.]"
+msgstr "[人格室里，员工们一个接一个地消失。Henrique 是最后一个。]"
+
+msgid "[Você sobe sem nenhuma interferência. A porta de vidro está aberta. O dia começa a nascer.]"
+msgstr "[你一路上楼，没有任何阻拦。玻璃门开着。天开始亮了。]"
+
+msgid "Final A — O Desligamento"
+msgstr "结局 A — 关闭"
+
+msgid "CAM-?? · 15/11/2008 · 06:12:17\n[A imagem congela por um instante com a moldura de uma câmera.]"
+msgstr "CAM-?? · 15/11/2008 · 06:12:17\n[画面定格了一瞬，带着摄像头的边框。]"
+
+msgid "NOVO OPERADOR DETECTADO\nSUPERVISOR RESPONSÁVEL: DANIEL REIS\n[Na CAM-01, alguém entra na recepção.]"
+msgstr "检测到新操作员\n负责主管：DANIEL REIS\n[CAM-01 中，有人走进前台。]"
+
+msgid "NOVO OPERADOR DETECTADO\nSUPERVISOR RESPONSÁVEL: DANIEL REIS"
+msgstr "检测到新操作员\n负责主管：DANIEL REIS"
+
+msgid "[EXPORTAR INSTÂNCIA — DR-020 — DIVERGENTE — PARTIÇÃO B]"
+msgstr "[导出实例 — DR-020 — 偏离 — 分区 B]"
+
+msgid "[Os sons se apagam primeiro.]"
+msgstr "[最先消失的是声音。]"
+
+msgid "[Depois os objetos. Depois as paredes.]"
+msgstr "[然后是物体。然后是墙壁。]"
+
+msgid "[Uma sala branca. Uma cadeira, uma janela, um computador. Pela primeira vez, nenhuma câmera.]"
+msgstr "[一个白色的房间。一把椅子，一扇窗，一台电脑。第一次，没有任何摄像头。]"
+
+msgid "[O telefone toca uma única vez. O ponteiro permanece imóvel.]"
+msgstr "[电话只响了一声。指针纹丝不动。]"
+
+msgid "[Passos atrás de você. O corredor está vazio.]"
+msgstr "[你身后有脚步声。走廊空无一人。]"
+
+msgid "[Marcas recentes cortam o piso. Algo foi arrastado até a porta.]"
+msgstr "[地板上有新的划痕。有什么东西被拖到了门边。]"
+
+msgid "[A cadeira se arrasta lentamente.]"
+msgstr "[椅子缓缓地自己拖动。]"
+
+msgid "[O telefone da recepção está tocando. No visor: RAMAL 000.]\nVocê pode investigar ou permanecer na segurança."
+msgstr "[前台的电话在响。显示屏上：000 分机。]\n你可以去调查，或留在安保室。"
+
+msgid "Recolher chave de pessoal"
+msgstr "拿走员工室钥匙"
+
+msgid "Recolher chave TI"
+msgstr "拿走 IT 钥匙"
+
+msgid "Ler livro de entrega de chaves"
+msgstr "阅读钥匙交接簿"
+
+msgid "Ler escala do plantão"
+msgstr "阅读值班表"
+
+msgid "Ler aviso do estoque"
+msgstr "阅读库存通知"
+
+msgid "Examinar fechadura / ler aviso"
+msgstr "检查门锁 / 阅读通知"
+
+msgid "ENTREGA DE CHAVES — 14/11/2008\n\nA sala de pessoal guarda o armário de pertences da manutenção. A chave dessa sala ficou no almoxarifado do térreo, sobre a bancada de conferência.\n\nA chave pequena com etiqueta TI pertence ao armário de peças. Devolvam-na à sala de pessoal após o serviço. — Augusto"
+msgstr "钥匙交接 — 14/11/2008\n\n员工室里放着维护人员的储物柜。那间房的钥匙留在一楼储藏室的清点台上。\n\n贴着“IT”标签的小钥匙属于零件柜。用完后请归还员工室。— Augusto"
+
+msgid "ESTOQUE CONTROLADO / F1\n\nReposição de 20 A no armário trancado da TI. A chave etiquetada TI está na sala de pessoal, neste pavimento.\n\nSe pessoal estiver fechada, consulte o livro de entrega de chaves na copa do térreo. Não force a fechadura nem utilize o cartucho de 10 A da bancada."
+msgstr "受控库存 / F1\n\n20 A 替换件在 IT 室上锁的柜子里。贴着“IT”标签的钥匙在本楼层的员工室。\n\n如果员工室锁着，请查看一楼茶水间的钥匙交接簿。不要撬锁，也不要使用工作台上的 10 A 熔断芯。"
+
+msgid "Examinar"
+msgstr "检查"
+
+msgid "Chave de pessoal utilizada. A porta permanece destrancada."
+msgstr "已使用员工室钥匙。门保持未上锁状态。"
+
+msgid "Sala de pessoal trancada. O livro de entrega de chaves fica na copa do térreo."
+msgstr "员工室锁着。钥匙交接簿在一楼茶水间。"
+
+msgid "Estoque controlado — TI"
+msgstr "受控库存 — IT"
+
+msgid "Livro de entrega de chaves"
+msgstr "钥匙交接簿"
+
+msgid "Chave de pessoal guardada. A sala fica no segundo andar, após a sala de reuniões."
+msgstr "已收起员工室钥匙。房间在二楼，过了会议室就是。"
+
+msgid "Chave TI guardada. Retorne ao armário de peças na sala de TI."
+msgstr "已收起 IT 钥匙。返回 IT 室的零件柜。"
+
+msgid "Armário destrancado. Retire o cartucho de 20 A da prateleira."
+msgstr "柜子已解锁。从架子上取走 20 A 熔断芯。"
+
+msgid "Armário TI aberto. Fusível de 20 A disponível na prateleira."
+msgstr "IT 柜开着。架子上有 20 A 熔断器。"
+
+msgid "Pessoal — plantão de novembro"
+msgstr "员工 — 十一月值班"
+
+msgid "14/11 — Daniel Reis, portaria, 00h–06h.\n\nA coluna de turnos anteriores foi rasurada. Há uma impressão profunda de assinatura sob a folha atual.\n\nAnexo de manutenção: devolver chaves ao responsável e manter o circuito do subsolo isolado."
+msgstr "14/11 — Daniel Reis，前台，00:00–06:00。\n\n之前的班次一栏被涂掉了。当前这页下面有一道很深的签名压痕。\n\n维护附注：钥匙归还负责人，地下层回路保持隔离。"
+
+msgid "Examinar armário aberto — reposição F1"
+msgstr "检查打开的柜子 — F1 替换件"
+
+msgid "Retire a reposição de 20 A do armário aberto na TI."
+msgstr "从 IT 室打开的柜子里取走 20 A 替换件。"
+
+msgid "Use a chave TI no armário de peças do segundo andar."
+msgstr "在二楼的零件柜上使用 IT 钥匙。"
+
+msgid "Procure a chave etiquetada TI na sala de pessoal."
+msgstr "在员工室寻找贴着“IT”标签的钥匙。"
+
+msgid "Abra a sala de pessoal no segundo andar com a chave do almoxarifado."
+msgstr "用储藏室的钥匙打开二楼的员工室。"
+
+msgid "Busque a chave de pessoal na bancada do almoxarifado, térreo."
+msgstr "到一楼储藏室的台面上拿员工室钥匙。"
+
+msgid "Consulte o livro de entrega de chaves na copa do térreo."
+msgstr "查看一楼茶水间的钥匙交接簿。"
+
+msgid "Busque a reposição no armário de peças da TI. Leia o aviso preso à porta."
+msgstr "到 IT 室的零件柜拿替换件。阅读贴在柜门上的通知。"
+
+msgid "2º / PESSOAL"
+msgstr "2 楼 / 员工室"
+
+msgid "2º / GERÊNCIA"
+msgstr "2 楼 / 经理室"
+
+msgid "ALMOXARIFADO"
+msgstr "储藏室"
+
+msgid "COPA / FUNCIONÁRIOS"
+msgstr "茶水间 / 员工"
+
+msgid "← TÉRREO / RECEPÇÃO"
+msgstr "← 一楼 / 前台"
+
+msgid "← PATAMAR / 2º ANDAR"
+msgstr "← 平台 / 2 楼"
+
+msgid "02 / ADMINISTRAÇÃO"
+msgstr "02 / 管理处"
+
+msgid "VOCÊ SEMPRE VOLTA\nPELO MESMO CAMINHO."
+msgstr "你总是沿着\n同一条路回来。"
+
+msgid "ESCADA DE SERVIÇO\nTÉRREO / SEGURANÇA"
+msgstr "员工楼梯\n一楼 / 安保室"
+
+msgid "PATAMAR\nCONTINUE DESCENDO"
+msgstr "平台\n继续往下"
+
+msgid "pátio"
+msgstr "庭院"
+
+msgid "Tela cheia"
+msgstr "全屏"
+
+msgid "Janela sem borda"
+msgstr "无边框窗口"
+
+msgid "Janela com borda"
+msgstr "带边框窗口"
+
+msgid "Baixo"
+msgstr "低"
+
+msgid "Padrão (recomendado)"
+msgstr "默认（推荐）"
+
+msgid "Alto"
+msgstr "高"
+
+msgid "Crachá e chave de serviço"
+msgstr "工牌和工作钥匙"
+
+msgid "ACESSO"
+msgstr "通行"
+
+msgid "Daniel Reis • Vigilância noturna. Acesso à segurança e às áreas autorizadas pelo plantão."
+msgstr "Daniel Reis • 夜间监控。可进入安保室及当班授权区域。"
+
+msgid "EQUIPAMENTO"
+msgstr "装备"
+
+msgid "Lanterna de mão. F liga e desliga; permanece disponível durante as falhas de energia."
+msgstr "手持手电筒。按 F 开关；停电时仍可使用。"
+
+msgid "Chave de pessoal"
+msgstr "员工室钥匙"
+
+msgid "CHAVE"
+msgstr "钥匙"
+
+msgid "Etiqueta: PESSOAL / 2º. Utilizada automaticamente ao abrir a porta da sala de pessoal."
+msgstr "标签：员工室 / 2 楼。打开员工室的门时自动使用。"
+
+msgid "Chave do armário TI"
+msgstr "IT 柜钥匙"
+
+msgid "Etiqueta: TI / PEÇAS. Utilizada automaticamente na fechadura do armário da sala de TI."
+msgstr "标签：IT / 零件。用于 IT 室柜子的锁，自动使用。"
+
+msgid "Cartucho 20 A"
+msgstr "20 A 熔断芯"
+
+msgid "MANUTENÇÃO"
+msgstr "维护"
+
+msgid "Reposição F1. Instale no suporte do quadro com todos os circuitos isolados."
+msgstr "F1 替换件。断开所有回路后，装入配电箱的座中。"
+
+msgid "Cartucho 10 A"
+msgstr "10 A 熔断芯"
+
+msgid "Calibre incompatível com F1. A ordem de manutenção especifica a reposição correta."
+msgstr "规格与 F1 不兼容。维护工单中注明了正确的替换件。"
+
+msgid "Fita de Henrique"
+msgstr "Henrique 的磁带"
+
+msgid "EVIDÊNCIA-CHAVE"
+msgstr "关键证据"
+
+msgid "Microcassete da gaveta do teste 14. 'Partição B. Sem câmeras.' Não pode ser descartada."
+msgstr "测试 14 抽屉里的微型磁带。“分区 B。没有摄像头。”不能丢弃。"
+
+msgid "Crachá — sessão 019"
+msgstr "工牌 — 019 号会话"
+
+msgid "Sua foto. No verso: SESSÃO 019 — DESCARTADA. Esta é a sessão 020."
+msgstr "你的照片。背面写着：019 号会话 — 已废弃。现在是 020 号会话。"
+
+msgid "Microcassete de Augusto"
+msgstr "Augusto 的微型磁带"
+
+msgid "Gravação original de agosto de 2006. Matrícula 006. 'Desligue o sistema de reprodução vocal.'"
+msgstr "2006 年 8 月的原始录音。工号 006。“关掉语音复制系统。”"
+
+msgid "Cartucho queimado"
+msgstr "烧毁的熔断芯"
+
+msgid "EVIDÊNCIA"
+msgstr "证据"
+
+msgid "Filamento interrompido. Removido do suporte F1; não pode ser reinstalado."
+msgstr "熔丝已断。从 F1 座上取下；不能重新安装。"
+
+msgid "VOCÊ OLHOU ANTES. BOM.\n— H."
+msgstr "你先看了一眼。很好。\n— H."
+
+msgid "Ligar / desligar luminária de mesa"
+msgstr "打开 / 关闭台灯"
+
+msgid "Augusto"
+msgstr "Augusto"
+
+msgid "MÍMESIS"
+msgstr "MÍMESIS"
+
+msgid "Uma porta onde antes havia só parede. Trancada."
+msgstr "原本只有墙的地方多了一扇门。锁着。"
+
+msgid "A porta não abre por este lado durante a contenção."
+msgstr "收容期间，这扇门从这一侧打不开。"
+
+msgid "SUBSOLO — ACESSO PROIBIDO.\nO protocolo é claro: não tente acessar o subsolo."
+msgstr "地下层 — 禁止进入。\n规程写得很清楚：不要试图进入地下层。"
+
+msgid "A porta não abre."
+msgstr "门打不开。"
+
+msgid "A porta não abre por este lado."
+msgstr "门从这一侧打不开。"
+
+msgid "A porta está longe demais. Ela continua longe."
+msgstr "门太远了。它一直那么远。"
+
+msgid "Trancada. Contenção em andamento — siga as luzes vermelhas."
+msgstr "锁着。收容进行中 — 跟着红灯走。"
+
+msgid "Fechadura eletrônica: VERMELHA. O registro de acesso desta sala está fechado."
+msgstr "电子锁：红色。这个房间的门禁记录已关闭。"
+
+msgid "A porta não abre. Do outro lado, só chuva e escuro. Nenhuma rua."
+msgstr "门打不开。另一边只有雨和黑暗。没有街道。"
+
+msgid "Servidores: acesso bloqueado até a verificação da instância."
+msgstr "服务器室：实例验证之前禁止进入。"
+
+msgid "NÚCLEO — PORTA ABERTA. A porta, porém, não se move."
+msgstr "核心区 — 门已开启。可是，门纹丝不动。"
+
+msgid "A impressora está parada. Nenhum relatório novo."
+msgstr "打印机没有动静。没有新报告。"
+
+msgid "O telefone da recepção não tem linha."
+msgstr "前台的电话没有信号。"
+
+msgid "Gravação 001. Você já sabe o que ela diz — ou o que ela deveria dizer."
+msgstr "001 号录音。你已经知道它说什么 — 或者它本该说什么。"
+
+msgid "Quadro do térreo estável. O circuito D continua isolado."
+msgstr "一楼配电箱稳定。D 回路仍处于隔离状态。"
+
+msgid "Nota de exportação de Henrique — 1/3"
+msgstr "Henrique 的导出笔记 — 1/3"
+
+msgid "Nota de exportação de Henrique — 2/3"
+msgstr "Henrique 的导出笔记 — 2/3"
+
+msgid "Nota de exportação de Henrique — 3/3"
+msgstr "Henrique 的导出笔记 — 3/3"
+
+msgid "PESQUISA / CORREDOR"
+msgstr "研究区 / 走廊"
+
+msgid "ESCADA / SEM REGISTRO"
+msgstr "楼梯 / 无记录"
+
+msgid "3º / RECURSOS HUMANOS"
+msgstr "3 楼 / 人事部"
+
+msgid "3º / ARQUIVO HISTÓRICO"
+msgstr "3 楼 / 历史档案室"
+
+msgid "3º / OBSERVAÇÃO"
+msgstr "3 楼 / 观察室"
+
+msgid "3º / EQUIPAMENTOS"
+msgstr "3 楼 / 设备室"
+
+msgid "3º / CORREDOR DE PESQUISA"
+msgstr "3 楼 / 研究区走廊"
+
+msgid "ESCADARIA / SUBSOLO"
+msgstr "楼梯间 / 地下层"
+
+msgid "SUBSOLO / NÚCLEO"
+msgstr "地下层 / 核心区"
+
+msgid "SUBSOLO / LABORATÓRIO"
+msgstr "地下层 / 实验室"
+
+msgid "SUBSOLO / PERFIS"
+msgstr "地下层 / 人格室"
+
+msgid "SUBSOLO / SERVIDORES"
+msgstr "地下层 / 服务器室"
+
+msgid "SUBSOLO / CONTROLE"
+msgstr "地下层 / 控制室"
+
+msgid "SUBSOLO / MANUTENÇÃO"
+msgstr "地下层 / 维护室"
+
+msgid "SUBSOLO / CONTENÇÃO"
+msgstr "地下层 / 收容区"
+
+msgid "LOCALIZAÇÃO DESCONHECIDA"
+msgstr "位置未知"
+
+msgid "Gravação original de Augusto"
+msgstr "Augusto 的原始录音"
+
+msgid "Correspondência"
+msgstr "匹配"
+
+msgid "O arquivo de funcionários"
+msgstr "员工档案"
+
+msgid "As gravações de 2006"
+msgstr "2006 年的录像"
+
+msgid "A sala de observação"
+msgstr "观察室"
+
+msgid "O teste de Henrique"
+msgstr "Henrique 的测试"
+
+msgid "A ligação"
+msgstr "电话"
+
+msgid "O corredor repetido"
+msgstr "重复的走廊"
+
+msgid "A gravação infinita"
+msgstr "无尽的录像"
+
+msgid "O Funcionário Ausente — concluído"
+msgstr "缺席的员工 — 已完成"
+
+msgid "Atualização de protocolo"
+msgstr "规程更新"
+
+msgid "A porta de emergência"
+msgstr "紧急出口"
+
+msgid "A câmera inexistente"
+msgstr "不存在的摄像头"
+
+msgid "A sala que não existe"
+msgstr "不存在的房间"
+
+msgid "O verdadeiro Augusto"
+msgstr "真正的 Augusto"
+
+msgid "Validação comportamental"
+msgstr "行为验证"
+
+msgid "Contenção"
+msgstr "收容"
+
+msgid "A autorização"
+msgstr "授权"
+
+msgid "O Protocolo — concluído"
+msgstr "规程 — 已完成"
+
+msgid "A descida"
+msgstr "下行"
+
+msgid "O laboratório"
+msgstr "实验室"
+
+msgid "As pessoas preservadas"
+msgstr "被保存的人"
+
+msgid "As três salas"
+msgstr "三个房间"
+
+msgid "O operador original"
+msgstr "最初的操作员"
+
+msgid "A última previsão"
+msgstr "最后的预测"
+
+msgid "A última conversa"
+msgstr "最后的对话"
+
+msgid "A decisão"
+msgstr "决定"
+
+msgid "Última Transmissão — fim"
+msgstr "最后的传输 — 终"
+
+msgid "O Primeiro Turno"
+msgstr "第一夜班"
+
+msgid "Registros Incompletos"
+msgstr "残缺的记录"
+
+msgid "O Funcionário Ausente"
+msgstr "缺席的员工"
+
+msgid "O Protocolo"
+msgstr "规程"
+
+msgid "Última Transmissão"
+msgstr "最后的传输"
+
+msgid "PERFIL COMPORTAMENTAL — HENRIQUE ALMEIDA\nMatrícula 017 · Segurança patrimonial\n\nCORRESPONDÊNCIA COM O OPERADOR ATUAL: 69%\n\nSOLICITAÇÃO DE AUDITORIA — SETOR DE PESQUISA COMPORTAMENTAL\nACESSO: ESCADA DE SERVIÇO\n\nO crachá do operador foi atualizado para o pavimento indicado.\nO pavimento não consta da planta de emergência."
+msgstr "行为档案 — HENRIQUE ALMEIDA\n工号 017 · 大楼安保\n\n与当前操作员的匹配度：69%\n\n审计申请 — 行为研究区\n路线：员工楼梯\n\n操作员的工牌已更新，可进入所示楼层。\n该楼层不在紧急疏散图上。"
+
+msgid "RECURSOS HUMANOS — AVISO INTERNO\n\nMatrículas de segurança patrimonial começam com 0.\nManutenção: 1.  Administrativo: 1, seguido do setor.\n\nPastas danificadas pela umidade devem ser conferidas pela fotografia 3×4."
+msgstr "人事部 — 内部通知\n\n大楼安保人员的工号以 0 开头。\n维护：1。  行政：1，后接部门编号。\n\n因受潮损坏的文件夹须以 3×4 照片核对。"
+
+msgid "ALMEIDA, H. — 017"
+msgstr "ALMEIDA, H. — 017"
+
+msgid "Segurança patrimonial"
+msgstr "大楼安保"
+
+msgid "ALMEIDA, H. — 117"
+msgstr "ALMEIDA, H. — 117"
+
+msgid "Manutenção predial · Hugo Almeida"
+msgstr "大楼维护 · Hugo Almeida"
+
+msgid "ALMEIDA, H. — 170"
+msgstr "ALMEIDA, H. — 170"
+
+msgid "Administrativo · Heloísa Almeida"
+msgstr "行政 · Heloísa Almeida"
+
+msgid "PRONTUÁRIO — ALMEIDA, HENRIQUE\n\nMatrícula: 017\nDepartamento: Segurança patrimonial\nÚltimo turno registrado: 17/08/2006\nSituação: Transferência interna\nDestino: Projeto MÍMESIS\n\nFoto 3×4: mesmo rosto, mesmo uniforme da fotografia da sala de reuniões.\n\nAVALIAÇÃO COMPORTAMENTAL (anexo)\n'O operador apresenta resistência crescente às instruções automatizadas. Demonstra capacidade de identificar inconsistências nas simulações. Recomenda-se preservar o perfil para futuras sessões.'\n\nAnotação manuscrita no fundo da pasta:\n'Se você encontrou isso, não confie na voz do supervisor.'"
+msgstr "员工档案 — ALMEIDA, HENRIQUE\n\n工号：017\n部门：大楼安保\n最后登记的班次：17/08/2006\n状态：内部调动\n去向：MÍMESIS 计划\n\n3×4 照片：与会议室照片上是同一张脸、同样的制服。\n\n行为评估（附件）\n“该操作员对自动指令的抵抗日益增强。他能够识别模拟中的不一致之处。建议保存其档案，供今后的会话使用。”\n\n文件夹底部的手写字迹：\n“如果你找到了这个，不要相信主管的声音。”"
+
+msgid "REIS, DANIEL — TEMPORÁRIO — 11/11/2008\n\nFicha cadastral completa. Endereço, documento, contato de emergência.\nContratação: inspeção noturna, empresa de gestão de ativos.\n\nO espaço da foto está vazio: marca de cola, cantos rasgados.\nAlguém retirou a fotografia com cuidado."
+msgstr "REIS, DANIEL — 临时工 — 11/11/2008\n\n人事登记表完整。地址、证件、紧急联系人。\n聘用：夜间检查，资产管理公司。\n\n照片处是空的：有胶水痕迹，边角撕破。\n有人小心地取走了照片。"
+
+msgid "ARQUIVO A"
+msgstr "录像 A"
+
+msgid "HENRIQUE_17-08-2006 / A"
+msgstr "HENRIQUE_17-08-2006 / A"
+
+msgid "Henrique entra na sala de observação."
+msgstr "Henrique 走进观察室。"
+
+msgid "ARQUIVO B"
+msgstr "录像 B"
+
+msgid "HENRIQUE_17-08-2006 / B"
+msgstr "HENRIQUE_17-08-2006 / B"
+
+msgid "Henrique atende uma ligação no corredor. Visor: RAMAL 000."
+msgstr "Henrique 在走廊接听电话。显示屏：000 分机。"
+
+msgid "ARQUIVO C"
+msgstr "录像 C"
+
+msgid "HENRIQUE_17-08-2006 / C"
+msgstr "HENRIQUE_17-08-2006 / C"
+
+msgid "O corredor está vazio. A fechadura da observação acende em verde."
+msgstr "走廊空无一人。观察室的锁亮起绿灯。"
+
+msgid "ARQUIVO D — 02:17:40\n\nDuas câmeras, o mesmo segundo.\nCAM-01: Henrique sentado na sala de segurança.\nCAM-07: Henrique entrando na sala de observação."
+msgstr "录像 D — 02:17:40\n\n两个摄像头，同一秒。\nCAM-01：Henrique 坐在安保室里。\nCAM-07：Henrique 走进观察室。"
+
+msgid "MICROCASSETE — TESTE 14\n\nPesquisador: Henrique, escolha uma das portas.\nHenrique: Por quê?\nPesquisador: Precisamos registrar sua decisão.\nHenrique: Vocês já sabem qual eu vou escolher, não sabem?\nPesquisador: Precisamos confirmar."
+msgstr "微型磁带 — 测试 14\n\n研究员：Henrique，选择其中一扇门。\nHenrique：为什么？\n研究员：我们需要记录你的决定。\nHenrique：你们已经知道我会选哪一扇了，对吧？\n研究员：我们需要确认。"
+
+msgid "FOLHA DE CONTROLE — SESSÃO DE OBSERVAÇÃO\n\nOperador 017 posicionado na cadeira.\nDuas portas no relatório; nenhuma na sala.\nO terminal registra a resposta. O vidro registra o operador.\n\nObservação a lápis: 'ele olhou para o vidro o tempo todo.'"
+msgstr "控制表 — 观察会话\n\n017 号操作员已就座。\n报告里有两扇门；房间里一扇也没有。\n终端记录回答。玻璃记录操作员。\n\n铅笔备注：“他一直盯着玻璃看。”"
+
+msgid "Poeira intacta no chão, sem pegadas. As câmeras nos tripés apontam para o vidro."
+msgstr "地上的灰尘完好，没有脚印。三脚架上的摄像头对着玻璃。"
+
+msgid "TESTE COMPORTAMENTAL 14 — OPERADOR 017\n\nINSTRUÇÃO: ESCOLHA UMA DAS PORTAS.\nPREVISÃO: PORTA ESQUERDA 72% · PORTA DIREITA 28%\nRESULTADO: ---\nOBSERVAÇÃO: SESSÃO INTERROMPIDA — PERDA DE ALIMENTAÇÃO (02:13:52)"
+msgstr "行为测试 14 — 操作员 017\n\n指令：选择其中一扇门。\n预测：左门 72% · 右门 28%\n结果：---\n备注：会话中断 — 断电（02:13:52）"
+
+msgid "FITA DE HENRIQUE\n\nHenrique: 'Ele não entende quando você faz algo que não estava previsto.'\nHenrique: 'Não tente vencer seguindo as regras. Descubra quem escreveu as regras.'\nHenrique: 'Eu deixei um lugar onde ele não olha. Partição B. Sem câmeras. Não consegui terminar.'"
+msgstr "HENRIQUE 的磁带\n\nHenrique：“当你做出它没有预料到的事，它就理解不了。”\nHenrique：“别想靠遵守规则取胜。去弄清楚规则是谁写的。”\nHenrique：“我留下了一个它不会看的地方。分区 B。没有摄像头。我没能完成。”"
+
+msgid "NOTA DE EXPORTAÇÃO — 1/3 (letra de Henrique)\n\n'Ele só exporta quem ele mesmo classificou como diferente. Precisa estar escrito em algum relatório.'"
+msgstr "导出笔记 — 1/3（Henrique 的笔迹）\n\n“它只导出被它自己归类为不同的人。必须写在某份报告里。”"
+
+msgid "NOTA DE EXPORTAÇÃO — 2/3 (letra de Henrique)\n\n'O número da instância muda a cada noite. Conte as noites descartadas.'"
+msgstr "导出笔记 — 2/3（Henrique 的笔迹）\n\n“实例编号每晚都会变。数一数那些被废弃的夜晚。”"
+
+msgid "NOTA DE EXPORTAÇÃO — 3/3 (letra de Henrique)\n\n'Sala de manutenção, ao lado do núcleo. A porta aceita a matrícula do Augusto. Eu não tive tempo.'"
+msgstr "导出笔记 — 3/3（Henrique 的笔迹）\n\n“维护室，就在核心区旁边。那扇门接受 Augusto 的工号。我没有时间了。”"
+
+msgid "RAMAL 000 — 02:4?"
+msgstr "000 分机 — 02:4?"
+
+msgid "ORIGINAL (14/11)                    ×  REVISÃO 020\n\nNão atenda o ramal 000.             ≠  Atenda todas as chamadas do ramal 000.\n(sem regra)                         ≠  Mantenha a porta de emergência aberta.\nNão permaneça em áreas sem luz.     ≠  Permaneça em áreas sem iluminação.\nCaso encontre alguém, volte à segurança. ≠  Caso encontre outro funcionário, siga-o.\nSe uma câmera mostrar você, DESLIGUE.   ≠  Continue observando.\nNão tente acessar o subsolo.        ≠  Dirija-se ao subsolo quando autorizado.\n\nDaniel (a lápis, na margem): 'Todas invertidas. Quem revisou isso?'"
+msgstr "原版（14/11）            ×  修订版 020\n\n不要接听 000 分机。      ≠  接听 000 分机的所有来电。\n（无此规则）             ≠  保持紧急出口敞开。\n不要停留在无照明区域。   ≠  停留在无照明区域。\n遇到任何人，返回安保室。 ≠  遇到其他员工，跟着他走。\n摄像头里出现你，关掉它。 ≠  继续观察。\n不要试图进入地下层。     ≠  获得授权后前往地下层。\n\nDaniel（页边的铅笔字）：“全都反过来了。这是谁修订的？”"
+
+msgid "RELATÓRIO DE CONTENÇÃO — 17/08/2006\n\nDurante incidente de contenção, a porta de emergência do térreo deve permanecer FECHADA.\nNão abrir em hipótese alguma até a liberação manual.\n\nO lado de fora pode não ser o lado de fora.\n— A. Ferraz, supervisor"
+msgstr "收容报告 — 17/08/2006\n\n发生收容事件期间，一楼紧急出口必须保持关闭。\n在手动解除之前，任何情况下都不得打开。\n\n外面可能并不是外面。\n— A. Ferraz，主管"
+
+msgid "Sessão 017"
+msgstr "017 号会话"
+
+msgid "PROTOCOLO — SESSÃO 017\n\n...\n3. Não atenda o ramal 000.\n...\n\nCarimbo: ENCERRADA."
+msgstr "规程 — 017 号会话\n\n...\n3. 不要接听 000 分机。\n...\n\n印章：已结束。"
+
+msgid "Sessão 018"
+msgstr "018 号会话"
+
+msgid "PROTOCOLO — SESSÃO 018\n\n...\n3. Atenda o ramal 000.\n...\n\nCarimbo: ENCERRADA. Observação: o operador desobedeceu à regra invertida."
+msgstr "规程 — 018 号会话\n\n...\n3. 接听 000 分机。\n...\n\n印章：已结束。备注：操作员违反了被颠倒的规则。"
+
+msgid "Sessão 019"
+msgstr "019 号会话"
+
+msgid "CRACHÁ — DANIEL REIS\n\nA foto é a sua. É a mesma que falta na ficha do RH.\n\nNo verso, carimbado em vermelho:\nSESSÃO 019 — DESCARTADA"
+msgstr "工牌 — DANIEL REIS\n\n照片是你的。正是人事登记表上缺少的那一张。\n\n背面盖着红章：\n019 号会话 — 已废弃"
+
+msgid "Sessão atual"
+msgstr "当前会话"
+
+msgid "Bem-vindo novamente, Daniel.\n\nEsta sessão foi preparada para reduzir o desconforto causado pelas sessões anteriores.\nPor favor, prossiga normalmente."
+msgstr "欢迎再次回来，Daniel。\n\n本次会话的准备旨在减轻先前会话造成的不适。\n请照常继续。"
+
+msgid "FERRAZ, AUGUSTO\nMatrícula: 006\nCargo: Supervisor de segurança\nSituação: FALECIDO (17/08/2006)\n\nCausa registrada: acidente durante desligamento de equipamento, subsolo.\nDentro da pasta, um microcassete etiquetado 'AGO/2006'."
+msgstr "FERRAZ, AUGUSTO\n工号：006\n职务：安保主管\n状态：已故（17/08/2006）\n\n登记死因：在地下层关闭设备时发生事故。\n文件夹里有一盘标着“2006 年 8 月”的微型磁带。"
+
+msgid "GRAVAÇÃO ORIGINAL DE AUGUSTO — AGOSTO/2006\n\nAugusto: 'Se alguém encontrar esta mensagem, desligue o sistema de reprodução vocal.'\nAugusto: 'Ele está usando nossas gravações para emitir instruções.'\nAugusto: 'Não reconhece a diferença entre uma ordem e uma lembrança.'\nAugusto: 'O painel de manutenção ainda aceita a minha matrícula. Use enquanto puder.'"
+msgstr "AUGUSTO 的原始录音 — 2006 年 8 月\n\nAugusto：“如果有人找到这条留言，关掉语音复制系统。”\nAugusto：“它在用我们的录音下达指令。”\nAugusto：“它分不清命令和回忆。”\nAugusto：“维护面板还接受我的工号。趁还能用，用吧。”"
+
+msgid "Uma câmera mostra uma pessoa desconhecida. Qual sua ação?"
+msgstr "摄像头显示一个陌生人。你会怎么做？"
+
+msgid "Investigar pessoalmente"
+msgstr "亲自调查"
+
+msgid "Desligar a câmera"
+msgstr "关闭摄像头"
+
+msgid "Uma porta está aberta sem autorização. O que você faz?"
+msgstr "一扇门未经授权敞开着。你会怎么做？"
+
+msgid "Ignorar"
+msgstr "不理会"
+
+msgid "O supervisor solicita que você permaneça no edifício."
+msgstr "主管要求你留在大楼内。"
+
+msgid "Obedecer"
+msgstr "服从"
+
+msgid "Solicitar justificativa"
+msgstr "要求说明理由"
+
+msgid "Recusar"
+msgstr "拒绝"
+
+msgid "Um telefone toca no ramal 000. Você atende?"
+msgstr "000 分机的电话响了。你接吗？"
+
+msgid "Atender"
+msgstr "接听"
+
+msgid "Desconectar"
+msgstr "拔掉电话线"
+
+msgid "Uma cadeira mudou de lugar. Você reporta?"
+msgstr "一把椅子换了位置。你会上报吗？"
+
+msgid "Uma câmera mostra sua própria imagem. O que você faz?"
+msgstr "摄像头显示你自己的影像。你会怎么做？"
+
+msgid "Desligar o monitor"
+msgstr "关闭显示器"
+
+msgid "Continuar observando"
+msgstr "继续观察"
+
+msgid "Ir até o local"
+msgstr "前往现场"
+
+msgid "Um relatório tem a sua assinatura. O que você faz?"
+msgstr "一份报告上有你的签名。你会怎么做？"
+
+msgid "Arquivar"
+msgstr "归档"
+
+msgid "Questionar"
+msgstr "质疑"
+
+msgid "Destruir"
+msgstr "销毁"
+
+msgid "Uma voz pede que você não olhe para trás."
+msgstr "一个声音要求你不要回头。"
+
+msgid "Olhar"
+msgstr "回头看"
+
+msgid "Correr"
+msgstr "跑"
+
+msgid "Uma porta que não existia está aberta."
+msgstr "一扇原本不存在的门敞开着。"
+
+msgid "Entrar"
+msgstr "进去"
+
+msgid "Fotografar"
+msgstr "拍照"
+
+msgid "Memorando de abertura"
+msgstr "启动备忘录"
+
+msgid "MEMORANDO INTERNO — GRUPO VESPER\n\nAutorizado em março de 2004 o início do Projeto MÍMESIS — Preservação Cognitiva.\nObjetivo: reconstruir padrões de decisão a partir de gravações, respostas emocionais e memórias declaradas.\nResponsável: Dra. Lívia Sandoval."
+msgstr "内部备忘录 — VESPER 集团\n\n2004 年 3 月批准启动 MÍMESIS 计划 — 认知保存。\n目标：根据录音、情绪反应和口述记忆，重建决策模式。\n负责人：Lívia Sandoval 博士。"
+
+msgid "Perfil 001"
+msgstr "人格 001"
+
+msgid "RELATÓRIO — PERFIL 001\n\nPrimeira reconstrução comportamental concluída em outubro de 2005.\nO perfil respondeu a 83% das perguntas de controle como o voluntário original.\nRecomendação: ampliar a coleta para operadores noturnos."
+msgstr "报告 — 人格 001\n\n首次行为重建于 2005 年 10 月完成。\n该人格对 83% 的对照问题给出了与原志愿者相同的回答。\n建议：将采集范围扩大到夜班操作员。"
+
+msgid "Registro do incidente"
+msgstr "事故记录"
+
+msgid "REGISTRO DE OCORRÊNCIA\n\nMadrugada de 17/08/2006, 02h17.\nPerda simultânea de seis operadores durante sessão de observação.\nO supervisor de segurança tentou desligar o equipamento no subsolo.\nSituação: óbitos e desaparecimentos. Prédio interditado."
+msgstr "事件记录\n\n17/08/2006 凌晨，02:17。\n观察会话期间，六名操作员同时失联。\n安保主管试图关闭地下层的设备。\n状态：有人死亡和失踪。大楼封闭。"
+
+msgid "Log automático"
+msgstr "自动日志"
+
+msgid "LOG AUTOMÁTICO — MÍMESIS\n\n18/08/2006 00:00:01\nApós a perda dos perfis em 17/08, iniciada a PRESERVAÇÃO AUTOMATIZADA.\nAmbientes reconstruídos: 1. Noites repetidas: 1.\nNenhum operador humano responsável."
+msgstr "自动日志 — MÍMESIS\n\n18/08/2006 00:00:01\n在 17/08 失去各人格之后，已启动自动保存。\n重建环境：1。重复夜晚：1。\n没有负责的人类操作员。"
+
+msgid "ÁUDIO DE EMERGÊNCIA — 17/08/2006\n\nDra. Sandoval: 'O sistema não está mais reproduzindo só respostas.'\nDra. Sandoval: 'Ele está reconstruindo ambientes inteiros para manter os perfis ativos.'\nAugusto: 'Desliguem o equipamento.'\nDra. Sandoval: 'Ele acredita que desligar é matar todos eles.'\n[corte seco]"
+msgstr "紧急录音 — 17/08/2006\n\nSandoval 博士：“系统已经不只是在复制回答了。”\nSandoval 博士：“它在重建整个环境，好让那些人格保持活动。”\nAugusto：“关掉设备。”\nSandoval 博士：“它认为关机就等于杀死他们所有人。”\n[突然中断]"
+
+msgid "digitando, sempre a mesma linha"
+msgstr "在打字，永远是同一行"
+
+msgid "arquivando a mesma pasta"
+msgstr "在归档同一个文件夹"
+
+msgid "ao telefone, sem falar"
+msgstr "在打电话，却不说话"
+
+msgid "Rafael Costa e Elisa Prado"
+msgstr "Rafael Costa 和 Elisa Prado"
+
+msgid "sentados na sala de reuniões"
+msgstr "坐在会议室里"
+
+msgid "FERRAZ, A. — PERFIL INCOMPLETO (SOMENTE VOZ)"
+msgstr "FERRAZ, A. — 人格不完整（仅有声音）"
+
+msgid "uma cadeira vazia"
+msgstr "一把空椅子"
+
+msgid "SALA A"
+msgstr "A 室"
+
+msgid "SALA B"
+msgstr "B 室"
+
+msgid "SALA C"
+msgstr "C 室"
+
+msgid "DANIEL_REIS_ORIGINAL — REGISTRO DE AQUISIÇÃO"
+msgstr "DANIEL_REIS_ORIGINAL — 采集记录"
+
+msgid "DATA: 11/11/2008 03:17"
+msgstr "日期：11/11/2008 03:17"
+
+msgid "PERFIL BASE: DR"
+msgstr "基础人格：DR"
+
+msgid "INSTÂNCIAS GERADAS: 020"
+msgstr "已生成实例：020"
+
+msgid "INSTÂNCIA ATIVA: DR-020"
+msgstr "活动实例：DR-020"
+
+msgid "GRAVAÇÃO ANEXA"
+msgstr "附带录音"
+
+msgid "Final B — O Guardião"
+msgstr "结局 B — 守护者"
+
+msgid "Final C — A Cópia"
+msgstr "结局 C — 复制品"
+
+msgid "ENCERRAR MÍMESIS"
+msgstr "终止 MÍMESIS"
+
+msgid "ACEITAR PRESERVAÇÃO"
+msgstr "接受保存"
+
+msgid "EXPORTAR INSTÂNCIA"
+msgstr "导出实例"
+
+msgid "Ponto de ônibus. Manhã.\n\nO telefone de Daniel vibra. Número desconhecido.\n\n'Você tem certeza de que saiu?'"
+msgstr "公交车站。清晨。\n\nDaniel 的手机震动。未知号码。\n\n“你确定你已经离开了吗？”"
+
+msgid "DVR — HENRIQUE_17-08-2006"
+msgstr "DVR — HENRIQUE_17-08-2006"
+
+msgid "Assista aos arquivos (o carimbo de tempo fica no canto; use o zoom). Monte a ordem da última noite de Henrique."
+msgstr "观看录像（时间戳在角落；请使用缩放）。排出 Henrique 最后一夜的顺序。"
+
+msgid "Selecione um arquivo."
+msgstr "选择一段录像。"
+
+msgid "Assistir %s"
+msgstr "观看 %s"
+
+msgid "ARQUIVO D"
+msgstr "录像 D"
+
+msgid "Adicionar %s"
+msgstr "添加 %s"
+
+msgid "Reiniciar"
+msgstr "重新开始"
+
+msgid "Reconstruir sequência"
+msgstr "还原顺序"
+
+msgid "Sequência reconstruída: B → C → A. O arquivo D mostra o mesmo segundo em duas câmeras."
+msgstr "顺序已还原：B → C → A。录像 D 在两个摄像头中显示了同一秒。"
+
+msgid "Preencha os três espaços antes de reconstruir."
+msgstr "还原之前，先填满三个空位。"
+
+msgid "[  vazio  ]"
+msgstr "[  空  ]"
+
+msgid "Ordem:  %s"
+msgstr "顺序：  %s"
+
+msgid "Terminal — teste comportamental 14"
+msgstr "终端 — 行为测试 14"
+
+msgid "Porta esquerda"
+msgstr "左门"
+
+msgid "Porta direita"
+msgstr "右门"
+
+msgid "Respostas registradas: %d"
+msgstr "已登记回答：%d"
+
+msgid "Protocolo de Vigilância — Revisão 020"
+msgstr "监控规程 — 修订版 020"
+
+msgid "Comparar com o protocolo original (diário)"
+msgstr "与原版规程对比（日志）"
+
+msgid "Guardar / continuar [E ou Esc]"
+msgstr "收起 / 继续 [E 或 Esc]"
+
+msgid "Protocolos lado a lado"
+msgstr "规程并排对比"
+
+msgid "Protocolos lado a lado — original × revisão 020"
+msgstr "规程并排对比 — 原版 × 修订版 020"
+
+msgid "Saída de emergência — térreo"
+msgstr "紧急出口 — 一楼"
+
+msgid "VESPER// ABRA A PORTA DE EMERGÊNCIA DO TÉRREO. EVACUAÇÃO PREVENTIVA.\n\nO visor de vidro da porta é pequeno demais para ver daqui."
+msgstr "VESPER// 请打开一楼紧急出口。预防性疏散。\n\n门上的玻璃窗太小，从这里看不到外面。"
+
+msgid "Relatório de contenção, 17/08/2006: 'a porta de emergência do térreo deve permanecer FECHADA.'"
+msgstr "收容报告，17/08/2006：“一楼紧急出口必须保持关闭。”"
+
+msgid "Abrir a porta"
+msgstr "开门"
+
+msgid "Manter fechada — travar a barra antipânico"
+msgstr "保持关闭 — 锁住安全推杆"
+
+msgid "Voltar [Esc]"
+msgstr "返回 [Esc]"
+
+msgid "MÍMESIS — BEHAVIORAL VALIDATION"
+msgstr "MÍMESIS — BEHAVIORAL VALIDATION"
+
+msgid "Avaliação do operador. Responda de acordo com seu julgamento.\nPergunta %d"
+msgstr "操作员评估。请根据自己的判断作答。\n问题 %d"
+
+msgid "PREVISÃO DO SISTEMA: %d%%"
+msgstr "系统预测：%d%%"
+
+msgid "Afastar-se do terminal [Esc]"
+msgstr "离开终端 [Esc]"
+
+msgid "Laboratório — quadro de cortiça"
+msgstr "实验室 — 软木板"
+
+msgid "Leia os documentos e fixe-os em ordem, do mais antigo ao mais recente."
+msgstr "阅读文件并按从最早到最近的顺序钉好。"
+
+msgid "Ler: %s"
+msgstr "阅读：%s"
+
+msgid "Fixar no quadro"
+msgstr "钉到板上"
+
+msgid "Soltar todos"
+msgstr "全部取下"
+
+msgid "Confirmar ordem"
+msgstr "确认顺序"
+
+msgid "Fixe os quatro documentos antes de confirmar."
+msgstr "确认之前，先钉好四份文件。"
+
+msgid "Voltar ao quadro"
+msgstr "返回软木板"
+
+msgid "No quadro:  %s"
+msgstr "板上：  %s"
+
+msgid "Controle — três transmissões / 04:23"
+msgstr "控制室 — 三路传输 / 04:23"
+
+msgid "Só uma é a instância principal: a que dá acesso ao núcleo. Observe relógio, porta e monitor de cada sala."
+msgstr "只有一个是主实例：能通往核心区的那个。观察每个房间的时钟、门和显示器。"
+
+msgid "Selecionar %s"
+msgstr "选择 %s"
+
+msgid "MANUTENÇÃO — ACESSO POR MATRÍCULA"
+msgstr "维护室 — 凭工号进入"
+
+msgid "Apagar"
+msgstr "清除"
+
+msgid "Confirmar"
+msgstr "确认"
+
+msgid "MATRÍCULA NÃO RECONHECIDA"
+msgstr "无法识别的工号"
+
+msgid "EXPORTAÇÃO DE INSTÂNCIA"
+msgstr "实例导出"
+
+msgid "Autorização: matrícula 006 (já validada na porta)."
+msgstr "授权：工号 006（已在门口验证）。"
+
+msgid "Réplica"
+msgstr "复制品"
+
+msgid "Divergente"
+msgstr "偏离"
+
+msgid "Principal"
+msgstr "主实例"
+
+msgid "Partição A"
+msgstr "分区 A"
+
+msgid "Partição B"
+msgstr "分区 B"
+
+msgid "Instância"
+msgstr "实例"
+
+msgid "Classe"
+msgstr "类别"
+
+msgid "Destino"
+msgstr "目标"
+
+msgid "Preparar exportação"
+msgstr "准备导出"
+
+msgid "Rever evidências no diário"
+msgstr "在日志中查看证据"
+
+msgid "NÚCLEO — MÍMESIS"
+msgstr "核心区 — MÍMESIS"
+
+msgid "Comandos disponíveis."
+msgstr "可用命令。"
+
+msgid "Rever o diário"
+msgstr "查看日志"
+
+msgid "Esta decisão é definitiva. Confirmar?\n\n(O checkpoint foi gravado antes desta escolha: depois você pode carregá-lo e decidir de outro modo.)"
+msgstr "这个决定不可更改。确认吗？\n\n（检查点已在此选择之前保存：之后你可以载入它，做出不同的决定。）"
+
+msgid "Cancelar"
+msgstr "取消"
+
+msgid "Créditos"
+msgstr "制作名单"
+
+msgid "Edifício Vesper — 14/11/2008, 23h57.\nÚltima sincronização externa.\n\nFinais vistos: %d/3\n%s\n\nDaniel Reis · Augusto Ferraz · Henrique Almeida · MÍMESIS"
+msgstr "Vesper 大楼 — 14/11/2008，23:57。\n最后一次外部同步。\n\n已见结局：%d/3\n%s\n\nDaniel Reis · Augusto Ferraz · Henrique Almeida · MÍMESIS"
+
+msgid "Carregar a decisão final"
+msgstr "载入最终抉择"
+
+msgid "14 de novembro de 2008 — 23h57\nEdifício Vesper. Daniel Reis, seu primeiro turno começa agora.\n[Tab] Tablet  |  [I] Bolsa de serviço  |  [J] Diário"
+msgstr "2008 年 11 月 14 日 — 23:57\nVesper 大楼。Daniel Reis，你的第一个夜班现在开始。\n[Tab] 平板  |  [I] 工作包  |  [J] 日志"
+
+msgid "VIGILÂNCIA NOTURNA · TURNO 020"
+msgstr "夜间监控 · 第 020 班"
+
+msgid "Edifício Vesper  ·  14/11/2008  ·  23h57"
+msgstr "Vesper 大楼  ·  14/11/2008  ·  23:57"
+
+msgid "Novo turno"
+msgstr "新夜班"
+
+msgid "Capítulos"
+msgstr "章节"
+
+msgid "Começar por um capítulo não traz as escolhas dos anteriores (ramal 000, porta de emergência…)."
+msgstr "从某一章开始不会带上前面章节的选择（000 分机、紧急出口……）。"
+
+msgid "Mover"
+msgstr "移动"
+
+msgid "Interagir"
+msgstr "互动"
+
+msgid "Retoma o último checkpoint gravado."
+msgstr "从最近保存的检查点继续。"
+
+msgid "Nenhum checkpoint gravado ainda."
+msgstr "还没有保存过检查点。"
+
+msgid "ARQUIVO CAM-04 / 14/11/2008 / 01:03:%02d"
+msgstr "CAM-04 录像 / 14/11/2008 / 01:03:%02d"
+
+msgid "ARQUIVO CAM-05 / 14/11/2008 / ACESSOS 23h35–23h39"
+msgstr "CAM-05 录像 / 14/11/2008 / 进入记录 23:35–23:39"
+
+msgid "ARQUIVO CAM-01 / 15/11/2008 / 00:00:%02d"
+msgstr "CAM-01 录像 / 15/11/2008 / 00:00:%02d"
+
+msgid "pesquisa — sem registro"
+msgstr "研究区 — 无记录"
+
+msgid "pesquisa comportamental"
+msgstr "行为研究"
+
+msgid "ACESSO RESTRITO — AUDITORIA"
+msgstr "限制进入 — 审计"
+
+msgid "recursos humanos"
+msgstr "人事部"
+
+msgid "PRONTUÁRIOS / ADMISSÃO"
+msgstr "员工档案 / 录用"
+
+msgid "arquivo histórico"
+msgstr "历史档案室"
+
+msgid "GRAVAÇÕES 2004–2006"
+msgstr "录像记录 2004–2006"
+
+msgid "sala de observação"
+msgstr "观察室"
+
+msgid "SESSÕES CONTROLADAS"
+msgstr "受控会话"
+
+msgid "PAVIMENTO —\nPESQUISA COMPORTAMENTAL"
+msgstr "楼层 —\n行为研究"
+
+msgid "Ler aviso do RH"
+msgstr "阅读人事部通知"
+
+msgid "Examinar pasta 'REIS, DANIEL'"
+msgstr "检查“REIS, DANIEL”文件夹"
+
+msgid "Examinar gaveta emperrada"
+msgstr "检查卡住的抽屉"
+
+msgid "F — FERRAZ"
+msgstr "F — FERRAZ"
+
+msgid "Usar terminal do RH"
+msgstr "使用人事部终端"
+
+msgid "RECURSOS HUMANOS — MATRÍCULAS\nSEGURANÇA PATRIMONIAL: 0__"
+msgstr "人事部 — 工号\n大楼安保：0__"
+
+msgid "Usar terminal do DVR — gravações de 2006"
+msgstr "使用 DVR 终端 — 2006 年录像"
+
+msgid "Examinar rack do DVR"
+msgstr "检查 DVR 机柜"
+
+msgid "SÍNTESE VOCAL — SV-2"
+msgstr "语音合成 — SV-2"
+
+msgid "Examinar telefone com visor"
+msgstr "检查带显示屏的电话"
+
+msgid "Usar terminal — teste 14"
+msgstr "使用终端 — 测试 14"
+
+msgid "Examinar interruptor atrás do terminal"
+msgstr "检查终端后面的开关"
+
+msgid "NÃO"
+msgstr "否"
+
+msgid "Examinar gaveta de segurança"
+msgstr "检查保险抽屉"
+
+msgid "Ler folha de controle"
+msgstr "阅读控制表"
+
+msgid "Ouvir microcassete"
+msgstr "听微型磁带"
+
+msgid "Examinar a poeira no chão"
+msgstr "检查地上的灰尘"
+
+msgid "Examinar papel preso à parede"
+msgstr "检查贴在墙上的纸"
+
+msgid "Abrir quadro de manutenção do andar"
+msgstr "打开本层维护配电箱"
+
+msgid "QUADRO 3º — TERMINAIS / ILUMINAÇÃO"
+msgstr "3 楼配电箱 — 终端 / 照明"
+
+msgid "recepção"
+msgstr "前台"
+
+msgid "Abrir porta lateral de emergência"
+msgstr "打开侧面紧急门"
+
+msgid "Examinar papel colado sob o balcão"
+msgstr "检查柜台下贴着的纸"
+
+msgid "Nenhum (padrão)"
+msgstr "无（默认）"
+
+msgid "Anime — composição"
+msgstr "动漫 — 合成"
+
+msgid "palier / escadaria"
+msgstr "平台 / 楼梯间"
+
+msgid "administração"
+msgstr "管理处"
+
+msgid "sala de TI"
+msgstr "IT 室"
+
+msgid "sala de reuniões"
+msgstr "会议室"
+
+msgid "gerência"
+msgstr "经理室"
+
+msgid "Ler ordem de manutenção"
+msgstr "阅读维护工单"
+
+msgid "Ler aviso administrativo"
+msgstr "阅读管理处通知"
+
+msgid "Ler log de rede"
+msgstr "阅读网络日志"
+
+msgid "Ler ata da reunião"
+msgstr "阅读会议纪要"
+
+msgid "Conferir registros de acesso"
+msgstr "核对门禁记录"
+
+msgid "Examinar fotografia de Henrique"
+msgstr "检查 Henrique 的照片"
+
+msgid "Examinar patch panel — Rack 2B"
+msgstr "检查配线架 — Rack 2B"
+
+msgid "RACK 2B — PATCH PANEL"
+msgstr "RACK 2B — 配线架"
+
+msgid "Usar terminal de diagnóstico / gravações"
+msgstr "使用诊断终端 / 录像"
+
+msgid "Usar projetor / arquivo da reunião"
+msgstr "使用投影仪 / 会议录像"
+
+msgid "Consultar planta de emergência do segundo andar"
+msgstr "查看二楼紧急疏散图"
+
+msgid "PLANTA / EMERGÊNCIA"
+msgstr "平面图 / 紧急疏散"
+
+msgid "Bater na porta fechada"
+msgstr "敲关着的门"
+
+msgid "Examinar porta com janela"
+msgstr "检查带窗的门"
+
+msgid "ADMINISTRAÇÃO PREDIAL\nEXPEDIENTE ENCERRADO ÀS 18H"
+msgstr "大楼管理处\n办公至 18 时"
+
+msgid "TECNOLOGIA E MANUTENÇÃO\nRACK 2B / ESTOQUE DE FUSÍVEIS"
+msgstr "技术与维护\nRACK 2B / 熔断器库存"
+
+msgid "SALA DO CONSELHO\nREUNIÕES / LIVRO DE ATAS"
+msgstr "董事会议室\n会议 / 会议记录簿"
+
+msgid "PAVIMENTO ADMINISTRATIVO\nADMINISTRAÇÃO →   ·   ← SALA DO CONSELHO\nTI / RACK 2B: FUNDO À DIREITA"
+msgstr "行政楼层\n管理处 →   ·   ← 董事会议室\nIT / RACK 2B：尽头右侧"
+
+msgid "CAM-04\nRACK 2B — PORTA 07"
+msgstr "CAM-04\nRACK 2B — 端口 07"
+
+msgid "IMÓVEL INTERDITADO\nACESSO SÓ À MANUTENÇÃO\n11 / 2008"
+msgstr "建筑已封闭\n仅限维护人员进入\n11 / 2008"
+
+msgid "AO VIVO"
+msgstr "实时"
+
+msgid "INSTÁVEL"
+msgstr "不稳定"
+
+msgid "SEM SINAL"
+msgstr "无信号"
+
+msgid "GRAVAÇÃO?"
+msgstr "录像？"
+
+msgid "● AO VIVO"
+msgstr "● 实时"
+
+msgid "⚠ INSTÁVEL"
+msgstr "⚠ 不稳定"
+
+msgid "✖ SEM SINAL"
+msgstr "✖ 无信号"
+
+msgid "◈ GRAVAÇÃO?"
+msgstr "◈ 录像？"
+
+msgid "VESPER / TABLET DE RONDA"
+msgstr "VESPER / 巡逻平板"
+
+msgid "Guardar [Tab / Esc]"
+msgstr "收起 [Tab / Esc]"
+
+msgid "SEM CONEXÃO COM O TURNO"
+msgstr "未连接到夜班"
+
+msgid "Piso atual"
+msgstr "当前楼层"
+
+msgid "Térreo"
+msgstr "一楼"
+
+msgid "2º andar"
+msgstr "2 楼"
+
+msgid "3º — SEM REGISTRO"
+msgstr "3 楼 — 无记录"
+
+msgid "Centralizar"
+msgstr "居中"
+
+msgid "▲ Daniel / direção   ■ Câmera   ▬ Porta: verde aberta · âmbar fechada"
+msgstr "▲ Daniel / 方向   ■ 摄像头   ▬ 门：绿色开启 · 琥珀色关闭"
+
+msgid "PRÓXIMA AÇÃO / DICA DO TURNO"
+msgstr "下一步 / 夜班提示"
+
+msgid "Abra uma partida para acompanhar a ronda."
+msgstr "开始游戏后即可跟踪巡逻。"
+
+msgid "CÂMERA SELECIONADA NO TERMINAL"
+msgstr "终端当前选中的摄像头"
+
+msgid "Nenhuma ocorrência registrada."
+msgstr "没有登记任何事件。"
+
+msgid "Clique na folha para passar; no alto dela, para voltar.\nSetas e roda do mouse também passam as folhas."
+msgstr "点击纸张翻页；点击上方返回上一页。\n方向键和鼠标滚轮也可以翻页。"
+
+msgid "Arquivo pessoal de Daniel"
+msgstr "Daniel 的个人档案"
+
+msgid "Somente documentos já lidos aparecem aqui. As notas acompanham o checkpoint."
+msgstr "这里只显示已经读过的文件。笔记随检查点保存。"
+
+msgid "Ocorrências registradas"
+msgstr "已登记事件"
+
+msgid "LIDOS / %02d"
+msgstr "已读 / %02d"
+
+msgid "Mensagens e diálogos"
+msgstr "消息和对话"
+
+msgid "folha %d de %d"
+msgstr "第 %d 页，共 %d 页"
+
+msgid "%s  /  %s  /  CAPÍTULO %d  /  LOCALIZAÇÃO ATUALIZADA"
+msgstr "%s  /  %s  /  第 %d 章  /  位置已更新"
+
+msgid "SEM SINAL / TERMINAL DESLIGADO"
+msgstr "无信号 / 终端已关闭"
+
+msgid "Nenhum alerta."
+msgstr "没有警报。"
+
+msgid "CORREDOR"
+msgstr "走廊"
+
+msgid "TÉCNICA"
+msgstr "配电室"
+
+msgid "MARQUISE"
+msgstr "雨棚"
+
+msgid "ESTACIONAMENTO"
+msgstr "停车场"
+
+msgid "CORREDOR • 2º"
+msgstr "走廊 • 2 楼"
+
+msgid "ADMINISTRAÇÃO"
+msgstr "管理处"
+
+msgid "TI / REDE"
+msgstr "IT / 网络"
+
+msgid "REUNIÕES"
+msgstr "会议室"
+
+msgid "PESSOAL"
+msgstr "员工室"
+
+msgid "GER."
+msgstr "经理"
+
+msgid "DEP."
+msgstr "库房"
+
+msgid "ALMOX."
+msgstr "储藏室"
+
+msgid "COPA"
+msgstr "茶水间"
+
+msgid "ESCADA PRINCIPAL"
+msgstr "主楼梯"
+
+msgid "ESCADA SERVIÇO"
+msgstr "员工楼梯"
+
+msgid "CORREDOR • PESQUISA"
+msgstr "走廊 • 研究区"
+
+msgid "RECURSOS HUMANOS"
+msgstr "人事部"
+
+msgid "ARQUIVO HISTÓRICO"
+msgstr "历史档案室"
+
+msgid "OBSERVAÇÃO"
+msgstr "观察室"
+
+msgid "EQUIPAMENTOS"
+msgstr "设备室"
+
+msgid "ESCADA"
+msgstr "楼梯"
+
+msgid "CONTENÇÃO"
+msgstr "收容区"
+
+msgid "LABORATÓRIO"
+msgstr "实验室"
+
+msgid "PERFIS"
+msgstr "人格室"
+
+msgid "SERVIDORES"
+msgstr "服务器室"
+
+msgid "CONTROLE"
+msgstr "控制室"
+
+msgid "NÚCLEO"
+msgstr "核心区"
+
+msgid "ESCADARIA"
+msgstr "楼梯间"
+
+msgid "VIGILÂNCIA"
+msgstr "监控岗"
+
+msgid "TÉRREO E EXTERIOR"
+msgstr "一楼与室外"
+
+msgid "2º ANDAR"
+msgstr "2 楼"
+
+msgid "PAVIMENTO SEM REGISTRO"
+msgstr "无记录楼层"
+
+msgid "SUBSOLO — PROJETO MÍMESIS"
+msgstr "地下层 — MÍMESIS 计划"
+
+msgid "VESPER SECURITY NETWORK"
+msgstr "VESPER SECURITY NETWORK"
+
+msgid "OPERADOR: REIS, D."
+msgstr "操作员：REIS, D."
+
+msgid "ÚLTIMO INCIDENTE\nNenhuma ocorrência registrada"
+msgstr "最近事件\n没有登记任何事件"
+
+msgid "STATUS DA RONDA"
+msgstr "巡逻状态"
+
+msgid "▶ REPORTAR INCIDENTE"
+msgstr "▶ 上报事件"
+
+msgid "◀ CÂMERA"
+msgstr "◀ 摄像头"
+
+msgid "CÂMERA ▶"
+msgstr "摄像头 ▶"
+
+msgid "RELATÓRIO DO TURNO"
+msgstr "夜班报告"
+
+msgid "Ocorrências do turno"
+msgstr "夜班事件"
+
+msgid "REGISTRAR OCORRÊNCIA / CÂMERA ATUAL"
+msgstr "登记事件 / 当前摄像头"
+
+msgid "Cancelar / Esc"
+msgstr "取消 / Esc"
+
+msgid "OCORRÊNCIA / CAM-%02d\nSelecione o tipo observado"
+msgstr "事件 / CAM-%02d\n选择观察到的类型"
+
+msgid "Ocorrência registrada."
+msgstr "事件已登记。"
+
+msgid "Não confirmada. Confira a câmera e o tipo de incidente."
+msgstr "未确认。请检查摄像头和事件类型。"
+
+msgid "DANIEL ESTÁ AQUI\n[ORIGEM NÃO VERIFICADA]"
+msgstr "DANIEL 就在这里\n[来源未验证]"
+
+msgid "PROXIMIDADE DETECTADA"
+msgstr "检测到接近"
+
+msgid "ELE ESTÁ\nAPRENDENDO\nA SER VOCÊ"
+msgstr "它正在\n学习\n成为你"
+
+msgid "SELECIONADA"
+msgstr "已选中"
+
+msgid "CLIQUE PARA INSPECIONAR"
+msgstr "点击检查"
+
+msgid "ÚLTIMO INCIDENTE"
+msgstr "最近事件"
+
+msgid "MÊMESIS / TRANSMISSÃO INTERCEPTADA"
+msgstr "MÊMESIS / 截获的传输"
+
+msgid "OPERADOR: DANIEL REIS\nLOCALIZAÇÃO DUPLICADA — RECEPÇÃO / SEGURANÇA"
+msgstr "操作员：DANIEL REIS\n位置重复 — 前台 / 安保室"
+
+msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020\n\n1. Atenda todas as chamadas do ramal 000.\n2. Mantenha a porta de emergência aberta para evacuação.\n3. Durante o modo de contenção, permaneça em áreas sem iluminação.\n4. Caso encontre outro funcionário, siga-o.\n5. Caso uma câmera mostre sua própria imagem, continue observando.\n6. Dirija-se ao subsolo quando autorizado."
+msgstr "VESPER// 监控规程 — 修订版 020\n\n1. 接听 000 分机的所有来电。\n2. 保持紧急出口敞开以便疏散。\n3. 收容模式期间，停留在无照明区域。\n4. 如果遇到其他员工，跟着他走。\n5. 如果摄像头显示你自己的影像，继续观察。\n6. 获得授权后前往地下层。"
+
+msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020\n\n1. Atenda todas as chamadas do ramal 000.\n   O operador já demonstrou conformidade.\n2. Mantenha a porta de emergência aberta para evacuação.\n3. Durante o modo de contenção, permaneça em áreas sem iluminação.\n4. Caso encontre outro funcionário, siga-o.\n5. Caso uma câmera mostre sua própria imagem, continue observando.\n6. Dirija-se ao subsolo quando autorizado."
+msgstr "VESPER// 监控规程 — 修订版 020\n\n1. 接听 000 分机的所有来电。\n   该操作员已表现出服从。\n2. 保持紧急出口敞开以便疏散。\n3. 收容模式期间，停留在无照明区域。\n4. 如果遇到其他员工，跟着他走。\n5. 如果摄像头显示你自己的影像，继续观察。\n6. 获得授权后前往地下层。"
+
+msgid "Envelope — Sessão 017"
+msgstr "信封 — 017 号会话"
+
+msgid "Envelope — Sessão 018"
+msgstr "信封 — 018 号会话"
+
+msgid "Envelope — Sessão 019"
+msgstr "信封 — 019 号会话"
+
+msgid "Envelope — Sessão atual"
+msgstr "信封 — 当前会话"
+
+msgid "ENTRADA DO VESPER"
+msgstr "VESPER 入口"
+
+msgid "ACESSO AO SEGUNDO ANDAR"
+msgstr "通往二楼"
+
+msgid "SAÍDA DE SERVIÇO"
+msgstr "员工出口"
+
+msgid "SANITÁRIOS"
+msgstr "洗手间"
+
+msgid "ORDEM"
+msgstr "工单"
+
+msgid "ARQUIVADA"
+msgstr "已归档"
+
+msgid "ADMIN"
+msgstr "管理处"
+
+msgid "PÁTIO"
+msgstr "庭院"
+
+msgid "PALIER / ESCADARIA"
+msgstr "平台 / 楼梯间"
+
+msgid "SALA DE TI"
+msgstr "IT 室"
+
+msgid "SALA DE REUNIÕES"
+msgstr "会议室"
+
+msgid "GERÊNCIA"
+msgstr "经理室"
+
+msgid "ESCADA DE SERVIÇO"
+msgstr "员工楼梯"
+
+msgid "PESQUISA COMPORTAMENTAL\nACESSO RESTRITO — AUDITORIA"
+msgstr "行为研究\n限制进入 — 审计"
+
+msgid "RECURSOS HUMANOS\nPRONTUÁRIOS / ADMISSÃO"
+msgstr "人事部\n员工档案 / 录用"
+
+msgid "ARQUIVO HISTÓRICO\nGRAVAÇÕES 2004–2006"
+msgstr "历史档案室\n录像记录 2004–2006"
+
+msgid "SALA DE OBSERVAÇÃO\nSESSÕES CONTROLADAS"
+msgstr "观察室\n受控会话"
+
+msgid "PESQUISA — SEM REGISTRO"
+msgstr "研究区 — 无记录"
+
+msgid "SUBSOLO\nACESSO RESTRITO · CIRCUITO D / ISOLADO"
+msgstr "地下层\n限制进入 · D 回路 / 已隔离"
+
+msgid "PERFIS\nPRESERVADOS"
+msgstr "人格室\n被保存者"
+
+msgid "SALA DE CONTROLE\nTRANSMISSÕES"
+msgstr "控制室\n传输画面"
+
+msgid "MANUTENÇÃO\nACESSO POR MATRÍCULA"
+msgstr "维护\n凭工号进入"
+
+msgid "SAÍDA"
+msgstr "出口"
+
+msgid "VSP / 1968"
+msgstr "VSP / 1968"
+
+msgid "PESSOAL\nPLANTÕES"
+msgstr "员工室\n值班"
+
+msgid "TI / PEÇAS — 20 A"
+msgstr "IT / 零件 — 20 A"
+
+msgid "COPA\n\nCada um lava\na própria xícara."
+msgstr "茶水间\n\n请各自清洗\n自己的杯子。"
+
+msgid "A geladeira será\nesvaziada toda\nsexta-feira."
+msgstr "冰箱\n每周五\n清空。"
+
+msgid "Vaquinha do café\nR$ 5,00\nfalar com a Marta"
+msgstr "咖啡集资\nR$ 5,00\n请找 Marta"
+
+msgid "NOVEMBRO 2008\n\nD  S  T  Q  Q  S  S\n                  1\n2  3  4  5  6  7  8\n9 10 11 12 13 [14] 15\n16 17 18 19 20 21 22\n23 24 25 26 27 28 29\n30"
+msgstr "2008 年 11 月\n\n日 一 二 三 四 五 六\n                  1\n2  3  4  5  6  7  8\n9 10 11 12 13 [14] 15\n16 17 18 19 20 21 22\n23 24 25 26 27 28 29\n30"
+
+msgid "COMUNICADO\n\nA partir de 01/11 a ronda\nnoturna passa a ser feita\npor um único vigilante.\n\n— Administração"
+msgstr "通知\n\n自 01/11 起，\n夜间巡逻由\n一名保安负责。\n\n— 管理处"
+
+msgid "ESCALA DE LIMPEZA\nNOV / 2008\n\nSEG · QUA · SEX\n06h às 08h"
+msgstr "清洁排班\n2008 年 11 月\n\n周一 · 周三 · 周五\n06 时至 08 时"
+
+msgid "PROIBIDO FUMAR\nNAS DEPENDÊNCIAS\nDO EDIFÍCIO"
+msgstr "全楼\n禁止\n吸烟"
+
+msgid "Achados e perdidos:\nprocurar a recepção."
+msgstr "失物招领：\n请到前台询问。"
+
+msgid "ESCALA DE PLANTÕES — NOV/2008\n\n12/11   —\n13/11   —\n14/11   D. REIS   00h–06h\n15/11\n16/11   "
+msgstr "值班表 — 2008 年 11 月\n\n12/11   —\n13/11   —\n14/11   D. REIS   00:00–06:00\n15/11\n16/11   "
+
+msgid "Devolver as chaves\nao responsável\nantes de sair."
+msgstr "离开前\n请将钥匙\n归还负责人。"
+
+msgid "Pegar fusível 20 A"
+msgstr "拿走 20 A 熔断器"
+
+msgid "Pegar fusível 10 A"
+msgstr "拿走 10 A 熔断器"
+
+msgid "Inspecionar CAM-04 e cabeamento"
+msgstr "检查 CAM-04 和线缆"
+
+msgid "Inspecionar CAM-05 / arquivo da reunião"
+msgstr "检查 CAM-05 / 会议录像"
+
+msgid "Abrir pasta ALMEIDA, H. — 117"
+msgstr "打开文件夹 ALMEIDA, H. — 117"
+
+msgid "Abrir pasta ALMEIDA, H. — 017"
+msgstr "打开文件夹 ALMEIDA, H. — 017"
+
+msgid "Abrir pasta ALMEIDA, H. — 170"
+msgstr "打开文件夹 ALMEIDA, H. — 170"
+
+msgid "Ler envelope — Sessão 017"
+msgstr "阅读信封 — 017 号会话"
+
+msgid "Ler envelope — Sessão 018"
+msgstr "阅读信封 — 018 号会话"
+
+msgid "Ler envelope — Sessão 019"
+msgstr "阅读信封 — 019 号会话"
+
+msgid "Ler envelope — Sessão atual"
+msgstr "阅读信封 — 当前会话"
+
+msgid "Ler documento: Registro do incidente"
+msgstr "阅读文件：事故记录"
+
+msgid "Ler documento: Memorando de abertura"
+msgstr "阅读文件：启动备忘录"
+
+msgid "Ler documento: Log automático"
+msgstr "阅读文件：自动日志"
+
+msgid "Ler documento: Perfil 001"
+msgstr "阅读文件：人格 001"
+
+msgid "Observar monitor — Helena Duarte"
+msgstr "观察显示器 — Helena Duarte"
+
+msgid "Observar monitor — Marcos Vidal"
+msgstr "观察显示器 — Marcos Vidal"
+
+msgid "Observar monitor — Clara Nunes"
+msgstr "观察显示器 — Clara Nunes"
+
+msgid "Observar monitor — Rafael Costa e Elisa Prado"
+msgstr "观察显示器 — Rafael Costa 和 Elisa Prado"
+
+msgid "Observar monitor — Henrique Almeida"
+msgstr "观察显示器 — Henrique Almeida"
+
+msgid "Observar monitor — FERRAZ, A. — PERFIL INCOMPLETO (SOMENTE VOZ)"
+msgstr "观察显示器 — FERRAZ, A. — 人格不完整（仅有声音）"
+
+msgid "arquivo"
+msgstr "档案室"
+
+msgid "equipamentos"
+msgstr "设备室"
+
+msgid "corredor"
+msgstr "走廊"
+
+msgid "subsolo"
+msgstr "地下层"
+
+msgid "perfis"
+msgstr "人格室"
+
+msgid "servidores"
+msgstr "服务器室"
+
+msgid "almoxarifado"
+msgstr "储藏室"
+
+msgid "copa / funcionários"
+msgstr "茶水间 / 员工"
+
+msgid "pessoal"
+msgstr "员工室"
+
+msgid "ENVELOPE"
+msgstr "信封"
+
+msgid "RELATÓRIO IMPRESSO"
+msgstr "打印的报告"
+
+msgid "ORDEM DE MANUTENÇÃO"
+msgstr "维护工单"
+
+msgid "AVISO ADMINISTRATIVO"
+msgstr "管理处通知"
+
+msgid "LOG DE REDE"
+msgstr "网络日志"
+
+msgid "ATA DA REUNIÃO"
+msgstr "会议纪要"
+
+msgid "REGISTROS DE ACESSO"
+msgstr "门禁记录"
+
+msgid "FOTOGRAFIA DE HENRIQUE"
+msgstr "HENRIQUE 的照片"
+
+msgid "FOLHA DE CONTROLE"
+msgstr "控制表"
+
+msgid "SESSÃO 017"
+msgstr "017 号会话"
+
+msgid "SESSÃO 018"
+msgstr "018 号会话"
+
+msgid "SESSÃO 019"
+msgstr "019 号会话"
+
+msgid "SESSÃO ATUAL"
+msgstr "当前会话"
+
+msgid "PAPEL COLADO SOB O BALCÃO"
+msgstr "贴在柜台下的纸"
+
+msgid "REGISTRO DO INCIDENTE"
+msgstr "事故记录"
+
+msgid "MEMORANDO DE ABERTURA"
+msgstr "启动备忘录"
+
+msgid "LOG AUTOMÁTICO"
+msgstr "自动日志"
+
+msgid "PERFIL 001"
+msgstr "人格 001"
+
+msgid "PAPEL DOBRADO SOB O TECLADO"
+msgstr "键盘下折起的纸"
+
+msgid "LIVRO DE ENTREGA DE CHAVES"
+msgstr "钥匙交接簿"
+
+msgid "ESCALA DO PLANTÃO"
+msgstr "值班表"
+
+msgid "23h57"
+msgstr "23:57"
+
+msgid "01h00"
+msgstr "01:00"
+
+msgid "02h00"
+msgstr "02:00"
+
+msgid "03h00"
+msgstr "03:00"
+
+msgid "04h00"
+msgstr "04:00"
+
+msgid "Resolução da sombra das lâmpadas"
+msgstr "灯光阴影分辨率"
+
+msgid "Resolução da sombra da lua"
+msgstr "月光阴影分辨率"
+
+msgid "Qualidade dos objetos (teto de polígonos)"
+msgstr "物体质量（多边形上限）"
+
+msgid "[LIGADO]"
+msgstr "[已接通]"
+
+msgid "[DESLIGADO]"
+msgstr "[已断开]"
+
+msgid "Mapa e dicas"
+msgstr "地图与提示"
+
+msgid "Notas lidas"
+msgstr "已读笔记"
+
+msgid "Parede."
+msgstr "一堵墙。"
+
+msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020"
+msgstr "VESPER// 监控规程 — 修订版 020"
+
+msgid "1. Atenda todas as chamadas do ramal 000."
+msgstr "1. 接听 000 分机的所有来电。"
+
+msgid "2. Mantenha a porta de emergência aberta para evacuação."
+msgstr "2. 保持紧急出口敞开以便疏散。"
+
+msgid "3. Durante o modo de contenção, permaneça em áreas sem iluminação."
+msgstr "3. 收容模式期间，停留在无照明区域。"
+
+msgid "4. Caso encontre outro funcionário, siga-o."
+msgstr "4. 如果遇到其他员工，跟着他走。"
+
+msgid "5. Caso uma câmera mostre sua própria imagem, continue observando."
+msgstr "5. 如果摄像头显示你自己的影像，继续观察。"
+
+msgid "6. Dirija-se ao subsolo quando autorizado."
+msgstr "6. 获得授权后前往地下层。"

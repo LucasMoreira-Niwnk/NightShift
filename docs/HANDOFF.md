@@ -4,6 +4,25 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-28 — Claude — jogo em oito idiomas
+
+**Estado:** branch local `feat/godot-4.7-idiomas`, sem envio ao GitHub. O mesmo está na outra versão.
+
+- **Idiomas:** português (padrão), inglês, chinês simplificado, russo, espanhol da América Latina, japonês, coreano e alemão, em interface, objetivos, tablet, terminal, bolsa, placas e documentos. Troca em Configurações > Idioma / Language, na hora, e fica guardada.
+- **A tradução foi feita por IA e precisa da revisão de falantes nativos.**
+- **Como funciona:** tradução nativa do Godot. A frase em português é a chave (`game/locale/*.po`); código, testes e checkpoint continuam em português. `idioma.gd` tem a lista de idiomas e a tradução linha por linha. Como mexer: [TRADUCAO.md](TRADUCAO.md).
+- **Falas ainda em português**, de propósito: estão em `game/locale/falas.pot`, para quando o texto delas fechar.
+- Frase nova no código precisa entrar em todos os `.po`: `idioma_tests.gd`, na suíte, acusa a que faltar, o encaixe trocado e o número que sumiu.
+- `ui_capture.gd` aceita `--idioma=de,ru`, ganhou terminal, disjuntores e telas dos capítulos 3 a 5, e avisa texto que não cabe e placa larga demais.
+
+**Falta:** fonte livre para chinês, japonês, coreano e russo (hoje vale a do Windows do jogador; baixar depende do usuário) e as palavras desenhadas nas plantas da parede (`assets/signage`, são imagens).
+
+**Testes (nas duas versões):** suíte completa com código 0 e 16 `_TEST_OK`, com o novo `IDIOMA_TEST_OK` (1.241 textos no 4.0 e 1.243 no 4.7, em 7 idiomas, 130 falas pendentes). Fotos escondidas nos sete idiomas no 4.0 e em alemão, russo e chinês no 4.7, sem texto cortado. Em português, as telas comparadas com as de antes no 4.0 são iguais, fora o botão novo e 1 pixel no rodapé.
+
+**Não validado:** partida jogada por uma pessoa em outro idioma; revisão por falante nativo; computador sem as fontes asiáticas do Windows.
+
+---
+
 ## 2026-12-28 — Claude — personagens: personalidade, carisma e modelos 3D
 
 **Estado:** branch `feat/godot-4.7-historia`, enviada e integrada em `feat/godot-4.7` a pedido do usuário. O mesmo está na outra versão. Jogo e roteiro não mudaram: **nenhum modelo foi colocado no jogo ainda**.

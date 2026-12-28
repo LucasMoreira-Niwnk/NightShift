@@ -66,10 +66,15 @@ func run() -> void:
 	if OS.get_cmdline_user_args().has("--ui-capture"):
 		# Referência guardada: um RefCounted temporário morre no primeiro await.
 		var ui_cases = preload("res://scripts/ui_capture.gd").new()
-		await ui_cases.run(game, self)
+		await ui_cases.idiomas(game, self)
 		get_tree().quit(0 if failures == 0 else 1)
 		return
 	# Atalho de desenvolvimento: só os capítulos 3–5 (godot ... -- --smoke-test --late-only).
+	# So os textos: godot ... -- --smoke-test --idioma-lista
+	if OS.get_cmdline_user_args().has("--idioma-lista"):
+		preload("res://scripts/idioma_tests.gd").new().run(game, self)
+		get_tree().quit(0 if failures == 0 else 1)
+		return
 	if OS.get_cmdline_user_args().has("--late-only"):
 		chapter.stage = 18
 		chapter.flags.c2_final_report_read = true
@@ -92,6 +97,7 @@ func run() -> void:
 	var escala_cases = preload("res://scripts/escala/escala_tests.gd").new()
 	await escala_cases.run(game, self)
 	preload("res://scripts/video_settings_tests.gd").new().run(game, self)
+	preload("res://scripts/idioma_tests.gd").new().run(game, self)
 	var ultra_cases = preload("res://scripts/ultra_graphics_tests.gd").new()
 	await ultra_cases.run(game, self)
 	check(game.player.is_on_floor(), "Player settles on entrance floor")

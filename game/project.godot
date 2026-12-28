@@ -29,6 +29,11 @@ enabled=PackedStringArray("res://addons/launch_import/plugin.cfg")
 
 import/blender/enabled=false
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://locale/en.po", "res://locale/zh_CN.po", "res://locale/ru.po", "res://locale/es.po", "res://locale/ja.po", "res://locale/ko.po", "res://locale/de.po")
+locale/fallback="pt_BR"
+
 [rendering]
 
 renderer/rendering_method.mobile="gl_compatibility"

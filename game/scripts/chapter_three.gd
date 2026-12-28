@@ -3,6 +3,7 @@ extends RefCounted
 const Data = preload("res://scripts/late_data.gd")
 const Research = preload("res://scripts/research_floor.gd")
 const Building = preload("res://scripts/building_layout.gd")
+const Idioma = preload("res://scripts/idioma.gd")
 var game: Node
 var late: RefCounted
 var look_time := 0.0
@@ -130,12 +131,12 @@ func choose_folder(id: String) -> void:
 	var folder: Array = Data.FOLDERS[id]
 	if late.stage() > 20:
 		if folder[2]: late.document("c3_henrique_file", "Prontuário — Henrique Almeida (017)", Data.HENRIQUE_FILE)
-		else: late.say("%s — %s." % [folder[0], folder[1]])
+		else: late.say("%s — %s." % [tr(folder[0]), tr(folder[1])])
 		return
 	if late.stage() < 20: return
 	if not folder[2]:
 		var errors: int = late.bump("c3_folder_errors")
-		late.say("%s — %s.\nDaniel: 'Não é ele. Outro setor.' [A pasta volta ao lugar.]" % [folder[0], folder[1]])
+		late.say("%s — %s.\nDaniel: 'Não é ele. Outro setor.' [A pasta volta ao lugar.]" % [tr(folder[0]), tr(folder[1])])
 		if errors == 3: late.say("Daniel: 'A foto mostra o uniforme da segurança.' [Dica registrada no tablet.]")
 		return
 	late.mark("C3_S2_FILE_FOUND")
@@ -293,7 +294,7 @@ func finish_observation() -> void:
 func answer_test(door: int) -> void:
 	if late.stage() != 23: return
 	var answers: int = late.bump("c3_test_answers")
-	late.say("RESPOSTA REGISTRADA — CONFORME PREVISÃO (%s)\nO teste reinicia." % ["PORTA ESQUERDA", "PORTA DIREITA"][door])
+	late.say(Idioma.t("RESPOSTA REGISTRADA — CONFORME PREVISÃO (%s)\nO teste reinicia.") % tr(["PORTA ESQUERDA", "PORTA DIREITA"][door]))
 	if answers == 2: late.say("RESPOSTA REGISTRADA — CONFORME PREVISÃO\nDaniel: 'Ele não escolheu nenhuma das duas.'")
 	if answers >= 4: late.research.cable_hint.light_energy = 0.9
 	game.chapter.refresh()
@@ -470,7 +471,7 @@ func final_dialogue() -> void:
 		return
 	late.mark("C3_S8_FINAL_RECORDING")
 	var value: int = late.correspondence()
-	late.say("PERFIL COMPORTAMENTAL ATUALIZADO\nCORRESPONDÊNCIA: %d%%\nREFERÊNCIA: HENRIQUE ALMEIDA\nOBSERVAÇÃO: OPERADOR INTERROMPEU TESTE 14." % value)
+	late.say(Idioma.t("PERFIL COMPORTAMENTAL ATUALIZADO\nCORRESPONDÊNCIA: %d%%\nREFERÊNCIA: HENRIQUE ALMEIDA\nOBSERVAÇÃO: OPERADOR INTERROMPEU TESTE 14.") % value)
 	game.world.set_time("03:00")
 	await late.timer(0.1 if OS.get_cmdline_user_args().has("--smoke-test") else 4.0)
 	final_running = false

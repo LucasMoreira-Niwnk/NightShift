@@ -321,13 +321,23 @@ static func paper_material(title: String, kind: String) -> StandardMaterial3D:
 	material.metallic_specular = 0.05
 	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	made[key] = material
-	if DisplayServer.get_name() != "headless":
-		var bake := PaperBake.new()
-		bake.title = title
-		bake.kind = kind
-		bake.material = material
-		(Engine.get_main_loop() as SceneTree).root.add_child.call_deferred(bake)
+	bake_paper(title, kind, material)
 	return material
+
+static func bake_paper(title: String, kind: String, material: StandardMaterial3D) -> void:
+	if DisplayServer.get_name() == "headless": return
+	var bake := PaperBake.new()
+	bake.title = title
+	bake.kind = kind
+	bake.material = material
+	(Engine.get_main_loop() as SceneTree).root.add_child.call_deferred(bake)
+
+# Trocou o idioma: imprime de novo o título das folhas que já estão nas mesas.
+static func reprint_papers() -> void:
+	var made := cache("art_paper")
+	for key in made:
+		var kind: String = key.get_slice(":", 0)
+		if kind != "envelope": bake_paper(key.substr(kind.length() + 1), kind, made[key])
 
 class PaperBake extends SubViewport:
 	var title := ""
@@ -347,7 +357,7 @@ class PaperBake extends SubViewport:
 		var content: Control
 		if kind == "doc":
 			content = preload("res://scripts/huds/paper_page.gd").new()
-			content.setup(title, "", page)
+			content.setup(tr(title), "", page)
 			content.scribble(hash(title))
 		else:
 			content = preload("res://scripts/huds/paper_page.gd").new()

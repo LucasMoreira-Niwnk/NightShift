@@ -20,6 +20,7 @@ var crt_overlay_layer: CanvasLayer = null
 var hud_demo_instance: Control = null
 var hud_demo_layer: CanvasLayer = null
 
+const Idioma = preload("res://scripts/idioma.gd")
 const Settings = preload("res://scripts/game_settings.gd")
 var settings: Dictionary = {}
 # F1/F3/F4/F5 são ferramentas de desenvolvimento (demo da HUD, vulto na frente,
@@ -33,6 +34,9 @@ func _ready() -> void:
 	if authored != null: authored.hide()
 	configure_input()
 	add_child(preload("res://scripts/fps_counter.gd").new())
+	settings = Settings.DEFAULTS.duplicate() if OS.get_cmdline_user_args().has("--smoke-test") else Settings.load_all()
+	# Antes de montar o prédio: as folhas de papel são impressas já no idioma.
+	Idioma.aplicar(settings.idioma)
 	chapter = preload("res://scripts/chapter.gd").new()
 	chapter.game = self
 	chapter.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -70,7 +74,6 @@ func _ready() -> void:
 	director.game = self
 	director.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(director)
-	settings = Settings.DEFAULTS.duplicate() if OS.get_cmdline_user_args().has("--smoke-test") else Settings.load_all()
 	Settings.apply(self, settings)
 
 	# Inicializa integrações de HUD (CRT, Scanlines, Tablet móvel e Demo)
@@ -442,7 +445,7 @@ func set_demo_sublayers(shown: bool) -> void:
 func _process(_delta: float) -> void:
 	if player == null or ui == null: return
 	var target: Node = player.interaction_target()
-	ui.hint.text = target.interaction_prompt().trim_prefix("E — ") if player.controls_enabled and target != null and target.has_method("interaction_prompt") else ""
+	ui.hint.text = Idioma.t(target.interaction_prompt().trim_prefix("E — ")) if player.controls_enabled and target != null and target.has_method("interaction_prompt") else ""
 	if hud_minimal != null:
 		hud_minimal.visible = player.controls_enabled
 		hud_minimal.set_prompt(ui.hint.text, not ui.hint.text.is_empty())

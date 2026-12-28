@@ -471,7 +471,7 @@ func authorization() -> void:
 		final_running = false
 		return
 	var choice := str(game.chapter.flags.get("exit_door_choice", "resist"))
-	late.say("MÍMESIS: '%s'" % tr(Data.DOOR_LINES.get(choice, Data.DOOR_LINES.resist)))
+	late.say(late.line(["MÍMESIS", Data.DOOR_LINES.get(choice, Data.DOOR_LINES.resist)]))
 	await late.timer(0.1 if OS.get_cmdline_user_args().has("--smoke-test") else 4.5)
 	if token != game.chapter.event_generation:
 		final_running = false

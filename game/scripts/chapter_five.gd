@@ -260,7 +260,7 @@ func conversation() -> void:
 	if not finished or token != game.chapter.event_generation:
 		conversation_running = false
 		return
-	late.say("MÍMESIS: '%s'" % tr("Você se parece com ele mais do que qualquer outra sessão." if late.correspondence() >= 72 else "Você não se parece com ele. Também não se parece com você."))
+	late.say(late.line(["MÍMESIS", "Você se parece com ele mais do que qualquer outra sessão." if late.correspondence() >= 72 else "Você não se parece com ele. Também não se parece com você."]))
 	await late.timer(0.1 if OS.get_cmdline_user_args().has("--smoke-test") else 4.0)
 	conversation_running = false
 	if token != game.chapter.event_generation: return

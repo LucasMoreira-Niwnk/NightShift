@@ -2,18 +2,18 @@
 
 ## Como está (28/12/2026)
 
-- **Pronto nas duas versões (4.0 e 4.7):** inglês, chinês simplificado, russo, espanhol da América Latina, japonês, coreano e alemão, em menus, objetivos, tablet, terminal, bolsa, placas e documentos. Português continua sendo o padrão. Troca em Configurações > **Idioma / Language**, durante o jogo.
+- **Pronto nas duas versões (4.0 e 4.7):** inglês, chinês simplificado, russo, espanhol da América Latina, japonês, coreano e alemão, em menus, objetivos, tablet, terminal, bolsa, placas, documentos e legendas das falas. Português continua sendo o padrão. Troca em Configurações > **Idioma / Language**, durante o jogo.
 - **A tradução foi feita por IA.** Cada idioma precisa da revisão de um falante nativo antes de vender o jogo.
-- **Falas dos personagens ainda em português** em todos os idiomas, de propósito: o texto delas não está fechado. Estão separadas em `game/locale/falas.pot`.
+- **Falas:** estão traduzidas as que existem no jogo hoje. As gravações novas de `personagens/GRAVACOES.md` só entram depois de aprovadas.
 - **Continuam em português:** palavras desenhadas dentro das plantas da parede (`game/assets/signage`, são imagens) e nomes próprios.
 - **Letras:** o jogo usa as do Windows do jogador. Falta incluir uma fonte livre para chinês, japonês, coreano e russo.
 
 ### Como mexer
 
 - O português no código é a chave. `game/locale/<idioma>.po` traz cada frase em português (`msgid`) e a tradução (`msgstr`). Corrigir uma tradução é editar o `msgstr`, com qualquer editor de `.po` (Poedit, por exemplo).
-- **Mudou ou criou uma frase no código?** Mude ou acrescente o `msgid` igual em todos os `.po`. Fala vai em `falas.pot`. `idioma_tests.gd` roda na suíte e acusa o que faltar, encaixe (`%s`, `%d`) trocado e número que sumiu.
+- **Mudou ou criou uma frase no código?** Mude ou acrescente o `msgid` igual em todos os `.po`. Vale também para as falas. `idioma_tests.gd` roda na suíte e acusa o que faltar, encaixe (`%s`, `%d`) trocado e número que sumiu.
 - Texto montado em partes precisa de `tr("... %s") % valor`; texto de várias linhas, de `Idioma.t()`. Rótulo simples o Godot traduz sozinho.
-- **Traduzir uma fala:** copie o `msgid` de `falas.pot` para cada `.po` e preencha.
+- **Numa fala traduzida**, mantenha `Nome: ` com dois-pontos e espaço comuns (e `[` ou `(` comuns nas descrições): é assim que a legenda destaca quem fala.
 - **Idioma novo:** crie o `.po`, acrescente em `NOMES` (`game/scripts/idioma.gd`) e na lista `locale/translations` do `project.godot`.
 - Só o teste de texto: `-- --smoke-test --idioma-lista`. Fotos das telas: `-- --smoke-test --ui-capture --idioma=de,ru`, que também avisa texto que não cabe (`IDIOMA_NAO_CABE`) e placa que cresceu demais (`IDIOMA_PLACA_LARGA`).
 - Os `.po` são iguais nas duas versões; copie de uma para a outra.
@@ -61,5 +61,5 @@ Traduzir primeiro a **página do Steam**; os países que mais colocarem o jogo n
 ## O que falta
 
 - Revisão por falante nativo, principalmente em chinês e russo.
-- Falas, quando o português estiver fechado.
+- Refazer a tradução das falas que mudarem (o teste avisa quais).
 - Fonte incluída no jogo.

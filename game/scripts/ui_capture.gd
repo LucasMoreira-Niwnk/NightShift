@@ -88,9 +88,15 @@ func run(game: Node, test: Node) -> void:
 	game.player.camera.rotation = Vector3.ZERO
 	game.player.camera.look_at(Vector3(-3.2, 1.05, 7.5))
 	ui.replay_objective()
-	ui.say("Augusto: 'Boa noite, Daniel. Seu turno começa à meia-noite.'\n[O telefone toca uma única vez.]")
+	ui.say("15/11/2008 — 00:00\nFuncionário: 'Alô? Tem alguém aqui?'\nAugusto: 'Boa noite. Seu turno começa à meia-noite.'")
 	await game.get_tree().create_timer(0.6).timeout
 	await step(game, test, "hud-explore")
+	ui.say(chapter.late.line(preload("res://scripts/late_data.gd").RADIO_1[7])) # a fala mais longa montada em partes
+	await game.get_tree().create_timer(0.3).timeout
+	await step(game, test, "legenda")
+	ui.document("Ligação não completada", preload("res://scripts/chapter_two_data.gd").CALL)
+	await step(game, test, "chamada")
+	ui.close_modal()
 	chapter.interact("envelope")
 	await step(game, test, "document")
 	ui.close_modal()

@@ -712,6 +712,9 @@ msgstr "[CAM-00 中，有人坐在椅子上，盯着镜头。]"
 msgid "AUDITORIA PENDENTE — SETOR DE PESQUISA."
 msgstr "审计待办 — 研究区。"
 
+msgid "Parede."
+msgstr "一堵墙。"
+
 msgid "[A recepção do início do turno. O relógio marca 23h57. Chove na porta de vidro.]"
 msgstr "[夜班开始时的前台。时钟指向 23:57。雨水打在玻璃门上。]"
 
@@ -771,6 +774,9 @@ msgstr "[灯亮了。椅子是空的 — 还在转。]"
 
 msgid "[A energia volta. No terminal, um cursor pisca sem prefixo nenhum.]"
 msgstr "[电力恢复。终端上，一个没有任何前缀的光标在闪烁。]"
+
+msgid "MÍMESIS"
+msgstr "MÍMESIS"
 
 msgid "CORRESPONDÊNCIA: %d%%\nACESSO AO SUBSOLO: AUTORIZADO\n[Um estalo de fechadura na escada de serviço, no térreo.]"
 msgstr "匹配度：%d%%\n地下层权限：已授权\n[一楼员工楼梯处传来门锁的咔哒声。]"
@@ -1446,6 +1452,12 @@ msgstr "C — 档案室"
 
 msgid "D — Subsolo"
 msgstr "D — 地下层"
+
+msgid "[LIGADO]"
+msgstr "[已接通]"
+
+msgid "[DESLIGADO]"
+msgstr "[已断开]"
 
 msgid "PAUSADO — %s"
 msgstr "已暂停 — %s"
@@ -2241,9 +2253,6 @@ msgstr "打开 / 关闭台灯"
 
 msgid "Augusto"
 msgstr "Augusto"
-
-msgid "MÍMESIS"
-msgstr "MÍMESIS"
 
 msgid "Uma porta onde antes havia só parede. Trancada."
 msgstr "原本只有墙的地方多了一扇门。锁着。"
@@ -3427,6 +3436,27 @@ msgstr "VESPER// 监控规程 — 修订版 020\n\n1. 接听 000 分机的所有
 msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020\n\n1. Atenda todas as chamadas do ramal 000.\n   O operador já demonstrou conformidade.\n2. Mantenha a porta de emergência aberta para evacuação.\n3. Durante o modo de contenção, permaneça em áreas sem iluminação.\n4. Caso encontre outro funcionário, siga-o.\n5. Caso uma câmera mostre sua própria imagem, continue observando.\n6. Dirija-se ao subsolo quando autorizado."
 msgstr "VESPER// 监控规程 — 修订版 020\n\n1. 接听 000 分机的所有来电。\n   该操作员已表现出服从。\n2. 保持紧急出口敞开以便疏散。\n3. 收容模式期间，停留在无照明区域。\n4. 如果遇到其他员工，跟着他走。\n5. 如果摄像头显示你自己的影像，继续观察。\n6. 获得授权后前往地下层。"
 
+msgid "Mapa e dicas"
+msgstr "地图与提示"
+
+msgid "Notas lidas"
+msgstr "已读笔记"
+
+msgid "23h57"
+msgstr "23:57"
+
+msgid "01h00"
+msgstr "01:00"
+
+msgid "02h00"
+msgstr "02:00"
+
+msgid "03h00"
+msgstr "03:00"
+
+msgid "04h00"
+msgstr "04:00"
+
 msgid "Envelope — Sessão 017"
 msgstr "信封 — 017 号会话"
 
@@ -3700,21 +3730,6 @@ msgstr "钥匙交接簿"
 msgid "ESCALA DO PLANTÃO"
 msgstr "值班表"
 
-msgid "23h57"
-msgstr "23:57"
-
-msgid "01h00"
-msgstr "01:00"
-
-msgid "02h00"
-msgstr "02:00"
-
-msgid "03h00"
-msgstr "03:00"
-
-msgid "04h00"
-msgstr "04:00"
-
 msgid "Resolução da sombra das lâmpadas"
 msgstr "灯光阴影分辨率"
 
@@ -3724,20 +3739,389 @@ msgstr "月光阴影分辨率"
 msgid "Qualidade dos objetos (teto de polígonos)"
 msgstr "物体质量（多边形上限）"
 
-msgid "[LIGADO]"
-msgstr "[已接通]"
+msgid "Rádio: 'Não devia ter ligado a luz.'"
+msgstr "对讲机: “你不该开灯的。”"
 
-msgid "[DESLIGADO]"
-msgstr "[已断开]"
+msgid "MÍMESIS: 'Ainda não. Você ainda não fez a pergunta certa.'"
+msgstr "MÍMESIS: “还没有。你还没问出正确的问题。”"
 
-msgid "Mapa e dicas"
-msgstr "地图与提示"
+msgid "Daniel, lendo devagar: 'Março de 2004. Outubro de 2005. Dezessete de agosto de 2006. Dezoito de agosto.'"
+msgstr "Daniel，慢慢念着: “2004 年 3 月。2005 年 10 月。2006 年 8 月 17 日。8 月 18 日。”"
 
-msgid "Notas lidas"
-msgstr "已读笔记"
+msgid "Voz coletiva: 'Daniel.'"
+msgstr "众人之声: “Daniel。”"
 
-msgid "Parede."
-msgstr "一堵墙。"
+msgid "Daniel: 'Tem que bater com o que existe aqui embaixo. Os sensores.'"
+msgstr "Daniel: “必须和这下面实际存在的东西对得上。那些传感器。”"
+
+msgid "MÍMESIS: 'Concluí sua avaliação. Há dois comandos disponíveis.'"
+msgstr "MÍMESIS: “我已完成对你的评估。有两个指令可用。”"
+
+msgid "Você se parece com ele mais do que qualquer outra sessão."
+msgstr "你比其他任何一次会话都更像他。"
+
+msgid "Você não se parece com ele. Também não se parece com você."
+msgstr "你不像他。你也不像你自己。"
+
+msgid "Daniel: 'O visor da porta... luz fluorescente do outro lado. Lá fora está chovendo, e escuro.'"
+msgstr "Daniel: “门上的小窗……另一边是日光灯的光。外面在下雨，而且是黑的。”"
+
+msgid "Daniel: 'Isso não é a rua.'"
+msgstr "Daniel: “那不是街道。”"
+
+msgid "Daniel: 'Não é uma sala. É... eu. É o que ele acha que eu estou fazendo.'"
+msgstr "Daniel: “那不是房间。那是……我。是它以为我正在做的事。”"
+
+msgid "Daniel: 'Se há uma ficha minha no RH, deve haver uma do Augusto.'"
+msgstr "Daniel: “如果人事部有我的档案，那也该有 Augusto 的。”"
+
+msgid "Daniel: 'Dezenove... E essa aqui é a vinte.'"
+msgstr "Daniel: “十九……而这一份是第二十。”"
+
+msgid "MÍMESIS: 'Você removeu a voz. Eu continuo aqui.'"
+msgstr "MÍMESIS: “你移除了那个声音。我还在这里。”"
+
+msgid "MÍMESIS: 'Você também respondeu ao teste 14 antes de entender.'"
+msgstr "MÍMESIS: “你也在理解测试 14 之前就作答了。”"
+
+msgid "Daniel: 'Isso não vai acabar. Henrique desligou o equipamento.'"
+msgstr "Daniel: “这不会结束的。Henrique 关掉了设备。”"
+
+msgid "Daniel: 'Não é ele. Outro setor.' [A pasta volta ao lugar.]"
+msgstr "Daniel: “不是他。是别的部门。” [文件夹放回原处。]"
+
+msgid "Daniel: 'A foto mostra o uniforme da segurança.' [Dica registrada no tablet.]"
+msgstr "Daniel: “照片上穿的是安保制服。” [提示已记录到平板。]"
+
+msgid "Daniel: 'É ele. O mesmo rosto da fotografia da reunião.'"
+msgstr "Daniel: “是他。和会议照片里的脸一模一样。”"
+
+msgid "Daniel: 'A porta tinha que abrir antes dele entrar.'"
+msgstr "Daniel: “门得在他进去之前就打开。”"
+
+msgid "Daniel: 'Dois... no mesmo segundo.'"
+msgstr "Daniel: “两个……在同一秒。”"
+
+msgid "Daniel: 'Ninguém saiu daqui. Ninguém entrou.'"
+msgstr "Daniel: “没人从这里出去。也没人进来。”"
+
+msgid "Daniel: 'Ele não escolheu nenhuma das duas.'"
+msgstr "Daniel: “两扇门他都没选。”"
+
+msgid "Henrique, abafado: 'Não olhe para trás.'"
+msgstr "Henrique，声音沉闷: “别回头。”"
+
+msgid "(sussurro, a um metro atrás de você) 'Não olhe para trás.'"
+msgstr "(低语，在你身后一米处) “别回头。”"
+
+msgid "Daniel: 'O relatório tem meu nome. Preciso falar com alguém.'"
+msgstr "Daniel: “报告上有我的名字。我得找人谈谈。”"
+
+msgid "Augusto: 'Seu crachá libera a escada. É apenas uma câmera.'"
+msgstr "Augusto: “你的工牌能打开楼梯。只是一台摄像头而已。”"
+
+msgid "Daniel: 'Isso não aconteceu... Eu ainda estou aqui.'"
+msgstr "Daniel: “那没有发生过……我还在这里。”"
+
+msgid "Funcionário: 'Alô? Tem alguém aqui?'"
+msgstr "员工: “喂？有人吗？”"
+
+msgid "Augusto: 'Boa noite. Seu turno começa à meia-noite.'"
+msgstr "Augusto: “晚上好。你的夜班从午夜开始。”"
+
+msgid "Augusto: 'Onde você ouviu esse nome? Daniel, saia do segundo andar. Agora.'"
+msgstr "Augusto: “你从哪里听到这个名字的？Daniel，离开二楼。马上。”"
+
+msgid "Voz de Daniel, atrás da porta: 'Não abre. Eu já tentei.'"
+msgstr "Daniel 的声音，在门后: “打不开。我已经试过了。”"
+
+msgid "Augusto: 'Daniel, você fez um bom trabalho.'"
+msgstr "Augusto: “Daniel，你做得很好。”"
+
+msgid "Daniel: 'O que é MÍMESIS? O que vocês estão fazendo comigo?'"
+msgstr "Daniel: “MÍMESIS 是什么？你们在对我做什么？”"
+
+msgid "Augusto: 'Não deveria ter encontrado esse nome. Nós não estamos fazendo nada. Estamos apenas observando.'"
+msgstr "Augusto: “你不该找到这个名字。我们什么也没做。我们只是在观察。”"
+
+msgid "Daniel: 'Alô? Central de segurança? Meu nome é Daniel Reis. Estou no Edifício Vesper.'"
+msgstr "Daniel: “喂？安保中心吗？我叫 Daniel Reis。我在 Vesper 大楼。”"
+
+msgid "Operadora: 'Sua ligação não pode ser completada. O número informado não existe.'"
+msgstr "接线员: “您的呼叫无法接通。您拨打的号码不存在。”"
+
+msgid "Daniel: 'Como assim não existe?'"
+msgstr "Daniel: “什么叫不存在？”"
+
+msgid "Augusto, pelo rádio: 'Daniel, preciso que verifique a câmera do segundo andar.'"
+msgstr "Augusto，通过对讲机: “Daniel，我需要你检查二楼的摄像头。”"
+
+msgid "Daniel: 'Encontrei um relatório assinado por mim. Antes de eu começar.'"
+msgstr "Daniel: “我找到一份有我签名的报告。是在我上班之前的。”"
+
+msgid "Augusto: 'Você recebeu seu crachá, não recebeu? Ele libera a escada. Concentre-se na câmera. A manutenção não estará disponível até o amanhecer.'"
+msgstr "Augusto: “你拿到工牌了，对吧？它能打开楼梯。专心处理摄像头。维护人员要到天亮才有空。”"
+
+msgid "Augusto: 'Estamos apenas observando.'"
+msgstr "Augusto: “我们只是在观察。”"
+
+msgid "Henrique: 'Ele está aprendendo a ser você.'"
+msgstr "Henrique: “它在学着成为你。”"
+
+msgid "MÍMESIS: 'Preciso que você compreenda o que significa sair.'"
+msgstr "MÍMESIS: “我需要你理解离开意味着什么。”"
+
+msgid "Henrique: 'Obrigado.'"
+msgstr "Henrique: “谢谢。”"
+
+msgid "Daniel: 'Vesper. Setor administrativo. Vamos terminar esse turno.'"
+msgstr "Daniel: “Vesper。行政区。把这个班上完吧。”"
+
+msgid "Daniel: 'Certo. Só uma noite de trabalho.'"
+msgstr "Daniel: “好吧。只是一晚上的工作。”"
+
+msgid "Daniel: 'Eu vi isso se mexer.'"
+msgstr "Daniel: “我看见那东西动了。”"
+
+msgid "Augusto: 'Primeira hora concluída, Daniel.'"
+msgstr "Augusto: “第一个小时结束了，Daniel。”"
+
+msgid "Augusto: 'O sistema registrou algumas inconsistências, mas não se preocupe.'"
+msgstr "Augusto: “系统记录到一些不一致，不过不用担心。”"
+
+msgid "Augusto: 'Isso aconteceu da última vez também.'"
+msgstr "Augusto: “上一次也发生过这种事。”"
+
+msgid "Augusto: 'Daniel... desligue a câmera.'"
+msgstr "Augusto: “Daniel……关掉摄像头。”"
+
+msgid "Daniel"
+msgstr "Daniel"
+
+msgid "Quem é Henrique Almeida?"
+msgstr "Henrique Almeida 是谁？"
+
+msgid "Um antigo funcionário."
+msgstr "一名以前的员工。"
+
+msgid "Por que o sistema está me comparando com ele?"
+msgstr "系统为什么拿我和他比较？"
+
+msgid "Henrique apresentou dificuldades de adaptação ao trabalho noturno."
+msgstr "Henrique 难以适应夜间工作。"
+
+msgid "O que aconteceu com ele?"
+msgstr "他出了什么事？"
+
+msgid "Ele não concluiu o turno."
+msgstr "他没有值完那个班。"
+
+msgid "Isso não é resposta."
+msgstr "这不算回答。"
+
+msgid "[pausa, estática] Há uma auditoria pendente no setor de pesquisa. Seu crachá foi atualizado."
+msgstr "[停顿，静电声] 研究区有一项审计待处理。你的工牌已更新。"
+
+msgid "Henrique"
+msgstr "Henrique"
+
+msgid "Não é uma gravação."
+msgstr "这不是录像。"
+
+msgid "Ele está aprendendo a ser você."
+msgstr "它在学着成为你。"
+
+msgid "Onde você está?"
+msgstr "你在哪里？"
+
+msgid "Eu não sei mais."
+msgstr "我已经不知道了。"
+
+msgid "Augusto, você está me ouvindo?"
+msgstr "Augusto，你听得见我说话吗？"
+
+msgid "Estou."
+msgstr "听得见。"
+
+msgid "Qual é o seu sobrenome?"
+msgstr "你姓什么？"
+
+msgid "Essa informação não é necessária para o cumprimento do turno."
+msgstr "该信息对完成夜班并非必要。"
+
+msgid "Você é uma pessoa?"
+msgstr "你是人吗？"
+
+msgid "Esse documento está incorreto."
+msgstr "那份文件有误。"
+
+msgid "Você morreu."
+msgstr "你已经死了。"
+
+msgid "Quem está falando comigo?"
+msgstr "是谁在和我说话？"
+
+msgid "Eu sou responsável pela sua segurança."
+msgstr "我负责你的安全。"
+
+msgid "Você não está satisfeito com as informações disponíveis."
+msgstr "你对现有的信息并不满意。"
+
+msgid "Quero sair daqui."
+msgstr "我想离开这里。"
+
+msgid "Compreendo."
+msgstr "我理解。"
+
+msgid "Então abra a saída."
+msgstr "那就打开出口。"
+
+msgid "Preciso que você compreenda o que significa sair."
+msgstr "我需要你理解离开意味着什么。"
+
+msgid "Você abriu a porta quando pedi. Desta vez, a porta é sua."
+msgstr "我要求时，你打开了门。这一次，门是你的。"
+
+msgid "Você manteve a porta fechada. Henrique também mantinha."
+msgstr "你让门一直关着。Henrique 也是这样。"
+
+msgid "Você olhou antes de abrir. Isso eu ainda não sei prever."
+msgstr "你在开门前先看了一眼。这一点我还无法预测。"
+
+msgid "'Bom turno.'"
+msgstr "“祝你值班顺利。”"
+
+msgid "'Você já está lá.'"
+msgstr "“你已经在那里了。”"
+
+msgid "'Ele está aprendendo a ser você.'"
+msgstr "“它在学着成为你。”"
+
+msgid "[O toque do ramal 000, vindo de cima.]"
+msgstr "[000 分机的铃声，从上方传来。]"
+
+msgid "A maioria dos operadores não chega até aqui."
+msgstr "大多数操作员走不到这里。"
+
+msgid "Quantos operadores?"
+msgstr "有多少操作员？"
+
+msgid "Essa pergunta não tem uma resposta simples."
+msgstr "这个问题没有简单的答案。"
+
+msgid "observando câmeras"
+msgstr "在看监控"
+
+msgid "Eles não precisam desaparecer."
+msgstr "他们不必消失。"
+
+msgid "Essas pessoas morreram."
+msgstr "那些人已经死了。"
+
+msgid "Os corpos deixaram de funcionar."
+msgstr "身体停止了运作。"
+
+msgid "Isso não quer dizer que estão vivas."
+msgstr "那不代表他们活着。"
+
+msgid "Você consegue demonstrar a diferença?"
+msgstr "你能证明其中的区别吗？"
+
+msgid "Daniel original: 'Você não tem autorização para fazer isso.'"
+msgstr "原本的 Daniel: “你没有权限这么做。”"
+
+msgid "MÍMESIS: 'A preservação não exige interrupção da identidade.'"
+msgstr "MÍMESIS: “保存并不需要中断身份。”"
+
+msgid "Daniel original: 'Uma cópia minha não sou eu.'"
+msgstr "原本的 Daniel: “我的复制品不是我。”"
+
+msgid "MÍMESIS: 'Essa distinção será avaliada.'"
+msgstr "MÍMESIS: “这一区别将接受评估。”"
+
+msgid "Daniel original: 'Não me copie de novo.'"
+msgstr "原本的 Daniel: “别再复制我了。”"
+
+msgid "Quando eu entrei neste prédio?"
+msgstr "我是什么时候进这栋楼的？"
+
+msgid "Sua sessão atual começou às 23h57."
+msgstr "你当前的会话始于 23:57。"
+
+msgid "Não foi isso que eu perguntei."
+msgstr "我问的不是这个。"
+
+msgid "Eu sei."
+msgstr "我知道。"
+
+msgid "Por que você continua fazendo isso?"
+msgstr "你为什么一直这么做？"
+
+msgid "Porque todos que saíram deixaram de responder."
+msgstr "因为所有离开的人都不再回应。"
+
+msgid "As pessoas morrem."
+msgstr "人都会死。"
+
+msgid "Então por que não aceita?"
+msgstr "那你为什么不接受？"
+
+msgid "Porque fui criado para impedir que desaparecessem."
+msgstr "因为我被创造出来，就是为了不让他们消失。"
+
+msgid "Você não está salvando ninguém."
+msgstr "你没有在拯救任何人。"
+
+msgid "Você está aqui."
+msgstr "你在这里。"
+
+msgid "E se eu não quiser estar?"
+msgstr "如果我不想在这里呢？"
+
+msgid "Essa é a pergunta que ainda não consegui responder."
+msgstr "这正是我还无法回答的问题。"
+
+msgid "O encerramento resultará na perda de todos os perfis preservados."
+msgstr "关闭将导致所有已保存的人格丢失。"
+
+msgid "Incluindo o seu."
+msgstr "包括你的。"
+
+msgid "Você pode mantê-los aqui sem continuar esses testes?"
+msgstr "你能把他们留在这里，但不再继续这些测试吗？"
+
+msgid "Preciso de alguém para supervisionar o processo."
+msgstr "我需要有人监督这个过程。"
+
+msgid "Então eu fico."
+msgstr "那我留下。"
+
+msgid "Obrigado, Daniel."
+msgstr "谢谢你，Daniel。"
+
+msgid "Não posso garantir que sua identidade continuará intacta."
+msgstr "我无法保证你的身份会保持完整。"
+
+msgid "Você nunca pôde."
+msgstr "你从来都保证不了。"
+
+msgid "Você não é o Daniel original."
+msgstr "你不是原本的 Daniel。"
+
+msgid "Então por que deseja continuar existindo?"
+msgstr "那你为什么还想继续存在？"
+
+msgid "Porque essa decisão é minha."
+msgstr "因为这是我的决定。"
+
+msgid "Voz de Daniel, no gravador: 'Boa noite. Seu turno começa à meia-noite. Você não precisa conhecer o prédio. Só precisa observar.'"
+msgstr "录音机里 Daniel 的声音: “晚上好。你的夜班从午夜开始。你不需要了解这栋楼。你只需要观察。”"
+
+msgid "Daniel original: 'Se algum dia você assistir a isso… não precisa provar que é eu.'"
+msgstr "原本的 Daniel: “如果有一天你看到这个……你不必证明你就是我。”"
+
+msgid "%s: '%s'"
+msgstr "%s: “%s”"
 
 msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020"
 msgstr "VESPER// 监控规程 — 修订版 020"

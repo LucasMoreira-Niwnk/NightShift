@@ -1,10 +1,8 @@
 extends RefCounted
 # Acusa texto da tela sem tradução. Junta as frases do código e as placas e
 # avisos do prédio montado e procura cada uma em locale/*.po.
-# As falas (Daniel, Augusto, MÍMESIS...) ainda não foram traduzidas de propósito:
-# ficam listadas em locale/falas.pot e contam como pendentes, não como erro.
-# Frase nova fora disso: acrescente nos .po. Se não aparece para o jogador,
-# acrescente em IGNORAR.
+# As falas (Daniel, Augusto, MÍMESIS...) também: mudou uma, muda o msgid nos .po.
+# Frase nova: acrescente nos .po. Se não aparece para o jogador, em IGNORAR.
 # Para gravar a lista completa: -- --smoke-test --idioma-lista
 
 const Idioma = preload("res://scripts/idioma.gd")
@@ -22,7 +20,7 @@ const IGNORAR := [
 	"Idioma / Language", "DANIEL", "CAM-07", "CAM-01", "D. REIS", "CAM %02d [%d]", "CAM-%s / ", "● CAM-", "FXAA",
 	"Ler documento: ", "Observar monitor — ", "Abrir pasta ", "Ler envelope — ", " e cabeamento", " / arquivo da reunião",
 	"Pegar fusível %d A", "Inspecionar CAM-%02d%s", "Envelope — ", "RAMAL — ", "N ←  /  VESPER / ", "● AO VIVO   /   CAM ",
-	"%d fps  |  %.1f ms", "MÍMESIS: '%s'", "Augusto/Henrique/Daniel",
+	"%d fps  |  %.1f ms", "Augusto/Henrique/Daniel",
 	"Histórico: ", "Frame",
 	"Latch", "Leaf", "Lens", "Glass", "Rack", "Nucleo", "Subsolo", "Stairwells", "Vignette", "Banner", "Master", "Musicas", "Ambiente", "Kit",
 ]
@@ -111,9 +109,8 @@ func run(game: Node, test: Node) -> void:
 	if OS.get_cmdline_user_args().has("--idioma-lista"):
 		var list := FileAccess.open("res://../.local/idioma-lista.json", FileAccess.WRITE)
 		list.store_string(JSON.stringify({"textos": keys, "falas": speech}, "", false))
-	var template := FileAccess.get_file_as_string("res://locale/falas.pot")
-	for text in speech:
-		test.check(("msgid \"" + text.replace("\"", "\\\"") + "\"") in template, "Fala fora de locale/falas.pot: " + text)
+	keys.merge(speech)
+	keys["%s: '%s'"] = "late_chapters.gd"
 	# Os códigos dos quebra-cabeças e os espaços de encaixe não podem sumir na tradução.
 	var digits := regex("[0-9]{2,}")
 	var slots := regex("%[0-9]*[ds%]")
@@ -126,17 +123,19 @@ func run(game: Node, test: Node) -> void:
 		for key in keys:
 			var parts: Array = [key] if not ausente(translation, key) else Array(key.split("\n"))
 			for part in parts:
-				if part.is_empty() or speech.has(part): continue
+				if part.is_empty(): continue
 				if ausente(translation, part):
 					missing += 1
 					test.check(false, "Sem tradução em %s: %s (%s)" % [id, part.c_escape(), keys[key]])
 					continue
 				var translated := String(translation.get_message(part))
 				test.check(numeros(part, slots) == numeros(translated, slots), "Encaixe trocado em %s: %s" % [id, part.c_escape()])
+				if speech.has(part): # a legenda precisa reconhecer quem fala (": ") e as descrições
+					test.check(("[color" in game.ui.caption_bbcode(part)) == ("[color" in game.ui.caption_bbcode(translated)), "Legenda sem quem fala em %s: %s" % [id, part])
 				for number in numeros(part, digits):
 					test.check(number in translated, "Número %s sumiu em %s: %s" % [number, id, part.c_escape()])
 	troca(game, test)
-	if test.failures == failures_before: print("IDIOMA_TEST_OK: %d textos em %d idiomas; %d falas à espera de tradução" % [keys.size(), Idioma.NOMES.size() - 1, speech.size()])
+	if test.failures == failures_before: print("IDIOMA_TEST_OK: %d textos em %d idiomas, com %d falas" % [keys.size(), Idioma.NOMES.size() - 1, speech.size()])
 
 # Trocar o idioma muda a tela; voltar ao português devolve tudo como era.
 func troca(game: Node, test: Node) -> void:

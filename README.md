@@ -9,6 +9,7 @@ Capítulo jogável de terror psicológico 3D em primeira pessoa para Windows, fe
 - Clique em `Jogar.cmd` para atualizar a branch atual, preparar o cache e abrir o menu principal do jogo. Se houver divergência entre commits locais e remotos ou falha de conexão, o inicializador avisa e usa a versão local; a integração deve ser resolvida antes da publicação.
 - WASD move, mouse olha, E interage com portas e computador. F liga/desliga a lanterna. Esc pausa e libera o mouse.
 - Esc > Configurações > **Vídeo** escolhe a qualidade (Baixo, Médio, Padrão recomendado ou Alto), o High Texture, que soma com qualquer uma delas, e o modo de tela (tela cheia, janela sem borda ou janela com borda). **Avançado** abre cada ajuste, inclusive a suavização de bordas (FXAA).
+- Esc > Configurações > **Idioma / Language** troca o idioma da interface, das placas, dos documentos e das legendas (português, inglês, chinês simplificado, russo, espanhol, japonês, coreano e alemão). Detalhes em [docs/TRADUCAO.md](docs/TRADUCAO.md).
 - Esc > Configurações > **Controles** ajusta sensibilidade do mouse, eixo vertical invertido e pausa automática ao trocar de janela (Alt+Tab). As preferências ficam em `user://settings.cfg`; o volume continua em `user://audio.cfg`.
 - F1 (demo da HUD), F3/F5 (vulto na frente da câmera) e F4 (portas destrancadas, inclusive a do subsolo, e voo livre) são ferramentas de desenvolvimento: funcionam pelo editor e pelo launcher (build de debug) e ficam desativadas em exports de release.
 
@@ -110,7 +111,7 @@ O jogo abre num **menu principal** sobre o estacionamento do Vesper na chuva: No
 
 A HUD usa a fonte condensada do Windows (Bahnschrift) e um acento âmbar. No canto direito ficam cômodo, horário e estado real da lanterna. Ao mudar de cena ou de objetivo, um aviso aparece no canto esquerdo e some; a dica completa continua no tablet (Tab/M). Sob a mira aparece a tecla E desenhada com a ação. As legendas ficam embaixo, em faixa de cinema, com o nome de quem fala em âmbar. Documentos abrem como folhas de papel datilografadas (E guarda, Esc fecha). A pausa é um menu lateral com diário, configurações e volta ao menu principal. Não há indicadores fictícios de vida ou bateria.
 
-Para revisar a interface sem jogar: `Godot_v4.0-stable_win64_console.exe --disable-render-loop --path game -- --smoke-test --ui-capture` grava `.local/ui-*.png` (menu, HUD, documento, diário, bolsa, pausa, configurações, vídeo, tablet).
+Para revisar a interface sem jogar: `Godot_v4.0-stable_win64_console.exe --disable-render-loop --path game -- --smoke-test --ui-capture` grava `.local/ui-*.png` (menu, HUD, documento, diário, bolsa, pausa, configurações, vídeo, tablet, terminal). Com `--idioma=de,ru` grava também nesses idiomas.
 
 Veja `docs/CHAPTER_1.md` para o percurso completo de validação, arquitetura, checkpoints e limitações.
 

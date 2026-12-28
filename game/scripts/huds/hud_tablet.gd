@@ -1,6 +1,7 @@
 class_name HUDTablet
 extends Control
 
+const Idioma = preload("res://scripts/idioma.gd")
 signal task_toggled(task_name: String, completed: bool)
 var game: Node
 var map: Control
@@ -120,17 +121,17 @@ func refresh_notes() -> void:
 	if game != null:
 		entries = game.ui.document_entries()
 		for id in game.chapter.documents:
-			if entries.has(id): folder.append({"id": id, "title": entries[id][0], "text": entries[id][1]})
-	if folder.is_empty(): folder.append({"id": "", "title": "Arquivo pessoal de Daniel", "text": "Somente documentos já lidos aparecem aqui. As notas acompanham o checkpoint."})
+			if entries.has(id): folder.append({"id": id, "title": Idioma.t(entries[id][0]), "text": Idioma.t(entries[id][1])})
+	if folder.is_empty(): folder.append({"id": "", "title": tr("Arquivo pessoal de Daniel"), "text": tr("Somente documentos já lidos aparecem aqui. As notas acompanham o checkpoint.")})
 	if game != null:
-		folder.append({"id": "transcript", "title": "Registro do turno", "text": "\n\n".join(game.chapter.transcript)})
-		folder.append({"id": "history", "title": "Ocorrências registradas", "text": "\n".join(game.chapter.history) if not game.chapter.history.is_empty() else "Nenhuma ocorrência registrada."})
+		folder.append({"id": "transcript", "title": tr("Registro do turno"), "text": Idioma.t("\n\n".join(game.chapter.transcript))})
+		folder.append({"id": "history", "title": tr("Ocorrências registradas"), "text": Idioma.t("\n".join(game.chapter.history) if not game.chapter.history.is_empty() else "Nenhuma ocorrência registrada.")})
 	if folder == clipboard.documents: return
 	for child in note_list.get_children():
 		note_list.remove_child(child)
 		child.queue_free()
 	note_buttons = {}
-	label(note_list,"LIDOS / %02d" % folder.filter(func(note): return not note.id in ["", "transcript", "history"]).size(),13)
+	label(note_list,tr("LIDOS / %02d") % folder.filter(func(note): return not note.id in ["", "transcript", "history"]).size(),13)
 	var names := {"transcript": "Mensagens e diálogos", "history": "Histórico de ocorrências"}
 	for note in folder:
 		if note.id == "": continue
@@ -144,7 +145,7 @@ func mark_open_note() -> void:
 	var sheet: Dictionary = clipboard.sheets[clipboard.current]
 	for id in note_buttons: note_buttons[id].set_pressed_no_signal(id == sheet.id)
 	note_count.text = "%d / %d" % [note_buttons.keys().find(sheet.id) + 1, note_buttons.size()]
-	if sheet.parts > 1: note_count.text += "   ·   folha %d de %d" % [sheet.part + 1, sheet.parts]
+	if sheet.parts > 1: note_count.text += "   ·   " + tr("folha %d de %d") % [sheet.part + 1, sheet.parts]
 	if note_buttons.has(sheet.id): note_list.get_parent().ensure_control_visible(note_buttons[sheet.id])
 
 # Um andar só aparece na lista depois que a história deixa chegar nele.
@@ -168,15 +169,15 @@ func read_entry(id: String) -> void:
 
 func _process(_delta: float) -> void:
 	if not is_visible_in_tree() or game == null: return
-	hint_label.text = game.chapter.objective()
-	state_label.text = "%s  /  %s  /  CAPÍTULO %d  /  LOCALIZAÇÃO ATUALIZADA" % [game.world.clocks[0].displayed_time,game.ui.zone_label.text,game.chapter.chapter_number()]
+	hint_label.text = Idioma.t(game.chapter.objective())
+	state_label.text = tr("%s  /  %s  /  CAPÍTULO %d  /  LOCALIZAÇÃO ATUALIZADA") % [game.world.clocks[0].displayed_time,tr(game.ui.zone_label.text),game.chapter.chapter_number()]
 	refresh_floors()
 	var selected: int = game.computer.selected
 	var signal_ok: bool = game.computer.monitor_power and not (game.computer.signal_lost and selected == 1) and (not selected in [3, 4] or game.chapter.has_flag("cam04_restored"))
-	preview_status.text = "CAM-%s / " % game.computer.camera_names[selected].substr(0,2) + ("AO VIVO" if signal_ok else "SEM SINAL / TERMINAL DESLIGADO" if not game.computer.monitor_power else "SEM SINAL")
+	preview_status.text = "CAM-%s / " % game.computer.camera_names[selected].substr(0,2) + tr("AO VIVO" if signal_ok else "SEM SINAL / TERMINAL DESLIGADO" if not game.computer.monitor_power else "SEM SINAL")
 	live_preview.texture = game.computer.feed.get_texture() if signal_ok else null
 	alert_label.text = game.chapter.history.back() if not game.chapter.history.is_empty() else "Nenhuma ocorrência registrada."
-	var current := str(game.chapter.documents) + str(game.chapter.stage) + str(game.chapter.history.size()) + str(game.chapter.transcript.back() if not game.chapter.transcript.is_empty() else "")
+	var current := TranslationServer.get_locale() + str(game.chapter.documents) + str(game.chapter.stage) + str(game.chapter.history.size()) + str(game.chapter.transcript.back() if not game.chapter.transcript.is_empty() else "")
 	if current != signature:
 		signature = current
 		refresh_notes()

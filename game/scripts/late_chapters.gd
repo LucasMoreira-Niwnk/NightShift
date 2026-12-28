@@ -6,6 +6,7 @@ extends RefCounted
 const Data = preload("res://scripts/late_data.gd")
 const Research = preload("res://scripts/research_floor.gd")
 const Basement = preload("res://scripts/basement.gd")
+const Idioma = preload("res://scripts/idioma.gd")
 const C3 := 19
 const C4 := 28
 const C5 := 37
@@ -166,12 +167,12 @@ func speaker(name: String) -> String:
 
 func line(entry: Array) -> String:
 	var name := speaker(entry[0])
-	var text: String = entry[1]
+	var text: String = tr(entry[1])
 	if text.begins_with("["): return name + ": " + text
-	return "%s: '%s'" % [name, text]
+	return tr("%s: '%s'") % [name, text]
 
 func vesper(text: String) -> void:
-	say("VESPER// " + text)
+	say("VESPER// " + Idioma.t(text))
 
 func timer(seconds: float) -> void:
 	await game.get_tree().create_timer(seconds, false).timeout
@@ -359,7 +360,7 @@ func interact(id: String) -> bool:
 
 func collect_export_note(id: String) -> bool:
 	var index := int(id.substr(12))
-	document("export_%d" % index, "Nota de exportação de Henrique — %d/3" % index, [Data.EXPORT_1, Data.EXPORT_2, Data.EXPORT_3][index - 1])
+	document("export_%d" % index, ["Nota de exportação de Henrique — 1/3", "Nota de exportação de Henrique — 2/3", "Nota de exportação de Henrique — 3/3"][index - 1], [Data.EXPORT_1, Data.EXPORT_2, Data.EXPORT_3][index - 1])
 	return true
 
 func export_fragments() -> int:
@@ -475,8 +476,8 @@ func zone(point: Vector3) -> String:
 		var local := point - Basement.BASE
 		if local.z > 8: return "ESCADARIA / SUBSOLO"
 		if local.z < -20: return "SUBSOLO / NÚCLEO"
-		if local.x < -1.5: return "SUBSOLO / " + ("LABORATÓRIO" if local.z > 0 else ("PERFIS" if local.z > -9 else "SERVIDORES"))
-		if local.x > 1.5: return "SUBSOLO / " + ("CONTROLE" if local.z > -2 else "MANUTENÇÃO")
+		if local.x < -1.5: return "SUBSOLO / LABORATÓRIO" if local.z > 0 else ("SUBSOLO / PERFIS" if local.z > -9 else "SUBSOLO / SERVIDORES")
+		if local.x > 1.5: return "SUBSOLO / CONTROLE" if local.z > -2 else "SUBSOLO / MANUTENÇÃO"
 		return "SUBSOLO / CONTENÇÃO"
 	if in_sim(point): return "LOCALIZAÇÃO DESCONHECIDA"
 	if in_white(point): return ""

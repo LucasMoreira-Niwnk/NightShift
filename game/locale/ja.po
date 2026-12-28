@@ -1,0 +1,4145 @@
+# Tradução feita por IA a partir do português; precisa de revisão de um falante nativo.
+# A chave (msgid) é a frase exata que está no código, em português.
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Nenhum bake em disco. Gere com tools/godot.ps1 -Mode export e asse cada parte no editor."
+msgstr "ベイク済みライトがディスクにありません。tools/godot.ps1 -Mode export で生成し、エディターで各パートをベイクしてください。"
+
+msgid "ainda não montado"
+msgstr "未構築"
+
+msgid "Bake em disco, desligado (%s)."
+msgstr "ディスクにベイク済みライトあり、無効（%s）。"
+
+msgid "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas apagadas."
+msgstr "ベイク済みライト有効：%d / %d メッシュ（%s）、消灯したランプ %d。"
+
+msgid "%s: sem bake"
+msgstr "%s：ベイクなし"
+
+msgid "%s: bake velho"
+msgstr "%s：ベイクが古い"
+
+msgid "ACESSO RESTRITO · CIRCUITO D / ISOLADO"
+msgstr "立入制限 · D 回路 / 遮断中"
+
+msgid "escada de serviço"
+msgstr "従業員階段"
+
+msgid "SUBSOLO 1"
+msgstr "地下 1 階"
+
+msgid "SUBSOLO 2"
+msgstr "地下 2 階"
+
+msgid "SUBSOLO 3"
+msgstr "地下 3 階"
+
+msgid "SUBSOLO 7\nPROJETO MÍMESIS"
+msgstr "地下 7 階\nMÍMESIS 計画"
+
+msgid "PROJETO MÍMESIS — PRESERVAÇÃO COGNITIVA"
+msgstr "MÍMESIS 計画 — 認知保存"
+
+msgid "Ler painel de portas"
+msgstr "扉の状態パネルを読む"
+
+msgid "PAINEL DE PORTAS\nNÚCLEO — PORTA ABERTA\nSERVIDORES — LIVRE\nMANUTENÇÃO — TECLADO"
+msgstr "扉の状態パネル\nコア — 扉 開放\nサーバー室 — 通行可\n保守室 — キーパッド"
+
+msgid "laboratório"
+msgstr "研究室"
+
+msgid "PRESERVADOS"
+msgstr "保存された者たち"
+
+msgid "sala de controle"
+msgstr "制御室"
+
+msgid "TRANSMISSÕES"
+msgstr "映像伝送"
+
+msgid "manutenção"
+msgstr "保守室"
+
+msgid "ACESSO POR MATRÍCULA"
+msgstr "社員番号で入室"
+
+msgid "núcleo"
+msgstr "コア"
+
+msgid "Organizar documentos no quadro de cortiça"
+msgstr "コルクボードで文書を並べる"
+
+msgid "Usar terminal de monitoramento — CAM-08"
+msgstr "監視端末を使う — CAM-08"
+
+msgid "Examinar vidro do rack"
+msgstr "ラックのガラスを調べる"
+
+msgid "Abrir arquivo protegido — DANIEL_REIS_ORIGINAL"
+msgstr "保護ファイルを開く — DANIEL_REIS_ORIGINAL"
+
+msgid "Ler medidor de consumo"
+msgstr "電力計を読む"
+
+msgid "MEDIDOR DE CONSUMO\nMONITOR CTRL — 38 W — ATIVO\nSALAS A/C — SEM CARGA"
+msgstr "電力計\nCTRL モニター — 38 W — 稼働中\nA/C 室 — 負荷なし"
+
+msgid "Examinar papel dobrado sob o teclado"
+msgstr "キーボードの下の折られた紙を調べる"
+
+msgid "Usar console — três transmissões"
+msgstr "コンソールを使う — 三つの映像伝送"
+
+msgid "Usar painel de exportação de instância"
+msgstr "インスタンス書き出しパネルを使う"
+
+msgid "EXPORTAÇÃO DE INSTÂNCIA\nMANUTENÇÃO — USO RESTRITO"
+msgstr "インスタンス書き出し\n保守室 — 使用制限"
+
+msgid "Usar terminal do núcleo"
+msgstr "コアの端末を使う"
+
+msgid "saída"
+msgstr "出口"
+
+msgid "Usar computador"
+msgstr "コンピューターを使う"
+
+msgid "EDIFÍCIO VESPER"
+msgstr "VESPER ビル"
+
+msgid "ADMINISTRAÇÃO PREDIAL · DESDE 1968"
+msgstr "ビル管理室 · 1968 年創業"
+
+msgid "SAÍDA DE EMERGÊNCIA\nMANTER LIVRE"
+msgstr "非常口\n物を置かないこと"
+
+msgid "EDIFÍCIO VESPER\nPÁTIO EXCLUSIVO DE FUNCIONÁRIOS\nVISITANTES: APRESENTAR-SE À PORTARIA"
+msgstr "VESPER ビル\n中庭は職員専用\n来訪者は守衛受付へ"
+
+msgid "Entre no Edifício Vesper pela porta à sua frente."
+msgstr "正面の扉から Vesper ビルに入る。"
+
+msgid "Recepção: encontre o envelope sobre o balcão e recolha seu crachá/chave."
+msgstr "受付：カウンターの封筒を見つけ、社員証と鍵を取る。"
+
+msgid "Entre na sala de segurança — primeira porta à esquerda no corredor."
+msgstr "警備室に入る — 廊下の左手、最初の扉。"
+
+msgid "Pegue a lanterna sobre a mesa da segurança."
+msgstr "警備室の机にある懐中電灯を取る。"
+
+msgid "Reproduza a gravação 001 sobre a mesa da segurança."
+msgstr "警備室の机で録音 001 を再生する。"
+
+msgid "No computador: confira relógio, porta e cadeira. Confirme cada câmera (%d/3)."
+msgstr "コンピューターで時計、扉、椅子を確認する。各カメラを確定する（%d/3）。"
+
+msgid "Ronda: inspecione a saída de emergência e leia o livro no arquivo. Depois retorne ao terminal."
+msgstr "巡回：非常口を点検し、資料室の記録簿を読む。その後、端末に戻る。"
+
+msgid "Investigue a alteração na CAM-03 e registre a ocorrência no terminal."
+msgstr "CAM-03 の変化を調べ、端末でインシデントを登録する。"
+
+msgid "Vá ao arquivo e examine a cadeira deslocada junto à porta."
+msgstr "資料室へ行き、扉のそばに移動した椅子を調べる。"
+
+msgid "Examine as marcas e observe o arquivo."
+msgstr "跡を調べ、資料室を観察する。"
+
+msgid "Retorne ao terminal para conferir a cadeira."
+msgstr "端末に戻り、椅子を確認する。"
+
+msgid "Sala técnica: inspecione o quadro e identifique a falha."
+msgstr "電気室：配電盤を点検し、故障箇所を特定する。"
+
+msgid "A ordem de manutenção foi arquivada na administração do segundo andar. Use o crachá na escada."
+msgstr "保守指示書は二階の管理室に保管されている。階段で社員証を使う。"
+
+msgid "Busque na TI a reposição de F1."
+msgstr "IT 室で F1 の交換品を探す。"
+
+msgid "Retorne ao quadro, isole os circuitos, retire o cartucho queimado e instale a reposição."
+msgstr "配電盤に戻り、回路を遮断し、焼けたカートリッジを外して交換品を取り付ける。"
+
+msgid "Rearme os circuitos na ordem descrita na nota de manutenção."
+msgstr "保守メモに書かれた順番で回路を入れ直す。"
+
+msgid "Volte à segurança e confira a CAM-02 no terminal."
+msgstr "警備室に戻り、端末で CAM-02 を確認する。"
+
+msgid "Há alguém na CAM-02. Investigue e registre a ocorrência sem sair da segurança."
+msgstr "CAM-02 に誰かいる。警備室を出ずに調べ、インシデントを登録する。"
+
+msgid "Observe a CAM-02 e alterne com outras câmeras. Permaneça na segurança."
+msgstr "CAM-02 を観察し、他のカメラにも切り替える。警備室にとどまる。"
+
+msgid "CAM-01 mostra você na recepção. Siga o protocolo: DESLIGUE O MONITOR."
+msgstr "CAM-01 があなた自身を受付に映している。規程に従うこと：モニターを切る。"
+
+msgid "Leia o relatório impresso ao lado do computador."
+msgstr "コンピューターの横に印刷された報告書を読む。"
+
+msgid "O ramal 000 está tocando. Investigue a recepção ou permaneça na segurança."
+msgstr "内線 000 が鳴っている。受付を調べるか、警備室にとどまる。"
+
+msgid "O Primeiro Turno — concluído."
+msgstr "最初の夜勤 — 完了。"
+
+msgid "Protocolo de Vigilância"
+msgstr "監視規程"
+
+msgid "Lanterna equipada. Pressione F para ligar ou desligar."
+msgstr "懐中電灯を装備した。F で点灯／消灯。"
+
+msgid "Gravação 001 — transcrição"
+msgstr "録音 001 — 書き起こし"
+
+msgid "Livro de registros"
+msgstr "記録簿"
+
+msgid "Manutenção"
+msgstr "保守"
+
+msgid "Saída de emergência: fechada. Barra de segurança intacta. Inspeção registrada."
+msgstr "非常口：閉鎖中。安全バーに異常なし。点検を登録した。"
+
+msgid "Quadro do térreo — aviso"
+msgstr "一階配電盤 — お知らせ"
+
+msgid "DIAGRAMA RETIRADO PARA AUDITORIA\n\nConsulte a ordem de manutenção arquivada na administração, segundo andar.\nEstoque de cartuchos: sala de TI. Não energize o subsolo."
+msgstr "監査により図面は撤去済み\n\n二階管理室に保管の保守指示書を参照のこと。\nカートリッジの予備：IT 室。地下には通電しないこと。"
+
+msgid "Ordem de manutenção"
+msgstr "保守指示書"
+
+msgid "Aviso administrativo"
+msgstr "管理室からのお知らせ"
+
+msgid "Diagnóstico de rede"
+msgstr "ネットワーク診断"
+
+msgid "A reposição está trancada. Leia o aviso no armário da TI."
+msgstr "交換品は施錠されている。IT 戸棚の張り紙を読むこと。"
+
+msgid "Fusível 20 A guardado. Compare o calibre com a ordem de manutenção antes da troca."
+msgstr "20 A ヒューズをしまった。交換前に、定格を保守指示書と照合すること。"
+
+msgid "Fusível 10 A guardado. A etiqueta adverte: utilize somente o calibre especificado para F1."
+msgstr "10 A ヒューズをしまった。ラベルの警告：F1 に指定された定格のみ使用すること。"
+
+msgid "Inspecione primeiro o quadro elétrico."
+msgstr "まず配電盤を点検すること。"
+
+msgid "Cartucho novo instalado. Agora é necessário rearmar na sequência correta."
+msgstr "新しいカートリッジを取り付けた。次は正しい順番で回路を入れ直す必要がある。"
+
+msgid "Isole todos os circuitos antes de tocar no cartucho."
+msgstr "カートリッジに触れる前に、すべての回路を遮断すること。"
+
+msgid "Cartucho queimado retirado. O suporte F1 está vazio; instale uma reposição compatível."
+msgstr "焼けたカートリッジを外した。F1 ホルダーは空。適合する交換品を取り付けること。"
+
+msgid "O fusível de 10 A é incompatível. Procure o calibre indicado na ordem de manutenção."
+msgstr "10 A ヒューズは適合しない。保守指示書に記された定格を探すこと。"
+
+msgid "Você ainda não tem uma reposição para F1. Estoque na TI, segundo andar."
+msgstr "F1 の交換品をまだ持っていない。予備は二階の IT 室にある。"
+
+msgid "Fusível de 20 A instalado. Retorne ao painel e execute a partida a frio."
+msgstr "20 A ヒューズを取り付けた。配電盤に戻り、コールドスタートを行うこと。"
+
+msgid "Quadro sob controle da manutenção. Nenhuma falha detectada."
+msgstr "配電盤は保守部門の管理下。異常は検出されていない。"
+
+msgid "F1 queimado. Circuitos desarmados. Crachá autorizado para manutenção no segundo andar."
+msgstr "F1 が焼損。回路は遮断。社員証は二階での保守作業用に許可された。"
+
+msgid "Cadeira do arquivo. Há riscos antigos no piso."
+msgstr "資料室の椅子。床に古いひっかき傷がある。"
+
+msgid "RAMAL 000. [A ligação termina antes de ser atendida.]"
+msgstr "内線 000。［出る前に通話が切れる。］"
+
+msgid "Telefone sem linha. O visor está apagado."
+msgstr "電話は不通。表示は消えている。"
+
+msgid "Relatório impossível"
+msgstr "ありえない報告書"
+
+msgid "CAM-04 — etiqueta"
+msgstr "CAM-04 — ラベル"
+
+msgid "Alimentação presente.\nRACK 2B — PORTA 07.\nO diagnóstico do sinal depende da autorização da central."
+msgstr "電源あり。\nRACK 2B — ポート 07。\n信号の診断には本部の許可が必要。"
+
+msgid "Diagnóstico de rede reservado à inspeção da CAM-04. O cartucho de 10 A fica na bancada. A reposição F1 está no armário trancado."
+msgstr "ネットワーク診断は CAM-04 の点検専用。10 A カートリッジは作業台の上。F1 の交換品は施錠された戸棚の中。"
+
+msgid "Leitor sem alimentação. Procure uma rota alternativa pela administração."
+msgstr "読み取り機に電源がない。管理室を通る別の経路を探すこと。"
+
+msgid "Acesso restrito. O crachá só libera a escada mediante ordem de manutenção ou inspeção."
+msgstr "立入制限。社員証で階段が開くのは、保守または点検の指示書があるときだけ。"
+
+msgid "Sala de reuniões lacrada pela auditoria."
+msgstr "会議室は監査により封鎖中。"
+
+msgid "Escada de serviço sob controle da auditoria. Utilize a escadaria principal."
+msgstr "従業員階段は監査の管理下。主階段を使うこと。"
+
+msgid "Porta de serviço bloqueada pelo setor administrativo."
+msgstr "通用口は管理部門により閉鎖中。"
+
+msgid "A segurança está trancada. A chave e o crachá estão no envelope da recepção."
+msgstr "警備室は施錠されている。鍵と社員証は受付の封筒の中。"
+
+msgid "Sala técnica trancada. A manutenção controla o acesso."
+msgstr "電気室は施錠されている。入室は保守部門が管理。"
+
+msgid "Sanitários interditados. A água deste lado do prédio está cortada."
+msgstr "トイレは使用禁止。建物のこちら側は断水中。"
+
+msgid "Corrente e cadeado nos puxadores. Por aqui ninguém sai para o pátio."
+msgstr "取っ手に鎖と南京錠。ここからは誰も中庭へ出られない。"
+
+msgid "Encontre o envelope e entre pela porta da segurança."
+msgstr "封筒を見つけ、警備室の扉から入ること。"
+
+msgid "A verificação de inicialização já foi concluída."
+msgstr "開始時の確認はもう済んでいる。"
+
+msgid "Antes da inspeção, ouça a gravação e pegue a lanterna na mesa."
+msgstr "点検の前に、録音を聴き、机の懐中電灯を取ること。"
+
+msgid "Compare a imagem com o elemento solicitado. Sem penalidade; tente novamente."
+msgstr "映像を求められている内容と照合すること。ペナルティはない。もう一度どうぞ。"
+
+msgid "CAM-01: relógio visível — confirmado."
+msgstr "CAM-01：時計が見える — 確認済み。"
+
+msgid "CAM-02: porta técnica fechada — confirmado."
+msgstr "CAM-02：電気室の扉は閉 — 確認済み。"
+
+msgid "CAM-03: cadeira diante da mesa — confirmado."
+msgstr "CAM-03：椅子は机の前 — 確認済み。"
+
+msgid "001 — CAM-03 / Objeto deslocado"
+msgstr "001 — CAM-03 / 物体の移動"
+
+msgid "OCORRÊNCIA 001 REGISTRADA. Verificação presencial recomendada no arquivo."
+msgstr "インシデント 001 を登録。資料室の現地確認を推奨。"
+
+msgid "002 — CAM-02 / Presença não autorizada"
+msgstr "002 — CAM-02 / 不審者"
+
+msgid "PRESENÇA CONFIRMADA. Permaneça na sala de segurança. Compare as transmissões."
+msgstr "存在を確認。警備室にとどまること。映像を比較せよ。"
+
+msgid "Ocorrência não confirmada. Confira a câmera e a categoria. Você pode tentar novamente."
+msgstr "インシデントは確認されなかった。カメラと分類を見直すこと。やり直しできる。"
+
+msgid "OPERADOR: DANIEL REIS\nLOCALIZAÇÃO: RECEPÇÃO / SALA DE SEGURANÇA — ERRO DE SINCRONIZAÇÃO"
+msgstr "オペレーター：DANIEL REIS\n現在地：受付 / 警備室 — 同期エラー"
+
+msgid "Monitor desligado. Pressione E no computador para religar."
+msgstr "モニターは消えている。コンピューターで E を押すと点く。"
+
+msgid "AVISO: circuito D proibido. Proteção desarmou o subsolo. Tente novamente."
+msgstr "警告：D 回路は使用禁止。保護装置が地下を遮断した。もう一度。"
+
+msgid "A alimentação não estabiliza. Confira a ordem de manutenção e substitua o cartucho F1."
+msgstr "電源が安定しない。保守指示書を確認し、F1 カートリッジを交換すること。"
+
+msgid "Sequência de partida inválida. Isole o quadro e consulte novamente a nota arquivada no diário."
+msgstr "起動順序が不正。配電盤を遮断し、日誌に綴じたメモをもう一度確認すること。"
+
+msgid "[Três batidas na porta técnica. O corredor está vazio.]"
+msgstr "[電気室の扉を三度叩く音。廊下には誰もいない。]"
+
+msgid "MOVIMENTO DETECTADO — SALA DE SEGURANÇA\n[Passos. A maçaneta se move. Aguarde dentro da segurança.]"
+msgstr "動きを検知 — 警備室\n[足音。取っ手が動く。警備室の中で待つこと。]"
+
+msgid "00:00 — Segurança liberada. Pegue a lanterna e ouça a gravação de Augusto."
+msgstr "00:00 — 警備室が開いた。懐中電灯を取り、Augusto の録音を聴くこと。"
+
+msgid "INSPEÇÃO CONCLUÍDA — RONDA PRESENCIAL OBRIGATÓRIA."
+msgstr "点検完了 — 現地巡回が必須。"
+
+msgid "Nova imagem na CAM-03. Compare a posição da cadeira com a inspeção inicial."
+msgstr "CAM-03 に新しい映像。椅子の位置を最初の点検と比べること。"
+
+msgid "CAM-02: porta técnica aberta. Falha de iluminação. Verificação presencial solicitada."
+msgstr "CAM-02：電気室の扉が開いている。照明の異常。現地確認を要請。"
+
+msgid "CAM-02: há alguém no corredor. Não saia da segurança."
+msgstr "CAM-02：廊下に誰かいる。警備室から出ないこと。"
+
+msgid "A CAM-01 voltou. Há alguém com seu uniforme na recepção. Desligue o monitor."
+msgstr "CAM-01 が復旧した。受付にあなたの制服を着た誰かがいる。モニターを切ること。"
+
+msgid "A impressora liberou um relatório. Há algo errado com a data."
+msgstr "プリンターが報告書を出した。日付がおかしい。"
+
+msgid "Não foi possível gravar o checkpoint."
+msgstr "チェックポイントを保存できなかった。"
+
+msgid "Nenhum checkpoint salvo. Inicie sua primeira noite."
+msgstr "保存されたチェックポイントはありません。最初の夜を始めましょう。"
+
+msgid "Checkpoint inválido. Use Nova partida para recomeçar."
+msgstr "チェックポイントが無効です。「新しい夜勤」からやり直してください。"
+
+msgid "Checkpoint principal danificado — cópia de reserva carregada — %s"
+msgstr "メインのチェックポイントが破損 — バックアップを読み込み — %s"
+
+msgid "Checkpoint carregado — %s"
+msgstr "チェックポイントを読み込み — %s"
+
+msgid "Chegada ao Vesper"
+msgstr "Vesper 到着"
+
+msgid "A sala de segurança"
+msgstr "警備室"
+
+msgid "Primeira ronda"
+msgstr "最初の巡回"
+
+msgid "A cadeira deslocada"
+msgstr "動いた椅子"
+
+msgid "A porta aberta"
+msgstr "開いた扉"
+
+msgid "A figura no corredor"
+msgstr "廊下の人影"
+
+msgid "O segundo Daniel"
+msgstr "二人目の Daniel"
+
+msgid "Capítulo concluído"
+msgstr "章の完了"
+
+msgid "PROTOCOLO DE VIGILÂNCIA — VESPER\n\n14 de novembro de 2008 — 23h57\nOperador: Daniel Reis\n\nSeu turno começa à meia-noite e termina às seis horas.\nRegistre todas as ocorrências no terminal de segurança.\nNão atenda ligações do ramal 000.\nNão permaneça em áreas sem iluminação.\nCaso encontre alguém, retorne à sala de segurança.\nSe uma câmera mostrar sua própria imagem em outro local, DESLIGUE O MONITOR.\nNão tente acessar o subsolo.\n\nNo envelope: crachá de Daniel e chave da segurança."
+msgstr "監視規程 — VESPER\n\n2008 年 11 月 14 日 — 23:57\nオペレーター：Daniel Reis\n\nあなたの勤務は午前零時に始まり、六時に終わります。\nすべてのインシデントを警備端末に登録してください。\n内線 000 からの電話には出ないでください。\n照明のない区域にとどまらないでください。\n誰かに出会ったら、警備室に戻ってください。\nカメラが別の場所にいるあなた自身を映したら、モニターを切ってください。\n地下に入ろうとしないでください。\n\n封筒の中：Daniel の社員証と警備室の鍵。"
+
+msgid "GRAVAÇÃO 001 — AUGUSTO\n\nBoa noite, Daniel. Aqui é Augusto, supervisor de segurança do Vesper.\n\nImagino que já tenha encontrado as instruções. O procedimento é simples: observe as câmeras, registre alterações e faça rondas quando o terminal solicitar.\n\nA maioria dos alarmes é causada por sensores antigos. Não há motivo para preocupação.\n\nUma última coisa: o sistema de gravação apresenta atrasos ocasionais. Se encontrar algo estranho, verifique duas vezes antes de reportar.\n\nBom turno."
+msgstr "録音 001 — AUGUSTO\n\nこんばんは、Daniel。Vesper の警備主任、Augusto だ。\n\n指示書はもう見つけたと思う。手順は簡単だ。カメラを見て、変化を登録し、端末が求めたら巡回する。\n\n警報のほとんどは古いセンサーのせいだ。心配はいらない。\n\n最後にひとつ。録画システムはときどき遅れる。何か妙なものを見つけたら、報告する前に二度確認してくれ。\n\nよい夜勤を。"
+
+msgid "LIVRO DE REGISTROS\n\n13/11 — Turno encerrado sem ocorrências.\n14/11 — Novo operador: Daniel Reis. Primeira noite.\n\nUma linha foi riscada várias vezes:\n'O operador já conhece o procedimento.'"
+msgstr "記録簿\n\n13/11 — 夜勤終了、異常なし。\n14/11 — 新任オペレーター：Daniel Reis。最初の夜。\n\n一行だけ、何度も線で消されている：\n「オペレーターはすでに手順を知っている。」"
+
+msgid "REGISTRO DE MANUTENÇÃO — 12/11/2008\n\nSubstituição das câmeras concluída.\nA CAM-03 apresentou falhas de sincronização e imagens com horários incompatíveis.\nSolicitação de substituição negada pela administração."
+msgstr "保守記録 — 12/11/2008\n\nカメラの交換完了。\nCAM-03 に同期不良と、時刻の合わない映像が見られた。\n交換申請は管理室により却下。"
+
+msgid "DIAGRAMA RETIRADO PARA AUDITORIA\n\nA sequência de partida e o calibre do cartucho constam na ordem de manutenção da administração, segundo andar.\nEstoque de reposição: sala de TI.\nNão energize o subsolo."
+msgstr "監査により図面は撤去済み\n\n起動順序とカートリッジの定格は、二階管理室の保守指示書に記載。\n交換品の予備：IT 室。\n地下には通電しないこと。"
+
+msgid "RELATÓRIO DE INCIDENTE — VESPER\n\nOperador: Daniel Reis\nData: 11/11/2008\nHorário: 03h17\nOcorrência: Duplicação de operador\nStatus: NÃO RESOLVIDO\n\nObservação: O operador insiste que esta é sua primeira noite.\n\nA assinatura no rodapé é idêntica à sua.\nMas hoje é dia 14."
+msgstr "インシデント報告書 — VESPER\n\nオペレーター：Daniel Reis\n日付：11/11/2008\n時刻：03:17\nインシデント：オペレーターの重複\n状態：未解決\n\n備考：オペレーターは、これが最初の夜だと言い張っている。\n\n末尾の署名はあなたのものとまったく同じ。\nだが今日は 14 日だ。"
+
+msgid "04:00 — Última Transmissão\n[A porta do subsolo está destrancada.]"
+msgstr "04:00 — 最後の通信\n[地下への扉は施錠されていない。]"
+
+msgid "Desça ao subsolo pela porta da escada de serviço."
+msgstr "従業員階段の扉から地下へ降りる。"
+
+msgid "Laboratório: as datas estão no corpo dos documentos — 2004, 2005, 17/08/2006, 18/08/2006."
+msgstr "研究室：日付は文書の本文にある — 2004、2005、17/08/2006、18/08/2006。"
+
+msgid "Laboratório: leia os quatro documentos e organize-os no quadro de cortiça para reconstruir a origem do sistema."
+msgstr "研究室：四つの文書を読み、コルクボードに順番に並べて、システムの起源を復元する。"
+
+msgid "Sala de perfis: observe os monitores."
+msgstr "プロファイル室：モニターを観察する。"
+
+msgid "Sala de controle: só uma das três transmissões é a instância principal. Compare cada uma com o que existe aqui embaixo."
+msgstr "制御室：三つの映像伝送のうち、主インスタンスはひとつだけ。それぞれを、この地下に実在するものと比べる。"
+
+msgid "Tem que bater com o que existe aqui embaixo. Os sensores: painel de portas, relógio do laboratório, medidor dos servidores."
+msgstr "この地下に実在するものと一致するはず。手がかり：扉の状態パネル、研究室の時計、サーバー室の電力計。"
+
+msgid "Sala de servidores: abra o arquivo protegido."
+msgstr "サーバー室：保護ファイルを開く。"
+
+msgid "Núcleo: o terminal oferece dois comandos."
+msgstr "コア：端末は二つのコマンドを提示している。"
+
+msgid "Núcleo: o terminal oferece dois comandos. A exportação está preparada."
+msgstr "コア：端末は二つのコマンドを提示している。書き出しの準備はできている。"
+
+msgid "Sala de manutenção, ao lado do núcleo. A porta aceita a matrícula do Augusto."
+msgstr "コアの隣の保守室。扉は Augusto の社員番号を受け付ける。"
+
+msgid "Henrique falou de um lugar onde ele não olha. Não conseguiu terminar."
+msgstr "Henrique は、それが見ない場所があると言っていた。最後まではできなかった。"
+
+msgid "Terminal do núcleo: decida. Você pode rever o diário antes."
+msgstr "コアの端末：決断する。その前に日誌を見直してもいい。"
+
+msgid "Última Transmissão."
+msgstr "最後の通信。"
+
+msgid "Quatro documentos presos em ordem: 2004, 2005, 17/08/2006, 18/08/2006."
+msgstr "四つの文書を順に留めた：2004、2005、17/08/2006、18/08/2006。"
+
+msgid "O monitor de %s está apagado."
+msgstr "%s のモニターは消えている。"
+
+msgid "PAINEL DE PORTAS\nNÚCLEO — PORTA ABERTA · SERVIDORES — LIVRE · MANUTENÇÃO — TECLADO"
+msgstr "扉の状態パネル\nコア — 扉 開放 · サーバー室 — 通行可 · 保守室 — キーパッド"
+
+msgid "MEDIDOR DE CONSUMO\nMONITOR CTRL — 38 W — ATIVO · SALAS A/C — SEM CARGA"
+msgstr "電力計\nCTRL モニター — 38 W — 稼働中 · A/C 室 — 負荷なし"
+
+msgid "Transmissão B confirmada como instância principal. As outras duas mostram estática."
+msgstr "映像 B を主インスタンスとして確認。残りの二つは砂嵐だけ。"
+
+msgid "Três monitores mostram três salas de controle. O console ainda não aceita comandos."
+msgstr "三台のモニターに三つの制御室。コンソールはまだコマンドを受け付けない。"
+
+msgid "O vidro dos racks reflete as luzes dos servidores."
+msgstr "ラックのガラスにサーバーの灯りが映っている。"
+
+msgid "Painel de exportação de instância. Sem sessão."
+msgstr "インスタンス書き出しパネル。セッションなし。"
+
+msgid "[Uma voz de outro andar, de cima ou de baixo:]"
+msgstr "[別の階からの声。上か、下か：]"
+
+msgid "[PROJETO MÍMESIS — PRESERVAÇÃO COGNITIVA]\nA CAM-08 entrou na lista do terminal."
+msgstr "[MÍMESIS 計画 — 認知保存]\nCAM-08 が端末の一覧に加わった。"
+
+msgid "Áudio de emergência — 17/08/2006"
+msgstr "緊急音声 — 17/08/2006"
+
+msgid "[O quadro está completo. Um gravador no laboratório reproduz o áudio de emergência.]"
+msgstr "[ボードが完成した。研究室のレコーダーが緊急音声を再生する。]"
+
+msgid "[Os alfinetes cedem. Os papéis caem no chão.]"
+msgstr "[画びょうが外れる。紙が床に落ちる。]"
+
+msgid "[Todos param ao mesmo tempo e olham para a lente.]"
+msgstr "[全員が同時に手を止め、レンズを見る。]"
+
+msgid "[Os monitores apagam.]\nNa sala de controle, três telas acendem ao mesmo tempo."
+msgstr "[モニターが消える。]\n制御室で、三つの画面が同時に点く。"
+
+msgid "INSTÂNCIA PRINCIPAL CONFIRMADA — SALA B.\n[As portas do núcleo e dos servidores destravam.]"
+msgstr "主インスタンス確認 — B 室。\n[コアとサーバー室の扉が解錠される。]"
+
+msgid "[A porta da sala de controle se abriu para outra sala. Branca. Ruído baixo. A cadeira da CAM-00.]"
+msgstr "[制御室の扉は別の部屋へ開いた。白い部屋。低い唸り。CAM-00 の椅子。]"
+
+msgid "ARQUIVO PROTEGIDO — AGUARDANDO VERIFICAÇÃO DA INSTÂNCIA."
+msgstr "保護ファイル — インスタンスの検証待ち。"
+
+msgid "DANIEL_REIS_ORIGINAL — registro de aquisição (evidência)"
+msgstr "DANIEL_REIS_ORIGINAL — 取得記録（証拠）"
+
+msgid "[O vidro não mostra você.]"
+msgstr "[ガラスにあなたは映っていない。]"
+
+msgid "[O reflexo volta. Mas fica parado enquanto você se move.]"
+msgstr "[反射が戻る。だが、あなたが動いても、それは動かない。]"
+
+msgid "MANUTENÇÃO — ACESSO POR MATRÍCULA. O teclado não responde."
+msgstr "保守室 — 社員番号で入室。キーパッドは反応しない。"
+
+msgid "MATRÍCULA 006 — FERRAZ, A. — ACESSO CONCEDIDO."
+msgstr "社員番号 006 — FERRAZ, A. — 入室許可。"
+
+msgid "MATRÍCULA NÃO RECONHECIDA."
+msgstr "認識できない社員番号。"
+
+msgid "INSTÂNCIA INATIVA — DR-%03d não corresponde à sessão em execução."
+msgstr "非稼働インスタンス — DR-%03d は実行中のセッションと一致しない。"
+
+msgid "CLASSE RÉPLICA SERÁ REINCORPORADA — somente instâncias classificadas como divergentes podem ser exportadas."
+msgstr "「レプリカ」クラスは再吸収される — 書き出せるのは「逸脱」に分類されたインスタンスのみ。"
+
+msgid "DESTINO MONITORADO — a partição escolhida está sob observação."
+msgstr "出力先は監視下 — 選んだパーティションは観察されている。"
+
+msgid "EXPORTAÇÃO PREPARADA — CONFIRMAR NO NÚCLEO."
+msgstr "書き出し準備完了 — コアで確定すること。"
+
+msgid "[O terminal do núcleo aguarda. Você pode andar, rever o diário ou voltar à manutenção.]"
+msgstr "[コアの端末が待っている。歩き回っても、日誌を見直しても、保守室に戻ってもいい。]"
+
+msgid "03:00 — O Protocolo\nVESPER// ATUALIZAÇÃO OBRIGATÓRIA DE PROTOCOLO — REVISÃO 020. Consulte o terminal."
+msgstr "03:00 — 規程\nVESPER// 規程の強制更新 — 改訂 020。端末を確認せよ。"
+
+msgid "O terminal exige a leitura do protocolo revisado. Compare com o original no diário."
+msgstr "端末が改訂された規程を読むよう求めている。日誌にある原本と比べる。"
+
+msgid "Terminal da segurança: leia a atualização obrigatória — Revisão 020."
+msgstr "警備端末：強制更新を読む — 改訂 020。"
+
+msgid "O terminal quer a porta de emergência do térreo aberta. O relatório de contenção diz o contrário. Decida."
+msgstr "端末は一階の非常口を開けろと言う。封じ込め報告書は逆のことを言っている。決断する。"
+
+msgid "Talvez dê para ver a porta pela CAM-02 antes."
+msgstr "先に CAM-02 で扉が見えるかもしれない。"
+
+msgid "CAM-00 — a sala reage a mim? Com a CAM-00 no monitor, teste: lanterna, porta da segurança, luminária de mesa (%d/3)."
+msgstr "CAM-00 — あの部屋は自分に反応するのか？ モニターを CAM-00 にしたまま試す：懐中電灯、警備室の扉、卓上ランプ（%d/3）。"
+
+msgid "Saia da recepção reproduzida pela porta do corredor."
+msgstr "廊下の扉から、再現された受付を出る。"
+
+msgid "Setor de pesquisa: há uma porta nova no fim do corredor, com a placa RECEPÇÃO."
+msgstr "研究区画：廊下の突き当たりに新しい扉がある。表札は「受付」。"
+
+msgid "Se há uma ficha minha no RH, deve haver uma do Augusto. Volte ao RH."
+msgstr "人事部に自分の書類があるなら、Augusto のものもあるはず。人事部に戻る。"
+
+msgid "Arquivo Histórico: o rack do DVR tem um módulo 'SÍNTESE VOCAL — SV-2'. Ejete-o."
+msgstr "歴史資料室：DVR ラックに「音声合成 — SV-2」というモジュールがある。取り外す。"
+
+msgid "O quadro de manutenção do corredor alimenta os terminais deste andar."
+msgstr "廊下の保守用配電盤が、この階の端末に給電している。"
+
+msgid "Isso não vai acabar. Henrique desligou o equipamento em vez de responder."
+msgstr "これは終わらない。Henrique は答える代わりに機器を止めた。"
+
+msgid "A escada trancou. Terminal do RH: validação comportamental do operador."
+msgstr "階段が施錠された。人事部の端末：オペレーターの行動検証。"
+
+msgid "MODO DE CONTENÇÃO — siga as luzes vermelhas: escada de serviço, térreo, segurança. Não pare."
+msgstr "封じ込めモード — 赤い灯りをたどる：従業員階段、一階、警備室。立ち止まらないこと。"
+
+msgid "Terminal da segurança: o sistema quer falar sem intermediários."
+msgstr "警備端末：システムが直接話したがっている。"
+
+msgid "O Protocolo — concluído."
+msgstr "規程 — 完了。"
+
+msgid "VESPER// PROTOCOLO — REVISÃO 020"
+msgstr "VESPER// 規程 — 改訂 020"
+
+msgid "VESPER// RECUSAR A ORDEM DE EVACUAÇÃO"
+msgstr "VESPER// 避難命令を拒否する"
+
+msgid "MÍMESIS — MENSAGEM SEM PREFIXO"
+msgstr "MÍMESIS — 接頭辞のないメッセージ"
+
+msgid "Relatório de contenção — 17/08/2006"
+msgstr "封じ込め報告書 — 17/08/2006"
+
+msgid "A impressora está parada."
+msgstr "プリンターは止まっている。"
+
+msgid "Saída de emergência. O visor mostra luz fluorescente — não a chuva."
+msgstr "非常口。のぞき窓に見えるのは雨ではなく、蛍光灯の光。"
+
+msgid "Saída de emergência: fechada."
+msgstr "非常口：閉鎖中。"
+
+msgid "Saída de emergência: fechada. Barra de segurança intacta."
+msgstr "非常口：閉鎖中。安全バーに異常なし。"
+
+msgid "Terminal do RH sem alimentação."
+msgstr "人事部の端末に電源がない。"
+
+msgid "Terminal do RH. Sem sessão aberta."
+msgstr "人事部の端末。開いているセッションはない。"
+
+msgid "   O operador já demonstrou conformidade."
+msgstr "   オペレーターはすでに服従を示した。"
+
+msgid "ABRA A PORTA DE EMERGÊNCIA DO TÉRREO. EVACUAÇÃO PREVENTIVA.\n[A impressora liberou uma folha.]"
+msgstr "一階の非常口を開けよ。予防的避難。\n[プリンターが紙を一枚出した。]"
+
+msgid "006 — Porta de emergência / obediência"
+msgstr "006 — 非常口 / 服従"
+
+msgid "006 — Porta de emergência / resistência"
+msgstr "006 — 非常口 / 抵抗"
+
+msgid "006 — Porta de emergência / investigação"
+msgstr "006 — 非常口 / 調査"
+
+msgid "OBEDIÊNCIA REGISTRADA."
+msgstr "服従を記録。"
+
+msgid "RESISTÊNCIA REGISTRADA."
+msgstr "抵抗を記録。"
+
+msgid "COMPORTAMENTO INVESTIGATIVO REGISTRADO."
+msgstr "調査行動を記録。"
+
+msgid "[Atrás da porta, outro corredor principal. Você voltou ao mesmo, pelo lado oposto. Há algo escrito na parede.]"
+msgstr "[扉の向こうに、もうひとつの主廊下。同じ廊下に、反対側から戻ってきた。壁に何か書かれている。]"
+
+msgid "[Atrás da porta, outro corredor principal. Andando por ele, você volta ao mesmo corredor — pelo lado oposto.]"
+msgstr "[扉の向こうに、もうひとつの主廊下。進んでいくと、同じ廊下に反対側から戻ってくる。]"
+
+msgid "[A barra antipânico trava com um estalo.]"
+msgstr "[安全バーがカチリと音を立ててロックされる。]"
+
+msgid "NOVA FONTE DE VÍDEO DETECTADA: CAM-00 — LOCALIZAÇÃO DESCONHECIDA."
+msgstr "新しい映像ソースを検出：CAM-00 — 位置不明。"
+
+msgid "[Na CAM-02, pelo visor: Daniel do lado de fora, na chuva, batendo no vidro sem som.]"
+msgstr "[CAM-02 ののぞき窓：外の雨の中で、Daniel が音もなくガラスを叩いている。]"
+
+msgid "[Na CAM-00, a luminária da sala desconhecida apaga junto.]"
+msgstr "[CAM-00 で、見知らぬ部屋のランプも消える。]"
+
+msgid "[Na CAM-00, a luminária da sala desconhecida acende junto.]"
+msgstr "[CAM-00 で、見知らぬ部屋のランプも点く。]"
+
+msgid "[Na CAM-00, uma porta fora do quadro range com o mesmo som.]"
+msgstr "[CAM-00 で、画面の外の扉が同じ音できしむ。]"
+
+msgid "[Na CAM-00, a luz da sala acende ao mesmo tempo que a lanterna.]"
+msgstr "[CAM-00 で、部屋の灯りが懐中電灯と同時に点く。]"
+
+msgid "[Na CAM-00, a luz da sala apaga ao mesmo tempo que a lanterna.]"
+msgstr "[CAM-00 で、部屋の灯りが懐中電灯と同時に消える。]"
+
+msgid "[Na CAM-00, alguém está sentado na cadeira, olhando para a lente.]"
+msgstr "[CAM-00 で、誰かが椅子に座り、レンズを見ている。]"
+
+msgid "AUDITORIA PENDENTE — SETOR DE PESQUISA."
+msgstr "監査未完了 — 研究区画。"
+
+msgid "Parede."
+msgstr "壁だ。"
+
+msgid "[A recepção do início do turno. O relógio marca 23h57. Chove na porta de vidro.]"
+msgstr "[夜勤が始まったときの受付。時計は 23:57。ガラス扉に雨が降っている。]"
+
+msgid "[Atrás de você, a porta voltou a ser parede.]"
+msgstr "[背後で、扉はまた壁に戻っていた。]"
+
+msgid "Crachá — sessão 019 (evidência)"
+msgstr "社員証 — セッション 019（証拠）"
+
+msgid "[Crachá da sessão 019 guardado na bolsa — evidência-chave.]"
+msgstr "[セッション 019 の社員証を鞄にしまった — 重要証拠。]"
+
+msgid "Gaveta emperrada. A etiqueta diz 'F — FERRAZ'."
+msgstr "引き出しが引っかかっている。ラベルには「F — FERRAZ」。"
+
+msgid "FERRAZ, AUGUSTO — matrícula 006"
+msgstr "FERRAZ, AUGUSTO — 社員番号 006"
+
+msgid "Gravação original de Augusto (evidência)"
+msgstr "Augusto のオリジナル録音（証拠）"
+
+msgid "O módulo SV-2 está ejetado. A trava ficou aberta."
+msgstr "SV-2 モジュールは取り外し済み。留め具は開いたまま。"
+
+msgid "Rack do DVR. Um módulo com luz âmbar: 'SÍNTESE VOCAL — SV-2'."
+msgstr "DVR ラック。琥珀色の灯りがついたモジュール：「音声合成 — SV-2」。"
+
+msgid "[O módulo SV-2 desliza para fora do rack.]"
+msgstr "[SV-2 モジュールがラックから滑り出る。]"
+
+msgid "[A porta da escada tranca. O terminal do RH acende.]"
+msgstr "[階段の扉が施錠される。人事部の端末が点く。]"
+
+msgid "MÍMESIS — DENTRO DA MARGEM PREVISTA."
+msgstr "MÍMESIS — 予測範囲内。"
+
+msgid "QUADRO 3º — ILUMINAÇÃO / TERMINAIS — PESQUISA. Desligado."
+msgstr "3 階配電盤 — 照明 / 端末 — 研究。オフ。"
+
+msgid "QUADRO 3º — ILUMINAÇÃO / TERMINAIS — PESQUISA. Tudo ligado."
+msgstr "3 階配電盤 — 照明 / 端末 — 研究。すべてオン。"
+
+msgid "Os terminais do andar estão ligados. Nada indica, ainda, por que desligá-los."
+msgstr "この階の端末は動いている。切るべき理由は、まだ何もない。"
+
+msgid "[Disjuntor TERMINAIS — PESQUISA desligado. A validação se apaga no meio de uma pergunta.]\nMÍMESIS// MODO DE CONTENÇÃO."
+msgstr "[ブレーカー「端末 — 研究」を切った。検証は質問の途中で消える。]\nMÍMESIS// 封じ込めモード。"
+
+msgid "[Alguém está sentado na cadeira do operador, de costas.]"
+msgstr "[誰かがオペレーターの椅子に、こちらに背を向けて座っている。]"
+
+msgid "[É Daniel.]"
+msgstr "[Daniel だ。]"
+
+msgid "[As luzes voltam. A cadeira está vazia — e ainda gira.]"
+msgstr "[灯りが戻る。椅子は空 — まだ回っている。]"
+
+msgid "[A energia volta. No terminal, um cursor pisca sem prefixo nenhum.]"
+msgstr "[電力が戻る。端末で、接頭辞のないカーソルが点滅している。]"
+
+msgid "MÍMESIS"
+msgstr "MÍMESIS"
+
+msgid "CORRESPONDÊNCIA: %d%%\nACESSO AO SUBSOLO: AUTORIZADO\n[Um estalo de fechadura na escada de serviço, no térreo.]"
+msgstr "一致率：%d%%\n地下への立入：許可\n[一階の従業員階段で、錠の外れる音。]"
+
+msgid "02:00 — O Funcionário Ausente\nNo terminal: PERFIL COMPORTAMENTAL — CORRESPONDÊNCIA 68% — REFERÊNCIA: HENRIQUE ALMEIDA"
+msgstr "02:00 — いない職員\n端末：行動プロファイル — 一致率 68% — 参照元：HENRIQUE ALMEIDA"
+
+msgid "Olhe o terminal da segurança: o perfil comportamental continua aberto."
+msgstr "警備端末を見る：行動プロファイルが開いたまま。"
+
+msgid "No terminal, abra o perfil de Henrique Almeida."
+msgstr "端末で Henrique Almeida のプロファイルを開く。"
+
+msgid "Suba a escada de serviço até o patamar do 2º andar. Há uma porta nova: o setor de pesquisa."
+msgstr "従業員階段で 2 階の踊り場へ上がる。新しい扉がある：研究区画。"
+
+msgid "Recursos Humanos: três pastas 'Almeida, H.'. A foto mostra o uniforme da segurança — e as matrículas da segurança começam com 0."
+msgstr "人事部：「Almeida, H.」のフォルダーが三つ。写真は警備の制服で、警備の社員番号は 0 で始まる。"
+
+msgid "Recursos Humanos: encontre o prontuário de Henrique entre as pastas 'Almeida, H.'. Compare com a fotografia do diário."
+msgstr "人事部：「Almeida, H.」のフォルダーから Henrique の人事書類を探す。日誌の写真と比べる。"
+
+msgid "Arquivo Histórico: no terminal do DVR, assista aos arquivos de 17/08/2006 e reconstrua a ordem da noite."
+msgstr "歴史資料室：DVR 端末で 17/08/2006 の映像を見て、その夜の順序を復元する。"
+
+msgid "Assista ao arquivo D até o fim."
+msgstr "映像 D を最後まで見る。"
+
+msgid "A fechadura da sala de observação ficou verde. Entre."
+msgstr "観察室の錠が緑になった。中に入る。"
+
+msgid "Examine a mesa da sala de observação."
+msgstr "観察室の机を調べる。"
+
+msgid "A porta dos equipamentos está destrancada. Verifique a sala atrás do vidro."
+msgstr "機器室の扉は施錠されていない。ガラスの向こうの部屋を確かめる。"
+
+msgid "Henrique não escolheu nenhuma das duas portas. Há um cabo saindo de trás do terminal."
+msgstr "Henrique は二つの扉のどちらも選ばなかった。端末の裏からケーブルが伸びている。"
+
+msgid "Terminal da observação: descubra qual resposta de Henrique o sistema não conseguiu prever."
+msgstr "観察室の端末：システムが予測できなかった Henrique の答えを突き止める。"
+
+msgid "Uma gaveta de segurança se abriu na mesa. Recolha o que há dentro."
+msgstr "机の保安引き出しが開いた。中のものを取る。"
+
+msgid "O telefone do Arquivo Histórico está tocando — RAMAL 000. Atenda ou ignore."
+msgstr "歴史資料室の電話が鳴っている — 内線 000。出るか、無視するか。"
+
+msgid "O cadeado da porta lateral de emergência sumiu."
+msgstr "脇の非常扉の南京錠が消えた。"
+
+msgid "O corredor se repete. Procure outra saída."
+msgstr "廊下が繰り返している。別の出口を探す。"
+
+msgid "Volte à escada de serviço."
+msgstr "従業員階段に戻る。"
+
+msgid "Volte à segurança. Há um novo registro no terminal."
+msgstr "警備室に戻る。端末に新しい記録がある。"
+
+msgid "O Funcionário Ausente — concluído."
+msgstr "いない職員 — 完了。"
+
+msgid "Abrir perfil — Henrique Almeida"
+msgstr "プロファイルを開く — Henrique Almeida"
+
+msgid "NOVO REGISTRO — CAM-07 — 17/08/2006"
+msgstr "新しい記録 — CAM-07 — 17/08/2006"
+
+msgid "Aviso do RH — matrículas"
+msgstr "人事部からのお知らせ — 社員番号"
+
+msgid "REIS, DANIEL — ficha cadastral"
+msgstr "REIS, DANIEL — 人事カード"
+
+msgid "DVR — ACESSO SOMENTE COM AUDITORIA ABERTA. Localize primeiro o prontuário do operador."
+msgstr "DVR — 監査が開かれているときのみ利用可。先にオペレーターの人事書類を見つけること。"
+
+msgid "Microcassete — teste 14"
+msgstr "マイクロカセット — 試験 14"
+
+msgid "Folha de controle — sessão de observação"
+msgstr "管理表 — 観察セッション"
+
+msgid "Sala de equipamentos"
+msgstr "機器室"
+
+msgid "TESTE COMPORTAMENTAL 14 — AGUARDANDO OPERADOR."
+msgstr "行動試験 14 — オペレーター待ち。"
+
+msgid "O terminal está desligado. O interruptor continua na posição 'NÃO'."
+msgstr "端末は切れている。スイッチは「いいえ」の位置のまま。"
+
+msgid "Perfil comportamental — Henrique Almeida"
+msgstr "行動プロファイル — Henrique Almeida"
+
+msgid "TERMINAL: SOLICITAÇÃO DE AUDITORIA — SETOR DE PESQUISA COMPORTAMENTAL — ACESSO: ESCADA DE SERVIÇO\n[A planta do tablet ganhou um pavimento: SEM REGISTRO.]"
+msgstr "端末：監査要請 — 行動研究区画 — 経路：従業員階段\n[タブレットの地図に階がひとつ増えた：記録なし。]"
+
+msgid "PERFIL COMPORTAMENTAL — CORRESPONDÊNCIA 69%\n[O número mudou sozinho. Um relé estala dentro do gabinete.]"
+msgstr "行動プロファイル — 一致率 69%\n[数字がひとりでに変わった。筐体の中でリレーが鳴る。]"
+
+msgid "Prontuário — Henrique Almeida (017)"
+msgstr "人事書類 — Henrique Almeida (017)"
+
+msgid "[Último turno: 17/08/2006. Destino: Projeto MÍMESIS. O Arquivo Histórico fica no fim do corredor.]"
+msgstr "[最後の勤務：17/08/2006。異動先：MÍMESIS 計画。歴史資料室は廊下の突き当たり。]"
+
+msgid "SEQUÊNCIA RECONSTRUÍDA — B → C → A.\nNOVO ARQUIVO DESBLOQUEADO: D — 02:17:40"
+msgstr "順序を復元 — B → C → A。\n新しい映像が解除された：D — 02:17:40"
+
+msgid "SEQUÊNCIA INCONSISTENTE — VERIFIQUE OS REGISTROS."
+msgstr "順序が一致しない — 記録を確認せよ。"
+
+msgid "HENRIQUE_17-08-2006 / A  ·  CAM-07  ·  02:17:%02d"
+msgstr "HENRIQUE_17-08-2006 / A  ·  CAM-07  ·  02:17:%02d"
+
+msgid "HENRIQUE_17-08-2006 / B  ·  CAM-06  ·  02:16:%02d"
+msgstr "HENRIQUE_17-08-2006 / B  ·  CAM-06  ·  02:16:%02d"
+
+msgid "HENRIQUE_17-08-2006 / C  ·  CAM-06  ·  02:1?:%02d"
+msgstr "HENRIQUE_17-08-2006 / C  ·  CAM-06  ·  02:1?:%02d"
+
+msgid "CAM-07  ·  17/08/2006  ·  REGISTRO SEM FIM"
+msgstr "CAM-07  ·  17/08/2006  ·  終わりのない記録"
+
+msgid "Arquivo D — 02:17:40"
+msgstr "映像 D — 02:17:40"
+
+msgid "[No corredor, a fechadura da sala de observação acendeu em verde.]"
+msgstr "[廊下で、観察室の錠が緑に変わった。]"
+
+msgid "[Na mesa, um microcassete começa a tocar sozinho.]"
+msgstr "[机の上で、マイクロカセットがひとりでに回り始める。]"
+
+msgid "[Há alguém refletido no vidro da porta, logo atrás de você.]"
+msgstr "[扉のガラスに誰かが映っている。あなたのすぐ後ろに。]"
+
+msgid "[Alguém está parado atrás do vidro. Não tem rosto.]"
+msgstr "[ガラスの向こうに誰かが立っている。顔がない。]"
+
+msgid "[A luz volta. A sala de equipamentos está vazia. A porta dela está destrancada.]"
+msgstr "[灯りが戻る。機器室は空。扉は施錠されていない。]"
+
+msgid "[O terminal da observação acende: TESTE COMPORTAMENTAL 14 — OPERADOR 017.]"
+msgstr "[観察室の端末が点く：行動試験 14 — オペレーター 017。]"
+
+msgid "RESPOSTA REGISTRADA — CONFORME PREVISÃO (%s)\nO teste reinicia."
+msgstr "回答を記録 — 予測どおり（%s）\n試験は最初からやり直しになる。"
+
+msgid "PORTA ESQUERDA"
+msgstr "左の扉"
+
+msgid "PORTA DIREITA"
+msgstr "右の扉"
+
+msgid "RESPOSTA REGISTRADA — CONFORME PREVISÃO"
+msgstr "回答を記録 — 予測どおり"
+
+msgid "Um interruptor com fita adesiva: 'NÃO'. O cabo alimenta o terminal da sala."
+msgstr "テープの貼られたスイッチ：「いいえ」。ケーブルはこの部屋の端末に給電している。"
+
+msgid "O interruptor continua desligado."
+msgstr "スイッチは切れたまま。"
+
+msgid "[O equipamento desliga. Um relé abre uma gaveta de segurança na mesa.]\nTESTE 14 — SESSÃO INTERROMPIDA — PERDA DE ALIMENTAÇÃO"
+msgstr "[機器が止まる。リレーが机の保安引き出しを開ける。]\n試験 14 — セッション中断 — 電源喪失"
+
+msgid "Gaveta de segurança trancada por um relé."
+msgstr "リレーで施錠された保安引き出し。"
+
+msgid "A gaveta está vazia."
+msgstr "引き出しは空。"
+
+msgid "Fita de Henrique — evidência"
+msgstr "Henrique のテープ — 証拠"
+
+msgid "[Fita de Henrique guardada na bolsa — evidência-chave.]\n[No fim do corredor, um telefone começa a tocar.]"
+msgstr "[Henrique のテープを鞄にしまった — 重要証拠。]\n[廊下の突き当たりで、電話が鳴り始める。]"
+
+msgid "Telefone com visor de ramal. O visor está apagado."
+msgstr "内線表示のある電話。表示は消えている。"
+
+msgid "O telefone está mudo."
+msgstr "電話は何の音もしない。"
+
+msgid "Ramal 000 — ligação atendida"
+msgstr "内線 000 — 通話に応答"
+
+msgid "[O telefone para. A secretária eletrônica atende sozinha.]"
+msgstr "[電話が鳴りやむ。留守番電話がひとりでに応答する。]"
+
+msgid "RAMAL 000"
+msgstr "内線 000"
+
+msgid "RAMAL —"
+msgstr "内線 —"
+
+msgid "A porta da escada tranca sozinha. VESPER// AVALIAÇÃO DO OPERADOR EM ANDAMENTO."
+msgstr "階段の扉がひとりでに施錠される。VESPER// オペレーター評価を実施中。"
+
+msgid "SALA DE PESQUISA"
+msgstr "調査室"
+
+msgid "E — Escada de serviço"
+msgstr "E — 従業員階段"
+
+msgid "[O relógio de parede parou em 02h17.]"
+msgstr "[壁の時計は 02:17 で止まっていた。]"
+
+msgid "[As fotografias sumiram. Só restam os pregos. O cadeado da porta lateral não está mais lá.]"
+msgstr "[写真が消えた。残っているのは釘だけ。脇の扉の南京錠はもうない。]"
+
+msgid "[As placas das portas dizem: D. REIS.]"
+msgstr "[扉の表札には、こうある：D. REIS。]"
+
+msgid "[Há alguém no fim do corredor.]"
+msgstr "[廊下の突き当たりに誰かいる。]"
+
+msgid "[A porta lateral está entreaberta. A luz verde ilumina o corredor.]"
+msgstr "[脇の扉が少し開いている。緑の光が廊下を照らす。]"
+
+msgid "[No fim do corredor, os degraus da escada de serviço.]"
+msgstr "[廊下の突き当たりに、従業員階段の段。]"
+
+msgid "Porta de emergência."
+msgstr "非常扉。"
+
+msgid "A barra antipânico está travada por um cadeado."
+msgstr "安全バーは南京錠で固定されている。"
+
+msgid "[Escada de serviço. Atrás de você, onde estava a porta, só parede lisa.]"
+msgstr "[従業員階段。背後、扉のあった場所には、のっぺりした壁だけ。]"
+
+msgid "O registro só abre na estação de segurança."
+msgstr "記録は警備席でしか開けない。"
+
+msgid "PERFIL COMPORTAMENTAL ATUALIZADO\nCORRESPONDÊNCIA: %d%%\nREFERÊNCIA: HENRIQUE ALMEIDA\nOBSERVAÇÃO: OPERADOR INTERROMPEU TESTE 14."
+msgstr "行動プロファイル更新\n一致率：%d%%\n参照元：HENRIQUE ALMEIDA\n備考：オペレーターは試験 14 を中断した。"
+
+msgid "E — Voltar à escada de serviço"
+msgstr "E — 従業員階段に戻る"
+
+msgid "01:00 — Registros Incompletos"
+msgstr "01:00 — 欠けた記録"
+
+msgid "Reexamine o relatório impossível na impressora da segurança."
+msgstr "警備室のプリンターで、ありえない報告書をもう一度調べる。"
+
+msgid "Tente contatar a central pelo telefone da recepção."
+msgstr "受付の電話で本部に連絡を試みる。"
+
+msgid "Verifique o alerta CAM-04 no terminal e confirme a autorização de acesso."
+msgstr "端末で CAM-04 の警報を確認し、立入許可を確定する。"
+
+msgid "Use o crachá na escadaria e suba ao segundo andar."
+msgstr "主階段で社員証を使い、二階へ上がる。"
+
+msgid "Examine a CAM-04, sua luz de alimentação e a etiqueta do cabeamento no corredor."
+msgstr "廊下で CAM-04 と電源ランプ、配線のラベルを調べる。"
+
+msgid "Sala de TI: cruze a etiqueta da câmera com o rack e restabeleça a conexão."
+msgstr "IT 室：カメラのラベルとラックを照合し、接続を復旧する。"
+
+msgid "No terminal da TI, reproduza o buffer recuperado da CAM-04."
+msgstr "IT 室の端末で、CAM-04 から復元したバッファを再生する。"
+
+msgid "Saia da TI. Você pode segurar a porta ao vê-la se fechar ou permitir o evento."
+msgstr "IT 室を出る。扉が閉まり始めたら、押さえることも、そのまま起こらせることもできる。"
+
+msgid "Sala de reuniões: compare a ata, o controle de acesso e o arquivo CAM-05. Identifique quem não entrou."
+msgstr "会議室：議事録、入室記録、CAM-05 の映像を比べる。入室していない人物を特定する。"
+
+msgid "A escadaria principal está bloqueada. Consulte a planta e procure a escada de serviço pela administração."
+msgstr "主階段はふさがれている。見取り図を見て、管理室経由で従業員階段を探す。"
+
+msgid "Retorne à segurança pela passagem de serviço. Examine o arquivo de 15/11 e tente apagá-lo."
+msgstr "従業員通路から警備室に戻る。15/11 の映像を調べ、削除を試みる。"
+
+msgid "Leia o novo relatório na impressora e confronte Augusto."
+msgstr "プリンターの新しい報告書を読み、Augusto を問いただす。"
+
+msgid "Registros Incompletos — concluído."
+msgstr "欠けた記録 — 完了。"
+
+msgid "Relatório impossível — 11/11"
+msgstr "ありえない報告書 — 11/11"
+
+msgid "Ocorrência 002 — Divergência temporal"
+msgstr "インシデント 002 — 時間のずれ"
+
+msgid "A impressora aguarda uma nova ocorrência."
+msgstr "プリンターは新しいインシデントを待っている。"
+
+msgid "SEM CONEXÃO"
+msgstr "接続なし"
+
+msgid "Ligação não completada / rádio"
+msgstr "つながらない電話 / 無線"
+
+msgid "A ligação não pode ser completada. Não há conexão com a central."
+msgstr "電話はつながらない。本部との接続がない。"
+
+msgid "CAM-04 — inspeção física"
+msgstr "CAM-04 — 現物点検"
+
+msgid "LED aceso. Cabo conectado. Alimentação presente.\nEtiqueta: RACK 2B — PORTA 07.\n\nO problema está no encaminhamento do sinal, não na energia."
+msgstr "LED 点灯。ケーブル接続済み。電源あり。\nラベル：RACK 2B — ポート 07。\n\n問題は電源ではなく、信号の経路にある。"
+
+msgid "O diagnóstico de rede depende da autorização de inspeção da CAM-04."
+msgstr "ネットワーク診断には CAM-04 の点検許可が必要。"
+
+msgid "[Silêncio atrás da porta.]"
+msgstr "[扉の向こうは静まり返っている。]"
+
+msgid "Ata da reunião"
+msgstr "会議の議事録"
+
+msgid "Controle de acesso"
+msgstr "入室記録"
+
+msgid "Henrique Almeida"
+msgstr "Henrique Almeida"
+
+msgid "Uma fotografia sem identificação. Primeiro compare os registros da reunião."
+msgstr "名前のない写真。先に会議の記録を比べること。"
+
+msgid "Porta fechada. Vidro opaco por dentro."
+msgstr "扉は閉まっている。ガラスは内側から曇っている。"
+
+msgid "Reexamine o relatório e tente contatar a central antes de aceitar uma nova inspeção."
+msgstr "新しい点検を引き受ける前に、報告書を見直し、本部への連絡を試みること。"
+
+msgid "CAM-04 OFFLINE — ÚLTIMA TRANSMISSÃO: 01:03:17"
+msgstr "CAM-04 OFFLINE — 最後の通信：01:03:17"
+
+msgid "Sem retorno do gravador. Confira o rack e a porta indicados na etiqueta do equipamento."
+msgstr "録画機の応答なし。機器のラベルにあるラックとポートを確認すること。"
+
+msgid "003 — CAM-04 / Conectividade restaurada"
+msgstr "003 — CAM-04 / 接続復旧"
+
+msgid "STREAM RECOVERED — PLAYBACK BUFFER AVAILABLE\nO log indica 01:03:17. Ainda são 01:02."
+msgstr "STREAM RECOVERED — PLAYBACK BUFFER AVAILABLE\nログの時刻は 01:03:17。今はまだ 01:02。"
+
+msgid "O arquivo protegido só está disponível na estação de segurança."
+msgstr "保護ファイルは警備席でしか見られない。"
+
+msgid "[O buffer mostra a saída da TI e a porta se fechando.]"
+msgstr "[バッファには、IT 室の出口と、閉まっていく扉が映っている。]"
+
+msgid "CAM-05 / 23h35–23h39 — cinco entradas registradas. A ata lista seis participantes."
+msgstr "CAM-05 / 23:35–23:39 — 入室の記録は五件。議事録の出席者は六名。"
+
+msgid "INCONSISTÊNCIA REGISTRADA — evento alterado pelo operador."
+msgstr "不一致を登録 — 出来事はオペレーターにより変更された。"
+
+msgid "[A porta bate exatamente como no buffer. Evento previsto reproduzido.]"
+msgstr "[扉が叩きつけられるように閉まる。バッファとまったく同じに。予測された出来事が再現された。]"
+
+msgid "Compare a ata, o registro de acesso e a gravação antes de concluir a investigação."
+msgstr "調査を終える前に、議事録、入室記録、録画を比べること。"
+
+msgid "Essa pessoa possui registro de entrada. Confira novamente as evidências."
+msgstr "その人物には入室記録がある。証拠を見直すこと。"
+
+msgid "004 — Reunião / Henrique Almeida sem entrada registrada"
+msgstr "004 — 会議 / Henrique Almeida の入室記録なし"
+
+msgid "Henrique Almeida — fotografia"
+msgstr "Henrique Almeida — 写真"
+
+msgid "[A alimentação de todo o edifício cai. Na CAM-05, a sexta cadeira recua; na sala, ela não se move.]"
+msgstr "[建物全体が停電する。CAM-05 では六脚目の椅子が後ろへ動く。部屋の椅子は動かない。]"
+
+msgid "005 — Arquivo protegido / ORIGEM: MÍMESIS"
+msgstr "005 — 保護ファイル / 発信元：MÍMESIS"
+
+msgid "ARQUIVO PROTEGIDO — ORIGEM: MÍMESIS\n[A impressora começa a trabalhar.]"
+msgstr "保護ファイル — 発信元：MÍMESIS\n[プリンターが動き始める。]"
+
+msgid "2º ANDAR — 1 Adm. / 2 TI / 3 Reuniões / 4 Gerência / 5 Sanitários / 6 Pessoal"
+msgstr "2 階 — 1 管理室 / 2 IT / 3 会議 / 4 支配人室 / 5 トイレ / 6 職員室"
+
+msgid "Escada principal ao norte. A rota vermelha indica a saída oeste da administração e a escada de serviço, que desemboca na segurança."
+msgstr "主階段は北側。赤い経路は、管理室の西の出口と、警備室に通じる従業員階段を示している。"
+
+msgid "E — Segurar a porta"
+msgstr "E — 扉を押さえる"
+
+msgid "[A porta começa a fechar.] Aproxime a mira e pressione E para segurá-la, ou afaste-se."
+msgstr "[扉が閉まり始める。] 照準を合わせて E で押さえるか、離れること。"
+
+msgid "[A resposta veio da porta atrás de você. Ela está entreaberta.]"
+msgstr "[返事は背後の扉から聞こえた。少し開いている。]"
+
+msgid "PERFIL COMPORTAMENTAL ATUALIZADO — 68%\nREFERÊNCIA: HENRIQUE ALMEIDA\n[A CAM-04 mostra Henrique na cadeira da segurança.]"
+msgstr "行動プロファイル更新 — 68%\n参照元：HENRIQUE ALMEIDA\n[CAM-04 に、警備室の椅子に座る Henrique が映る。]"
+
+msgid "Uma chamada não completada"
+msgstr "つながらない電話"
+
+msgid "O segundo andar"
+msgstr "二階"
+
+msgid "O corredor vazio"
+msgstr "空っぽの廊下"
+
+msgid "A sala de TI"
+msgstr "IT 室"
+
+msgid "A transmissão antecipada"
+msgstr "先に届いた映像"
+
+msgid "A reunião que não aconteceu"
+msgstr "開かれなかった会議"
+
+msgid "O caminho de volta"
+msgstr "帰り道"
+
+msgid "A gravação do amanhã"
+msgstr "明日の録画"
+
+msgid "A segunda ocorrência"
+msgstr "二つ目のインシデント"
+
+msgid "Registros Incompletos — concluído"
+msgstr "欠けた記録 — 完了"
+
+msgid "MANUTENÇÃO — QUADRO DO TÉRREO\nOrdem de serviço 14/11, arquivada na administração.\n\nO cartucho F1 utiliza fusível de 20 A. Estoque: armário de componentes na sala de TI. Nunca improvise com outro calibre.\n\nIsole os quatro circuitos antes de retirar o cartucho queimado. Instale a reposição antes de rearmar.\n\nNa partida a frio, energize primeiro o ARQUIVO para estabilizar o relé. Em seguida a RECEPÇÃO. O CORREDOR deve ser o último.\n\nO SUBSOLO permanece isolado. Um disparo de proteção exige reiniciar a sequência."
+msgstr "保守 — 一階配電盤\n作業指示 14/11、管理室保管。\n\nF1 カートリッジには 20 A ヒューズを使用。予備：IT 室の部品戸棚。別の定格で代用しないこと。\n\n焼けたカートリッジを外す前に、四つの回路を遮断すること。入れ直す前に交換品を取り付けること。\n\nコールドスタートでは、リレーを安定させるため、まず「資料室」に通電する。次に「受付」。「廊下」は最後にすること。\n\n「地下」は遮断したままにする。保護装置が落ちたら、最初から順番をやり直すこと。"
+
+msgid "ACESSO RESTRITO — SEGUNDO ANDAR\n\nO acesso ao setor administrativo está suspenso até a conclusão da auditoria.\n\nFuncionários que encontrarem inconsistências nos registros de presença devem reportá-las ao Departamento de Pesquisa Comportamental.\n\nExceção: intervenções emergenciais na alimentação do térreo. Estoque de fusíveis: TI."
+msgstr "立入制限 — 二階\n\n監査が終わるまで、管理部門への立入は停止されています。\n\n勤怠記録に不一致を見つけた職員は、行動研究部に報告してください。\n\n例外：一階の電源に関する緊急作業。ヒューズの予備：IT 室。"
+
+msgid "VESPER NETWORK DIAGNOSTICS\n\nCAM-04 / RACK 2B\n01:03:17 — VIDEO STREAM RECEIVED\n01:03:18 — OPERATOR DETECTED\n01:03:19 — DUPLICATE SESSION\n01:03:20 — SIGNAL LOST\n\nO indicador da câmera confirma alimentação. Consulte a etiqueta do equipamento para identificar a porta do patch panel."
+msgstr "VESPER NETWORK DIAGNOSTICS\n\nCAM-04 / RACK 2B\n01:03:17 — VIDEO STREAM RECEIVED\n01:03:18 — OPERATOR DETECTED\n01:03:19 — DUPLICATE SESSION\n01:03:20 — SIGNAL LOST\n\nカメラの表示灯は電源ありを示している。パッチパネルのポートは機器のラベルで確認すること。"
+
+msgid "ATA — REUNIÃO DAS 23h40\n14/11/2008\n\nPresentes: Helena Duarte, Marcos Vidal, Clara Nunes, Rafael Costa, Elisa Prado e Henrique Almeida.\n\nSeis participantes. Seis lugares.\nAssunto: validação das sessões de observação.\n\nConferir presença com o registro de acesso e as imagens da CAM-05."
+msgstr "議事録 — 23:40 の会議\n14/11/2008\n\n出席者：Helena Duarte、Marcos Vidal、Clara Nunes、Rafael Costa、Elisa Prado、Henrique Almeida。\n\n出席者六名。席は六つ。\n議題：観察セッションの検証。\n\n入室記録と CAM-05 の映像で出席を確認すること。"
+
+msgid "CONTROLE DE ACESSO — SALA DE REUNIÕES\n\nHelena Duarte — 23h35\nMarcos Vidal — 23h36\nClara Nunes — 23h37\nRafael Costa — 23h38\nElisa Prado — 23h39\nHenrique Almeida — SEM REGISTRO\n\nNão há outra entrada cadastrada entre 23h30 e 23h45."
+msgstr "入室記録 — 会議室\n\nHelena Duarte — 23:35\nMarcos Vidal — 23:36\nClara Nunes — 23:37\nRafael Costa — 23:38\nElisa Prado — 23:39\nHenrique Almeida — 記録なし\n\n23:30 から 23:45 の間に、ほかの入室記録はない。"
+
+msgid "HENRIQUE ALMEIDA\nArquivo de funcionários. Fotografia anterior à interdição do setor.\n\nNo verso, escrito à mão:\n'Se ele estiver na gravação, não significa que esteve aqui.'"
+msgstr "HENRIQUE ALMEIDA\n職員資料。区画の閉鎖より前の写真。\n\n裏に手書きで：\n「録画に映っているからといって、ここにいたとは限らない。」"
+
+msgid "[Silêncio.]"
+msgstr "[沈黙。]"
+
+msgid "Helena Duarte"
+msgstr "Helena Duarte"
+
+msgid "Marcos Vidal"
+msgstr "Marcos Vidal"
+
+msgid "Clara Nunes"
+msgstr "Clara Nunes"
+
+msgid "Rafael Costa"
+msgstr "Rafael Costa"
+
+msgid "Elisa Prado"
+msgstr "Elisa Prado"
+
+msgid "RELATÓRIO DE OCORRÊNCIA — 002"
+msgstr "インシデント報告書 — 002"
+
+msgid "Operador: Daniel Reis"
+msgstr "オペレーター：Daniel Reis"
+
+msgid "Horário: 01h57"
+msgstr "時刻：01:57"
+
+msgid "Evento: Divergência temporal"
+msgstr "事象：時間のずれ"
+
+msgid "O operador identificou uma gravação anterior à ocorrência."
+msgstr "オペレーターは、インシデントより前の録画を発見した。"
+
+msgid "Resposta comportamental: Inesperada."
+msgstr "行動反応：予想外。"
+
+msgid "Status: Análise em andamento."
+msgstr "状態：分析中。"
+
+msgid "O OPERADOR ALTEROU O EVENTO PREVISTO."
+msgstr "オペレーターは予測された出来事を変えた。"
+
+msgid "O OPERADOR REPRODUZIU O EVENTO PREVISTO."
+msgstr "オペレーターは予測された出来事を再現した。"
+
+msgid "PERFIL COMPORTAMENTAL ATUALIZADO"
+msgstr "行動プロファイル更新"
+
+msgid "CORRESPONDÊNCIA: 68%"
+msgstr "一致率：68%"
+
+msgid "REFERÊNCIA: HENRIQUE ALMEIDA"
+msgstr "参照元：HENRIQUE ALMEIDA"
+
+msgid "RECEPÇÃO"
+msgstr "受付"
+
+msgid "LANTERNA / NÃO COLETADA"
+msgstr "懐中電灯 / 未入手"
+
+msgid "Tablet"
+msgstr "タブレット"
+
+msgid "Bolsa"
+msgstr "鞄"
+
+msgid "Diário"
+msgstr "日誌"
+
+msgid "Lanterna"
+msgstr "懐中電灯"
+
+msgid "Pausa"
+msgstr "一時停止"
+
+msgid "14 DE NOVEMBRO DE 2008 — 23H57\nEDIFÍCIO VESPER · SETOR ADMINISTRATIVO"
+msgstr "2008 年 11 月 14 日 — 23:57\nVESPER ビル · 管理区画"
+
+msgid "CORREDOR PRINCIPAL"
+msgstr "主廊下"
+
+msgid "EXTERIOR / ESTACIONAMENTO"
+msgstr "屋外 / 駐車場"
+
+msgid "SEGURANÇA"
+msgstr "警備室"
+
+msgid "ARQUIVO"
+msgstr "資料室"
+
+msgid "SALA TÉCNICA"
+msgstr "電気室"
+
+msgid "ESCADA / PASSAGEM DE SERVIÇO"
+msgstr "従業員階段 / 通路"
+
+msgid "ESCADARIA PRINCIPAL"
+msgstr "主階段"
+
+msgid "2º / CORREDOR ADMINISTRATIVO"
+msgstr "2 階 / 管理廊下"
+
+msgid "2º / ADMINISTRAÇÃO"
+msgstr "2 階 / 管理室"
+
+msgid "2º / SALA DE TI"
+msgstr "2 階 / IT 室"
+
+msgid "2º / SALA DE REUNIÕES"
+msgstr "2 階 / 会議室"
+
+msgid "LANTERNA · NÃO COLETADA"
+msgstr "懐中電灯 · 未入手"
+
+msgid "LANTERNA · LIGADA"
+msgstr "懐中電灯 · 点灯"
+
+msgid "LANTERNA · DESLIGADA"
+msgstr "懐中電灯 · 消灯"
+
+msgid "CAPÍTULO %d  /  %02d — %s"
+msgstr "第 %d 章  /  %02d — %s"
+
+msgid "OBJETIVO ATUALIZADO"
+msgstr "目標を更新"
+
+msgid "Voltar ao menu"
+msgstr "メニューに戻る"
+
+msgid "Continuar"
+msgstr "続ける"
+
+msgid "Guardar"
+msgstr "しまう"
+
+msgid "Fechar"
+msgstr "閉じる"
+
+msgid "VESPER · DOCUMENTO RECOLHIDO"
+msgstr "VESPER · 入手した文書"
+
+msgid "Guardar no diário   [E]"
+msgstr "日誌にしまう   [E]"
+
+msgid "Guardar relatório   [E]"
+msgstr "報告書をしまう   [E]"
+
+msgid "Ignorar a ligação e permanecer na segurança"
+msgstr "電話を無視して警備室にとどまる"
+
+msgid "Daniel Reis — Diário do turno"
+msgstr "Daniel Reis — 夜勤日誌"
+
+msgid "Rever mensagens e diálogos"
+msgstr "メッセージと会話を見直す"
+
+msgid "Registro do turno"
+msgstr "夜勤の記録"
+
+msgid "Histórico de ocorrências"
+msgstr "インシデント履歴"
+
+msgid "Ocorrências"
+msgstr "インシデント"
+
+msgid "Voltar ao turno [E / Esc]"
+msgstr "夜勤に戻る [E / Esc]"
+
+msgid "VESPER — Planta do térreo"
+msgstr "VESPER — 一階見取り図"
+
+msgid "Voltar [E / Esc]"
+msgstr "戻る [E / Esc]"
+
+msgid "Quadro elétrico — Sala técnica"
+msgstr "配電盤 — 電気室"
+
+msgid "F1: reposição instalada."
+msgstr "F1：交換品 取付済み。"
+
+msgid "F1: cartucho ausente/queimado."
+msgstr "F1：カートリッジなし／焼損。"
+
+msgid "A sequência de partida consta na ordem de manutenção arquivada na administração."
+msgstr "起動順序は、管理室に保管された保守指示書に記載されている。"
+
+msgid "Isole o quadro antes de substituir o cartucho físico ao lado do painel."
+msgstr "横にあるカートリッジを交換する前に、配電盤を遮断すること。"
+
+msgid "Isolar todos os circuitos / reiniciar sequência"
+msgstr "全回路を遮断 / 順番をやり直す"
+
+msgid "Confirmar circuitos"
+msgstr "回路を確定"
+
+msgid "Sair [Esc]"
+msgstr "出る [Esc]"
+
+msgid "Patch panel — RACK 2B"
+msgstr "パッチパネル — RACK 2B"
+
+msgid "Selecione a porta que encaminha a CAM-04 ao gravador. Compare a etiqueta física no corredor com o log da TI."
+msgstr "CAM-04 を録画機につなぐポートを選ぶ。廊下の現物ラベルを IT のログと比べること。"
+
+msgid "PORTA %02d"
+msgstr "ポート %02d"
+
+msgid "Voltar"
+msgstr "戻る"
+
+msgid "Reunião — participantes ausentes"
+msgstr "会議 — 欠席者"
+
+msgid "Quem consta na ata, mas não possui registro de entrada? Compare os documentos e a gravação da CAM-05 no diário/terminal."
+msgstr "議事録に載っているのに、入室記録がないのは誰か。日誌／端末で文書と CAM-05 の録画を比べること。"
+
+msgid "A — Recepção"
+msgstr "A — 受付"
+
+msgid "B — Corredor"
+msgstr "B — 廊下"
+
+msgid "C — Arquivo"
+msgstr "C — 資料室"
+
+msgid "D — Subsolo"
+msgstr "D — 地下"
+
+msgid "[LIGADO]"
+msgstr "[入]"
+
+msgid "[DESLIGADO]"
+msgstr "[切]"
+
+msgid "PAUSADO — %s"
+msgstr "一時停止中 — %s"
+
+msgid "Salvar checkpoint"
+msgstr "チェックポイントを保存"
+
+msgid "Checkpoint salvo."
+msgstr "チェックポイントを保存しました。"
+
+msgid "Não foi possível salvar."
+msgstr "保存できませんでした。"
+
+msgid "Carregar checkpoint"
+msgstr "チェックポイントを読み込む"
+
+msgid "Diário do turno"
+msgstr "夜勤日誌"
+
+msgid "Configurações"
+msgstr "設定"
+
+msgid "Menu principal"
+msgstr "メインメニュー"
+
+msgid "Sair do jogo"
+msgstr "ゲームを終了"
+
+msgid "Voltar ao turno"
+msgstr "夜勤に戻る"
+
+msgid "Dificuldade — desconforto"
+msgstr "難易度 — 不快感"
+
+msgid "Girar a câmera acima do limiar deixa um rastro curto na tela. Em teste: nenhuma opção está amarrada a um nível ainda."
+msgstr "しきい値より速くカメラを回すと、画面に短い残像が残ります。テスト中：まだどの項目も難易度に結びついていません。"
+
+msgid "Sistema de desconforto ativo"
+msgstr "不快感システムを有効にする"
+
+msgid "Rastro temporal (ghosting)"
+msgstr "時間的な残像（ghosting）"
+
+msgid "Rastro só em vermelho/azul (aberração dinâmica)"
+msgstr "赤／青のみの残像（動的色収差）"
+
+msgid "Pico de frametime (experimental — atrasa o jogo)"
+msgstr "フレームタイムの急上昇（実験的 — ゲームが重くなります）"
+
+msgid "Opacidade do rastro"
+msgstr "残像の不透明度"
+
+msgid "Duração do rastro"
+msgstr "残像の長さ"
+
+msgid "Limiar de giro"
+msgstr "回転のしきい値"
+
+msgid "Atraso do pico"
+msgstr "急上昇の遅延"
+
+msgid "Testar agora"
+msgstr "今すぐ試す"
+
+msgid "VÍDEO"
+msgstr "映像"
+
+msgid "— QUALIDADE  ·  PERSONALIZADA NO AVANÇADO"
+msgstr "— 画質  ·  詳細設定で変更済み"
+
+msgid "— QUALIDADE"
+msgstr "— 画質"
+
+msgid "HIGH TEXTURE — piso com reflexo, sombra nos cantos, chuva e cor por andar"
+msgstr "HIGH TEXTURE — 床の反射、隅の影、雨、階ごとの色"
+
+msgid "Soma com qualquer qualidade acima e pesa mais na placa de vídeo."
+msgstr "上のどの画質とも併用でき、グラフィックカードの負荷が増えます。"
+
+msgid "— MODO DE TELA"
+msgstr "— 画面モード"
+
+msgid "Avançado"
+msgstr "詳細設定"
+
+msgid "VÍDEO — AVANÇADO"
+msgstr "映像 — 詳細設定"
+
+msgid "Medido nesta máquina: a recepção saiu de 34 para 244 fps com tudo isto ligado."
+msgstr "このマシンでの実測：すべて有効にすると、受付は 34 fps から 244 fps になりました。"
+
+msgid "Suavização de bordas (FXAA)"
+msgstr "輪郭の平滑化（FXAA）"
+
+msgid "— O QUE SOME DE VISTA"
+msgstr "— 視界の外で隠すもの"
+
+msgid "Oclusão de lâmpadas (linha de visão)"
+msgstr "ランプの遮蔽（視線判定）"
+
+msgid "Oclusão por parede — malha real com os vãos; confira se some algo"
+msgstr "壁による遮蔽 — 開口部つきの実メッシュ。消えるものがないか確認してください"
+
+msgid "Sombra do cenário (visual cheio, metade do FPS)"
+msgstr "背景の影（完全な見た目、FPS は半分）"
+
+msgid "— RESOLUÇÃO DE SOMBRAS E LUZ"
+msgstr "— 影と光の解像度"
+
+msgid "Resolução do mapa de sombras (1024 a 4096)"
+msgstr "シャドウマップの解像度（1024～4096）"
+
+msgid "Filtro de sombra (0=nítido/rápido, 1=suave, 2=alto)"
+msgstr "影のフィルター（0=くっきり／高速、1=ソフト、2=高）"
+
+msgid "Resolução de render 3D (escala do mundo)"
+msgstr "3D 描画の解像度（世界のスケール）"
+
+msgid "— ALCANCES"
+msgstr "— 距離"
+
+msgid "Lâmpada projeta sombra até"
+msgstr "ランプが影を落とす距離"
+
+msgid "Objetos pequenos somem além de"
+msgstr "小物が消える距離"
+
+msgid "Folga do campo de visão da luz"
+msgstr "ライトの視野の余白"
+
+msgid "Atualização do feed do CCTV"
+msgstr "監視映像の更新頻度"
+
+msgid "Resolução das câmeras de segurança (da tela)"
+msgstr "監視カメラの解像度（画面比）"
+
+msgid "— MAPA DE LUZ ASSADO"
+msgstr "— ベイク済みライトマップ"
+
+msgid "Usar luz e sombra assadas"
+msgstr "ベイク済みの光と影を使う"
+
+msgid "%s  (%d lâmpadas, %d vidraças mapeadas)"
+msgstr "%s  （ランプ %d、ガラス面 %d を登録）"
+
+msgid "— FILTROS"
+msgstr "— フィルター"
+
+msgid "Restaurar padrões"
+msgstr "初期設定に戻す"
+
+msgid "CONFIGURAÇÕES"
+msgstr "設定"
+
+msgid "Som"
+msgstr "サウンド"
+
+msgid "Vídeo"
+msgstr "映像"
+
+msgid "Controles"
+msgstr "操作"
+
+msgid "CONTROLES"
+msgstr "操作"
+
+msgid "Sensibilidade do mouse"
+msgstr "マウス感度"
+
+msgid "Inverter eixo vertical"
+msgstr "上下を反転"
+
+msgid "Pausar ao trocar de janela (Alt+Tab)"
+msgstr "ウィンドウ切替時に一時停止（Alt+Tab）"
+
+msgid "Volume master"
+msgstr "全体の音量"
+
+msgid "Efeitos sonoros"
+msgstr "効果音"
+
+msgid "Músicas"
+msgstr "音楽"
+
+msgid "SOM — legendas sempre ativas"
+msgstr "サウンド — 字幕は常に表示"
+
+msgid "CAPÍTULO 1 CONCLUÍDO\nO Primeiro Turno"
+msgstr "第 1 章 完了\n最初の夜勤"
+
+msgid "01:00\n\nAugusto: 'Isso aconteceu da última vez também.'\n\nA noite continua no segundo andar."
+msgstr "01:00\n\nAugusto：「前回も同じことが起きた。」\n\n夜は二階で続く。"
+
+msgid "Continuar — Registros Incompletos"
+msgstr "続ける — 欠けた記録"
+
+msgid "CAPÍTULO 2 CONCLUÍDO\nRegistros Incompletos"
+msgstr "第 2 章 完了\n欠けた記録"
+
+msgid "PERFIL COMPORTAMENTAL: 68%"
+msgstr "行動プロファイル：68%"
+
+msgid "Próximo capítulo: O Funcionário Ausente"
+msgstr "次の章：いない職員"
+
+msgid "Continuar — O Funcionário Ausente"
+msgstr "続ける — いない職員"
+
+msgid "CAPÍTULO 3 CONCLUÍDO\nO Funcionário Ausente"
+msgstr "第 3 章 完了\nいない職員"
+
+msgid "PERFIL COMPORTAMENTAL: %d%%"
+msgstr "行動プロファイル：%d%%"
+
+msgid "OBSERVAÇÃO: OPERADOR INTERROMPEU TESTE 14."
+msgstr "備考：オペレーターは試験 14 を中断した。"
+
+msgid "Próximo capítulo: O Protocolo"
+msgstr "次の章：規程"
+
+msgid "Continuar — O Protocolo"
+msgstr "続ける — 規程"
+
+msgid "CAPÍTULO 4 CONCLUÍDO\nO Protocolo"
+msgstr "第 4 章 完了\n規程"
+
+msgid "CORRESPONDÊNCIA: %d%%"
+msgstr "一致率：%d%%"
+
+msgid "ACESSO AO SUBSOLO: AUTORIZADO"
+msgstr "地下への立入：許可"
+
+msgid "Próximo capítulo: Última Transmissão"
+msgstr "次の章：最後の通信"
+
+msgid "Continuar — Última Transmissão"
+msgstr "続ける — 最後の通信"
+
+msgid "Jogar novamente"
+msgstr "もう一度遊ぶ"
+
+msgid "Sair"
+msgstr "終了"
+
+msgid "Protocolo"
+msgstr "規程"
+
+msgid "Gravação 001"
+msgstr "録音 001"
+
+msgid "Diagrama"
+msgstr "図面"
+
+msgid "Relatório"
+msgstr "報告書"
+
+msgid "Log de rede"
+msgstr "ネットワークログ"
+
+msgid "Ligação não completada"
+msgstr "つながらない電話"
+
+msgid "Etiqueta da CAM-04"
+msgstr "CAM-04 のラベル"
+
+msgid "RACK 2B — PORTA 07"
+msgstr "RACK 2B — ポート 07"
+
+msgid "Ocorrência 002"
+msgstr "インシデント 002"
+
+msgid "BOLSA DE SERVIÇO"
+msgstr "業務鞄"
+
+msgid "Daniel Reis  /  Plantão noturno  /  %s"
+msgstr "Daniel Reis  /  夜勤  /  %s"
+
+msgid "Nenhum objeto guardado."
+msgstr "何も入っていない。"
+
+msgid "Chaves e peças são usadas ao interagir com o objeto correspondente. Documentos ficam no diário."
+msgstr "鍵や部品は、対応する物を操作したときに使われます。文書は日誌に残ります。"
+
+msgid "Consultar documentos"
+msgstr "文書を見る"
+
+msgid "Guardar bolsa [I / Esc]"
+msgstr "鞄をしまう [I / Esc]"
+
+msgid "Recepção"
+msgstr "受付"
+
+msgid "Corredor"
+msgstr "廊下"
+
+msgid "Segurança"
+msgstr "警備室"
+
+msgid "Arquivo"
+msgstr "資料室"
+
+msgid "Sala técnica"
+msgstr "電気室"
+
+msgid "Marquise"
+msgstr "ひさし"
+
+msgid "entrada do Vesper"
+msgstr "Vesper 入口"
+
+msgid "EDIFÍCIO VESPER · 1968\nPORTARIA / ACESSO DE FUNCIONÁRIOS"
+msgstr "VESPER ビル · 1968\n守衛受付 / 職員入口"
+
+msgid "acesso ao segundo andar"
+msgstr "二階への階段"
+
+msgid "saída de serviço"
+msgstr "通用口"
+
+msgid "segurança"
+msgstr "警備室"
+
+msgid "sala técnica"
+msgstr "電気室"
+
+msgid "sanitários"
+msgstr "トイレ"
+
+msgid "Ler envelope e recolher crachá/chave"
+msgstr "封筒を読み、社員証と鍵を取る"
+
+msgid "Pegar lanterna"
+msgstr "懐中電灯を取る"
+
+msgid "Ouvir gravação 001"
+msgstr "録音 001 を聴く"
+
+msgid "Ler livro de registros"
+msgstr "記録簿を読む"
+
+msgid "Ler registro de manutenção"
+msgstr "保守記録を読む"
+
+msgid "Inspecionar saída de emergência"
+msgstr "非常口を点検する"
+
+msgid "Abrir quadro elétrico"
+msgstr "配電盤を開ける"
+
+msgid "Ler aviso de manutenção"
+msgstr "保守のお知らせを読む"
+
+msgid "Examinar cartucho F1 / substituir fusível"
+msgstr "F1 カートリッジを調べる / ヒューズを交換する"
+
+msgid "Examinar telefone"
+msgstr "電話を調べる"
+
+msgid "SEM LINHA"
+msgstr "不通"
+
+msgid "Ler relatório impresso"
+msgstr "印刷された報告書を読む"
+
+msgid "Examinar cadeira e marcas no piso"
+msgstr "椅子と床の跡を調べる"
+
+msgid "PORTARIA · TÉRREO\nIDENTIFICAÇÃO E ENTREGA DE CHAVES"
+msgstr "守衛受付 · 一階\n身分確認と鍵の受け渡し"
+
+msgid "← VIGILÂNCIA / RAMAL 000   ·   ARQUIVO MORTO →\nMANUTENÇÃO ELÉTRICA: FUNDO DO CORREDOR ←"
+msgstr "← 監視 / 内線 000   ·   資料室 →\n電気保守：廊下の突き当たり ←"
+
+msgid "ARQUIVO MORTO\nREGISTROS · 1968–2008"
+msgstr "旧資料室\n記録 · 1968–2008"
+
+msgid "POSTO DE VIGILÂNCIA\nACESSO RESERVADO AO PLANTONISTA"
+msgstr "監視所\n当直者以外立入禁止"
+
+msgid "MANUTENÇÃO ELÉTRICA\nQUADRO F1 · SOMENTE AUTORIZADOS"
+msgstr "電気保守\nF1 配電盤 · 許可者のみ"
+
+msgid "Consultar planta do térreo"
+msgstr "一階の見取り図を見る"
+
+msgid "01 / RECEPÇÃO"
+msgstr "01 / 受付"
+
+msgid "02 / CORREDOR PRINCIPAL"
+msgstr "02 / 主廊下"
+
+msgid "03 / ARQUIVO"
+msgstr "03 / 資料室"
+
+msgid "04 / 2º ANDAR"
+msgstr "04 / 2 階"
+
+msgid "05 / REUNIÕES"
+msgstr "05 / 会議室"
+
+msgid "06 / PESQUISA — SEM REGISTRO"
+msgstr "06 / 研究区画 — 記録なし"
+
+msgid "07 / OBSERVAÇÃO"
+msgstr "07 / 観察室"
+
+msgid "08 / CONTENÇÃO — SUBSOLO"
+msgstr "08 / 封じ込め — 地下"
+
+msgid "00 / LOCALIZAÇÃO DESCONHECIDA"
+msgstr "00 / 位置不明"
+
+msgid "Sair [E / Esc]"
+msgstr "出る [E / Esc]"
+
+msgid "Confirmar inspeção"
+msgstr "点検を確定"
+
+msgid "Relógio visível"
+msgstr "時計が見える"
+
+msgid "Porta técnica fechada"
+msgstr "電気室の扉は閉"
+
+msgid "Cadeira diante da mesa"
+msgstr "椅子は机の前"
+
+msgid "Objeto deslocado"
+msgstr "物体の移動"
+
+msgid "Presença não autorizada"
+msgstr "不審者"
+
+msgid "Falha elétrica"
+msgstr "電気の故障"
+
+msgid "Reportar"
+msgstr "報告"
+
+msgid "Zoom [Z]"
+msgstr "ズーム [Z]"
+
+msgid "Desligar monitor"
+msgstr "モニターを切る"
+
+msgid "NIGHTSHIFT SECURITY  •  AO VIVO  |  ← → alternar câmeras"
+msgstr "NIGHTSHIFT SECURITY  •  ライブ  |  ← → カメラ切替"
+
+msgid "Confirmar alerta CAM-04"
+msgstr "CAM-04 の警報を確認"
+
+msgid "Reproduzir arquivo"
+msgstr "映像を再生"
+
+msgid "Investigar participantes"
+msgstr "出席者を調べる"
+
+msgid "Apagar arquivo"
+msgstr "映像を削除"
+
+msgid "Pausar / continuar"
+msgstr "一時停止 / 再開"
+
+msgid "E — Usar computador / câmeras"
+msgstr "E — コンピューター / カメラを使う"
+
+msgid "Buffer CAM-04 / 01:03"
+msgstr "CAM-04 バッファ / 01:03"
+
+msgid "Arquivo CAM-05 / acessos"
+msgstr "CAM-05 映像 / 入室"
+
+msgid "Arquivo 15/11 / 00:00"
+msgstr "15/11 の映像 / 00:00"
+
+msgid "SINAL SEM ORIGEM"
+msgstr "発信元不明の信号"
+
+msgid "SINAL OK"
+msgstr "信号 OK"
+
+msgid "SEM SINAL — MOVIMENTO DETECTADO NA SEGURANÇA"
+msgstr "信号なし — 警備室で動きを検知"
+
+msgid "OFFLINE — ÚLTIMA TRANSMISSÃO CAM-04: 01:03:17"
+msgstr "OFFLINE — CAM-04 最後の通信：01:03:17"
+
+msgid "SEM SINAL — SETOR ADMINISTRATIVO"
+msgstr "信号なし — 管理区画"
+
+msgid "▶ ARQUIVO / RECONSTRUÇÃO DO BUFFER"
+msgstr "▶ 映像 / バッファ復元"
+
+msgid "Leve"
+msgstr "弱"
+
+msgid "Médio"
+msgstr "中"
+
+msgid "Intenso"
+msgstr "強"
+
+msgid "Fechar %s"
+msgstr "%sを閉める"
+
+msgid "Abrir %s"
+msgstr "%sを開ける"
+
+msgid "Saia do vão da porta para fechá-la."
+msgstr "扉を閉めるには、戸口から離れること。"
+
+msgid "A porta de vidro da recepção está aberta."
+msgstr "受付のガラス扉は開いている。"
+
+msgid "Seu turno começa à meia-noite. Há um gravador na sala de segurança."
+msgstr "勤務は午前零時から。警備室にレコーダーがある。"
+
+msgid "Não há câmeras aqui."
+msgstr "ここにカメラはない。"
+
+msgid "DANIEL_REIS_ORIGINAL — ÚLTIMA GRAVAÇÃO"
+msgstr "DANIEL_REIS_ORIGINAL — 最後の録画"
+
+msgid "Desligar o computador"
+msgstr "コンピューターを切る"
+
+msgid "[A tela apaga. Lá fora, o dia continua começando.]"
+msgstr "[画面が消える。外では、変わらず夜が明けていく。]"
+
+msgid "Não há mais nada para registrar."
+msgstr "もう登録するものはない。"
+
+msgid "[ENCERRAR MÍMESIS — CONFIRMADO]"
+msgstr "[MÍMESIS を停止 — 確定]"
+
+msgid "[Na sala de perfis, os funcionários somem um por um. Henrique é o último.]"
+msgstr "[プロファイル室で、職員たちがひとりずつ消えていく。最後は Henrique。]"
+
+msgid "[Você sobe sem nenhuma interferência. A porta de vidro está aberta. O dia começa a nascer.]"
+msgstr "[何にも妨げられずに階段を上がる。ガラス扉は開いている。夜が明け始める。]"
+
+msgid "Final A — O Desligamento"
+msgstr "結末 A — 停止"
+
+msgid "CAM-?? · 15/11/2008 · 06:12:17\n[A imagem congela por um instante com a moldura de uma câmera.]"
+msgstr "CAM-?? · 15/11/2008 · 06:12:17\n[カメラの枠がついたまま、映像が一瞬止まる。]"
+
+msgid "NOVO OPERADOR DETECTADO\nSUPERVISOR RESPONSÁVEL: DANIEL REIS\n[Na CAM-01, alguém entra na recepção.]"
+msgstr "新しいオペレーターを検出\n担当主任：DANIEL REIS\n[CAM-01 で、誰かが受付に入ってくる。]"
+
+msgid "NOVO OPERADOR DETECTADO\nSUPERVISOR RESPONSÁVEL: DANIEL REIS"
+msgstr "新しいオペレーターを検出\n担当主任：DANIEL REIS"
+
+msgid "[EXPORTAR INSTÂNCIA — DR-020 — DIVERGENTE — PARTIÇÃO B]"
+msgstr "[インスタンス書き出し — DR-020 — 逸脱 — パーティション B]"
+
+msgid "[Os sons se apagam primeiro.]"
+msgstr "[最初に音が消える。]"
+
+msgid "[Depois os objetos. Depois as paredes.]"
+msgstr "[次に物が。次に壁が。]"
+
+msgid "[Uma sala branca. Uma cadeira, uma janela, um computador. Pela primeira vez, nenhuma câmera.]"
+msgstr "[白い部屋。椅子がひとつ、窓がひとつ、コンピューターが一台。初めて、カメラがひとつもない。]"
+
+msgid "[O telefone toca uma única vez. O ponteiro permanece imóvel.]"
+msgstr "[電話が一度だけ鳴る。針は止まったまま。]"
+
+msgid "[Passos atrás de você. O corredor está vazio.]"
+msgstr "[背後で足音。廊下には誰もいない。]"
+
+msgid "[Marcas recentes cortam o piso. Algo foi arrastado até a porta.]"
+msgstr "[床に新しい跡。何かが扉まで引きずられている。]"
+
+msgid "[A cadeira se arrasta lentamente.]"
+msgstr "[椅子がゆっくりとひとりでに動く。]"
+
+msgid "[O telefone da recepção está tocando. No visor: RAMAL 000.]\nVocê pode investigar ou permanecer na segurança."
+msgstr "[受付の電話が鳴っている。表示：内線 000。]\n調べに行くことも、警備室にとどまることもできる。"
+
+msgid "Recolher chave de pessoal"
+msgstr "職員室の鍵を取る"
+
+msgid "Recolher chave TI"
+msgstr "IT の鍵を取る"
+
+msgid "Ler livro de entrega de chaves"
+msgstr "鍵の受け渡し簿を読む"
+
+msgid "Ler escala do plantão"
+msgstr "当番表を読む"
+
+msgid "Ler aviso do estoque"
+msgstr "予備品のお知らせを読む"
+
+msgid "Examinar fechadura / ler aviso"
+msgstr "錠を調べる / お知らせを読む"
+
+msgid "ENTREGA DE CHAVES — 14/11/2008\n\nA sala de pessoal guarda o armário de pertences da manutenção. A chave dessa sala ficou no almoxarifado do térreo, sobre a bancada de conferência.\n\nA chave pequena com etiqueta TI pertence ao armário de peças. Devolvam-na à sala de pessoal após o serviço. — Augusto"
+msgstr "鍵の受け渡し — 14/11/2008\n\n保守の私物戸棚は職員室にある。その部屋の鍵は、一階の倉庫の点検台に置いてある。\n\n「IT」の札がついた小さな鍵は、部品戸棚のもの。作業が済んだら職員室に戻すこと。— Augusto"
+
+msgid "ESTOQUE CONTROLADO / F1\n\nReposição de 20 A no armário trancado da TI. A chave etiquetada TI está na sala de pessoal, neste pavimento.\n\nSe pessoal estiver fechada, consulte o livro de entrega de chaves na copa do térreo. Não force a fechadura nem utilize o cartucho de 10 A da bancada."
+msgstr "管理予備品 / F1\n\n20 A の交換品は、IT 室の施錠された戸棚にある。「IT」の札がついた鍵は、この階の職員室にある。\n\n職員室が閉まっている場合は、一階の給湯室にある鍵の受け渡し簿を見ること。錠をこじ開けたり、作業台の 10 A カートリッジを使ったりしないこと。"
+
+msgid "Examinar"
+msgstr "調べる"
+
+msgid "Chave de pessoal utilizada. A porta permanece destrancada."
+msgstr "職員室の鍵を使った。扉は解錠されたままになる。"
+
+msgid "Sala de pessoal trancada. O livro de entrega de chaves fica na copa do térreo."
+msgstr "職員室は施錠されている。鍵の受け渡し簿は一階の給湯室にある。"
+
+msgid "Estoque controlado — TI"
+msgstr "管理予備品 — IT"
+
+msgid "Livro de entrega de chaves"
+msgstr "鍵の受け渡し簿"
+
+msgid "Chave de pessoal guardada. A sala fica no segundo andar, após a sala de reuniões."
+msgstr "職員室の鍵をしまった。部屋は二階、会議室の先。"
+
+msgid "Chave TI guardada. Retorne ao armário de peças na sala de TI."
+msgstr "IT の鍵をしまった。IT 室の部品戸棚に戻ること。"
+
+msgid "Armário destrancado. Retire o cartucho de 20 A da prateleira."
+msgstr "戸棚を解錠した。棚から 20 A カートリッジを取ること。"
+
+msgid "Armário TI aberto. Fusível de 20 A disponível na prateleira."
+msgstr "IT の戸棚は開いている。棚に 20 A ヒューズがある。"
+
+msgid "Pessoal — plantão de novembro"
+msgstr "職員 — 11 月の当番"
+
+msgid "14/11 — Daniel Reis, portaria, 00h–06h.\n\nA coluna de turnos anteriores foi rasurada. Há uma impressão profunda de assinatura sob a folha atual.\n\nAnexo de manutenção: devolver chaves ao responsável e manter o circuito do subsolo isolado."
+msgstr "14/11 — Daniel Reis、守衛受付、00:00–06:00。\n\n以前の当番の欄は削り取られている。下の紙に、署名の深い跡が残っている。\n\n保守の付記：鍵は責任者に返し、地下の回路は遮断したままにすること。"
+
+msgid "Examinar armário aberto — reposição F1"
+msgstr "開いた戸棚を調べる — F1 の交換品"
+
+msgid "Retire a reposição de 20 A do armário aberto na TI."
+msgstr "IT 室の開いた戸棚から 20 A の交換品を取る。"
+
+msgid "Use a chave TI no armário de peças do segundo andar."
+msgstr "二階の部品戸棚で IT の鍵を使う。"
+
+msgid "Procure a chave etiquetada TI na sala de pessoal."
+msgstr "職員室で「IT」の札がついた鍵を探す。"
+
+msgid "Abra a sala de pessoal no segundo andar com a chave do almoxarifado."
+msgstr "倉庫の鍵で二階の職員室を開ける。"
+
+msgid "Busque a chave de pessoal na bancada do almoxarifado, térreo."
+msgstr "一階の倉庫の台から職員室の鍵を取る。"
+
+msgid "Consulte o livro de entrega de chaves na copa do térreo."
+msgstr "一階の給湯室で鍵の受け渡し簿を見る。"
+
+msgid "Busque a reposição no armário de peças da TI. Leia o aviso preso à porta."
+msgstr "IT 室の部品戸棚で交換品を手に入れる。扉の張り紙を読む。"
+
+msgid "2º / PESSOAL"
+msgstr "2 階 / 職員室"
+
+msgid "2º / GERÊNCIA"
+msgstr "2 階 / 支配人室"
+
+msgid "ALMOXARIFADO"
+msgstr "倉庫"
+
+msgid "COPA / FUNCIONÁRIOS"
+msgstr "給湯室 / 職員"
+
+msgid "← TÉRREO / RECEPÇÃO"
+msgstr "← 一階 / 受付"
+
+msgid "← PATAMAR / 2º ANDAR"
+msgstr "← 踊り場 / 2 階"
+
+msgid "02 / ADMINISTRAÇÃO"
+msgstr "02 / 管理室"
+
+msgid "VOCÊ SEMPRE VOLTA\nPELO MESMO CAMINHO."
+msgstr "お前はいつも\n同じ道で戻ってくる。"
+
+msgid "ESCADA DE SERVIÇO\nTÉRREO / SEGURANÇA"
+msgstr "従業員階段\n一階 / 警備室"
+
+msgid "PATAMAR\nCONTINUE DESCENDO"
+msgstr "踊り場\nさらに下へ"
+
+msgid "pátio"
+msgstr "中庭"
+
+msgid "Tela cheia"
+msgstr "全画面"
+
+msgid "Janela sem borda"
+msgstr "枠なしウィンドウ"
+
+msgid "Janela com borda"
+msgstr "枠ありウィンドウ"
+
+msgid "Baixo"
+msgstr "低"
+
+msgid "Padrão (recomendado)"
+msgstr "標準（推奨）"
+
+msgid "Alto"
+msgstr "高"
+
+msgid "Crachá e chave de serviço"
+msgstr "社員証と業務用の鍵"
+
+msgid "ACESSO"
+msgstr "入室"
+
+msgid "Daniel Reis • Vigilância noturna. Acesso à segurança e às áreas autorizadas pelo plantão."
+msgstr "Daniel Reis • 夜間監視。警備室と、勤務で許可された区域に入れる。"
+
+msgid "EQUIPAMENTO"
+msgstr "装備"
+
+msgid "Lanterna de mão. F liga e desliga; permanece disponível durante as falhas de energia."
+msgstr "携帯用の懐中電灯。F で点灯／消灯。停電中も使える。"
+
+msgid "Chave de pessoal"
+msgstr "職員室の鍵"
+
+msgid "CHAVE"
+msgstr "鍵"
+
+msgid "Etiqueta: PESSOAL / 2º. Utilizada automaticamente ao abrir a porta da sala de pessoal."
+msgstr "札：職員室 / 2 階。職員室の扉を開けるとき自動で使われる。"
+
+msgid "Chave do armário TI"
+msgstr "IT 戸棚の鍵"
+
+msgid "Etiqueta: TI / PEÇAS. Utilizada automaticamente na fechadura do armário da sala de TI."
+msgstr "札：IT / 部品。IT 室の戸棚の錠に自動で使われる。"
+
+msgid "Cartucho 20 A"
+msgstr "20 A カートリッジ"
+
+msgid "MANUTENÇÃO"
+msgstr "保守"
+
+msgid "Reposição F1. Instale no suporte do quadro com todos os circuitos isolados."
+msgstr "F1 の交換品。すべての回路を遮断して、配電盤のホルダーに取り付けること。"
+
+msgid "Cartucho 10 A"
+msgstr "10 A カートリッジ"
+
+msgid "Calibre incompatível com F1. A ordem de manutenção especifica a reposição correta."
+msgstr "定格が F1 に適合しない。正しい交換品は保守指示書に記されている。"
+
+msgid "Fita de Henrique"
+msgstr "Henrique のテープ"
+
+msgid "EVIDÊNCIA-CHAVE"
+msgstr "重要証拠"
+
+msgid "Microcassete da gaveta do teste 14. 'Partição B. Sem câmeras.' Não pode ser descartada."
+msgstr "試験 14 の引き出しにあったマイクロカセット。「パーティション B。カメラはない。」捨てられない。"
+
+msgid "Crachá — sessão 019"
+msgstr "社員証 — セッション 019"
+
+msgid "Sua foto. No verso: SESSÃO 019 — DESCARTADA. Esta é a sessão 020."
+msgstr "あなたの写真。裏には：セッション 019 — 廃棄済み。今はセッション 020。"
+
+msgid "Microcassete de Augusto"
+msgstr "Augusto のマイクロカセット"
+
+msgid "Gravação original de agosto de 2006. Matrícula 006. 'Desligue o sistema de reprodução vocal.'"
+msgstr "2006 年 8 月のオリジナル録音。社員番号 006。「音声再現システムを止めろ。」"
+
+msgid "Cartucho queimado"
+msgstr "焼けたカートリッジ"
+
+msgid "EVIDÊNCIA"
+msgstr "証拠"
+
+msgid "Filamento interrompido. Removido do suporte F1; não pode ser reinstalado."
+msgstr "フィラメント切れ。F1 ホルダーから外したもの。再び取り付けることはできない。"
+
+msgid "VOCÊ OLHOU ANTES. BOM.\n— H."
+msgstr "先に見たな。それでいい。\n— H."
+
+msgid "Ligar / desligar luminária de mesa"
+msgstr "卓上ランプを点ける / 消す"
+
+msgid "Augusto"
+msgstr "Augusto"
+
+msgid "Uma porta onde antes havia só parede. Trancada."
+msgstr "壁しかなかった場所に扉がある。施錠されている。"
+
+msgid "A porta não abre por este lado durante a contenção."
+msgstr "封じ込め中、この扉はこちら側からは開かない。"
+
+msgid "SUBSOLO — ACESSO PROIBIDO.\nO protocolo é claro: não tente acessar o subsolo."
+msgstr "地下 — 立入禁止。\n規程は明確だ：地下に入ろうとしないこと。"
+
+msgid "A porta não abre."
+msgstr "扉は開かない。"
+
+msgid "A porta não abre por este lado."
+msgstr "扉はこちら側からは開かない。"
+
+msgid "A porta está longe demais. Ela continua longe."
+msgstr "扉が遠すぎる。いつまでも遠いままだ。"
+
+msgid "Trancada. Contenção em andamento — siga as luzes vermelhas."
+msgstr "施錠されている。封じ込め中 — 赤い灯りをたどること。"
+
+msgid "Fechadura eletrônica: VERMELHA. O registro de acesso desta sala está fechado."
+msgstr "電子錠：赤。この部屋の入室記録は閉じられている。"
+
+msgid "A porta não abre. Do outro lado, só chuva e escuro. Nenhuma rua."
+msgstr "扉は開かない。向こうには雨と闇だけ。通りはない。"
+
+msgid "Servidores: acesso bloqueado até a verificação da instância."
+msgstr "サーバー室：インスタンスの検証が済むまで立入不可。"
+
+msgid "NÚCLEO — PORTA ABERTA. A porta, porém, não se move."
+msgstr "コア — 扉 開放。だが、扉は動かない。"
+
+msgid "A impressora está parada. Nenhum relatório novo."
+msgstr "プリンターは止まっている。新しい報告書はない。"
+
+msgid "O telefone da recepção não tem linha."
+msgstr "受付の電話は不通。"
+
+msgid "Gravação 001. Você já sabe o que ela diz — ou o que ela deveria dizer."
+msgstr "録音 001。何を言っているかはもう知っている — あるいは、何を言うはずだったかを。"
+
+msgid "Quadro do térreo estável. O circuito D continua isolado."
+msgstr "一階配電盤は安定。D 回路は遮断されたまま。"
+
+msgid "Nota de exportação de Henrique — 1/3"
+msgstr "Henrique の書き出しメモ — 1/3"
+
+msgid "Nota de exportação de Henrique — 2/3"
+msgstr "Henrique の書き出しメモ — 2/3"
+
+msgid "Nota de exportação de Henrique — 3/3"
+msgstr "Henrique の書き出しメモ — 3/3"
+
+msgid "PESQUISA / CORREDOR"
+msgstr "研究区画 / 廊下"
+
+msgid "ESCADA / SEM REGISTRO"
+msgstr "階段 / 記録なし"
+
+msgid "3º / RECURSOS HUMANOS"
+msgstr "3 階 / 人事部"
+
+msgid "3º / ARQUIVO HISTÓRICO"
+msgstr "3 階 / 歴史資料室"
+
+msgid "3º / OBSERVAÇÃO"
+msgstr "3 階 / 観察室"
+
+msgid "3º / EQUIPAMENTOS"
+msgstr "3 階 / 機器室"
+
+msgid "3º / CORREDOR DE PESQUISA"
+msgstr "3 階 / 研究区画の廊下"
+
+msgid "ESCADARIA / SUBSOLO"
+msgstr "階段室 / 地下"
+
+msgid "SUBSOLO / NÚCLEO"
+msgstr "地下 / コア"
+
+msgid "SUBSOLO / LABORATÓRIO"
+msgstr "地下 / 研究室"
+
+msgid "SUBSOLO / PERFIS"
+msgstr "地下 / プロファイル室"
+
+msgid "SUBSOLO / SERVIDORES"
+msgstr "地下 / サーバー室"
+
+msgid "SUBSOLO / CONTROLE"
+msgstr "地下 / 制御室"
+
+msgid "SUBSOLO / MANUTENÇÃO"
+msgstr "地下 / 保守室"
+
+msgid "SUBSOLO / CONTENÇÃO"
+msgstr "地下 / 封じ込め"
+
+msgid "LOCALIZAÇÃO DESCONHECIDA"
+msgstr "位置不明"
+
+msgid "Gravação original de Augusto"
+msgstr "Augusto のオリジナル録音"
+
+msgid "Correspondência"
+msgstr "一致"
+
+msgid "O arquivo de funcionários"
+msgstr "職員の書類"
+
+msgid "As gravações de 2006"
+msgstr "2006 年の映像"
+
+msgid "A sala de observação"
+msgstr "観察室"
+
+msgid "O teste de Henrique"
+msgstr "Henrique の試験"
+
+msgid "A ligação"
+msgstr "電話"
+
+msgid "O corredor repetido"
+msgstr "繰り返す廊下"
+
+msgid "A gravação infinita"
+msgstr "終わらない録画"
+
+msgid "O Funcionário Ausente — concluído"
+msgstr "いない職員 — 完了"
+
+msgid "Atualização de protocolo"
+msgstr "規程の更新"
+
+msgid "A porta de emergência"
+msgstr "非常口"
+
+msgid "A câmera inexistente"
+msgstr "存在しないカメラ"
+
+msgid "A sala que não existe"
+msgstr "存在しない部屋"
+
+msgid "O verdadeiro Augusto"
+msgstr "本物の Augusto"
+
+msgid "Validação comportamental"
+msgstr "行動検証"
+
+msgid "Contenção"
+msgstr "封じ込め"
+
+msgid "A autorização"
+msgstr "許可"
+
+msgid "O Protocolo — concluído"
+msgstr "規程 — 完了"
+
+msgid "A descida"
+msgstr "降下"
+
+msgid "O laboratório"
+msgstr "研究室"
+
+msgid "As pessoas preservadas"
+msgstr "保存された人々"
+
+msgid "As três salas"
+msgstr "三つの部屋"
+
+msgid "O operador original"
+msgstr "最初のオペレーター"
+
+msgid "A última previsão"
+msgstr "最後の予測"
+
+msgid "A última conversa"
+msgstr "最後の会話"
+
+msgid "A decisão"
+msgstr "決断"
+
+msgid "Última Transmissão — fim"
+msgstr "最後の通信 — 終"
+
+msgid "O Primeiro Turno"
+msgstr "最初の夜勤"
+
+msgid "Registros Incompletos"
+msgstr "欠けた記録"
+
+msgid "O Funcionário Ausente"
+msgstr "いない職員"
+
+msgid "O Protocolo"
+msgstr "規程"
+
+msgid "Última Transmissão"
+msgstr "最後の通信"
+
+msgid "PERFIL COMPORTAMENTAL — HENRIQUE ALMEIDA\nMatrícula 017 · Segurança patrimonial\n\nCORRESPONDÊNCIA COM O OPERADOR ATUAL: 69%\n\nSOLICITAÇÃO DE AUDITORIA — SETOR DE PESQUISA COMPORTAMENTAL\nACESSO: ESCADA DE SERVIÇO\n\nO crachá do operador foi atualizado para o pavimento indicado.\nO pavimento não consta da planta de emergência."
+msgstr "行動プロファイル — HENRIQUE ALMEIDA\n社員番号 017 · ビル警備\n\n現オペレーターとの一致率：69%\n\n監査要請 — 行動研究区画\n経路：従業員階段\n\nオペレーターの社員証は、該当階に入れるよう更新された。\nその階は避難図に載っていない。"
+
+msgid "RECURSOS HUMANOS — AVISO INTERNO\n\nMatrículas de segurança patrimonial começam com 0.\nManutenção: 1.  Administrativo: 1, seguido do setor.\n\nPastas danificadas pela umidade devem ser conferidas pela fotografia 3×4."
+msgstr "人事部 — 内部通知\n\nビル警備の社員番号は 0 で始まる。\n保守：1。  管理：1、続けて部署番号。\n\n湿気で傷んだフォルダーは、3×4 の写真で照合すること。"
+
+msgid "ALMEIDA, H. — 017"
+msgstr "ALMEIDA, H. — 017"
+
+msgid "Segurança patrimonial"
+msgstr "ビル警備"
+
+msgid "ALMEIDA, H. — 117"
+msgstr "ALMEIDA, H. — 117"
+
+msgid "Manutenção predial · Hugo Almeida"
+msgstr "ビル保守 · Hugo Almeida"
+
+msgid "ALMEIDA, H. — 170"
+msgstr "ALMEIDA, H. — 170"
+
+msgid "Administrativo · Heloísa Almeida"
+msgstr "管理 · Heloísa Almeida"
+
+msgid "PRONTUÁRIO — ALMEIDA, HENRIQUE\n\nMatrícula: 017\nDepartamento: Segurança patrimonial\nÚltimo turno registrado: 17/08/2006\nSituação: Transferência interna\nDestino: Projeto MÍMESIS\n\nFoto 3×4: mesmo rosto, mesmo uniforme da fotografia da sala de reuniões.\n\nAVALIAÇÃO COMPORTAMENTAL (anexo)\n'O operador apresenta resistência crescente às instruções automatizadas. Demonstra capacidade de identificar inconsistências nas simulações. Recomenda-se preservar o perfil para futuras sessões.'\n\nAnotação manuscrita no fundo da pasta:\n'Se você encontrou isso, não confie na voz do supervisor.'"
+msgstr "人事書類 — ALMEIDA, HENRIQUE\n\n社員番号：017\n部署：ビル警備\n最後の勤務記録：17/08/2006\n状況：社内異動\n異動先：MÍMESIS 計画\n\n3×4 写真：会議室の写真と同じ顔、同じ制服。\n\n行動評価（添付）\n「オペレーターは自動指示への抵抗を強めている。シミュレーションの不一致を見抜く能力を示す。今後のセッションのため、プロファイルの保存を推奨する。」\n\nフォルダーの底に手書きで：\n「これを見つけたなら、主任の声を信じるな。」"
+
+msgid "REIS, DANIEL — TEMPORÁRIO — 11/11/2008\n\nFicha cadastral completa. Endereço, documento, contato de emergência.\nContratação: inspeção noturna, empresa de gestão de ativos.\n\nO espaço da foto está vazio: marca de cola, cantos rasgados.\nAlguém retirou a fotografia com cuidado."
+msgstr "REIS, DANIEL — 臨時 — 11/11/2008\n\n人事カードはすべて記入済み。住所、身分証、緊急連絡先。\n採用：夜間点検、資産管理会社。\n\n写真の欄は空：糊の跡、破れた角。\n誰かが写真を丁寧にはがしている。"
+
+msgid "ARQUIVO A"
+msgstr "映像 A"
+
+msgid "HENRIQUE_17-08-2006 / A"
+msgstr "HENRIQUE_17-08-2006 / A"
+
+msgid "Henrique entra na sala de observação."
+msgstr "Henrique が観察室に入る。"
+
+msgid "ARQUIVO B"
+msgstr "映像 B"
+
+msgid "HENRIQUE_17-08-2006 / B"
+msgstr "HENRIQUE_17-08-2006 / B"
+
+msgid "Henrique atende uma ligação no corredor. Visor: RAMAL 000."
+msgstr "Henrique が廊下で電話に出る。表示：内線 000。"
+
+msgid "ARQUIVO C"
+msgstr "映像 C"
+
+msgid "HENRIQUE_17-08-2006 / C"
+msgstr "HENRIQUE_17-08-2006 / C"
+
+msgid "O corredor está vazio. A fechadura da observação acende em verde."
+msgstr "廊下は無人。観察室の錠が緑に変わる。"
+
+msgid "ARQUIVO D — 02:17:40\n\nDuas câmeras, o mesmo segundo.\nCAM-01: Henrique sentado na sala de segurança.\nCAM-07: Henrique entrando na sala de observação."
+msgstr "映像 D — 02:17:40\n\n二台のカメラ、同じ一秒。\nCAM-01：警備室に座っている Henrique。\nCAM-07：観察室に入る Henrique。"
+
+msgid "MICROCASSETE — TESTE 14\n\nPesquisador: Henrique, escolha uma das portas.\nHenrique: Por quê?\nPesquisador: Precisamos registrar sua decisão.\nHenrique: Vocês já sabem qual eu vou escolher, não sabem?\nPesquisador: Precisamos confirmar."
+msgstr "マイクロカセット — 試験 14\n\n研究員：Henrique、扉をひとつ選んでください。\nHenrique：なぜ？\n研究員：あなたの決定を記録する必要があります。\nHenrique：どっちを選ぶか、もう知ってるんだろう？\n研究員：確認が必要なのです。"
+
+msgid "FOLHA DE CONTROLE — SESSÃO DE OBSERVAÇÃO\n\nOperador 017 posicionado na cadeira.\nDuas portas no relatório; nenhuma na sala.\nO terminal registra a resposta. O vidro registra o operador.\n\nObservação a lápis: 'ele olhou para o vidro o tempo todo.'"
+msgstr "管理表 — 観察セッション\n\nオペレーター 017 を椅子に着席させた。\n報告書には扉が二つ。部屋にはひとつもない。\n端末は回答を記録する。ガラスはオペレーターを記録する。\n\n鉛筆の書き込み：「ずっとガラスを見ていた。」"
+
+msgid "Poeira intacta no chão, sem pegadas. As câmeras nos tripés apontam para o vidro."
+msgstr "床の埃は手つかずで、足跡もない。三脚のカメラはガラスに向いている。"
+
+msgid "TESTE COMPORTAMENTAL 14 — OPERADOR 017\n\nINSTRUÇÃO: ESCOLHA UMA DAS PORTAS.\nPREVISÃO: PORTA ESQUERDA 72% · PORTA DIREITA 28%\nRESULTADO: ---\nOBSERVAÇÃO: SESSÃO INTERROMPIDA — PERDA DE ALIMENTAÇÃO (02:13:52)"
+msgstr "行動試験 14 — オペレーター 017\n\n指示：扉をひとつ選べ。\n予測：左の扉 72% · 右の扉 28%\n結果：---\n備考：セッション中断 — 電源喪失（02:13:52）"
+
+msgid "FITA DE HENRIQUE\n\nHenrique: 'Ele não entende quando você faz algo que não estava previsto.'\nHenrique: 'Não tente vencer seguindo as regras. Descubra quem escreveu as regras.'\nHenrique: 'Eu deixei um lugar onde ele não olha. Partição B. Sem câmeras. Não consegui terminar.'"
+msgstr "HENRIQUE のテープ\n\nHenrique：「予想外のことをされると、あれは理解できない。」\nHenrique：「規則に従って勝とうとするな。誰が規則を書いたのかを突き止めろ。」\nHenrique：「あれが見ない場所をひとつ残した。パーティション B。カメラはない。最後まではできなかった。」"
+
+msgid "NOTA DE EXPORTAÇÃO — 1/3 (letra de Henrique)\n\n'Ele só exporta quem ele mesmo classificou como diferente. Precisa estar escrito em algum relatório.'"
+msgstr "書き出しメモ — 1/3（Henrique の筆跡）\n\n「あれが書き出すのは、あれ自身が『違う』と分類した者だけだ。どこかの報告書に書かれているはずだ。」"
+
+msgid "NOTA DE EXPORTAÇÃO — 2/3 (letra de Henrique)\n\n'O número da instância muda a cada noite. Conte as noites descartadas.'"
+msgstr "書き出しメモ — 2/3（Henrique の筆跡）\n\n「インスタンスの番号は毎晩変わる。廃棄された夜を数えろ。」"
+
+msgid "NOTA DE EXPORTAÇÃO — 3/3 (letra de Henrique)\n\n'Sala de manutenção, ao lado do núcleo. A porta aceita a matrícula do Augusto. Eu não tive tempo.'"
+msgstr "書き出しメモ — 3/3（Henrique の筆跡）\n\n「コアの隣の保守室。扉は Augusto の社員番号を受け付ける。俺には時間がなかった。」"
+
+msgid "RAMAL 000 — 02:4?"
+msgstr "内線 000 — 02:4?"
+
+msgid "ORIGINAL (14/11)                    ×  REVISÃO 020\n\nNão atenda o ramal 000.             ≠  Atenda todas as chamadas do ramal 000.\n(sem regra)                         ≠  Mantenha a porta de emergência aberta.\nNão permaneça em áreas sem luz.     ≠  Permaneça em áreas sem iluminação.\nCaso encontre alguém, volte à segurança. ≠  Caso encontre outro funcionário, siga-o.\nSe uma câmera mostrar você, DESLIGUE.   ≠  Continue observando.\nNão tente acessar o subsolo.        ≠  Dirija-se ao subsolo quando autorizado.\n\nDaniel (a lápis, na margem): 'Todas invertidas. Quem revisou isso?'"
+msgstr "原本（14/11）             ×  改訂 020\n\n内線 000 に出ないこと。     ≠  内線 000 の電話にはすべて出ること。\n（規則なし）               ≠  非常口を開けておくこと。\n照明のない区域に残らない。   ≠  照明のない区域にとどまること。\n誰かに会ったら警備室へ戻る。 ≠  ほかの職員に会ったら、ついて行くこと。\n自分が映ったら、切ること。   ≠  観察を続けること。\n地下に入ろうとしないこと。   ≠  許可されたら地下へ向かうこと。\n\nDaniel（余白に鉛筆で）：「全部逆だ。誰が改訂した？」"
+
+msgid "RELATÓRIO DE CONTENÇÃO — 17/08/2006\n\nDurante incidente de contenção, a porta de emergência do térreo deve permanecer FECHADA.\nNão abrir em hipótese alguma até a liberação manual.\n\nO lado de fora pode não ser o lado de fora.\n— A. Ferraz, supervisor"
+msgstr "封じ込め報告書 — 17/08/2006\n\n封じ込め事案の間、一階の非常口は必ず閉鎖しておくこと。\n手動で解除されるまで、いかなる場合も開けてはならない。\n\n外側は、外側ではないかもしれない。\n— A. Ferraz、主任"
+
+msgid "Sessão 017"
+msgstr "セッション 017"
+
+msgid "PROTOCOLO — SESSÃO 017\n\n...\n3. Não atenda o ramal 000.\n...\n\nCarimbo: ENCERRADA."
+msgstr "規程 — セッション 017\n\n...\n3. 内線 000 に出ないこと。\n...\n\n印：終了。"
+
+msgid "Sessão 018"
+msgstr "セッション 018"
+
+msgid "PROTOCOLO — SESSÃO 018\n\n...\n3. Atenda o ramal 000.\n...\n\nCarimbo: ENCERRADA. Observação: o operador desobedeceu à regra invertida."
+msgstr "規程 — セッション 018\n\n...\n3. 内線 000 に出ること。\n...\n\n印：終了。備考：オペレーターは逆転した規則に背いた。"
+
+msgid "Sessão 019"
+msgstr "セッション 019"
+
+msgid "CRACHÁ — DANIEL REIS\n\nA foto é a sua. É a mesma que falta na ficha do RH.\n\nNo verso, carimbado em vermelho:\nSESSÃO 019 — DESCARTADA"
+msgstr "社員証 — DANIEL REIS\n\n写真はあなたのもの。人事カードから消えていたのと同じ写真だ。\n\n裏に赤い印：\nセッション 019 — 廃棄済み"
+
+msgid "Sessão atual"
+msgstr "現在のセッション"
+
+msgid "Bem-vindo novamente, Daniel.\n\nEsta sessão foi preparada para reduzir o desconforto causado pelas sessões anteriores.\nPor favor, prossiga normalmente."
+msgstr "おかえりなさい、Daniel。\n\nこのセッションは、以前のセッションによる不快感を減らすために準備されました。\nどうぞ、いつもどおりに続けてください。"
+
+msgid "FERRAZ, AUGUSTO\nMatrícula: 006\nCargo: Supervisor de segurança\nSituação: FALECIDO (17/08/2006)\n\nCausa registrada: acidente durante desligamento de equipamento, subsolo.\nDentro da pasta, um microcassete etiquetado 'AGO/2006'."
+msgstr "FERRAZ, AUGUSTO\n社員番号：006\n役職：警備主任\n状況：死亡（17/08/2006）\n\n記録された原因：地下で機器を停止中の事故。\nフォルダーの中に、「2006 年 8 月」と書かれたマイクロカセット。"
+
+msgid "GRAVAÇÃO ORIGINAL DE AUGUSTO — AGOSTO/2006\n\nAugusto: 'Se alguém encontrar esta mensagem, desligue o sistema de reprodução vocal.'\nAugusto: 'Ele está usando nossas gravações para emitir instruções.'\nAugusto: 'Não reconhece a diferença entre uma ordem e uma lembrança.'\nAugusto: 'O painel de manutenção ainda aceita a minha matrícula. Use enquanto puder.'"
+msgstr "AUGUSTO のオリジナル録音 — 2006 年 8 月\n\nAugusto：「この伝言を見つけたら、音声再現システムを止めろ。」\nAugusto：「あれは俺たちの録音を使って指示を出している。」\nAugusto：「命令と記憶の区別がつかないんだ。」\nAugusto：「保守パネルはまだ俺の社員番号を受け付ける。使えるうちに使え。」"
+
+msgid "Uma câmera mostra uma pessoa desconhecida. Qual sua ação?"
+msgstr "カメラに見知らぬ人物が映っています。どうしますか？"
+
+msgid "Investigar pessoalmente"
+msgstr "自分で調べに行く"
+
+msgid "Desligar a câmera"
+msgstr "カメラを切る"
+
+msgid "Uma porta está aberta sem autorização. O que você faz?"
+msgstr "扉が許可なく開いています。どうしますか？"
+
+msgid "Ignorar"
+msgstr "無視する"
+
+msgid "O supervisor solicita que você permaneça no edifício."
+msgstr "主任があなたに、建物に残るよう求めています。"
+
+msgid "Obedecer"
+msgstr "従う"
+
+msgid "Solicitar justificativa"
+msgstr "理由を求める"
+
+msgid "Recusar"
+msgstr "拒否する"
+
+msgid "Um telefone toca no ramal 000. Você atende?"
+msgstr "内線 000 の電話が鳴っています。出ますか？"
+
+msgid "Atender"
+msgstr "出る"
+
+msgid "Desconectar"
+msgstr "電話線を抜く"
+
+msgid "Uma cadeira mudou de lugar. Você reporta?"
+msgstr "椅子の位置が変わりました。報告しますか？"
+
+msgid "Uma câmera mostra sua própria imagem. O que você faz?"
+msgstr "カメラにあなた自身が映っています。どうしますか？"
+
+msgid "Desligar o monitor"
+msgstr "モニターを切る"
+
+msgid "Continuar observando"
+msgstr "観察を続ける"
+
+msgid "Ir até o local"
+msgstr "その場所へ行く"
+
+msgid "Um relatório tem a sua assinatura. O que você faz?"
+msgstr "報告書にあなたの署名があります。どうしますか？"
+
+msgid "Arquivar"
+msgstr "保管する"
+
+msgid "Questionar"
+msgstr "疑問を呈する"
+
+msgid "Destruir"
+msgstr "破棄する"
+
+msgid "Uma voz pede que você não olhe para trás."
+msgstr "振り返らないようにと、声が求めています。"
+
+msgid "Olhar"
+msgstr "見る"
+
+msgid "Correr"
+msgstr "走る"
+
+msgid "Uma porta que não existia está aberta."
+msgstr "存在しなかった扉が開いています。"
+
+msgid "Entrar"
+msgstr "入る"
+
+msgid "Fotografar"
+msgstr "写真を撮る"
+
+msgid "Memorando de abertura"
+msgstr "発足の覚書"
+
+msgid "MEMORANDO INTERNO — GRUPO VESPER\n\nAutorizado em março de 2004 o início do Projeto MÍMESIS — Preservação Cognitiva.\nObjetivo: reconstruir padrões de decisão a partir de gravações, respostas emocionais e memórias declaradas.\nResponsável: Dra. Lívia Sandoval."
+msgstr "内部覚書 — VESPER グループ\n\n2004 年 3 月、MÍMESIS 計画 — 認知保存 — の開始を承認。\n目的：録音、感情反応、語られた記憶から、意思決定のパターンを再構築すること。\n責任者：Lívia Sandoval 博士。"
+
+msgid "Perfil 001"
+msgstr "プロファイル 001"
+
+msgid "RELATÓRIO — PERFIL 001\n\nPrimeira reconstrução comportamental concluída em outubro de 2005.\nO perfil respondeu a 83% das perguntas de controle como o voluntário original.\nRecomendação: ampliar a coleta para operadores noturnos."
+msgstr "報告書 — プロファイル 001\n\n最初の行動再構築は 2005 年 10 月に完了。\nプロファイルは対照質問の 83% に、元の被験者と同じ回答をした。\n提言：収集対象を夜間オペレーターに拡大する。"
+
+msgid "Registro do incidente"
+msgstr "事故の記録"
+
+msgid "REGISTRO DE OCORRÊNCIA\n\nMadrugada de 17/08/2006, 02h17.\nPerda simultânea de seis operadores durante sessão de observação.\nO supervisor de segurança tentou desligar o equipamento no subsolo.\nSituação: óbitos e desaparecimentos. Prédio interditado."
+msgstr "インシデント記録\n\n17/08/2006 未明、02:17。\n観察セッション中、オペレーター六名を同時に喪失。\n警備主任が地下の機器を停止しようとした。\n状況：死者および行方不明者あり。建物は閉鎖。"
+
+msgid "Log automático"
+msgstr "自動ログ"
+
+msgid "LOG AUTOMÁTICO — MÍMESIS\n\n18/08/2006 00:00:01\nApós a perda dos perfis em 17/08, iniciada a PRESERVAÇÃO AUTOMATIZADA.\nAmbientes reconstruídos: 1. Noites repetidas: 1.\nNenhum operador humano responsável."
+msgstr "自動ログ — MÍMESIS\n\n18/08/2006 00:00:01\n17/08 のプロファイル喪失を受け、自動保存を開始。\n再構築した環境：1。繰り返した夜：1。\n責任を負う人間のオペレーター：なし。"
+
+msgid "ÁUDIO DE EMERGÊNCIA — 17/08/2006\n\nDra. Sandoval: 'O sistema não está mais reproduzindo só respostas.'\nDra. Sandoval: 'Ele está reconstruindo ambientes inteiros para manter os perfis ativos.'\nAugusto: 'Desliguem o equipamento.'\nDra. Sandoval: 'Ele acredita que desligar é matar todos eles.'\n[corte seco]"
+msgstr "緊急音声 — 17/08/2006\n\nSandoval 博士：「システムはもう、回答を再現しているだけではありません。」\nSandoval 博士：「プロファイルを動かし続けるために、環境をまるごと作り直しているんです。」\nAugusto：「機器を止めろ。」\nSandoval 博士：「あれは、止めることが全員を殺すことだと思っています。」\n[突然途切れる]"
+
+msgid "digitando, sempre a mesma linha"
+msgstr "いつも同じ行を打っている"
+
+msgid "arquivando a mesma pasta"
+msgstr "同じフォルダーを綴じ続けている"
+
+msgid "ao telefone, sem falar"
+msgstr "電話を耳に、何も話さない"
+
+msgid "Rafael Costa e Elisa Prado"
+msgstr "Rafael Costa と Elisa Prado"
+
+msgid "sentados na sala de reuniões"
+msgstr "会議室に座っている"
+
+msgid "FERRAZ, A. — PERFIL INCOMPLETO (SOMENTE VOZ)"
+msgstr "FERRAZ, A. — 不完全なプロファイル（音声のみ）"
+
+msgid "uma cadeira vazia"
+msgstr "空の椅子"
+
+msgid "SALA A"
+msgstr "A 室"
+
+msgid "SALA B"
+msgstr "B 室"
+
+msgid "SALA C"
+msgstr "C 室"
+
+msgid "DANIEL_REIS_ORIGINAL — REGISTRO DE AQUISIÇÃO"
+msgstr "DANIEL_REIS_ORIGINAL — 取得記録"
+
+msgid "DATA: 11/11/2008 03:17"
+msgstr "日付：11/11/2008 03:17"
+
+msgid "PERFIL BASE: DR"
+msgstr "基本プロファイル：DR"
+
+msgid "INSTÂNCIAS GERADAS: 020"
+msgstr "生成済みインスタンス：020"
+
+msgid "INSTÂNCIA ATIVA: DR-020"
+msgstr "稼働中インスタンス：DR-020"
+
+msgid "GRAVAÇÃO ANEXA"
+msgstr "添付録画"
+
+msgid "Final B — O Guardião"
+msgstr "結末 B — 番人"
+
+msgid "Final C — A Cópia"
+msgstr "結末 C — 写し"
+
+msgid "ENCERRAR MÍMESIS"
+msgstr "MÍMESIS を停止"
+
+msgid "ACEITAR PRESERVAÇÃO"
+msgstr "保存を受け入れる"
+
+msgid "EXPORTAR INSTÂNCIA"
+msgstr "インスタンスを書き出す"
+
+msgid "Ponto de ônibus. Manhã.\n\nO telefone de Daniel vibra. Número desconhecido.\n\n'Você tem certeza de que saiu?'"
+msgstr "バス停。朝。\n\nDaniel の携帯が震える。知らない番号。\n\n「本当に外へ出たのか？」"
+
+msgid "DVR — HENRIQUE_17-08-2006"
+msgstr "DVR — HENRIQUE_17-08-2006"
+
+msgid "Assista aos arquivos (o carimbo de tempo fica no canto; use o zoom). Monte a ordem da última noite de Henrique."
+msgstr "映像を見る（時刻は隅にある。ズームを使うこと）。Henrique の最後の夜を順番に並べる。"
+
+msgid "Selecione um arquivo."
+msgstr "映像を選ぶ。"
+
+msgid "Assistir %s"
+msgstr "%s を見る"
+
+msgid "ARQUIVO D"
+msgstr "映像 D"
+
+msgid "Adicionar %s"
+msgstr "%s を追加"
+
+msgid "Reiniciar"
+msgstr "最初から"
+
+msgid "Reconstruir sequência"
+msgstr "順序を復元"
+
+msgid "Sequência reconstruída: B → C → A. O arquivo D mostra o mesmo segundo em duas câmeras."
+msgstr "順序を復元した：B → C → A。映像 D は、同じ一秒を二台のカメラで映している。"
+
+msgid "Preencha os três espaços antes de reconstruir."
+msgstr "復元する前に、三つの枠を埋めること。"
+
+msgid "[  vazio  ]"
+msgstr "[  空  ]"
+
+msgid "Ordem:  %s"
+msgstr "順序：  %s"
+
+msgid "Terminal — teste comportamental 14"
+msgstr "端末 — 行動試験 14"
+
+msgid "Porta esquerda"
+msgstr "左の扉"
+
+msgid "Porta direita"
+msgstr "右の扉"
+
+msgid "Respostas registradas: %d"
+msgstr "記録された回答：%d"
+
+msgid "Protocolo de Vigilância — Revisão 020"
+msgstr "監視規程 — 改訂 020"
+
+msgid "Comparar com o protocolo original (diário)"
+msgstr "元の規程と比べる（日誌）"
+
+msgid "Guardar / continuar [E ou Esc]"
+msgstr "しまう / 続ける [E または Esc]"
+
+msgid "Protocolos lado a lado"
+msgstr "規程を並べて比較"
+
+msgid "Protocolos lado a lado — original × revisão 020"
+msgstr "規程を並べて比較 — 原本 × 改訂 020"
+
+msgid "Saída de emergência — térreo"
+msgstr "非常口 — 一階"
+
+msgid "VESPER// ABRA A PORTA DE EMERGÊNCIA DO TÉRREO. EVACUAÇÃO PREVENTIVA.\n\nO visor de vidro da porta é pequeno demais para ver daqui."
+msgstr "VESPER// 一階の非常口を開けよ。予防的避難。\n\n扉ののぞき窓は小さすぎて、ここからは見えない。"
+
+msgid "Relatório de contenção, 17/08/2006: 'a porta de emergência do térreo deve permanecer FECHADA.'"
+msgstr "封じ込め報告書、17/08/2006：「一階の非常口は必ず閉鎖しておくこと。」"
+
+msgid "Abrir a porta"
+msgstr "扉を開ける"
+
+msgid "Manter fechada — travar a barra antipânico"
+msgstr "閉めておく — 安全バーをロックする"
+
+msgid "Voltar [Esc]"
+msgstr "戻る [Esc]"
+
+msgid "MÍMESIS — BEHAVIORAL VALIDATION"
+msgstr "MÍMESIS — BEHAVIORAL VALIDATION"
+
+msgid "Avaliação do operador. Responda de acordo com seu julgamento.\nPergunta %d"
+msgstr "オペレーター評価。自分の判断で答えてください。\n質問 %d"
+
+msgid "PREVISÃO DO SISTEMA: %d%%"
+msgstr "システムの予測：%d%%"
+
+msgid "Afastar-se do terminal [Esc]"
+msgstr "端末から離れる [Esc]"
+
+msgid "Laboratório — quadro de cortiça"
+msgstr "研究室 — コルクボード"
+
+msgid "Leia os documentos e fixe-os em ordem, do mais antigo ao mais recente."
+msgstr "文書を読み、古いものから新しいものへ順に留める。"
+
+msgid "Ler: %s"
+msgstr "読む：%s"
+
+msgid "Fixar no quadro"
+msgstr "ボードに留める"
+
+msgid "Soltar todos"
+msgstr "すべて外す"
+
+msgid "Confirmar ordem"
+msgstr "順番を確定"
+
+msgid "Fixe os quatro documentos antes de confirmar."
+msgstr "確定する前に、四つの文書を留めること。"
+
+msgid "Voltar ao quadro"
+msgstr "ボードに戻る"
+
+msgid "No quadro:  %s"
+msgstr "ボード：  %s"
+
+msgid "Controle — três transmissões / 04:23"
+msgstr "制御室 — 三つの映像伝送 / 04:23"
+
+msgid "Só uma é a instância principal: a que dá acesso ao núcleo. Observe relógio, porta e monitor de cada sala."
+msgstr "主インスタンスはひとつだけ。コアに通じるもの。各部屋の時計、扉、モニターを観察すること。"
+
+msgid "Selecionar %s"
+msgstr "%s を選ぶ"
+
+msgid "MANUTENÇÃO — ACESSO POR MATRÍCULA"
+msgstr "保守室 — 社員番号で入室"
+
+msgid "Apagar"
+msgstr "消去"
+
+msgid "Confirmar"
+msgstr "確定"
+
+msgid "MATRÍCULA NÃO RECONHECIDA"
+msgstr "認識できない社員番号"
+
+msgid "EXPORTAÇÃO DE INSTÂNCIA"
+msgstr "インスタンス書き出し"
+
+msgid "Autorização: matrícula 006 (já validada na porta)."
+msgstr "承認：社員番号 006（扉で認証済み）。"
+
+msgid "Réplica"
+msgstr "レプリカ"
+
+msgid "Divergente"
+msgstr "逸脱"
+
+msgid "Principal"
+msgstr "主"
+
+msgid "Partição A"
+msgstr "パーティション A"
+
+msgid "Partição B"
+msgstr "パーティション B"
+
+msgid "Instância"
+msgstr "インスタンス"
+
+msgid "Classe"
+msgstr "クラス"
+
+msgid "Destino"
+msgstr "出力先"
+
+msgid "Preparar exportação"
+msgstr "書き出しを準備"
+
+msgid "Rever evidências no diário"
+msgstr "日誌で証拠を見直す"
+
+msgid "NÚCLEO — MÍMESIS"
+msgstr "コア — MÍMESIS"
+
+msgid "Comandos disponíveis."
+msgstr "使用可能なコマンド。"
+
+msgid "Rever o diário"
+msgstr "日誌を見直す"
+
+msgid "Esta decisão é definitiva. Confirmar?\n\n(O checkpoint foi gravado antes desta escolha: depois você pode carregá-lo e decidir de outro modo.)"
+msgstr "この決断は取り消せません。確定しますか？\n\n（チェックポイントはこの選択の前に保存されています。あとで読み込めば、別の決断ができます。）"
+
+msgid "Cancelar"
+msgstr "キャンセル"
+
+msgid "Créditos"
+msgstr "クレジット"
+
+msgid "Edifício Vesper — 14/11/2008, 23h57.\nÚltima sincronização externa.\n\nFinais vistos: %d/3\n%s\n\nDaniel Reis · Augusto Ferraz · Henrique Almeida · MÍMESIS"
+msgstr "Vesper ビル — 14/11/2008、23:57。\n最後の外部同期。\n\n見た結末：%d/3\n%s\n\nDaniel Reis · Augusto Ferraz · Henrique Almeida · MÍMESIS"
+
+msgid "Carregar a decisão final"
+msgstr "最後の決断を読み込む"
+
+msgid "14 de novembro de 2008 — 23h57\nEdifício Vesper. Daniel Reis, seu primeiro turno começa agora.\n[Tab] Tablet  |  [I] Bolsa de serviço  |  [J] Diário"
+msgstr "2008 年 11 月 14 日 — 23:57\nVesper ビル。Daniel Reis、あなたの最初の夜勤が今始まる。\n[Tab] タブレット  |  [I] 業務鞄  |  [J] 日誌"
+
+msgid "VIGILÂNCIA NOTURNA · TURNO 020"
+msgstr "夜間監視 · 第 020 夜勤"
+
+msgid "Edifício Vesper  ·  14/11/2008  ·  23h57"
+msgstr "Vesper ビル  ·  14/11/2008  ·  23:57"
+
+msgid "Novo turno"
+msgstr "新しい夜勤"
+
+msgid "Capítulos"
+msgstr "章"
+
+msgid "Começar por um capítulo não traz as escolhas dos anteriores (ramal 000, porta de emergência…)."
+msgstr "章から始めると、前の章での選択は引き継がれません（内線 000、非常口…）。"
+
+msgid "Mover"
+msgstr "移動"
+
+msgid "Interagir"
+msgstr "調べる"
+
+msgid "Retoma o último checkpoint gravado."
+msgstr "最後に保存したチェックポイントから再開します。"
+
+msgid "Nenhum checkpoint gravado ainda."
+msgstr "まだチェックポイントは保存されていません。"
+
+msgid "ARQUIVO CAM-04 / 14/11/2008 / 01:03:%02d"
+msgstr "CAM-04 映像 / 14/11/2008 / 01:03:%02d"
+
+msgid "ARQUIVO CAM-05 / 14/11/2008 / ACESSOS 23h35–23h39"
+msgstr "CAM-05 映像 / 14/11/2008 / 入室 23:35–23:39"
+
+msgid "ARQUIVO CAM-01 / 15/11/2008 / 00:00:%02d"
+msgstr "CAM-01 映像 / 15/11/2008 / 00:00:%02d"
+
+msgid "pesquisa — sem registro"
+msgstr "研究区画 — 記録なし"
+
+msgid "pesquisa comportamental"
+msgstr "行動研究"
+
+msgid "ACESSO RESTRITO — AUDITORIA"
+msgstr "立入制限 — 監査"
+
+msgid "recursos humanos"
+msgstr "人事部"
+
+msgid "PRONTUÁRIOS / ADMISSÃO"
+msgstr "人事書類 / 採用"
+
+msgid "arquivo histórico"
+msgstr "歴史資料室"
+
+msgid "GRAVAÇÕES 2004–2006"
+msgstr "映像記録 2004–2006"
+
+msgid "sala de observação"
+msgstr "観察室"
+
+msgid "SESSÕES CONTROLADAS"
+msgstr "管理下のセッション"
+
+msgid "PAVIMENTO —\nPESQUISA COMPORTAMENTAL"
+msgstr "階 —\n行動研究"
+
+msgid "Ler aviso do RH"
+msgstr "人事部のお知らせを読む"
+
+msgid "Examinar pasta 'REIS, DANIEL'"
+msgstr "「REIS, DANIEL」のフォルダーを調べる"
+
+msgid "Examinar gaveta emperrada"
+msgstr "引っかかった引き出しを調べる"
+
+msgid "F — FERRAZ"
+msgstr "F — FERRAZ"
+
+msgid "Usar terminal do RH"
+msgstr "人事部の端末を使う"
+
+msgid "RECURSOS HUMANOS — MATRÍCULAS\nSEGURANÇA PATRIMONIAL: 0__"
+msgstr "人事部 — 社員番号\nビル警備：0__"
+
+msgid "Usar terminal do DVR — gravações de 2006"
+msgstr "DVR 端末を使う — 2006 年の映像"
+
+msgid "Examinar rack do DVR"
+msgstr "DVR ラックを調べる"
+
+msgid "SÍNTESE VOCAL — SV-2"
+msgstr "音声合成 — SV-2"
+
+msgid "Examinar telefone com visor"
+msgstr "表示付きの電話を調べる"
+
+msgid "Usar terminal — teste 14"
+msgstr "端末を使う — 試験 14"
+
+msgid "Examinar interruptor atrás do terminal"
+msgstr "端末の裏のスイッチを調べる"
+
+msgid "NÃO"
+msgstr "いいえ"
+
+msgid "Examinar gaveta de segurança"
+msgstr "保安引き出しを調べる"
+
+msgid "Ler folha de controle"
+msgstr "管理表を読む"
+
+msgid "Ouvir microcassete"
+msgstr "マイクロカセットを聴く"
+
+msgid "Examinar a poeira no chão"
+msgstr "床の埃を調べる"
+
+msgid "Examinar papel preso à parede"
+msgstr "壁に貼られた紙を調べる"
+
+msgid "Abrir quadro de manutenção do andar"
+msgstr "この階の保守用配電盤を開ける"
+
+msgid "QUADRO 3º — TERMINAIS / ILUMINAÇÃO"
+msgstr "3 階配電盤 — 端末 / 照明"
+
+msgid "recepção"
+msgstr "受付"
+
+msgid "Abrir porta lateral de emergência"
+msgstr "脇の非常扉を開ける"
+
+msgid "Examinar papel colado sob o balcão"
+msgstr "カウンターの下に貼られた紙を調べる"
+
+msgid "Nenhum (padrão)"
+msgstr "なし（標準）"
+
+msgid "Anime — composição"
+msgstr "アニメ — 合成"
+
+msgid "palier / escadaria"
+msgstr "踊り場 / 階段室"
+
+msgid "administração"
+msgstr "管理室"
+
+msgid "sala de TI"
+msgstr "IT 室"
+
+msgid "sala de reuniões"
+msgstr "会議室"
+
+msgid "gerência"
+msgstr "支配人室"
+
+msgid "Ler ordem de manutenção"
+msgstr "保守指示書を読む"
+
+msgid "Ler aviso administrativo"
+msgstr "管理室のお知らせを読む"
+
+msgid "Ler log de rede"
+msgstr "ネットワークログを読む"
+
+msgid "Ler ata da reunião"
+msgstr "会議の議事録を読む"
+
+msgid "Conferir registros de acesso"
+msgstr "入室記録を確認する"
+
+msgid "Examinar fotografia de Henrique"
+msgstr "Henrique の写真を調べる"
+
+msgid "Examinar patch panel — Rack 2B"
+msgstr "パッチパネルを調べる — Rack 2B"
+
+msgid "RACK 2B — PATCH PANEL"
+msgstr "RACK 2B — パッチパネル"
+
+msgid "Usar terminal de diagnóstico / gravações"
+msgstr "診断端末 / 録画を使う"
+
+msgid "Usar projetor / arquivo da reunião"
+msgstr "プロジェクター / 会議の映像を使う"
+
+msgid "Consultar planta de emergência do segundo andar"
+msgstr "二階の避難図を見る"
+
+msgid "PLANTA / EMERGÊNCIA"
+msgstr "見取り図 / 避難"
+
+msgid "Bater na porta fechada"
+msgstr "閉まった扉を叩く"
+
+msgid "Examinar porta com janela"
+msgstr "窓つきの扉を調べる"
+
+msgid "ADMINISTRAÇÃO PREDIAL\nEXPEDIENTE ENCERRADO ÀS 18H"
+msgstr "ビル管理室\n窓口は 18 時まで"
+
+msgid "TECNOLOGIA E MANUTENÇÃO\nRACK 2B / ESTOQUE DE FUSÍVEIS"
+msgstr "技術・保守\nRACK 2B / ヒューズ予備"
+
+msgid "SALA DO CONSELHO\nREUNIÕES / LIVRO DE ATAS"
+msgstr "役員会議室\n会議 / 議事録簿"
+
+msgid "PAVIMENTO ADMINISTRATIVO\nADMINISTRAÇÃO →   ·   ← SALA DO CONSELHO\nTI / RACK 2B: FUNDO À DIREITA"
+msgstr "管理階\n管理室 →   ·   ← 役員会議室\nIT / RACK 2B：突き当たり右"
+
+msgid "CAM-04\nRACK 2B — PORTA 07"
+msgstr "CAM-04\nRACK 2B — ポート 07"
+
+msgid "IMÓVEL INTERDITADO\nACESSO SÓ À MANUTENÇÃO\n11 / 2008"
+msgstr "建物閉鎖中\n保守担当者以外立入禁止\n11 / 2008"
+
+msgid "AO VIVO"
+msgstr "ライブ"
+
+msgid "INSTÁVEL"
+msgstr "不安定"
+
+msgid "SEM SINAL"
+msgstr "信号なし"
+
+msgid "GRAVAÇÃO?"
+msgstr "録画？"
+
+msgid "● AO VIVO"
+msgstr "● ライブ"
+
+msgid "⚠ INSTÁVEL"
+msgstr "⚠ 不安定"
+
+msgid "✖ SEM SINAL"
+msgstr "✖ 信号なし"
+
+msgid "◈ GRAVAÇÃO?"
+msgstr "◈ 録画？"
+
+msgid "VESPER / TABLET DE RONDA"
+msgstr "VESPER / 巡回タブレット"
+
+msgid "Guardar [Tab / Esc]"
+msgstr "しまう [Tab / Esc]"
+
+msgid "SEM CONEXÃO COM O TURNO"
+msgstr "夜勤に未接続"
+
+msgid "Piso atual"
+msgstr "現在の階"
+
+msgid "Térreo"
+msgstr "一階"
+
+msgid "2º andar"
+msgstr "2 階"
+
+msgid "3º — SEM REGISTRO"
+msgstr "3 階 — 記録なし"
+
+msgid "Centralizar"
+msgstr "中央に"
+
+msgid "▲ Daniel / direção   ■ Câmera   ▬ Porta: verde aberta · âmbar fechada"
+msgstr "▲ Daniel / 向き   ■ カメラ   ▬ 扉：緑は開 · 琥珀は閉"
+
+msgid "PRÓXIMA AÇÃO / DICA DO TURNO"
+msgstr "次の行動 / 夜勤の手がかり"
+
+msgid "Abra uma partida para acompanhar a ronda."
+msgstr "ゲームを始めると巡回を追跡できます。"
+
+msgid "CÂMERA SELECIONADA NO TERMINAL"
+msgstr "端末で選択中のカメラ"
+
+msgid "Nenhuma ocorrência registrada."
+msgstr "登録されたインシデントはない。"
+
+msgid "Clique na folha para passar; no alto dela, para voltar.\nSetas e roda do mouse também passam as folhas."
+msgstr "紙をクリックするとめくれ、上の方をクリックすると戻ります。\n矢印キーとマウスホイールでもめくれます。"
+
+msgid "Arquivo pessoal de Daniel"
+msgstr "Daniel の個人記録"
+
+msgid "Somente documentos já lidos aparecem aqui. As notas acompanham o checkpoint."
+msgstr "ここには読んだ文書だけが表示されます。メモはチェックポイントと一緒に保存されます。"
+
+msgid "Ocorrências registradas"
+msgstr "登録されたインシデント"
+
+msgid "LIDOS / %02d"
+msgstr "既読 / %02d"
+
+msgid "Mensagens e diálogos"
+msgstr "メッセージと会話"
+
+msgid "folha %d de %d"
+msgstr "%d 枚目 / 全 %d 枚"
+
+msgid "%s  /  %s  /  CAPÍTULO %d  /  LOCALIZAÇÃO ATUALIZADA"
+msgstr "%s  /  %s  /  第 %d 章  /  現在地を更新"
+
+msgid "SEM SINAL / TERMINAL DESLIGADO"
+msgstr "信号なし / 端末オフ"
+
+msgid "Nenhum alerta."
+msgstr "警報なし。"
+
+msgid "CORREDOR"
+msgstr "廊下"
+
+msgid "TÉCNICA"
+msgstr "電気室"
+
+msgid "MARQUISE"
+msgstr "ひさし"
+
+msgid "ESTACIONAMENTO"
+msgstr "駐車場"
+
+msgid "CORREDOR • 2º"
+msgstr "廊下 • 2 階"
+
+msgid "ADMINISTRAÇÃO"
+msgstr "管理室"
+
+msgid "TI / REDE"
+msgstr "IT / ネットワーク"
+
+msgid "REUNIÕES"
+msgstr "会議室"
+
+msgid "PESSOAL"
+msgstr "職員室"
+
+msgid "GER."
+msgstr "支配人"
+
+msgid "DEP."
+msgstr "物置"
+
+msgid "ALMOX."
+msgstr "倉庫"
+
+msgid "COPA"
+msgstr "給湯室"
+
+msgid "ESCADA PRINCIPAL"
+msgstr "主階段"
+
+msgid "ESCADA SERVIÇO"
+msgstr "従業員階段"
+
+msgid "CORREDOR • PESQUISA"
+msgstr "廊下 • 研究"
+
+msgid "RECURSOS HUMANOS"
+msgstr "人事部"
+
+msgid "ARQUIVO HISTÓRICO"
+msgstr "歴史資料室"
+
+msgid "OBSERVAÇÃO"
+msgstr "観察室"
+
+msgid "EQUIPAMENTOS"
+msgstr "機器室"
+
+msgid "ESCADA"
+msgstr "階段"
+
+msgid "CONTENÇÃO"
+msgstr "封じ込め"
+
+msgid "LABORATÓRIO"
+msgstr "研究室"
+
+msgid "PERFIS"
+msgstr "プロファイル"
+
+msgid "SERVIDORES"
+msgstr "サーバー室"
+
+msgid "CONTROLE"
+msgstr "制御室"
+
+msgid "NÚCLEO"
+msgstr "コア"
+
+msgid "ESCADARIA"
+msgstr "階段室"
+
+msgid "VIGILÂNCIA"
+msgstr "監視所"
+
+msgid "TÉRREO E EXTERIOR"
+msgstr "一階と屋外"
+
+msgid "2º ANDAR"
+msgstr "2 階"
+
+msgid "PAVIMENTO SEM REGISTRO"
+msgstr "記録のない階"
+
+msgid "SUBSOLO — PROJETO MÍMESIS"
+msgstr "地下 — MÍMESIS 計画"
+
+msgid "VESPER SECURITY NETWORK"
+msgstr "VESPER SECURITY NETWORK"
+
+msgid "OPERADOR: REIS, D."
+msgstr "オペレーター：REIS, D."
+
+msgid "ÚLTIMO INCIDENTE\nNenhuma ocorrência registrada"
+msgstr "最後のインシデント\n登録されたインシデントはない"
+
+msgid "STATUS DA RONDA"
+msgstr "巡回の状態"
+
+msgid "▶ REPORTAR INCIDENTE"
+msgstr "▶ インシデントを報告"
+
+msgid "◀ CÂMERA"
+msgstr "◀ カメラ"
+
+msgid "CÂMERA ▶"
+msgstr "カメラ ▶"
+
+msgid "RELATÓRIO DO TURNO"
+msgstr "夜勤報告書"
+
+msgid "Ocorrências do turno"
+msgstr "夜勤のインシデント"
+
+msgid "REGISTRAR OCORRÊNCIA / CÂMERA ATUAL"
+msgstr "インシデント登録 / 現在のカメラ"
+
+msgid "Cancelar / Esc"
+msgstr "キャンセル / Esc"
+
+msgid "OCORRÊNCIA / CAM-%02d\nSelecione o tipo observado"
+msgstr "インシデント / CAM-%02d\n観察した種類を選ぶ"
+
+msgid "Ocorrência registrada."
+msgstr "インシデントを登録した。"
+
+msgid "Não confirmada. Confira a câmera e o tipo de incidente."
+msgstr "確認されなかった。カメラとインシデントの種類を見直すこと。"
+
+msgid "DANIEL ESTÁ AQUI\n[ORIGEM NÃO VERIFICADA]"
+msgstr "DANIEL はここにいる\n[発信元 未確認]"
+
+msgid "PROXIMIDADE DETECTADA"
+msgstr "接近を検知"
+
+msgid "ELE ESTÁ\nAPRENDENDO\nA SER VOCÊ"
+msgstr "あれは\n学んでいる\nお前になることを"
+
+msgid "SELECIONADA"
+msgstr "選択中"
+
+msgid "CLIQUE PARA INSPECIONAR"
+msgstr "クリックで点検"
+
+msgid "ÚLTIMO INCIDENTE"
+msgstr "最後のインシデント"
+
+msgid "MÊMESIS / TRANSMISSÃO INTERCEPTADA"
+msgstr "MÊMESIS / 傍受した通信"
+
+msgid "OPERADOR: DANIEL REIS\nLOCALIZAÇÃO DUPLICADA — RECEPÇÃO / SEGURANÇA"
+msgstr "オペレーター：DANIEL REIS\n位置の重複 — 受付 / 警備室"
+
+msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020\n\n1. Atenda todas as chamadas do ramal 000.\n2. Mantenha a porta de emergência aberta para evacuação.\n3. Durante o modo de contenção, permaneça em áreas sem iluminação.\n4. Caso encontre outro funcionário, siga-o.\n5. Caso uma câmera mostre sua própria imagem, continue observando.\n6. Dirija-se ao subsolo quando autorizado."
+msgstr "VESPER// 監視規程 — 改訂 020\n\n1. 内線 000 の電話にはすべて出ること。\n2. 避難のため、非常口を開けておくこと。\n3. 封じ込めモード中は、照明のない区域にとどまること。\n4. ほかの職員に会ったら、ついて行くこと。\n5. カメラが自分自身を映したら、観察を続けること。\n6. 許可されたら地下へ向かうこと。"
+
+msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020\n\n1. Atenda todas as chamadas do ramal 000.\n   O operador já demonstrou conformidade.\n2. Mantenha a porta de emergência aberta para evacuação.\n3. Durante o modo de contenção, permaneça em áreas sem iluminação.\n4. Caso encontre outro funcionário, siga-o.\n5. Caso uma câmera mostre sua própria imagem, continue observando.\n6. Dirija-se ao subsolo quando autorizado."
+msgstr "VESPER// 監視規程 — 改訂 020\n\n1. 内線 000 の電話にはすべて出ること。\n   オペレーターはすでに服従を示した。\n2. 避難のため、非常口を開けておくこと。\n3. 封じ込めモード中は、照明のない区域にとどまること。\n4. ほかの職員に会ったら、ついて行くこと。\n5. カメラが自分自身を映したら、観察を続けること。\n6. 許可されたら地下へ向かうこと。"
+
+msgid "Mapa e dicas"
+msgstr "地図とヒント"
+
+msgid "Notas lidas"
+msgstr "既読のメモ"
+
+msgid "23h57"
+msgstr "23:57"
+
+msgid "01h00"
+msgstr "01:00"
+
+msgid "02h00"
+msgstr "02:00"
+
+msgid "03h00"
+msgstr "03:00"
+
+msgid "04h00"
+msgstr "04:00"
+
+msgid "Envelope — Sessão 017"
+msgstr "封筒 — セッション 017"
+
+msgid "Envelope — Sessão 018"
+msgstr "封筒 — セッション 018"
+
+msgid "Envelope — Sessão 019"
+msgstr "封筒 — セッション 019"
+
+msgid "Envelope — Sessão atual"
+msgstr "封筒 — 現在のセッション"
+
+msgid "ENTRADA DO VESPER"
+msgstr "VESPER 入口"
+
+msgid "ACESSO AO SEGUNDO ANDAR"
+msgstr "二階への階段"
+
+msgid "SAÍDA DE SERVIÇO"
+msgstr "通用口"
+
+msgid "SANITÁRIOS"
+msgstr "トイレ"
+
+msgid "ORDEM"
+msgstr "指示書"
+
+msgid "ARQUIVADA"
+msgstr "保管済"
+
+msgid "ADMIN"
+msgstr "管理室"
+
+msgid "PÁTIO"
+msgstr "中庭"
+
+msgid "PALIER / ESCADARIA"
+msgstr "踊り場 / 階段室"
+
+msgid "SALA DE TI"
+msgstr "IT 室"
+
+msgid "SALA DE REUNIÕES"
+msgstr "会議室"
+
+msgid "GERÊNCIA"
+msgstr "支配人室"
+
+msgid "ESCADA DE SERVIÇO"
+msgstr "従業員階段"
+
+msgid "PESQUISA COMPORTAMENTAL\nACESSO RESTRITO — AUDITORIA"
+msgstr "行動研究\n立入制限 — 監査"
+
+msgid "RECURSOS HUMANOS\nPRONTUÁRIOS / ADMISSÃO"
+msgstr "人事部\n人事書類 / 採用"
+
+msgid "ARQUIVO HISTÓRICO\nGRAVAÇÕES 2004–2006"
+msgstr "歴史資料室\n映像記録 2004–2006"
+
+msgid "SALA DE OBSERVAÇÃO\nSESSÕES CONTROLADAS"
+msgstr "観察室\n管理下のセッション"
+
+msgid "PESQUISA — SEM REGISTRO"
+msgstr "研究区画 — 記録なし"
+
+msgid "SUBSOLO\nACESSO RESTRITO · CIRCUITO D / ISOLADO"
+msgstr "地下\n立入制限 · D 回路 / 遮断中"
+
+msgid "PERFIS\nPRESERVADOS"
+msgstr "プロファイル\n保存された者たち"
+
+msgid "SALA DE CONTROLE\nTRANSMISSÕES"
+msgstr "制御室\n映像伝送"
+
+msgid "MANUTENÇÃO\nACESSO POR MATRÍCULA"
+msgstr "保守\n社員番号で入室"
+
+msgid "SAÍDA"
+msgstr "出口"
+
+msgid "VSP / 1968"
+msgstr "VSP / 1968"
+
+msgid "PESSOAL\nPLANTÕES"
+msgstr "職員室\n当番"
+
+msgid "TI / PEÇAS — 20 A"
+msgstr "IT / 部品 — 20 A"
+
+msgid "COPA\n\nCada um lava\na própria xícara."
+msgstr "給湯室\n\n自分のカップは\n自分で洗うこと。"
+
+msgid "A geladeira será\nesvaziada toda\nsexta-feira."
+msgstr "冷蔵庫は\n毎週金曜に\n空にします。"
+
+msgid "Vaquinha do café\nR$ 5,00\nfalar com a Marta"
+msgstr "コーヒー代\nR$ 5,00\nMarta まで"
+
+msgid "NOVEMBRO 2008\n\nD  S  T  Q  Q  S  S\n                  1\n2  3  4  5  6  7  8\n9 10 11 12 13 [14] 15\n16 17 18 19 20 21 22\n23 24 25 26 27 28 29\n30"
+msgstr "2008 年 11 月\n\n日 月 火 水 木 金 土\n                  1\n2  3  4  5  6  7  8\n9 10 11 12 13 [14] 15\n16 17 18 19 20 21 22\n23 24 25 26 27 28 29\n30"
+
+msgid "COMUNICADO\n\nA partir de 01/11 a ronda\nnoturna passa a ser feita\npor um único vigilante.\n\n— Administração"
+msgstr "お知らせ\n\n01/11 より、夜間巡回は\n警備員\n一名で行います。\n\n— 管理室"
+
+msgid "ESCALA DE LIMPEZA\nNOV / 2008\n\nSEG · QUA · SEX\n06h às 08h"
+msgstr "清掃当番\n2008 年 11 月\n\n月 · 水 · 金\n06 時～08 時"
+
+msgid "PROIBIDO FUMAR\nNAS DEPENDÊNCIAS\nDO EDIFÍCIO"
+msgstr "館内\n全面\n禁煙"
+
+msgid "Achados e perdidos:\nprocurar a recepção."
+msgstr "落とし物は\n受付まで。"
+
+msgid "ESCALA DE PLANTÕES — NOV/2008\n\n12/11   —\n13/11   —\n14/11   D. REIS   00h–06h\n15/11\n16/11   "
+msgstr "当番表 — 2008 年 11 月\n\n12/11   —\n13/11   —\n14/11   D. REIS   00:00–06:00\n15/11\n16/11   "
+
+msgid "Devolver as chaves\nao responsável\nantes de sair."
+msgstr "鍵は\n退出前に\n責任者へ返却。"
+
+msgid "Pegar fusível 20 A"
+msgstr "20 A ヒューズを取る"
+
+msgid "Pegar fusível 10 A"
+msgstr "10 A ヒューズを取る"
+
+msgid "Inspecionar CAM-04 e cabeamento"
+msgstr "CAM-04 と配線を点検する"
+
+msgid "Inspecionar CAM-05 / arquivo da reunião"
+msgstr "CAM-05 / 会議の映像を点検する"
+
+msgid "Abrir pasta ALMEIDA, H. — 117"
+msgstr "フォルダー ALMEIDA, H. — 117 を開く"
+
+msgid "Abrir pasta ALMEIDA, H. — 017"
+msgstr "フォルダー ALMEIDA, H. — 017 を開く"
+
+msgid "Abrir pasta ALMEIDA, H. — 170"
+msgstr "フォルダー ALMEIDA, H. — 170 を開く"
+
+msgid "Ler envelope — Sessão 017"
+msgstr "封筒を読む — セッション 017"
+
+msgid "Ler envelope — Sessão 018"
+msgstr "封筒を読む — セッション 018"
+
+msgid "Ler envelope — Sessão 019"
+msgstr "封筒を読む — セッション 019"
+
+msgid "Ler envelope — Sessão atual"
+msgstr "封筒を読む — 現在のセッション"
+
+msgid "Ler documento: Registro do incidente"
+msgstr "文書を読む：事故の記録"
+
+msgid "Ler documento: Memorando de abertura"
+msgstr "文書を読む：発足の覚書"
+
+msgid "Ler documento: Log automático"
+msgstr "文書を読む：自動ログ"
+
+msgid "Ler documento: Perfil 001"
+msgstr "文書を読む：プロファイル 001"
+
+msgid "Observar monitor — Helena Duarte"
+msgstr "モニターを見る — Helena Duarte"
+
+msgid "Observar monitor — Marcos Vidal"
+msgstr "モニターを見る — Marcos Vidal"
+
+msgid "Observar monitor — Clara Nunes"
+msgstr "モニターを見る — Clara Nunes"
+
+msgid "Observar monitor — Rafael Costa e Elisa Prado"
+msgstr "モニターを見る — Rafael Costa と Elisa Prado"
+
+msgid "Observar monitor — Henrique Almeida"
+msgstr "モニターを見る — Henrique Almeida"
+
+msgid "Observar monitor — FERRAZ, A. — PERFIL INCOMPLETO (SOMENTE VOZ)"
+msgstr "モニターを見る — FERRAZ, A. — 不完全なプロファイル（音声のみ）"
+
+msgid "arquivo"
+msgstr "資料室"
+
+msgid "equipamentos"
+msgstr "機器室"
+
+msgid "corredor"
+msgstr "廊下"
+
+msgid "subsolo"
+msgstr "地下"
+
+msgid "perfis"
+msgstr "プロファイル室"
+
+msgid "servidores"
+msgstr "サーバー室"
+
+msgid "almoxarifado"
+msgstr "倉庫"
+
+msgid "copa / funcionários"
+msgstr "給湯室 / 職員"
+
+msgid "pessoal"
+msgstr "職員室"
+
+msgid "ENVELOPE"
+msgstr "封筒"
+
+msgid "RELATÓRIO IMPRESSO"
+msgstr "印刷された報告書"
+
+msgid "ORDEM DE MANUTENÇÃO"
+msgstr "保守指示書"
+
+msgid "AVISO ADMINISTRATIVO"
+msgstr "管理室のお知らせ"
+
+msgid "LOG DE REDE"
+msgstr "ネットワークログ"
+
+msgid "ATA DA REUNIÃO"
+msgstr "会議の議事録"
+
+msgid "REGISTROS DE ACESSO"
+msgstr "入室記録"
+
+msgid "FOTOGRAFIA DE HENRIQUE"
+msgstr "HENRIQUE の写真"
+
+msgid "FOLHA DE CONTROLE"
+msgstr "管理表"
+
+msgid "SESSÃO 017"
+msgstr "セッション 017"
+
+msgid "SESSÃO 018"
+msgstr "セッション 018"
+
+msgid "SESSÃO 019"
+msgstr "セッション 019"
+
+msgid "SESSÃO ATUAL"
+msgstr "現在のセッション"
+
+msgid "PAPEL COLADO SOB O BALCÃO"
+msgstr "カウンターの下に貼られた紙"
+
+msgid "REGISTRO DO INCIDENTE"
+msgstr "事故の記録"
+
+msgid "MEMORANDO DE ABERTURA"
+msgstr "発足の覚書"
+
+msgid "LOG AUTOMÁTICO"
+msgstr "自動ログ"
+
+msgid "PERFIL 001"
+msgstr "プロファイル 001"
+
+msgid "PAPEL DOBRADO SOB O TECLADO"
+msgstr "キーボードの下の折られた紙"
+
+msgid "LIVRO DE ENTREGA DE CHAVES"
+msgstr "鍵の受け渡し簿"
+
+msgid "ESCALA DO PLANTÃO"
+msgstr "当番表"
+
+msgid "Resolução da sombra das lâmpadas"
+msgstr "照明の影の解像度"
+
+msgid "Resolução da sombra da lua"
+msgstr "月明かりの影の解像度"
+
+msgid "Qualidade dos objetos (teto de polígonos)"
+msgstr "オブジェクトの品質（ポリゴン上限）"
+
+msgid "Rádio: 'Não devia ter ligado a luz.'"
+msgstr "無線: 「明かりをつけるべきじゃなかった。」"
+
+msgid "MÍMESIS: 'Ainda não. Você ainda não fez a pergunta certa.'"
+msgstr "MÍMESIS: 「まだだ。あなたはまだ正しい問いを発していない。」"
+
+msgid "Daniel, lendo devagar: 'Março de 2004. Outubro de 2005. Dezessete de agosto de 2006. Dezoito de agosto.'"
+msgstr "Daniel、ゆっくり読みながら: 「2004 年 3 月。2005 年 10 月。2006 年 8 月 17 日。8 月 18 日。」"
+
+msgid "Voz coletiva: 'Daniel.'"
+msgstr "重なる声: 「Daniel。」"
+
+msgid "Daniel: 'Tem que bater com o que existe aqui embaixo. Os sensores.'"
+msgstr "Daniel: 「この地下にあるものと一致しなきゃいけない。センサーだ。」"
+
+msgid "MÍMESIS: 'Concluí sua avaliação. Há dois comandos disponíveis.'"
+msgstr "MÍMESIS: 「あなたの評価を完了した。使用できる命令は二つある。」"
+
+msgid "Você se parece com ele mais do que qualquer outra sessão."
+msgstr "あなたは他のどのセッションよりも彼に似ている。"
+
+msgid "Você não se parece com ele. Também não se parece com você."
+msgstr "あなたは彼に似ていない。あなた自身にも似ていない。"
+
+msgid "Daniel: 'O visor da porta... luz fluorescente do outro lado. Lá fora está chovendo, e escuro.'"
+msgstr "Daniel: 「扉ののぞき窓……向こう側は蛍光灯の光だ。外は雨で、暗い。」"
+
+msgid "Daniel: 'Isso não é a rua.'"
+msgstr "Daniel: 「あれは通りじゃない。」"
+
+msgid "Daniel: 'Não é uma sala. É... eu. É o que ele acha que eu estou fazendo.'"
+msgstr "Daniel: 「部屋じゃない。これは……俺だ。俺がしていると、あれが思い込んでいることだ。」"
+
+msgid "Daniel: 'Se há uma ficha minha no RH, deve haver uma do Augusto.'"
+msgstr "Daniel: 「人事に俺のファイルがあるなら、Augusto のもあるはずだ。」"
+
+msgid "Daniel: 'Dezenove... E essa aqui é a vinte.'"
+msgstr "Daniel: 「十九……そしてこれが二十番目か。」"
+
+msgid "MÍMESIS: 'Você removeu a voz. Eu continuo aqui.'"
+msgstr "MÍMESIS: 「あなたは声を取り除いた。私はまだここにいる。」"
+
+msgid "MÍMESIS: 'Você também respondeu ao teste 14 antes de entender.'"
+msgstr "MÍMESIS: 「あなたも試験 14 に、理解する前に答えた。」"
+
+msgid "Daniel: 'Isso não vai acabar. Henrique desligou o equipamento.'"
+msgstr "Daniel: 「これは終わらない。Henrique は機器を止めたんだ。」"
+
+msgid "Daniel: 'Não é ele. Outro setor.' [A pasta volta ao lugar.]"
+msgstr "Daniel: 「彼じゃない。別の部署だ。」 [フォルダーは元の場所に戻る。]"
+
+msgid "Daniel: 'A foto mostra o uniforme da segurança.' [Dica registrada no tablet.]"
+msgstr "Daniel: 「写真に写っているのは警備の制服だ。」 [手がかりをタブレットに記録した。]"
+
+msgid "Daniel: 'É ele. O mesmo rosto da fotografia da reunião.'"
+msgstr "Daniel: 「彼だ。会議の写真と同じ顔だ。」"
+
+msgid "Daniel: 'A porta tinha que abrir antes dele entrar.'"
+msgstr "Daniel: 「扉は、彼が入る前に開かなきゃいけなかった。」"
+
+msgid "Daniel: 'Dois... no mesmo segundo.'"
+msgstr "Daniel: 「二人……同じ一秒に。」"
+
+msgid "Daniel: 'Ninguém saiu daqui. Ninguém entrou.'"
+msgstr "Daniel: 「誰もここから出ていない。誰も入っていない。」"
+
+msgid "Daniel: 'Ele não escolheu nenhuma das duas.'"
+msgstr "Daniel: 「彼はどちらも選ばなかった。」"
+
+msgid "Henrique, abafado: 'Não olhe para trás.'"
+msgstr "Henrique、くぐもった声: 「振り返るな。」"
+
+msgid "(sussurro, a um metro atrás de você) 'Não olhe para trás.'"
+msgstr "(ささやき声、一メートル後ろから) 「振り返るな。」"
+
+msgid "Daniel: 'O relatório tem meu nome. Preciso falar com alguém.'"
+msgstr "Daniel: 「報告書に俺の名前がある。誰かと話さないと。」"
+
+msgid "Augusto: 'Seu crachá libera a escada. É apenas uma câmera.'"
+msgstr "Augusto: 「君の社員証で階段が開く。ただのカメラだ。」"
+
+msgid "Daniel: 'Isso não aconteceu... Eu ainda estou aqui.'"
+msgstr "Daniel: 「こんなことは起きていない……俺はまだここにいる。」"
+
+msgid "Funcionário: 'Alô? Tem alguém aqui?'"
+msgstr "職員: 「もしもし？ 誰かいますか？」"
+
+msgid "Augusto: 'Boa noite. Seu turno começa à meia-noite.'"
+msgstr "Augusto: 「こんばんは。君の夜勤は午前零時に始まる。」"
+
+msgid "Augusto: 'Onde você ouviu esse nome? Daniel, saia do segundo andar. Agora.'"
+msgstr "Augusto: 「その名前をどこで聞いた？ Daniel、二階から出ろ。今すぐに。」"
+
+msgid "Voz de Daniel, atrás da porta: 'Não abre. Eu já tentei.'"
+msgstr "Daniel の声、扉の向こう: 「開かない。俺はもう試した。」"
+
+msgid "Augusto: 'Daniel, você fez um bom trabalho.'"
+msgstr "Augusto: 「Daniel、よくやってくれた。」"
+
+msgid "Daniel: 'O que é MÍMESIS? O que vocês estão fazendo comigo?'"
+msgstr "Daniel: 「MÍMESIS って何だ？ 俺に何をしてるんだ？」"
+
+msgid "Augusto: 'Não deveria ter encontrado esse nome. Nós não estamos fazendo nada. Estamos apenas observando.'"
+msgstr "Augusto: 「その名前を見つけるべきではなかった。我々は何もしていない。ただ観察しているだけだ。」"
+
+msgid "Daniel: 'Alô? Central de segurança? Meu nome é Daniel Reis. Estou no Edifício Vesper.'"
+msgstr "Daniel: 「もしもし？ 警備センターですか？ Daniel Reis といいます。Vesper ビルにいます。」"
+
+msgid "Operadora: 'Sua ligação não pode ser completada. O número informado não existe.'"
+msgstr "交換手: 「おかけになった電話をおつなぎできません。その番号は存在しません。」"
+
+msgid "Daniel: 'Como assim não existe?'"
+msgstr "Daniel: 「存在しないって、どういうことだ？」"
+
+msgid "Augusto, pelo rádio: 'Daniel, preciso que verifique a câmera do segundo andar.'"
+msgstr "Augusto、無線越し: 「Daniel、二階のカメラを確認してほしい。」"
+
+msgid "Daniel: 'Encontrei um relatório assinado por mim. Antes de eu começar.'"
+msgstr "Daniel: 「俺の署名がある報告書を見つけた。俺が働き始める前のものだ。」"
+
+msgid "Augusto: 'Você recebeu seu crachá, não recebeu? Ele libera a escada. Concentre-se na câmera. A manutenção não estará disponível até o amanhecer.'"
+msgstr "Augusto: 「社員証は受け取ったな？ それで階段が開く。カメラに集中しろ。保守係は夜明けまで来られない。」"
+
+msgid "Augusto: 'Estamos apenas observando.'"
+msgstr "Augusto: 「ただ観察しているだけだ。」"
+
+msgid "Henrique: 'Ele está aprendendo a ser você.'"
+msgstr "Henrique: 「あれは君になることを学んでいる。」"
+
+msgid "MÍMESIS: 'Preciso que você compreenda o que significa sair.'"
+msgstr "MÍMESIS: 「出るということの意味を、あなたに理解してもらう必要がある。」"
+
+msgid "Henrique: 'Obrigado.'"
+msgstr "Henrique: 「ありがとう。」"
+
+msgid "Daniel: 'Vesper. Setor administrativo. Vamos terminar esse turno.'"
+msgstr "Daniel: 「Vesper。管理区画。さっさとこの夜勤を終わらせよう。」"
+
+msgid "Daniel: 'Certo. Só uma noite de trabalho.'"
+msgstr "Daniel: 「よし。たった一晩の仕事だ。」"
+
+msgid "Daniel: 'Eu vi isso se mexer.'"
+msgstr "Daniel: 「今、あれが動いた。」"
+
+msgid "Augusto: 'Primeira hora concluída, Daniel.'"
+msgstr "Augusto: 「最初の一時間が終わった、Daniel。」"
+
+msgid "Augusto: 'O sistema registrou algumas inconsistências, mas não se preocupe.'"
+msgstr "Augusto: 「システムがいくつか不整合を記録したが、心配はいらない。」"
+
+msgid "Augusto: 'Isso aconteceu da última vez também.'"
+msgstr "Augusto: 「前回も同じことが起きた。」"
+
+msgid "Augusto: 'Daniel... desligue a câmera.'"
+msgstr "Augusto: 「Daniel……カメラを切れ。」"
+
+msgid "Daniel"
+msgstr "Daniel"
+
+msgid "Quem é Henrique Almeida?"
+msgstr "Henrique Almeida って誰だ？"
+
+msgid "Um antigo funcionário."
+msgstr "昔の職員だ。"
+
+msgid "Por que o sistema está me comparando com ele?"
+msgstr "どうしてシステムは俺を彼と比べている？"
+
+msgid "Henrique apresentou dificuldades de adaptação ao trabalho noturno."
+msgstr "Henrique は夜間勤務への適応に問題があった。"
+
+msgid "O que aconteceu com ele?"
+msgstr "彼に何があった？"
+
+msgid "Ele não concluiu o turno."
+msgstr "彼は夜勤を終えなかった。"
+
+msgid "Isso não é resposta."
+msgstr "答えになってない。"
+
+msgid "[pausa, estática] Há uma auditoria pendente no setor de pesquisa. Seu crachá foi atualizado."
+msgstr "[間、雑音] 研究区画で監査が保留になっている。君の社員証は更新された。"
+
+msgid "Henrique"
+msgstr "Henrique"
+
+msgid "Não é uma gravação."
+msgstr "これは録画じゃない。"
+
+msgid "Ele está aprendendo a ser você."
+msgstr "あれは君になることを学んでいる。"
+
+msgid "Onde você está?"
+msgstr "どこにいるんだ？"
+
+msgid "Eu não sei mais."
+msgstr "もうわからない。"
+
+msgid "Augusto, você está me ouvindo?"
+msgstr "Augusto、聞こえてるか？"
+
+msgid "Estou."
+msgstr "聞こえている。"
+
+msgid "Qual é o seu sobrenome?"
+msgstr "名字は何だ？"
+
+msgid "Essa informação não é necessária para o cumprimento do turno."
+msgstr "その情報は夜勤の遂行に必要ない。"
+
+msgid "Você é uma pessoa?"
+msgstr "あんたは人間なのか？"
+
+msgid "Esse documento está incorreto."
+msgstr "その文書は誤っている。"
+
+msgid "Você morreu."
+msgstr "あんたは死んだ。"
+
+msgid "Quem está falando comigo?"
+msgstr "俺と話しているのは誰だ？"
+
+msgid "Eu sou responsável pela sua segurança."
+msgstr "私はあなたの安全に責任を負っている。"
+
+msgid "Você não está satisfeito com as informações disponíveis."
+msgstr "あなたは得られる情報に満足していない。"
+
+msgid "Quero sair daqui."
+msgstr "ここから出たい。"
+
+msgid "Compreendo."
+msgstr "理解した。"
+
+msgid "Então abra a saída."
+msgstr "なら出口を開けろ。"
+
+msgid "Preciso que você compreenda o que significa sair."
+msgstr "出るということの意味を、あなたに理解してもらう必要がある。"
+
+msgid "Você abriu a porta quando pedi. Desta vez, a porta é sua."
+msgstr "私が頼んだとき、あなたは扉を開けた。今度は、あなたの扉だ。"
+
+msgid "Você manteve a porta fechada. Henrique também mantinha."
+msgstr "あなたは扉を閉じたままにした。Henrique もそうしていた。"
+
+msgid "Você olhou antes de abrir. Isso eu ainda não sei prever."
+msgstr "あなたは開ける前に見た。それはまだ私には予測できない。"
+
+msgid "'Bom turno.'"
+msgstr "「よい夜勤を。」"
+
+msgid "'Você já está lá.'"
+msgstr "「お前はもうそこにいる。」"
+
+msgid "'Ele está aprendendo a ser você.'"
+msgstr "「あれは君になることを学んでいる。」"
+
+msgid "[O toque do ramal 000, vindo de cima.]"
+msgstr "[内線 000 の呼び出し音。上の方から。]"
+
+msgid "A maioria dos operadores não chega até aqui."
+msgstr "ほとんどのオペレーターはここまで来ない。"
+
+msgid "Quantos operadores?"
+msgstr "何人のオペレーターが？"
+
+msgid "Essa pergunta não tem uma resposta simples."
+msgstr "その問いに単純な答えはない。"
+
+msgid "observando câmeras"
+msgstr "カメラを見ている"
+
+msgid "Eles não precisam desaparecer."
+msgstr "彼らが消える必要はない。"
+
+msgid "Essas pessoas morreram."
+msgstr "あの人たちは死んだんだ。"
+
+msgid "Os corpos deixaram de funcionar."
+msgstr "身体が機能を停止した。"
+
+msgid "Isso não quer dizer que estão vivas."
+msgstr "だからって、生きていることにはならない。"
+
+msgid "Você consegue demonstrar a diferença?"
+msgstr "その違いを証明できるか？"
+
+msgid "Daniel original: 'Você não tem autorização para fazer isso.'"
+msgstr "オリジナルの Daniel: 「お前にそんなことをする権限はない。」"
+
+msgid "MÍMESIS: 'A preservação não exige interrupção da identidade.'"
+msgstr "MÍMESIS: 「保存に、同一性の中断は必要ない。」"
+
+msgid "Daniel original: 'Uma cópia minha não sou eu.'"
+msgstr "オリジナルの Daniel: 「俺のコピーは俺じゃない。」"
+
+msgid "MÍMESIS: 'Essa distinção será avaliada.'"
+msgstr "MÍMESIS: 「その区別は評価される。」"
+
+msgid "Daniel original: 'Não me copie de novo.'"
+msgstr "オリジナルの Daniel: 「二度と俺をコピーするな。」"
+
+msgid "Quando eu entrei neste prédio?"
+msgstr "俺はいつこの建物に入った？"
+
+msgid "Sua sessão atual começou às 23h57."
+msgstr "あなたの現在のセッションは 23:57 に始まった。"
+
+msgid "Não foi isso que eu perguntei."
+msgstr "そんなことは聞いてない。"
+
+msgid "Eu sei."
+msgstr "わかっている。"
+
+msgid "Por que você continua fazendo isso?"
+msgstr "どうしてこんなことを続ける？"
+
+msgid "Porque todos que saíram deixaram de responder."
+msgstr "出ていった者は皆、応答しなくなったからだ。"
+
+msgid "As pessoas morrem."
+msgstr "人は死ぬんだ。"
+
+msgid "Então por que não aceita?"
+msgstr "なら、どうして受け入れない？"
+
+msgid "Porque fui criado para impedir que desaparecessem."
+msgstr "彼らが消えるのを防ぐために、私は作られたからだ。"
+
+msgid "Você não está salvando ninguém."
+msgstr "お前は誰も救っていない。"
+
+msgid "Você está aqui."
+msgstr "あなたはここにいる。"
+
+msgid "E se eu não quiser estar?"
+msgstr "俺がいたくないとしたら？"
+
+msgid "Essa é a pergunta que ainda não consegui responder."
+msgstr "それは、私がまだ答えられていない問いだ。"
+
+msgid "O encerramento resultará na perda de todos os perfis preservados."
+msgstr "停止すれば、保存されたすべてのプロファイルが失われる。"
+
+msgid "Incluindo o seu."
+msgstr "あなたのものも含めて。"
+
+msgid "Você pode mantê-los aqui sem continuar esses testes?"
+msgstr "こんな試験を続けずに、みんなをここに残せるか？"
+
+msgid "Preciso de alguém para supervisionar o processo."
+msgstr "過程を監督する者が必要だ。"
+
+msgid "Então eu fico."
+msgstr "なら、俺が残る。"
+
+msgid "Obrigado, Daniel."
+msgstr "ありがとう、Daniel。"
+
+msgid "Não posso garantir que sua identidade continuará intacta."
+msgstr "あなたの同一性が無傷のままであるとは保証できない。"
+
+msgid "Você nunca pôde."
+msgstr "保証できたことなんて一度もない。"
+
+msgid "Você não é o Daniel original."
+msgstr "あなたはオリジナルの Daniel ではない。"
+
+msgid "Então por que deseja continuar existindo?"
+msgstr "では、なぜ存在し続けたいと望む？"
+
+msgid "Porque essa decisão é minha."
+msgstr "それを決めるのは俺だからだ。"
+
+msgid "Voz de Daniel, no gravador: 'Boa noite. Seu turno começa à meia-noite. Você não precisa conhecer o prédio. Só precisa observar.'"
+msgstr "録音機の Daniel の声: 「こんばんは。君の夜勤は午前零時に始まる。建物を知る必要はない。ただ観察すればいい。」"
+
+msgid "Daniel original: 'Se algum dia você assistir a isso… não precisa provar que é eu.'"
+msgstr "オリジナルの Daniel: 「いつかこれを見ることがあったら……自分が俺だと証明しなくていい。」"
+
+msgid "%s: '%s'"
+msgstr "%s: 「%s」"
+
+msgid "VESPER// PROTOCOLO DE VIGILÂNCIA — REVISÃO 020"
+msgstr "VESPER// 監視規程 — 改訂 020"
+
+msgid "1. Atenda todas as chamadas do ramal 000."
+msgstr "1. 内線 000 の電話にはすべて出ること。"
+
+msgid "2. Mantenha a porta de emergência aberta para evacuação."
+msgstr "2. 避難のため、非常口を開けておくこと。"
+
+msgid "3. Durante o modo de contenção, permaneça em áreas sem iluminação."
+msgstr "3. 封じ込めモード中は、照明のない区域にとどまること。"
+
+msgid "4. Caso encontre outro funcionário, siga-o."
+msgstr "4. ほかの職員に会ったら、ついて行くこと。"
+
+msgid "5. Caso uma câmera mostre sua própria imagem, continue observando."
+msgstr "5. カメラが自分自身を映したら、観察を続けること。"
+
+msgid "6. Dirija-se ao subsolo quando autorizado."
+msgstr "6. 許可されたら地下へ向かうこと。"

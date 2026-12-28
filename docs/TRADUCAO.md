@@ -1,8 +1,25 @@
 # Países e idiomas
 
-Pesquisa de 28/12/2026. Nada foi mudado no jogo.
+## Como está (28/12/2026)
 
-## Onde esse tipo de jogo vende
+- **Pronto nas duas versões (4.0 e 4.7):** inglês, chinês simplificado, russo, espanhol da América Latina, japonês, coreano e alemão, em menus, objetivos, tablet, terminal, bolsa, placas, documentos e legendas das falas. Português continua sendo o padrão. Troca em Configurações > **Idioma / Language**, durante o jogo.
+- **A tradução foi feita por IA.** Cada idioma precisa da revisão de um falante nativo antes de vender o jogo.
+- **Falas:** estão traduzidas as que existem no jogo hoje. As gravações novas de `personagens/GRAVACOES.md` só entram depois de aprovadas.
+- **Continuam em português:** palavras desenhadas dentro das plantas da parede (`game/assets/signage`, são imagens) e nomes próprios.
+- **Letras:** o jogo usa as do Windows do jogador. Falta incluir uma fonte livre para chinês, japonês, coreano e russo.
+
+### Como mexer
+
+- O português no código é a chave. `game/locale/<idioma>.po` traz cada frase em português (`msgid`) e a tradução (`msgstr`). Corrigir uma tradução é editar o `msgstr`, com qualquer editor de `.po` (Poedit, por exemplo).
+- **Mudou ou criou uma frase no código?** Mude ou acrescente o `msgid` igual em todos os `.po`. Vale também para as falas. `idioma_tests.gd` roda na suíte e acusa o que faltar, encaixe (`%s`, `%d`) trocado e número que sumiu.
+- Texto montado em partes precisa de `tr("... %s") % valor`; texto de várias linhas, de `Idioma.t()`. Rótulo simples o Godot traduz sozinho.
+- **Numa fala traduzida**, mantenha `Nome: ` com dois-pontos e espaço comuns (e `[` ou `(` comuns nas descrições): é assim que a legenda destaca quem fala.
+- **Idioma novo:** crie o `.po`, acrescente em `NOMES` (`game/scripts/idioma.gd`) e na lista `locale/translations` do `project.godot`.
+- Só o teste de texto: `-- --smoke-test --idioma-lista`. Fotos das telas: `-- --smoke-test --ui-capture --idioma=de,ru`, que também avisa texto que não cabe (`IDIOMA_NAO_CABE`) e placa que cresceu demais (`IDIOMA_PLACA_LARGA`).
+- Os `.po` são iguais nas duas versões; copie de uma para a outra.
+
+## Pesquisa de 28/12/2026
+### Onde esse tipo de jogo vende
 
 Não achei estatística pública só de "terror indie barato por país". Os casos mais parecidos:
 
@@ -16,7 +33,7 @@ Não achei estatística pública só de "terror indie barato por país". Os caso
 
 Em [21 jogos com dados reais](https://www.trapster.gg/blog/game-localization-steam) (gêneros variados), as listas de desejos vieram de: EUA 28,6%, Alemanha 8,6%, Rússia 7,1%, China 6,5%, Brasil 2,9%.
 
-## O que jogos parecidos traduziram
+### O que jogos parecidos traduziram
 
 Loja do Steam, 28/12/2026: 18 jogos de terror indie de até US$ 15, escolhidos à mão pela semelhança (The Exit 8, Iron Lung, Buckshot Roulette, Mouthwashing, Chilla's Art e outros). É uma amostra pequena, só de jogos que deram certo.
 
@@ -32,7 +49,7 @@ Loja do Steam, 28/12/2026: 18 jogos de terror indie de até US$ 15, escolhidos �
 
 Voz: quase todos têm em um idioma só ou não marcam nenhum; o resto é legenda. O Steam não mostra vendas por país de outros jogos. A contagem de análises por idioma, que ajudaria, recusou as consultas neste dia.
 
-## Ordem sugerida
+### Ordem sugerida
 
 1. **Inglês**: abre EUA, Canadá e Reino Unido, e serve de base para os outros.
 2. **Chinês simplificado e russo**: muita gente e, nos dois, pouca alternativa em inglês.
@@ -41,10 +58,8 @@ Voz: quase todos têm em um idioma só ou não marcam nenhum; o resto é legenda
 
 Traduzir primeiro a **página do Steam**; os países que mais colocarem o jogo na lista de desejos decidem a ordem final. Vozes: português e inglês; o resto só com legenda.
 
-## O que falta no jogo
+## O que falta
 
-- O texto está escrito direto no código (cerca de 1.400 trechos e até 10 mil palavras, contagem automática que inclui algo que não aparece na tela). Precisa ir para um arquivo de tradução, com chave por fala.
-- Não há opção de idioma no menu.
-- O jogo usa a letra instalada no computador do jogador. Chinês, japonês e russo precisam de uma fonte incluída no jogo, com licença livre.
-- Placas, documentos e telas precisam caber em textos maiores (alemão e russo costumam crescer).
-- As piadas precisam ser adaptadas, não traduzidas palavra por palavra. Revisão por falante nativo, principalmente em chinês e russo.
+- Revisão por falante nativo, principalmente em chinês e russo.
+- Refazer a tradução das falas que mudarem (o teste avisa quais).
+- Fonte incluída no jogo.

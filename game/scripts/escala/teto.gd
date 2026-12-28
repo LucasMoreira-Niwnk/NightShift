@@ -16,7 +16,7 @@ const DESVIO_CAMERA := {2: -0.8, 3: -0.3, 6: -0.5}
 # Cobertura do lado de fora com o mesmo material: marquise, alpendre da cópia dela.
 const LADO_DE_FORA := [Vector2(0, 14), Vector2(160, 113.5)]
 # Prédio por fora, escadas, portas e figuras não têm nada preso em forro de sala.
-const PULAR := ["building_exterior.gd", "folded_stairs.gd", "door.gd", "drifting_fog.gd", "memesis.gd", "memesis_corpo.gd", "memesis_malha.gd"]
+const PULAR := ["building_exterior.gd", "folded_stairs.gd", "door.gd", "drifting_fog.gd", "faiscas.gd", "memesis.gd", "memesis_corpo.gd", "memesis_malha.gd"]
 
 var lajes: Array[AABB] = []
 var caixas := {}

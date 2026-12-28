@@ -4,6 +4,26 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-28 — Claude — fio arrebentado com faísca, marca no forro e mancha que dobra na quina
+
+**Estado:** branch `feat/escala-do-personagem`, enviada e integrada em `main` a pedido do usuário. O mesmo está na outra versão.
+
+- **Luminária caída** (`abandono/kit.gd`, `pendurar`): um fio inteiro segura a ponta alta; o da ponta baixa está meio arrebentado, com fiapos de cobre. Lado, tombo e giro variam conforme o lugar.
+- **Faíscas** (`abandono/faiscas.gd`, novo): saem do fio partido na batida em que as luzes piscam (`ultima_batida` de `chapter_world.gd`). Sem energia no prédio, ou no corredor quando é ele, não há faísca.
+- **Marca no forro** (`marca_da_calha`): tinta mais clara do tamanho da luminária, com a beirada suja. `CALHA` é a medida depois de `escala/formas.gd` (1,23 x 0,055 m).
+- **Manchas** (`abandono/dobras.gd`, novo): mofo, trinca e infiltração a menos de 30 cm de uma quina encostam nela e continuam no teto, no chão ou na parede vizinha. A infiltração cresce em vez de andar, porque a goteira cai dela. Pocinha a menos de 75 cm da parede deixa o pé dela úmido. Reboco quebrado só dobra se já toca na quina.
+- Dois mofos (arquivo e reuniões) tinham ficado dentro do forro quando ele baixou; voltaram para a parede.
+
+**Cuidado:** `dobras.gd` acha as quinas pela colisão, então roda três passos de física depois da montagem. Mancha nova não precisa de nada: a regra vale para todo decalque de `textures/abandono`.
+
+**Testes:** `abandono_tests.gd` ganhou "faíscas" e "dobras".
+
+**Validado nesta versão:** suíte completa com código 0 e 15 `_TEST_OK`; escala com 0 falha em 1275, abandono 0 em 66865 e `prop_layout` 0 em 97; fotos escondidas das luminárias e das manchas dos dois primeiros andares.
+
+**Não validado:** partida jogada por uma pessoa; fotos das manchas do 3º andar.
+
+---
+
 ## 2026-12-28 — Claude — luminárias, maçaneta dos dois lados e luz na fachada
 
 **Estado:** commitado na branch local `feat/escala-do-personagem`, sem envio ao GitHub. O mesmo está na outra versão.

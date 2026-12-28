@@ -4,6 +4,28 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-28 — Claude — luminárias, maçaneta dos dois lados e luz na fachada
+
+**Estado:** commitado na branch local `feat/godot-4.7-escala-do-personagem`, sem envio ao GitHub. O mesmo está na outra versão.
+
+**Pedido do usuário (5 pontos, com fotos):**
+
+- **Luminária caída atravessando o teto:** `lampada_apagada(..., solta=true)` (`abandono/kit.gd`) agora pende torta abaixo do forro, por um fio em cada ponta; cada fio sai de um furo no gesso (`furo_no_forro`). A do corredor do térreo foi de z -12,4 para -9,2, porque no lugar antigo entrou uma acesa.
+- **Modelo antigo de luminária:** sobrava no almoxarifado, na copa e na sala de pessoal. Essas salas (`novas_salas.tscn`) usam cópias do modelo com outro nome (`scenery_models/variant_*`); `Formas.modelo()` acha o arquivo de origem pelo `source_scene`.
+- **Vazamento de luz na fachada:** só no Ultra. O foco laranja da rua (`ultra_graphics.gd`, `RUA`) nascia do lado de fora e pintava um círculo na parede. Agora nasce rente ao vidro, por dentro. O claro no alto do 3º andar é a arandela de lá e continua.
+- **Maçaneta:** o modelo só tem de um lado; `portas.gd` (`macaneta_de_tras`) espelha na outra face e ela gira junto.
+- **Luz que pisca sem lâmpada:** `escala/luminarias.gd` (novo) põe luminária no fundo do corredor do térreo e em todo o subsolo, onde havia só uma caixinha escura (arandela na escada, fluorescente nas salas).
+
+**Cuidado:** na escada de serviço o modelo da arandela foi movido no editor, longe do nó dela. Meça pela caixa do modelo, não pela posição do nó.
+
+**Testes:** `escala_tests.gd` ganhou o grupo "lâmpadas" (toda luz que pisca tem lâmpada) e confere maçaneta nas duas faces e as luminárias de `novas_salas`.
+
+**Validado nesta versão:** suíte completa com código 0 e 15 `_TEST_OK`; medidas de escala com 0 falha em 1216 e `prop_layout` 0 em 97; fotos escondidas da luminária caída, dos furos, das portas, da escada do subsolo e, no Ultra, da fachada, da frente, da reunião e da recepção.
+
+**Não validado:** partida jogada por uma pessoa.
+
+---
+
 ## 2026-12-27 — Claude — prédio na escala do personagem
 
 **Estado:** commitado na branch local `feat/godot-4.7-escala-do-personagem`, criada a partir da branch das notas e câmeras, sem envio ao GitHub. O mesmo está na outra versão.

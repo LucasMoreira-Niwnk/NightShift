@@ -11,6 +11,7 @@ const Art = preload("res://scripts/art.gd")
 const ENCOLHE := Vector3(M.PORTA.x / M.PORTA_ANTES.x, M.PORTA.y / M.PORTA_ANTES.y, 1.0)
 const FOLHA_FUNDO := 0.15
 const PAINEL_FUNDO := 0.12
+const MEIO_DA_MADEIRA := -0.0175  # a folha que se vê vai de -0,048 a 0,013 m
 const MEIA_FOLHA := 0.03       # do meio da porta até a madeira que se vê
 # Quanto door.gd estica o modelo para caber em 1,7 x 2,6. A maçaneta desfaz a
 # diferença entre os dois: era oval e volta a ser redonda, e gira sem entortar.
@@ -37,6 +38,8 @@ static func aplicar(game: Node) -> void:
 		fechar_parede(porta.global_transform, pecas)
 	refazer_corrente(game.world.staircases, game.world.doors.patio)
 	portas_de_cenario(game.world, pecas)
+	for porta in game.world.doors.values():
+		if not porta.glazed: macaneta_de_tras(porta)
 
 # ------------------------------------------------------------------ a folha
 
@@ -69,13 +72,20 @@ static func baixar_macaneta(porta: Node3D) -> void:
 	for peca in porta.pivot.get_children():
 		if peca == porta.handle or (peca is MeshInstance3D and is_equal_approx(peca.position.x, porta.handle.position.x)): peca.position.y -= queda
 
+# O modelo só tem maçaneta na frente: espelha as peças na outra face da folha.
+static func macaneta_de_tras(porta: Node3D) -> void:
+	for peca in porta.handle.get_children():
+		if not peca is MeshInstance3D or not peca.visible: continue
+		var copia: Node3D = peca.duplicate()
+		porta.handle.add_child(copia)
+		copia.transform = Transform3D(Basis.from_scale(Vector3(1, 1, -1)), Vector3(0, 0, 2.0 * MEIO_DA_MADEIRA)) * peca.transform
+
 # A corrente do pátio ia da maçaneta antiga até a parede, dos dois lados.
 static func refazer_corrente(escada: Node3D, porta: Node3D) -> void:
 	var antiga := porta.global_transform * AABB(Vector3(0.5, 0.88, -0.25), Vector3(0.4, 0.32, 0.5))
 	for peca in escada.get_children():
 		if peca is MeshInstance3D and antiga.encloses(peca.global_transform * peca.get_aabb()): peca.free()
-	# Só a face de fora tem maçaneta; por dentro a corrente sai da folha.
-	for face in [[-0.04, -0.14, -0.11], [0.1, 0.14, 0.11]]:
+	for face in [[-0.135, -0.14, -0.11], [0.1, 0.14, 0.11]]:
 		var pontos := [Vector3(0.32, 1.06, face[0]), Vector3(0.52, 0.86, face[1]), Vector3(0.68, 1.0, face[2])].map(func(p): return escada.to_local(porta.to_global(p)))
 		for i in 2: escada.pipe(pontos[i], pontos[i + 1], 0.012, Color(0.3, 0.3, 0.27))
 		Art.box(escada, pontos[1] - Vector3.UP * 0.06, Vector3(0.07, 0.09, 0.035), Color(0.42, 0.36, 0.17))

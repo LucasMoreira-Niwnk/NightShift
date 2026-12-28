@@ -11,7 +11,7 @@ static func montar(k: RefCounted) -> void:
 	k.movel("kenney/trashcan", Vector3(1.69, 0, -1.85), Vector3(0.3, 0.4, 0.3), 0.0, "Lixeira")
 	umidade(k)
 	k.lampada_apagada(Vector3(0, 3.0, -1.2))
-	k.lampada_apagada(Vector3(0, 3.0, -12.4), 0.0, true)
+	k.lampada_apagada(Vector3(0, 3.0, -9.2), 0.0, true)
 
 # De coluna, encostado na parede oeste entre as portas da técnica e o quadro.
 static func bebedouro_seco(k: RefCounted) -> void:

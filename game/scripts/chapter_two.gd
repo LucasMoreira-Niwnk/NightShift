@@ -269,7 +269,7 @@ func voice_event() -> void:
 	shadow.show()
 	var tween := game.create_tween()
 	game.chapter.event_tweens.append(tween)
-	tween.tween_property(shadow, "position:x", 0.35, 0.45)
+	tween.tween_property(shadow, "position:x", absf(shadow.position.x), 0.45)
 	tween.tween_callback(shadow.hide)
 	game.chapter.save_game()
 

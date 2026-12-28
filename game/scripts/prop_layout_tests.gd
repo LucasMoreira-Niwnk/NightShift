@@ -1,5 +1,9 @@
 extends RefCounted
 const Art = preload("res://scripts/art.gd")
+const M = preload("res://scripts/escala/medidas.gd")
+
+func offset(place: Transform3D, by: Vector3) -> Transform3D:
+	return Transform3D(place.basis, place.origin + by)
 
 func run(game: Node, test: Node) -> void:
 	var failures_before: int = test.failures
@@ -15,11 +19,15 @@ func run(game: Node, test: Node) -> void:
 		test.check(by_id.has(key),"Interaction has an authored placement: "+id)
 		if not by_id.has(key): continue
 		var saved: Node3D = by_id[key]
-		test.check(live.global_transform.is_equal_approx(saved.global_transform),"Runtime keeps edited interaction root: "+id)
+		# O que fica em mesa desce com o tampo (escala/mesas.gd); o porta-fusível é de parede.
+		var lowered := Vector3.ZERO if id == "fuse_slot" else Vector3.DOWN * (M.MESA_ANTES - M.MESA)
+		test.check(live.global_transform.is_equal_approx(offset(saved.global_transform, lowered)),"Runtime keeps edited interaction root: "+id)
 		var expected := saved.find_children("*","CollisionShape3D",false,false)
 		var actual := live.find_children("*","CollisionShape3D",false,false)
 		if not expected.is_empty() and not actual.is_empty():
-			test.check(actual[0].global_transform.is_equal_approx(expected[0].global_transform),"Edited interaction collision follows saved placement: "+id)
+			# A caixa muda uns centímetros com o tamanho certo do modelo (escala/formas.gd).
+			var place := offset(expected[0].global_transform, lowered)
+			test.check(actual[0].global_transform.basis.is_equal_approx(place.basis) and actual[0].global_position.distance_to(place.origin) < 0.03,"Edited interaction collision follows saved placement: "+id)
 		test.check(live.action.is_valid(),"Placement edit preserves live interaction: "+id)
 	authored.free()
 	var benches := 0

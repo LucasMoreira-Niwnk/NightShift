@@ -5,7 +5,7 @@ extends RefCounted
 
 const Art = preload("res://scripts/art.gd")
 const PASSO := 0.2
-const TETO := 3.0
+const TETO: float = preload("res://scripts/escala/medidas.gd").TETO
 const MAX_PECAS := 45
 const MAX_DECALQUES := 14
 # Limites por retângulo de chão, para não pesar.
@@ -60,10 +60,10 @@ func goteiras() -> void:
 	falha(manchas.size() >= 20 and pocas.size() == manchas.size(), "goteiras", "%d manchas para %d pocinhas" % [manchas.size(), pocas.size()])
 	for m in manchas:
 		# O 2º andar vai até z 10 e o 3º até z 8.
-		var telhado: bool = m.y > 11.0 or m.x > 100.0 or m.z > (8.0 if m.y > 7.0 else 10.0)
-		falha(telhado or juntas.call(pocas, m + Vector3(0, 1.206, 0)), "goteiras", "a mancha em %s não tem goteira em cima" % ponto(m))
+		var telhado: bool = m.y > 10.5 or m.x > 100.0 or m.z > (8.0 if m.y > 6.5 else 10.0)
+		falha(telhado or juntas.call(pocas, m + Vector3(0, 4.206 - TETO, 0)), "goteiras", "a mancha em %s não tem goteira em cima" % ponto(m))
 	for p in pocas:
-		falha(juntas.call(manchas, p + Vector3(0, 2.994, 0)), "goteiras", "a pocinha em %s não tem de onde pingar" % ponto(p))
+		falha(juntas.call(manchas, p + Vector3(0, TETO - 0.006, 0)), "goteiras", "a pocinha em %s não tem de onde pingar" % ponto(p))
 		for entrada in malhas:
 			var caixa: AABB = entrada[1]
 			if caixa.position.y > p.y + 1.0 or caixa.end.y < p.y + 0.08 or caixa.size.x > 5.0 or caixa.size.z > 5.0 or str(entrada[0].name).begins_with("Gota"): continue
@@ -215,12 +215,7 @@ func descreve(no: Node) -> String:
 	return "%s%s" % [str(id) if id != null else str(no.get_path()).get_slice("/ChapterWorld/", 1), caixa]
 
 func cameras() -> Array:
-	var research := preload("res://scripts/research_floor.gd")
-	var basement := preload("res://scripts/basement.gd")
-	return [
-		[Vector3(5.5, 2.7, 11.4), Vector3(-2, 1.1, 7.5)], [Vector3(1.7, 2.7, 3.4), Vector3(0, 1.1, -11)], [Vector3(7.6, 2.7, -9.5), Vector3(4, 0.8, -5.5)],
-		[Vector3(1.2, 6.8, -12), Vector3(0, 5.3, 3)], [Vector3(7.44, 6.9, 4), Vector3(4.4, 5.1, -2)],
-		research.CAM06, research.CAM07, basement.CAM08]
+	return range(8).map(func(i): return [game.computer.camera_positions[i], game.computer.camera_targets[i]])
 
 # Enche o chão com a cápsula do jogador, com e sem as peças novas: tudo que se
 # alcançava continua alcançável, e toda interação ainda é vista de algum lugar.

@@ -1,5 +1,7 @@
 extends Node
 
+const Medidas = preload("res://scripts/escala/medidas.gd")
+
 var game: Node
 var failures := 0
 
@@ -87,6 +89,8 @@ func run() -> void:
 	preload("res://scripts/prop_layout_tests.gd").new().run(game,self)
 	var abandono_cases = preload("res://scripts/abandono_tests.gd").new()
 	await abandono_cases.run(game, self)
+	var escala_cases = preload("res://scripts/escala/escala_tests.gd").new()
+	await escala_cases.run(game, self)
 	preload("res://scripts/video_settings_tests.gd").new().run(game, self)
 	var ultra_cases = preload("res://scripts/ultra_graphics_tests.gd").new()
 	await ultra_cases.run(game, self)
@@ -119,7 +123,7 @@ func run() -> void:
 		check(game.world.find_child(asset + "_1kModel", true, false) != null, "External model is instantiated: " + asset)
 	for id in ["envelope", "flashlight", "recorder", "logbook", "maintenance", "phone"]:
 		var bounds: AABB = preload("res://scripts/art.gd").mesh_bounds(game.world.objects[id], Transform3D.IDENTITY)
-		check(absf(bounds.position.y - 1.08) < 0.012, "Prop rests on desk surface: " + id)
+		check(absf(bounds.position.y - Medidas.MESA) < 0.012, "Prop rests on desk surface: " + id)
 	check(game.world.clocks.size() == 3, "Three physical wall clocks installed")
 	check(game.world.floor_plans.size() == 2, "Two wall floor plans installed")
 	game.world.set_time("01:00")
@@ -368,7 +372,7 @@ func run() -> void:
 	check(chapter.has_flag("reflection_seen"), "Reflection completes before empty-security transmission")
 	game.computer.select_camera(2)
 	game.computer.select_camera(0)
-	check(game.computer.security_camera.position.is_equal_approx(Vector3(-7.5, 2.7, 3.5)), "CAM-01 retains impossible empty-security view after channel switch")
+	check(game.computer.security_camera.position.is_equal_approx(game.computer.SEGURANCA_VAZIA), "CAM-01 retains impossible empty-security view after channel switch")
 	chapter.power_off_monitor()
 	check(chapter.stage == 7 and not game.computer.monitor_power, "Power-off unlocks final report")
 	await reachable("report", Vector3(-4.4, 0.05, 0.7))

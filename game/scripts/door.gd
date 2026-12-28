@@ -3,6 +3,8 @@ extends StaticBody3D
 signal operated(opened)
 
 var glazed := false
+# Largura da folha. A porta nasce com 1,5 m e escala/portas.gd estreita as internas.
+var width := 1.5
 var is_open := false
 var moving := false
 var pivot: Node3D
@@ -100,7 +102,13 @@ func viewer_in_doorway() -> bool:
 	var viewer := get_viewport().get_camera_3d()
 	if viewer == null: return false
 	var local := to_local(viewer.global_position)
-	return absf(local.x) < 0.85 and absf(local.z) < 0.5 and local.y > -0.5 and local.y < 2.8
+	return absf(local.x) < width / 2.0 + 0.1 and absf(local.z) < 0.5 and local.y > -0.5 and local.y < 2.8
+
+# O vão encolheu: quem salvou rente ao batente antigo acordaria dentro da parede.
+func out_of_wall(point: Vector3) -> Vector3:
+	var local := to_local(point)
+	if glazed or absf(local.x) >= 0.85 or absf(local.z) >= 0.45 or local.y < -0.5 or local.y > 2.0: return point
+	return to_global(Vector3(0, local.y, local.z))
 
 func restore_open(value: bool) -> void:
 	if animation != null and animation.is_valid(): animation.kill()

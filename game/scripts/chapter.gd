@@ -385,7 +385,7 @@ func advance(next: int) -> void:
 	save_game()
 
 func entity_position() -> Vector3:
-	return [Vector3(0, 0, -13), Vector3(0.2, 0, -7), Vector3(0.6, 0, -2), Vector3(1.45, 0.9, 2.6)][clampi(entity_steps, 0, 3)]
+	return [Vector3(0, 0, -13), Vector3(0.2, 0, -7), Vector3(0.6, 0, -2), Vector3(1.45, 0.45, 2.6)][clampi(entity_steps, 0, 3)]
 
 func apply_world() -> void:
 	game.world.set_interior_power(mains_available())
@@ -536,6 +536,7 @@ func load_game() -> bool:
 	if int(data.get("map_revision", 1)) < 3 and point.x < -8.2 and point.x > -14.3 and point.z > -10.5 and point.z < 3:
 		point = Vector3(-8.5,4.25,-9) if point.y > 3.2 else (Vector3(-13,2.15,-4) if point.y > 1 else Vector3(-8.5,0.05,1))
 	point = preload("res://scripts/building_layout.gd").research_point(point)
+	for door in game.world.doors.values(): point = door.out_of_wall(point)
 	game.player.position = point
 	game.player.velocity = Vector3.ZERO
 	game.player.rotation.y = float(data.get("yaw", 0))

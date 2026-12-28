@@ -113,8 +113,8 @@ func plaque(text: String, point: Vector3, angle: float = 0.0, scale: float = 0.0
 	label.pixel_size = scale
 	return label
 
-func table(point: Vector3, size: Vector2) -> void:
-	world.table(at(point), size)
+func table(point: Vector3, size: Vector2, angle: float = 0.0) -> void:
+	world.table(at(point), size, angle)
 
 func screen(parent: Node3D, point: Vector3, size: Vector2, color: Color, angle: float = 0.0) -> MeshInstance3D:
 	var mesh := MeshInstance3D.new()
@@ -123,14 +123,23 @@ func screen(parent: Node3D, point: Vector3, size: Vector2, color: Color, angle: 
 	mesh.mesh = quad
 	mesh.position = point
 	mesh.rotation.y = angle
+	mesh.material_override = lit(color)
+	parent.add_child(mesh)
+	return mesh
+
+# Tela acesa no vidro da propria TV (Art.imported "crt_monitor").
+func tube(tv: Node3D, color: Color) -> MeshInstance3D:
+	var glass := Art.crt_glass(tv)
+	glass.material_override = lit(color)
+	return glass
+
+func lit(color: Color) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color
 	material.emission_enabled = true
 	material.emission = color
 	material.emission_energy_multiplier = 0.8
-	mesh.material_override = material
-	parent.add_child(mesh)
-	return mesh
+	return material
 
 # Lance de escada reto ao longo de Z, com rampa de colisão contínua sob os
 # degraus visíveis (mesmo princípio de folded_stairs.gd).

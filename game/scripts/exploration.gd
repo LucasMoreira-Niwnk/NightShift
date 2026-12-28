@@ -26,6 +26,11 @@ func bind() -> void:
 			game.world.objects[id] = node
 			node.prompt = PROMPTS.get(id,"Examinar")
 			node.action = game.chapter.interact.bind(id)
+			# Papéis gravados como caixas em novas_salas.tscn: esconde e usa a folha nova.
+			if id in ["handover","staff_register"]:
+				for child in node.get_children():
+					if child is MeshInstance3D: child.hide()
+				preload("res://scripts/art.gd").paper(node,Vector3(0.36,0.04,0.26),false,PI) # quem senta nessas duas está em -z
 	# Keep the original fuse reference for old checkpoints/tests, inside the cabinet.
 	var socket := Transform3D(Basis.IDENTITY,Vector3(0,0.27,-0.25))
 	var marker: Node3D = objects.it_cabinet.get_node_or_null("FuseSocket")

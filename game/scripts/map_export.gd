@@ -114,7 +114,7 @@ func run() -> void:
 	for id in game.world.objects:
 		var object: Node3D = game.world.objects[id]
 		out.items.append({"id": str(id), "at": numbers(object.global_position), "prompt": str(object.get("prompt")), "visible": object.is_visible_in_tree()})
-	for point in preload("res://scripts/security_camera_layout.gd").POSITIONS: out.cameras.append(numbers(point))
+	for point in game.computer.camera_positions.slice(0, 5): out.cameras.append(numbers(point))
 	out["shapes"] = shapes
 	var file := FileAccess.open(OUTPUT, FileAccess.WRITE)
 	if file == null:

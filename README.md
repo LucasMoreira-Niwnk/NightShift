@@ -8,7 +8,8 @@ Capítulo jogável de terror psicológico 3D em primeira pessoa para Windows, fe
 - No editor, pressione F6 para executar a cena aberta ou F5 para o projeto.
 - Clique em `Jogar.cmd` para atualizar a branch atual, preparar o cache e abrir o menu principal do jogo. Se houver divergência entre commits locais e remotos ou falha de conexão, o inicializador avisa e usa a versão local; a integração deve ser resolvida antes da publicação.
 - WASD move, mouse olha, E interage com portas e computador. F liga/desliga a lanterna. Esc pausa e libera o mouse.
-- Esc > Configurações > **Controles e vídeo** ajusta sensibilidade do mouse, eixo vertical invertido, tela cheia e pausa automática ao trocar de janela (Alt+Tab). As preferências ficam em `user://settings.cfg`; o volume continua em `user://audio.cfg`.
+- Esc > Configurações > **Vídeo** escolhe a qualidade (Baixo, Médio, Padrão recomendado ou Alto), o High Texture, que soma com qualquer uma delas, e o modo de tela (tela cheia, janela sem borda ou janela com borda). **Avançado** abre cada ajuste, inclusive a suavização de bordas (FXAA).
+- Esc > Configurações > **Controles** ajusta sensibilidade do mouse, eixo vertical invertido e pausa automática ao trocar de janela (Alt+Tab). As preferências ficam em `user://settings.cfg`; o volume continua em `user://audio.cfg`.
 - F1 (demo da HUD), F3/F5 (vulto na frente da câmera) e F4 (portas destrancadas, inclusive a do subsolo, e voo livre) são ferramentas de desenvolvimento: funcionam pelo editor e pelo launcher (build de debug) e ficam desativadas em exports de release.
 
 ### Editar o cenário visualmente
@@ -63,7 +64,7 @@ A tela de conclusão do capítulo 2 agora oferece **Continuar — O Funcionário
 - **Capítulo 4 (03h00–04h00):** o terminal fala como `VESPER//` (âmbar) e pode mentir; o tablet continua com as anotações de Daniel. Há três decisões possíveis na porta de emergência, a CAM-00, que imita o jogador, uma recepção reproduzida, a gravação real de Augusto, uma validação sem fim e o modo de contenção.
 - **Capítulo 5 (04h00–05h00):** o subsolo do Projeto MÍMESIS, aberto pela porta trancada desde o capítulo 1. Inclui laboratório, perfis preservados, três transmissões, o arquivo do Daniel original, a sala de manutenção (opcional) e o núcleo. Os finais **A** e **B** estão sempre disponíveis; o **C** exige as evidências e a exportação preparada. A decisão grava um checkpoint antes da confirmação.
 
-No terminal, as teclas 6, 7 e 8 mostram as câmeras CAM-06, CAM-07 e CAM-08, e a tecla 0 mostra a CAM-00, quando existirem. O tablet ganha as plantas "3º — SEM REGISTRO" e "Subsolo". Os setores novos são construídos por código (`research_floor.gd`, `basement.gd`) em áreas fechadas fora do terreno e se ligam ao prédio por portas de transição. A fachada e as plantas dos dois pisos não mudam. O percurso, as decisões de design, a cobertura de testes e os limites estão em [docs/CHAPTERS_3_5.md](docs/CHAPTERS_3_5.md); o roteiro fica em [docs/narrative/](docs/narrative/).
+No terminal, as teclas 6, 7 e 8 mostram as câmeras CAM-06, CAM-07 e CAM-08, e a tecla 0 mostra a CAM-00, quando existirem. O mapa do tablet é uma foto de cima de cada andar, com portas, câmeras e jogador ao vivo; os botões de andar aparecem conforme a história libera (2º andar, "3º — SEM REGISTRO" e "Subsolo"). Depois de mover parede ou móvel, refaça as fotos com `tools/godot.ps1 -Mode planta` e copie `game/assets/ui/` para o projeto 4.7. Os setores novos são construídos por código (`research_floor.gd`, `basement.gd`) em áreas fechadas fora do terreno e se ligam ao prédio por portas de transição. A fachada e as plantas dos dois pisos não mudam. O percurso, as decisões de design, a cobertura de testes e os limites estão em [docs/CHAPTERS_3_5.md](docs/CHAPTERS_3_5.md); o roteiro fica em [docs/narrative/](docs/narrative/).
 
 ### Prédio empilhado e exterior
 
@@ -79,7 +80,7 @@ O arquivo tem estantes metálicas com travessas, ferrugem, livros individuais de
 
 Pisos e paredes variam por ambiente: lajota clara na recepção/corredores, vinílico gasto na segurança/TI, piso terroso no arquivo, concreto na técnica/escadas e tábuas na administração/reuniões. Os materiais agora combinam seis conjuntos fotográficos CC0 do Poly Haven — reboco rachado, alvenaria exposta, fachada com musgo, concreto gasto, asfalto com detritos e terra com folhas — com poeira acumulada nos cantos, manchas e escorridos de umidade. As imagens estão em `game/assets/textures/decay/`, com fontes e licenças registradas; não há downloads durante o jogo.
 
-**Ultra Graphics** (Configurações → Qualidade de luz, desligado por padrão): piso encerado e asfalto molhado com reflexo, sombra nos cantos, luz da rua entrando pelas janelas, chuva mais visível, poeira, marcas de água e uma cor por andar. Pesa mais na placa de vídeo. Liga e desliga durante o jogo; desligado, o visual é o de sempre.
+**High Texture** (Configurações → Vídeo, desligado por padrão; no código, `ultra_graphics.gd`): piso encerado e asfalto molhado com reflexo, sombra nos cantos, luz da rua entrando pelas janelas, chuva mais visível, poeira, marcas de água e uma cor por andar. Pesa mais na placa de vídeo. Liga e desliga durante o jogo; desligado, o visual é o de sempre.
 
 Na falha do disjuntor do capítulo 1 e no apagão do capítulo 2, as luminárias dos dois pisos, escadas e terreno, incluindo as lâmpadas emissivas, se apagam. A lanterna continua a bateria. O terminal preserva CCTV/documentos pelo nobreak, mas seu halo de luz também apaga. A iluminação natural e o fenômeno Mêmesis seguem independentes da rede elétrica. O reparo completo do fusível/disjuntores restaura a alimentação; checkpoints preservam a condição de apagão.
 
@@ -109,7 +110,7 @@ O jogo abre num **menu principal** sobre o estacionamento do Vesper na chuva: No
 
 A HUD usa a fonte condensada do Windows (Bahnschrift) e um acento âmbar. No canto direito ficam cômodo, horário e estado real da lanterna. Ao mudar de cena ou de objetivo, um aviso aparece no canto esquerdo e some; a dica completa continua no tablet (Tab/M). Sob a mira aparece a tecla E desenhada com a ação. As legendas ficam embaixo, em faixa de cinema, com o nome de quem fala em âmbar. Documentos abrem como folhas de papel datilografadas (E guarda, Esc fecha). A pausa é um menu lateral com diário, configurações e volta ao menu principal. Não há indicadores fictícios de vida ou bateria.
 
-Para revisar a interface sem jogar: `Godot_v4.0-stable_win64_console.exe --disable-render-loop --path game -- --smoke-test --ui-capture` grava `.local/ui-*.png` (menu, HUD, documento, diário, bolsa, pausa, configurações, tablet).
+Para revisar a interface sem jogar: `Godot_v4.0-stable_win64_console.exe --disable-render-loop --path game -- --smoke-test --ui-capture` grava `.local/ui-*.png` (menu, HUD, documento, diário, bolsa, pausa, configurações, vídeo, tablet).
 
 Veja `docs/CHAPTER_1.md` para o percurso completo de validação, arquitetura, checkpoints e limitações.
 

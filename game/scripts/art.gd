@@ -110,6 +110,41 @@ static func preserve_pbr(node: Node) -> void:
 			node.mesh.surface_set_material(index, material)
 	for child in node.get_children(): preserve_pbr(child)
 
+# O vidro da TV (crt_monitor) como malha propria: sao os triangulos do modelo,
+# entao a imagem segue a curva do tubo, cabe na moldura e acompanha a TV.
+# GLASS e a parte do vidro que a moldura deixa ver, no espaco do modelo.
+const GLASS := Rect2(-0.2495, 0.1195, 0.3675, 0.28)
+
+static func crt_glass(tv: Node3D) -> MeshInstance3D:
+	var body: MeshInstance3D = tv.find_children("*", "MeshInstance3D", true, false)[0]
+	var made := cache("crt_glass")
+	if not made.has("mesh"): made["mesh"] = cut_glass(body.mesh)
+	var glass := MeshInstance3D.new()
+	glass.name = "Glass"
+	glass.mesh = made["mesh"]
+	glass.position.z = 0.0015
+	glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	body.add_child(glass)
+	return glass
+
+static func cut_glass(source: Mesh) -> ArrayMesh:
+	var data := source.surface_get_arrays(0)
+	var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
+	var order: PackedInt32Array = data[Mesh.ARRAY_INDEX]
+	var tube := AABB(Vector3(-0.259, 0.112, 0.16), Vector3(0.387, 0.294, 0.035))
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for first in range(0, order.size(), 3):
+		var corners := [order[first], order[first + 1], order[first + 2]]
+		if not corners.all(func(v): return tube.has_point(points[v])): continue
+		for v in corners:
+			tool.set_normal(normals[v])
+			tool.set_uv(Vector2((points[v].x - GLASS.position.x) / GLASS.size.x, 1.0 - (points[v].y - GLASS.position.y) / GLASS.size.y))
+			tool.add_vertex(points[v])
+	tool.index()
+	return tool.commit()
+
 static func mesh_bounds(node: Node3D, parent_transform: Transform3D) -> AABB:
 	if not node.visible: return AABB()
 	var transform := parent_transform * node.transform
@@ -201,14 +236,132 @@ static func book(parent: Node3D, size: Vector3, title: String, color: Color) -> 
 	label.modulate = Color(0.74, 0.67, 0.42)
 	parent.add_child(label)
 
-static func paper(parent: Node3D, size: Vector3, envelope: bool) -> void:
-	box(parent, Vector3.ZERO, Vector3(size.x, 0.012, size.z), Color(0.63, 0.58, 0.42))
-	for index in range(5):
-		box(parent, Vector3(0, 0.007, -size.z * 0.3 + index * size.z * 0.12), Vector3(size.x * 0.65, 0.001, 0.003), Color(0.19, 0.2, 0.17))
-	if envelope:
-		var fold := box(parent, Vector3(0, 0.012, -0.03), Vector3(size.x * 0.75, 0.005, size.z * 0.5), Color(0.47, 0.41, 0.27))
-		fold.rotation.y = 0.1
+# Folha de mesa. A raiz é um Node3D de propósito: o cenario_editavel.tscn guarda
+# MeshInstance3D nessa posição e scenery_layout pula filhos de classe diferente.
+# O alto da página aponta para -z (quem senta está em +z); `facing` vira a folha.
+static func paper(parent: Node3D, size: Vector3, envelope: bool, facing: float = 0.0) -> void:
+	var prompt = parent.get("prompt")
+	var title := paper_title(prompt if prompt != null else "Ler envelope")
+	var seed_value := absi(hash(title + str(parent.name)))
+	var holder := Node3D.new()
+	holder.name = "Folha"
+	# Na altura do fundo da folha antiga, encostada no tampo.
+	holder.position.y = -0.006
+	holder.rotation.y = facing + (0.05 + float(seed_value % 8) * 0.01) * (1.0 if seed_value % 2 == 0 else -1.0)
+	parent.add_child(holder)
+	var photo := title.begins_with("FOTO")
+	var height := minf(size.z, size.x * 1.414) * 0.95
+	var sheet := Vector2(height * 0.707, height)
+	if photo: sheet = Vector2(height * 0.5, height * 0.66)
+	sheet_mesh(holder, sheet, 0.002, -1 if envelope else seed_value % 4, paper_material(title, "photo" if photo else "doc"))
+	if not envelope: return
+	var cover := Vector2(sheet.x * 1.12, sheet.x * 0.74)
+	var lying := Node3D.new()
+	lying.position = Vector3(sheet.x * 0.04, 0.003, sheet.y * 0.5 - cover.y * 0.52)
+	lying.rotation.y = 0.09 if seed_value % 2 == 0 else -0.09
+	holder.add_child(lying)
+	var shade := box(lying, Vector3(0.006, -0.0004, 0.007), Vector3(cover.x, 0.0002, cover.y), Color.BLACK)
+	var dark := StandardMaterial3D.new()
+	dark.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	dark.albedo_color = Color(0, 0, 0, 0.35)
+	shade.material_override = dark
+	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	sheet_mesh(lying, cover, 0.002, -1, paper_material("", "envelope"))
 
+# "Ler ordem de manutenção" -> "ORDEM DE MANUTENÇÃO"
+static func paper_title(prompt: String) -> String:
+	var text := prompt.get_slice(" e recolher", 0)
+	for mark in [": ", " — "]:
+		if mark in text: return text.get_slice(mark, 1).to_upper()
+	return text.substr(text.find(" ") + 1).to_upper()
+
+# Papel fino: grade levemente ondulada, cantos gastos e, se `curl` >= 0, um canto levantado.
+static func sheet_mesh(parent: Node3D, sheet: Vector2, lift: float, curl: int, material: Material) -> void:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var columns := 12
+	var rows := 16
+	var points: Array = []
+	for row in range(rows + 1):
+		for column in range(columns + 1):
+			var uv := Vector2(float(column) / columns, float(row) / rows)
+			var flat := (uv - Vector2(0.5, 0.5)) * sheet
+			var height := lift + 0.0009 * maxf(0.0, 1.0 - absf(uv.y - 0.52) * 9.0)
+			if curl >= 0:
+				var corner := Vector2(curl % 2, curl / 2)
+				height += 0.008 * pow(maxf(0.0, 1.0 - uv.distance_to(corner) * 2.6), 2.0)
+			if (column == 0 or column == columns) and (row == 0 or row == rows):
+				var worn := 0.012 + 0.008 * float((column + row) % 3)
+				uv += (Vector2(0.5, 0.5) - uv).sign() * worn
+				flat = (uv - Vector2(0.5, 0.5)) * sheet
+			points.append([Vector3(flat.x, height, flat.y), uv])
+	for row in range(rows):
+		for column in range(columns):
+			var i := row * (columns + 1) + column
+			for index in [i, i + 1, i + columns + 2, i, i + columns + 2, i + columns + 1]:
+				tool.set_smooth_group(0)
+				tool.set_uv(points[index][1])
+				tool.add_vertex(points[index][0])
+	tool.index()
+	tool.generate_normals()
+	var mesh := MeshInstance3D.new()
+	mesh.mesh = tool.commit()
+	mesh.material_override = material
+	mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(mesh)
+
+# Uma textura por título, desenhada uma vez num SubViewport e guardada.
+static func paper_material(title: String, kind: String) -> StandardMaterial3D:
+	var made := cache("art_paper")
+	var key := kind + ":" + title
+	if made.has(key): return made[key]
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(0.45, 0.31, 0.17) if kind == "envelope" else Color(0.7, 0.66, 0.54)
+	material.roughness = 1.0
+	material.metallic_specular = 0.05
+	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	made[key] = material
+	if DisplayServer.get_name() != "headless":
+		var bake := PaperBake.new()
+		bake.title = title
+		bake.kind = kind
+		bake.material = material
+		(Engine.get_main_loop() as SceneTree).root.add_child.call_deferred(bake)
+	return material
+
+class PaperBake extends SubViewport:
+	var title := ""
+	var kind := ""
+	var material: StandardMaterial3D
+
+	func _ready() -> void:
+		var page := Vector2(480, 679)
+		if kind == "photo": page = Vector2(400, 528)
+		elif kind == "envelope": page = Vector2(600, 396)
+		size = Vector2i(page * 1.5)
+		size_2d_override = Vector2i(page)
+		size_2d_override_stretch = true
+		disable_3d = true
+		gui_disable_input = true
+		render_target_update_mode = SubViewport.UPDATE_ONCE
+		var content: Control
+		if kind == "doc":
+			content = preload("res://scripts/huds/paper_page.gd").new()
+			content.setup(title, "", page)
+			content.scribble(hash(title))
+		else:
+			content = preload("res://scripts/huds/paper_page.gd").new()
+			if kind == "photo": content.photo_back(title, page)
+			else: content.envelope(page)
+		add_child(content)
+		await RenderingServer.frame_post_draw
+		await RenderingServer.frame_post_draw
+		var image := get_texture().get_image()
+		if image != null and not image.is_empty():
+			image.generate_mipmaps()
+			material.albedo_texture = ImageTexture.create_from_image(image)
+			material.albedo_color = Color(0.82, 0.82, 0.82)
+		queue_free()
 
 static func imported(parent: Node3D, asset: String, point: Vector3, dimensions: Vector3, angle: float = 0) -> Node3D:
 	return load_fitted(parent,"res://assets/models/innerscene/"+asset+".glb",point,dimensions,angle,false)

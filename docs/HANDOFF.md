@@ -4,6 +4,158 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-28 — Claude — fio arrebentado com faísca, marca no forro e mancha que dobra na quina
+
+**Estado:** branch `feat/escala-do-personagem`, enviada e integrada em `main` a pedido do usuário. O mesmo está na outra versão.
+
+- **Luminária caída** (`abandono/kit.gd`, `pendurar`): um fio inteiro segura a ponta alta; o da ponta baixa está meio arrebentado, com fiapos de cobre. Lado, tombo e giro variam conforme o lugar.
+- **Faíscas** (`abandono/faiscas.gd`, novo): saem do fio partido na batida em que as luzes piscam (`ultima_batida` de `chapter_world.gd`). Sem energia no prédio, ou no corredor quando é ele, não há faísca.
+- **Marca no forro** (`marca_da_calha`): tinta mais clara do tamanho da luminária, com a beirada suja. `CALHA` é a medida depois de `escala/formas.gd` (1,23 x 0,055 m).
+- **Manchas** (`abandono/dobras.gd`, novo): mofo, trinca e infiltração a menos de 30 cm de uma quina encostam nela e continuam no teto, no chão ou na parede vizinha. A infiltração cresce em vez de andar, porque a goteira cai dela. Pocinha a menos de 75 cm da parede deixa o pé dela úmido. Reboco quebrado só dobra se já toca na quina.
+- Dois mofos (arquivo e reuniões) tinham ficado dentro do forro quando ele baixou; voltaram para a parede.
+
+**Cuidado:** `dobras.gd` acha as quinas pela colisão, então roda três passos de física depois da montagem. Mancha nova não precisa de nada: a regra vale para todo decalque de `textures/abandono`.
+
+**Testes:** `abandono_tests.gd` ganhou "faíscas" e "dobras".
+
+**Validado nesta versão:** suíte completa com código 0 e 15 `_TEST_OK`; escala com 0 falha em 1275, abandono 0 em 66865 e `prop_layout` 0 em 97; fotos escondidas das luminárias e das manchas dos dois primeiros andares.
+
+**Não validado:** partida jogada por uma pessoa; fotos das manchas do 3º andar.
+
+---
+
+## 2026-12-28 — Claude — luminárias, maçaneta dos dois lados e luz na fachada
+
+**Estado:** commitado na branch local `feat/escala-do-personagem`, sem envio ao GitHub. O mesmo está na outra versão.
+
+**Pedido do usuário (5 pontos, com fotos):**
+
+- **Luminária caída atravessando o teto:** `lampada_apagada(..., solta=true)` (`abandono/kit.gd`) agora pende torta abaixo do forro, por um fio em cada ponta; cada fio sai de um furo no gesso (`furo_no_forro`). A do corredor do térreo foi de z -12,4 para -9,2, porque no lugar antigo entrou uma acesa.
+- **Modelo antigo de luminária:** sobrava no almoxarifado, na copa e na sala de pessoal. Essas salas (`novas_salas.tscn`) usam cópias do modelo com outro nome (`scenery_models/variant_*`); `Formas.modelo()` acha o arquivo de origem pelo `source_scene`.
+- **Vazamento de luz na fachada:** só no Ultra. O foco laranja da rua (`ultra_graphics.gd`, `RUA`) nascia do lado de fora e pintava um círculo na parede. Agora nasce rente ao vidro, por dentro. O claro no alto do 3º andar é a arandela de lá e continua.
+- **Maçaneta:** o modelo só tem de um lado; `portas.gd` (`macaneta_de_tras`) espelha na outra face e ela gira junto.
+- **Luz que pisca sem lâmpada:** `escala/luminarias.gd` (novo) põe luminária no fundo do corredor do térreo e em todo o subsolo, onde havia só uma caixinha escura (arandela na escada, fluorescente nas salas).
+
+**Cuidado:** na escada de serviço o modelo da arandela foi movido no editor, longe do nó dela. Meça pela caixa do modelo, não pela posição do nó.
+
+**Testes:** `escala_tests.gd` ganhou o grupo "lâmpadas" (toda luz que pisca tem lâmpada) e confere maçaneta nas duas faces e as luminárias de `novas_salas`.
+
+**Validado nesta versão:** suíte completa com código 0 e 15 `_TEST_OK`; medidas de escala com 0 falha em 1216 e `prop_layout` 0 em 97; fotos escondidas da luminária caída, dos furos, das portas, da escada do subsolo e, no Ultra, da fachada, da frente, da reunião e da recepção.
+
+**Não validado:** partida jogada por uma pessoa.
+
+---
+
+## 2026-12-27 — Claude — prédio na escala do personagem
+
+**Estado:** commitado na branch local `feat/escala-do-personagem`, criada a partir da branch das notas e câmeras, sem envio ao GitHub. O mesmo está na outra versão.
+
+**Pedido do usuário:** branch nova com tudo na altura do personagem, incluindo portas e teto; e procurar objetos achatados ou deformados. O personagem não mudou (cerca de 1,72 m, olhos a 1,60 m).
+
+**Como funciona (`scripts/escala/`):** o prédio é montado como antes e `escala.gd` ajusta tudo depois de `cenario_editavel.tscn` ser aplicado (`main.gd`, `apply_authored_scenery`). Nenhuma posição do código nem do editor mudou, porque os IDs do cenário dependem delas. **Para mover um objeto, continue mexendo no lugar de sempre; as medidas ficam em `medidas.gd`.**
+
+| | Antes | Agora |
+|---|---|---|
+| Teto | 3,00 m | 2,70 m |
+| Portas internas | 1,50 x 2,50 m | 1,00 x 2,10 m |
+| Maçaneta | 1,27 m | 1,07 m |
+| Mesas | 1,08 m | 0,80 m (balcões 0,90 m) |
+| Cadeiras | variavam | 0,92 m |
+
+- **`teto.gd`:** a laje cresce para baixo, sem abrir fresta para o andar de cima. Descem junto luminárias, luzes, câmeras, manchas, mofo, dutos e placas. `computer.camera_positions` virou a única fonte da posição das câmeras. CAM-03, 04 e 07 andaram de 0,3 a 0,8 m para o lado, porque com a lente mais baixa um móvel ou placa entrava na frente.
+- **`portas.gd`:** folha, batente, maçaneta, colisão e a parede em volta, inclusive nas portas que só fazem cena. As portas de vidro da entrada ficaram do tamanho que tinham, só com a maçaneta mais baixa. `door.out_of_wall()` tira da parede quem salvou rente ao batente antigo.
+- **`mesas.gd`:** o tampo desce com tudo o que está em cima. A figura da CAM-00 agora fica sentada na cadeira, como o texto da história já dizia.
+- **`formas.gd` e `formas_partes.gd`:** arbustos, blocos de notas, luminárias, vassouras, quadros de luz, gaveteiros, rádios, abajures, livros, lixeiras e plantas voltaram à proporção do modelo original.
+
+**Não mexido de propósito:** extintores (pedido do usuário; seguem 1,5x esticados), estantes, caixas de papelão, escadas, marquise e fachada.
+
+**Diferença desta versão:** `cast_shadows.gd` copia cada peça ao montar, então `escala.gd` refaz as sombras no fim. Na 4.7 isso não existe.
+
+**Testes:** `escala_tests.gd` entrou na suíte e mede tudo isso sala por sala. `prop_layout`, `abandono`, `late_chapters` e `chapter_tests` usam as medidas novas.
+
+**Validado nesta versão:** suíte completa (`--smoke-test`) com código 0 e 15 `_TEST_OK`; 1084 medidas sem falha; as 35 salas fotografadas de dois cantos, as oito gravações e o modo Ultra olhados em foto. As fotos dos andares do mapa do Tab foram refeitas depois da suíte.
+
+**Não validado:** partida jogada por uma pessoa. Nas gravações `h2006_a`, `b` e `c` as paredes do 3º andar saem riscadas; já era assim antes desta mudança. A luz pré-calculada de `scenes/bake/` (desligada por padrão) é do prédio antigo e teria de ser refeita antes de alguém ligar.
+
+---
+
+## 2026-12-27 — Claude — prancheta das notas, folhas, copo caído, câmeras, letreiros e plantas
+
+**Estado:** commitado na branch local `feat/video-e-mapa`, sem envio ao GitHub. O mesmo está na outra versão.
+
+**Pedido do usuário (sete prints):** prancheta 3D nas notas lidas com a folha dobrando; canetas e borracha flutuando; folhas das mesas tão bonitas quanto o documento aberto; tirar o pé que sobra na câmera; nome da sala só na porta, não em cima dela; conferir se as plantas da parede estão atuais.
+
+**Notas lidas (`huds/notes_clipboard.gd`, `shaders/clipboard_sheet.gdshader`):** cada documento é uma ou mais folhas presas numa prancheta 3D. Clique embaixo passa; clique em cima, botão direito ou roda voltam; a lista e as setas também. O texto é dividido em folhas sem perder linha. Só desenha com a aba aberta.
+
+**Folha única:** `huds/paper_page.gd` é a mesma folha do documento aberto, usada na prancheta e em `Art.paper` (mesas). Na mesa o título é o do aviso de interação e o corpo é rabisco ilegível de propósito: algumas leituras só liberam mais tarde. `handover` e `staff_register`, gravados como caixas em `novas_salas.tscn`, são trocados em `exploration.gd`. O relatório da impressora foi para dentro da mesa.
+
+**Copo caído (`papelaria.gd`):** o modelo `stationery_supplies` vem em pé, como mostruário. O script deita o copo e espalha as peças em tamanho real, com uma variante por lugar (recepção, almoxarifado, técnica).
+
+**Câmeras (`security_camera_layout.gd`):** o corpo estava virado para trás, com a lente e o LED grudados no pé. O pé é cortado da malha por partes conectadas, o corpo gira 180° e toda câmera tem haste até o teto. `Lens` não mudou: a imagem dos monitores é a mesma. Os tripés da sala de equipamentos estavam de ponta-cabeça.
+
+**Letreiros:** saíram os que ficavam sobre portas (almoxarifado, copa, pessoal, 3º andar, subsolo, escada de serviço). O que só eles diziam foi para a folha da porta (`world.door_subtitle`). "PAVIMENTO — PESQUISA COMPORTAMENTAL" foi para a parede ao lado, porque ficava em cima da porta falsa do capítulo 4. "SAÍDA / ESCADA DE SERVIÇO" (vão do 3º) e "SAÍDA / SEGURANÇA" não existem mais.
+
+**Plantas da parede:** as três estavam velhas (faltavam salas, escadas e portas) e foram refeitas com as medidas do jogo montado. A da segurança e a do 2º andar são giradas para quem lê naquela parede. 3º andar não aparece. O gerador agora é `tools/create_floor_plan.py`, chamado por `tools/build_signage.ps1`; o `.mjs` antigo saiu.
+
+**Validado nesta versão:** suíte completa (`--smoke-test`) com código 0 e 14 `_TEST_OK`, já com tudo junto; conferência das salas do abandono com 0 falhas; fotos das folhas, copos, câmera, portas, plantas da parede e prancheta (parada e com a folha no meio da dobra), olhadas uma a uma. As fotos dos andares do mapa do Tab foram refeitas depois da suíte.
+
+**Não validado:** partida jogada por uma pessoa.
+
+---
+
+## 2026-12-27 — Claude — imagem no vidro das TVs, porta e luminária da escada, objetos das mesas
+
+**Estado:** commitado na branch local `feat/video-e-mapa`, sem envio ao GitHub. O mesmo está na outra versão.
+
+**Pedido do usuário (com três prints):** a imagem dos monitores tem de parecer que está na tela; a porta da pesquisa atravessa a parede; luminária em cima da janela da escada. Depois: conferir se o que está nas mesas (luminária, telefone) combina com o lado da mesa.
+
+**TVs:** a imagem era um retângulo solto na frente do aparelho. Agora sai do próprio vidro do modelo (`Art.crt_glass`, recortado de `crt_monitor.glb`), curvo e recebendo a luz da sala. `crt_screen.gdshader` corta as laterais da câmera em vez de achatar. Vale para as quatro da segurança e, com cor lisa, para as do 3º andar e do subsolo (`sector_kit.tube`).
+
+**Escada de serviço:** a porta `PESQUISA — SEM REGISTRO` foi 16 cm para oeste (`PORTAL` em x -8,96) e a parede dela acompanhou. Saíram os dois tocos de corrimão que furavam a parede. A luminária saiu da frente do vidro.
+
+**Mesas:** as 33 mesas foram vistas de cima. Regra: gaveta é o lado de quem senta, e o objeto olha para lá.
+- As quatro luminárias tinham a cúpula virada para longe de quem senta. No modelo ela aponta para -z, então a luminária vai virada 180° em relação à mesa. O ponto de luz da segurança e o da simulação ficavam fora da cúpula e agora estão dentro.
+- Telefone da recepção e o do arquivo do 3º andar viraram para quem usa. O texto do visor boiava 4 cm acima do aparelho e foi deitado no visor.
+- Mesas viradas (gaveta contra a parede ou longe da cadeira): almoxarifado, as duas do canto da administração, laboratório, console das transmissões e sala branca. `world.table` e `kit.table` ganharam o ângulo.
+- Terminal da TI estava de costas para a cadeira, na beira da mesa: foi para o fundo, de frente para ela.
+- Rádio e fichário da copa, caderno do pessoal e gravador do laboratório viraram. Impressora e prancheta da segurança não se encostam mais nem passam da mesa.
+
+As fotos do mapa do Tab foram refeitas.
+
+**Testes novos** em `architecture_tests.gd`: imagem dentro do corpo da TV, batente fora da parede do prédio, luminária de parede longe de janela, e objeto de mesa virado para quem senta.
+
+**Validado nesta versão:** suíte completa (`--smoke-test`) com código 0 e 14 `_TEST_OK`; conferência das salas do abandono com 0 falhas; fotos das TVs, da porta, da escada e das mesas, olhadas uma a uma.
+
+**Não validado:** partida jogada por uma pessoa.
+
+---
+
+## 2026-12-27 — Claude — tela de vídeo com qualidades prontas e mapa do Tab com foto de cima
+
+**Estado:** commitado na branch local `feat/video-e-mapa`, criada da principal desta versão, sem envio ao GitHub. O mesmo está na outra versão.
+
+**Pedido do usuário:** qualidades prontas como nos outros jogos, com os valores do print dele como padrão; o Ultra como um extra que soma com qualquer uma, com outro nome; os modos de tela no mesmo lugar; FXAA ligado, com opção de desligar no avançado. No mapa do Tab, usar algo como o mapa 3D: visto de cima, com portas e objetos, andares liberados conforme a história e só com os nomes do jogo.
+
+**Vídeo (`game_settings.gd`, `chapter_ui.gd`):**
+- Configurações > Vídeo: Baixo, Médio, Padrão (recomendado) e Alto. Mudou algo no Avançado, a tela diz que está personalizada.
+- O padrão do jogo agora é o ajuste do Rhuan, no lugar do escolhido pelo Lucas em 2026-12-01. Muda: sombra de lâmpada até 4 m (era 14), CCTV a 1 Hz e 10 % (era 6 Hz e 20 %), render 95 % (era 90 %). Quem já tem preferências salvas continua com as suas.
+- Por qualidade (Baixo/Médio/Padrão/Alto): render 60/80/95/100 %, filtro de sombra 0/1/2/3, mapa de sombras 1024 em todas, 2048 no Alto (o 4.0 não separa lua e lâmpada nem tem qualidade de objetos).
+- A sombra do cenário fica ligada até no Baixo: sem ela a luz da lua atravessa a parede e clareia o prédio.
+- Ultra Graphics virou **High Texture** na tela. A chave salva (`ultra`) e o arquivo não mudaram de nome.
+- Modos de tela: `modo_janela` no lugar de `fullscreen`; quem tinha tela cheia salva continua em tela cheia.
+- O filtro de imagem (Anime) não faz parte das qualidades: trocar de qualidade não mexe nele.
+- O título das telas cortava o acento das maiúsculas; ganhou folga no topo.
+
+**Mapa do tablet (`live_floor_map.gd`, `hud_tablet.gd`):** o fundo é uma foto de cada andar sem luz nem teto. Quem faz a foto é `floor_plan_export.gd` (`tools/godot.ps1 -Mode planta`). Portas (com o arco de abertura), câmeras e Daniel continuam ao vivo. Vulto, duplo e Mêmesis ficam fora da foto, para o mapa não entregar a história. O 2º andar entra na lista quando a escada pode abrir; 3º e subsolo seguem as etapas de antes (20 e 37). O mapa mostra sempre o andar em que o jogador está.
+
+**Atenção:** moveu parede ou móvel, refaça as fotos, senão o mapa do Tab fica antigo.
+
+**Validado nesta versão:** suíte completa (`--smoke-test`) com código 0 e 14 `_TEST_OK`, um deles novo (`VIDEO_SETTINGS_TEST_OK`); conferência das salas do abandono com 0 falhas; fotos da tela de vídeo e do tablet nos quatro andares, olhadas uma a uma; troca entre os três modos de tela. O peso das qualidades só foi medido direito no 4.7; aqui a medida oscilou, com o jogo do usuário aberto ao mesmo tempo.
+
+**Não validado:** partida jogada por uma pessoa, placa de vídeo fraca e tela cheia num monitor de verdade (a troca de modo foi testada numa área de trabalho invisível).
+
+---
+
 ## 2026-12-27 — Claude — mão segurando a lanterna de verdade, com movimento
 
 **Estado:** na branch `feat/mapa-objetos`, enviada ao GitHub em 2026-12-27 a pedido do usuário. O mesmo está na outra versão. Esta versão (4.0) foi para o `main` por pull request, que também encerrou o PR 1; a 4.7 segue só na branch dela.

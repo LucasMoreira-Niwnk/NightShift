@@ -186,7 +186,7 @@ func _ready() -> void:
 	Art.rounded_box(fuse, Vector3.ZERO, Vector3(0.15, 0.2, 0.28), Color(0.08, 0.07, 0.05))
 	item("phone", "Examinar telefone", Vector3(-2.4, 1.18, 7.5), Vector3(0.34, 0.2, 0.3), Color(0.15, 0.16, 0.15))
 	phone_display = add_sign("SEM LINHA", Vector3(-2.4, 1.31, 7.55))
-	phone_display.pixel_size = 0.00045
+	phone_display.pixel_size = 0.0008
 	phone_display.font_size = 24
 	item("report", "Ler relatório impresso", Vector3(-4.4, 1.086, -0.93), Vector3(0.36, 0.06, 0.28), Color(0.85, 0.86, 0.75))
 	objects.report.hide()
@@ -222,7 +222,9 @@ func _ready() -> void:
 	Art.external(self,"korean_fire_extinguisher_01",Vector3(1.65,0.15,5.0),Vector3(0.25,0.65,0.24))
 	Art.external(self,"plastic_broom",Vector3(-7.55,0,-12.6),Vector3(0.35,1.4,0.18))
 	Art.external(self,"cardboard_box_01",Vector3(6.6,0,-9.4),Vector3(0.6,0.5,0.45))
-	Art.external(self,"stationery_supplies",Vector3(-3.9,1.08,7.5),Vector3(0.3,0.16,0.22))
+	# O lugar certo está gravado em cenario_editavel.tscn.
+	var papelaria := Art.external(self,"stationery_supplies",Vector3(-3.9,1.08,7.5),Vector3(0.3,0.16,0.22))
+	preload("res://scripts/papelaria.gd").arrumar(papelaria.get_child(0))
 	Art.external(self,"office_notepads",Vector3(6.1,1.08,-7.9),Vector3(0.3,0.06,0.25))
 	Art.external(self,"clipboard",Vector3(-3.95,1.08,-1.3),Vector3(0.2,0.035,0.29))
 	add_floor_plan(Vector3(-4.8, 1.55, 4.14), 0, "reception")
@@ -299,7 +301,7 @@ func _ready() -> void:
 	environment.environment.glow_intensity = 0.55
 	environment.environment.glow_bloom = 0.05
 	add_child(environment)
-	# Filtros de imagem escolhidos em Configuracoes > Qualidade de luz.
+	# Filtros de imagem escolhidos em Configuracoes > Video > Avancado.
 	filters = preload("res://scripts/screen_filters.gd").new()
 	filters.game = game
 	filters.environment = environment.environment
@@ -522,11 +524,12 @@ func make_door(id: String, location: Vector3, label: String) -> void:
 		if game.sound != null:
 			game.sound.play("door_open" if opened else "door_close", door.global_position + Vector3.UP, -18))
 
-func table(location: Vector3, size: Vector2) -> void:
+# As gavetas (lado de quem senta) ficam em +z; `angle` vira a mesa.
+func table(location: Vector3, size: Vector2, angle: float = 0.0) -> void:
 	box(self, location + Vector3(0, 1, 0), Vector3(size.x, 0.16, size.y), "wood").hide()
 	for x in [-size.x * 0.4, size.x * 0.4]:
 		box(self, location + Vector3(x, 0.46, 0), Vector3(0.12, 0.92, size.y * 0.8), "metal").hide()
-	Art.external(self, "metal_office_desk", location, Vector3(size.x, 1.08, size.y))
+	Art.external(self, "metal_office_desk", location, Vector3(size.x, 1.08, size.y), angle)
 
 func item(id: String, prompt: String, location: Vector3, size: Vector3, color: Color, visible_box: bool = true) -> StaticBody3D:
 	var body := Item.new()
@@ -576,6 +579,10 @@ func decorate_item(body: Node3D, id: String, size: Vector3) -> void:
 		var bar := Vector3(0.05, 0.06, 0.9) if id == "emergency" else Vector3(1.15, 0.06, 0.05)
 		var position := Vector3(-0.1, 0, 0) if id == "emergency" else Vector3(0, 0, 0.1)
 		Art.box(body, position, bar, Color(0.42, 0.43, 0.35))
+
+# Segunda linha na própria folha da porta (o nome e o aviso de tecla não mudam).
+func door_subtitle(id: String, text: String) -> void:
+	for label in doors[id].find_children("*", "Label3D", true, false): label.text += "\n" + text
 
 func add_sign(text: String, location: Vector3, angle: float = 0) -> Label3D:
 	var label := Label3D.new()

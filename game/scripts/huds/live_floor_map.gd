@@ -1,5 +1,17 @@
 extends Control
+# Mapa do tablet. O fundo é uma foto de cima de cada andar, feita por
+# floor_plan_export.gd (tools/godot.ps1 -Mode planta, no projeto 4.0): refaça depois de
+# mover parede ou móvel. Portas, câmeras e jogador são desenhados ao vivo.
 
+# Piso de cada andar (0 térreo · 1 segundo andar · 2 sem registro · 3 subsolo) e
+# o retângulo x/z em volta dele que a planta mostra.
+const OFFSETS := [Vector3.ZERO, Vector3(0, 4.2, 0), preload("res://scripts/research_floor.gd").RESEARCH, preload("res://scripts/basement.gd").BASE]
+const AREA := Rect2(-15, -33, 30, 66)
+const PLAN := "res://assets/ui/planta-%d.webp"
+
+# Guardada aqui: solta depois do _draw, a foto sairia da memória e viraria branco.
+var plan: Texture2D
+var plan_sector := -1
 var game: Node
 var floor_mode := -1
 var zoom := 1.0
@@ -16,6 +28,7 @@ func _ready() -> void:
 	size_flags_horizontal = SIZE_EXPAND_FILL
 	size_flags_vertical = SIZE_EXPAND_FILL
 	mouse_filter = MOUSE_FILTER_IGNORE
+	texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
 func _process(_delta: float) -> void:
 	if is_visible_in_tree(): queue_redraw()
@@ -46,6 +59,11 @@ func _draw() -> void:
 		draw_line(project(Vector3(x,0,minimum.y)),project(Vector3(x,0,30)),Color(0.2,0.35,0.4,0.12))
 	for z in range(-26,31,2):
 		draw_line(project(Vector3(-14,0,z)),project(Vector3(14,0,z)),Color(0.2,0.35,0.4,0.12))
+	var corner := project(Vector3(AREA.end.x, 0, AREA.position.y))
+	if plan_sector != sector:
+		plan_sector = sector
+		plan = load(PLAN % sector)
+	draw_texture_rect(plan, Rect2(corner, Vector2(AREA.size.y, AREA.size.x) * scale_unit), false, Color(0.7, 0.8, 0.84))
 	rooms = [
 		["RECEPÇÃO",Rect2(-8,4,16,8)], ["CORREDOR",Rect2(-2,-16,4,20)],
 		["SEGURANÇA",Rect2(-8,-2,6,6)], ["ARQUIVO",Rect2(2,-10,6,8)],
@@ -77,13 +95,11 @@ func _draw() -> void:
 	for room in rooms:
 		var rect: Rect2 = room[1]
 		var box := Rect2(origin + Vector2(rect.position.y,-rect.end.x) * scale_unit,Vector2(rect.size.y,rect.size.x) * scale_unit)
-		draw_rect(box,Color(0.08,0.16,0.19,0.9))
-		draw_rect(box,Color("507c89"),false,1.4)
 		var title: String = room[0]
 		if title == "SEGURANÇA": title = "VIGILÂNCIA"
 		var font_size := 11 if box.size.x < 100 else 13
 		var width := font.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x
-		draw_string(font,box.get_center()+Vector2(-width/2,4),title,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,Color("aec6cb"))
+		text_at(box.get_center()+Vector2(-width/2,4),title,font_size,Color("e4eef0"))
 	for id in game.world.doors:
 		var door: Node3D = game.world.doors[id]
 		if not door.visible: continue
@@ -91,15 +107,14 @@ func _draw() -> void:
 		if absf(local.x) > 40 or absf(local.z) > 45: continue
 		if sector < 2 and ((door.global_position.y > 3.5) != upper or door.global_position.y > 8.0): continue
 		if sector == 2 and door.global_position.y < 8.0 and id != "research_portal": continue
-		var point := project(local)
-		draw_circle(point,3.5,Color("58dbac") if door.is_open else Color("d5ad65"))
-	var positions: Array = preload("res://scripts/security_camera_layout.gd").POSITIONS
+		draw_door(door)
+	var positions: Array = game.computer.camera_positions.slice(0, 5)
 	if sector >= 2: positions = []
 	for i in range(positions.size()):
 		if (i >= 3) != upper: continue
 		var camera_point := project(positions[i])
 		draw_rect(Rect2(camera_point-Vector2(3,3),Vector2(6,6)),Color("53aaff"))
-		draw_string(font,camera_point+Vector2(7,3),"%02d" % (i+1),HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("53aaff"))
+		text_at(camera_point+Vector2(7,3),"%02d" % (i+1),11,Color("7cc0ff"))
 	if ((sector == 3 or (sector == 2 and game.chapter.late.in_research(live))) and absf(player_point.x) < 40 and absf(player_point.z) < 45) or (sector < 2 and absf(live.x) < 100 and live.y < 8.0 and (player_point.y > 3.5) == upper):
 		var dot := project(player_point)
 		var forward := Vector2(-sin(game.player.rotation.y),-cos(game.player.rotation.y))
@@ -107,5 +122,22 @@ func _draw() -> void:
 		var side := Vector2(-forward.y,forward.x)
 		draw_colored_polygon(PackedVector2Array([dot+forward*18,dot-forward*8+side*7,dot-forward*8-side*7]),Color("59f3af"))
 		draw_arc(dot,12,0,TAU,32,Color(0.35,0.95,0.68,0.5),1.0)
-		draw_string(font,dot+Vector2(14,19),"DANIEL",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("59f3af"))
-	draw_string(font,Vector2(14,22),"N ←  /  VESPER / " + ["TÉRREO E EXTERIOR", "2º ANDAR", "PAVIMENTO SEM REGISTRO", "SUBSOLO — PROJETO MÍMESIS"][sector],HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("81b9dc"))
+		text_at(dot+Vector2(14,19),"DANIEL",12,Color("59f3af"))
+	text_at(Vector2(14,22),"N ←  /  VESPER / " + ["TÉRREO E EXTERIOR", "2º ANDAR", "PAVIMENTO SEM REGISTRO", "SUBSOLO — PROJETO MÍMESIS"][sector],15,Color("9fd0ee"))
+
+# Letra com contorno escuro: a foto por baixo é cheia de detalhe.
+func text_at(point: Vector2, text: String, font_size: int, color: Color) -> void:
+	draw_string_outline(ThemeDB.fallback_font,point,text,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,5,Color(0.02,0.04,0.05,0.92))
+	draw_string(ThemeDB.fallback_font,point,text,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,color)
+
+# A folha no lugar em que está, com o arco que ela varreu quando aberta.
+func draw_door(door: Node3D) -> void:
+	var hinge := project(door.pivot.global_position - offset)
+	var tip := project(door.pivot.global_transform * Vector3(door.width,0,0) - offset)
+	var color := Color("58f0b4") if door.is_open else Color("ffc45e")
+	if door.is_open:
+		var closed := project(door.global_transform * (door.pivot.position + Vector3(door.width,0,0)) - offset)
+		var from := (closed-hinge).angle()
+		draw_arc(hinge,hinge.distance_to(tip),from,from+wrapf((tip-hinge).angle()-from,-PI,PI),16,Color(color,0.55),1.0)
+	draw_line(hinge,tip,Color(0.02,0.04,0.05,0.9),maxf(4.0,0.3*scale_unit))
+	draw_line(hinge,tip,color,maxf(2.5,0.16*scale_unit))

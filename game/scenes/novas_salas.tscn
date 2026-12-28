@@ -2403,17 +2403,8 @@ transform = Transform3D(1.78384, 0, 0, 0, 1.23692, 0, 0, 0, 1.45455, 0, 0, -0.01
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 shape = SubResource("BoxShape3D_4s6g1")
 
-[node name="@@3814" type="Label3D" parent="Almoxarifado"]
-double_sided = false
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.86, 2.7, -4)
-pixel_size = 0.0014
-modulate = Color(0.7, 0.73, 0.62, 1)
-text = "ALMOXARIFADO"
-font_size = 38
-outline_size = 0
-
 [node name="Bancada" type="Node3D" parent="Almoxarifado"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -6.2, 0, -5.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, -5.4)
 metadata/source_scene = ExtResource("32_xtxte")
 
 [node name="@metal_office_desk_1k@3951" type="Node3D" parent="Almoxarifado/Bancada" instance=ExtResource("32_xtxte")]
@@ -2748,15 +2739,6 @@ transform = Transform3D(1.78384, 0, 0, 0, 1.23692, 0, 0, 0, 1.45455, 0, 0, -0.01
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 shape = SubResource("BoxShape3D_blvr6")
 
-[node name="@@3873" type="Label3D" parent="CopaFuncionarios"]
-double_sided = false
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 1.86, 2.7, 1)
-pixel_size = 0.0014
-modulate = Color(0.7, 0.73, 0.62, 1)
-text = "COPA / FUNCIONÁRIOS"
-font_size = 38
-outline_size = 0
-
 [node name="Bancada" type="Node3D" parent="CopaFuncionarios"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 6.3, 0, 2.9)
 metadata/source_scene = ExtResource("32_xtxte")
@@ -2813,7 +2795,7 @@ material_override = SubResource("StandardMaterial3D_eejn1")
 mesh = SubResource("BoxMesh_pk5m4")
 
 [node name="vintage_radio_transceiver_1kModel" type="Node3D" parent="CopaFuncionarios"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.08, 2.9)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.9, 1.08, 3.02)
 metadata/source_scene = ExtResource("39_m0gx7")
 
 [node name="@vintage_radio_transceiver_1k@3959" type="Node3D" parent="CopaFuncionarios/vintage_radio_transceiver_1kModel" instance=ExtResource("39_m0gx7")]
@@ -2946,7 +2928,8 @@ mesh = SubResource("BoxMesh_3malf")
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.75, 2.15, -0.11)
 pixel_size = 0.0011
 shaded = true
-text = "PESSOAL"
+text = "PESSOAL
+PLANTÕES"
 outline_size = 0
 
 [node name="@@3909" type="MeshInstance3D" parent="SalaPessoal/InteractiveDoor12/@@3897"]
@@ -2977,7 +2960,8 @@ mesh = SubResource("BoxMesh_6utdr")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 2.15, 0.11)
 pixel_size = 0.0011
 shaded = true
-text = "PESSOAL"
+text = "PESSOAL
+PLANTÕES"
 outline_size = 0
 
 [node name="@@3915" type="MeshInstance3D" parent="SalaPessoal/InteractiveDoor12/@@3897"]
@@ -3060,15 +3044,6 @@ transform = Transform3D(1.78384, 0, 0, 0, 1.23692, 0, 0, 0, 1.45455, 0, 0, -0.01
 [node name="@@3918" type="CollisionShape3D" parent="SalaPessoal/InteractiveDoor12"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 shape = SubResource("BoxShape3D_71dvj")
-
-[node name="@@3919" type="Label3D" parent="SalaPessoal"]
-double_sided = false
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 1.46, 6.9, 7.5)
-pixel_size = 0.0014
-modulate = Color(0.7, 0.73, 0.62, 1)
-text = "PESSOAL / PLANTÕES"
-font_size = 38
-outline_size = 0
 
 [node name="Bancada" type="Node3D" parent="SalaPessoal"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 5.5, 4.2, 8.9)
@@ -3172,7 +3147,7 @@ mesh = SubResource("BoxMesh_u3sse")
 shape = SubResource("BoxShape3D_bah47")
 
 [node name="CadernoDePessoal" type="Node3D" parent="SalaPessoal" instance=ExtResource("27_pdj7e")]
-transform = Transform3D(1.87523, 0, 0, 0, 1.58169, 0, 0, 0, 1.20025, 4.15887, 5.28431, 8.94956)
+transform = Transform3D(-1.87523, 0, 0, 0, 1.58169, 0, 0, 0, -1.20025, 5.44113, 5.28431, 8.95044)
 
 [node name="ArmarioTI" type="Node3D" parent="."]
 

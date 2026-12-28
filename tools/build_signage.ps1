@@ -2,13 +2,13 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
 Push-Location $projectRoot
 try {
-    & node (Join-Path $PSScriptRoot 'create_floor_plan.mjs')
+    & python (Join-Path $PSScriptRoot 'create_floor_plan.py') (Join-Path $projectRoot 'game/assets/signage')
     if ($LASTEXITCODE -ne 0) { throw 'Could not generate floor plans.' }
     Add-Type -AssemblyName System.Drawing
     $culture = [Globalization.CultureInfo]::InvariantCulture
     function Format-Number([double]$value) { return $value.ToString('0.###', $culture) }
-    foreach ($name in 'reception', 'security') {
-        $file = Join-Path $projectRoot ('game\assets\signage\floor_plan_' + $name + '.svg')
+    foreach ($name in 'floor_plan_reception', 'floor_plan_security', 'second_floor') {
+        $file = Join-Path $projectRoot ('game\assets\signage\' + $name + '.svg')
         [xml]$svg = Get-Content -LiteralPath $file -Raw -Encoding UTF8
         $texts = @($svg.GetElementsByTagName('text'))
         foreach ($text in $texts) {

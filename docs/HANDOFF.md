@@ -6,7 +6,7 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ## 2026-12-28 — Claude — falas traduzidas nos sete idiomas
 
-**Estado:** branch local `feat/godot-4.7-idiomas`, sem envio ao GitHub. O mesmo está na outra versão.
+**Estado:** branch `feat/godot-4.7-idiomas`, enviada e integrada em `feat/godot-4.7` a pedido do usuário. O mesmo está na outra versão.
 
 - As 130 falas que estão no jogo hoje foram traduzidas, a pedido do usuário. As gravações novas de `docs/personagens/GRAVACOES.md` ficaram de fora: não estão aprovadas. Nenhuma fala em português mudou.
 - **Mudou uma fala?** Troque o `msgid` e a tradução nos sete `.po`. `idioma_tests.gd` agora cobra as falas e confere se a legenda ainda reconhece quem fala (`Nome: `). `falas.pot` saiu.
@@ -22,7 +22,7 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ## 2026-12-28 — Claude — jogo em oito idiomas
 
-**Estado:** branch local `feat/godot-4.7-idiomas`, sem envio ao GitHub. O mesmo está na outra versão.
+**Estado:** branch `feat/godot-4.7-idiomas`, enviada e integrada em `feat/godot-4.7` a pedido do usuário. O mesmo está na outra versão.
 
 - **Idiomas:** português (padrão), inglês, chinês simplificado, russo, espanhol da América Latina, japonês, coreano e alemão, em interface, objetivos, tablet, terminal, bolsa, placas e documentos. Troca em Configurações > Idioma / Language, na hora, e fica guardada.
 - **A tradução foi feita por IA e precisa da revisão de falantes nativos.**

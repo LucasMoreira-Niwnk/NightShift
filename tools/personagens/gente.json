@@ -1,0 +1,573 @@
+{
+ "pessoas": {
+  "daniel": {
+   "fem": 0,
+   "cabelo": 0,
+   "barba": 3,
+   "gordo": 0.0,
+   "idade": 0.35,
+   "mand": 0.92,
+   "nariz": 0.98,
+   "labio": 0.9,
+   "rosto": 0.96,
+   "pele": [
+    0.52,
+    0.33,
+    0.225
+   ],
+   "cabeloCor": [
+    0.045,
+    0.028,
+    0.02
+   ],
+   "olho": [
+    0.1,
+    0.055,
+    0.03
+   ],
+   "roupa": "uniforme_2008",
+   "feicao": {
+    "boca": 1,
+    "queixoY": 4,
+    "queixoZ": 0,
+    "queixoL": 0.85,
+    "furo": 0,
+    "papada": 0,
+    "maca": 0,
+    "bochecha": -4,
+    "caida": 0,
+    "narizY": 4,
+    "narizZ": 3,
+    "ponta": 1.05,
+    "giba": 0,
+    "torto": 0,
+    "testa": 0,
+    "orelha": 1.28,
+    "olho": 0.86,
+    "olhoInc": -1.2,
+    "sobEsp": 1,
+    "sobInc": 2.0,
+    "sobArco": 0.7,
+    "sobLado": 0
+   },
+   "acess": {
+    "brinco": 0,
+    "oculos": 0,
+    "tatuagem": 0,
+    "piercing": 0
+   }
+  },
+  "henrique": {
+   "fem": 0,
+   "cabelo": 1,
+   "barba": 1,
+   "gordo": 0.22,
+   "idade": 0.95,
+   "mand": 1.05,
+   "nariz": 1.42,
+   "labio": 1.15,
+   "rosto": 1.07,
+   "pele": [
+    0.27,
+    0.145,
+    0.088
+   ],
+   "cabeloCor": [
+    0.085,
+    0.08,
+    0.078
+   ],
+   "olho": [
+    0.045,
+    0.025,
+    0.015
+   ],
+   "roupa": "uniforme_2006",
+   "feicao": {
+    "boca": 1,
+    "queixoY": 2,
+    "queixoZ": 3,
+    "queixoL": 1.6,
+    "furo": 0,
+    "papada": 0,
+    "maca": 0,
+    "bochecha": 2.5,
+    "caida": 0,
+    "narizY": 3,
+    "narizZ": 2,
+    "ponta": 1.25,
+    "giba": 2,
+    "torto": 3.5,
+    "testa": 3.5,
+    "orelha": 1,
+    "olho": 0.84,
+    "olhoInc": 0,
+    "sobEsp": 1.6,
+    "sobInc": 0,
+    "sobArco": 0.5,
+    "sobLado": 3.5
+   },
+   "acess": {
+    "brinco": 0,
+    "oculos": 0,
+    "tatuagem": 0,
+    "piercing": 0
+   }
+  },
+  "helena": {
+   "fem": 1,
+   "cabelo": 2,
+   "barba": 0,
+   "gordo": 0.1,
+   "idade": 1.0,
+   "mand": 0.86,
+   "nariz": 0.8,
+   "labio": 0.68,
+   "rosto": 0.94,
+   "pele": [
+    0.66,
+    0.46,
+    0.36
+   ],
+   "cabeloCor": [
+    0.3,
+    0.285,
+    0.27
+   ],
+   "olho": [
+    0.1,
+    0.14,
+    0.15
+   ],
+   "roupa": "blazer",
+   "feicao": {
+    "boca": 0.94,
+    "queixoY": 9,
+    "queixoZ": 5,
+    "queixoL": 0.65,
+    "furo": 0,
+    "papada": 0,
+    "maca": 5,
+    "bochecha": -6,
+    "caida": 0,
+    "narizY": 3,
+    "narizZ": 6.5,
+    "ponta": 0.72,
+    "giba": 3,
+    "torto": 0,
+    "testa": 0,
+    "orelha": 1,
+    "olho": 0.82,
+    "olhoInc": 2.0,
+    "sobEsp": 0.75,
+    "sobInc": -1.0,
+    "sobArco": 2.1,
+    "sobLado": 0
+   },
+   "acess": {
+    "brinco": 1,
+    "oculos": 3,
+    "tatuagem": 0,
+    "piercing": 0
+   }
+  },
+  "marcos": {
+   "fem": 0,
+   "cabelo": 3,
+   "barba": 0,
+   "gordo": 0.9,
+   "idade": 0.85,
+   "mand": 1.0,
+   "nariz": 1.35,
+   "labio": 0.8,
+   "rosto": 1.12,
+   "pele": [
+    0.62,
+    0.4,
+    0.3
+   ],
+   "cabeloCor": [
+    0.1,
+    0.07,
+    0.05
+   ],
+   "olho": [
+    0.09,
+    0.06,
+    0.035
+   ],
+   "roupa": "camisa_gravata",
+   "feicao": {
+    "boca": 0.84,
+    "queixoY": -8,
+    "queixoZ": -15,
+    "queixoL": 0.8,
+    "furo": 0,
+    "papada": 13,
+    "maca": 0,
+    "bochecha": 8,
+    "caida": 6,
+    "narizY": -2,
+    "narizZ": 2,
+    "ponta": 1.6,
+    "giba": 0,
+    "torto": 0,
+    "testa": 0,
+    "orelha": 1.18,
+    "olho": 1.15,
+    "olhoInc": 0,
+    "sobEsp": 1,
+    "sobInc": 2.2,
+    "sobArco": 1.5,
+    "sobLado": 0
+   },
+   "acess": {
+    "brinco": 0,
+    "oculos": 1,
+    "tatuagem": 0,
+    "piercing": 0
+   }
+  },
+  "clara": {
+   "fem": 1,
+   "cabelo": 4,
+   "barba": 0,
+   "gordo": 0.0,
+   "idade": 0.05,
+   "mand": 0.88,
+   "nariz": 1.22,
+   "labio": 1.5,
+   "rosto": 1.0,
+   "pele": [
+    0.215,
+    0.11,
+    0.066
+   ],
+   "cabeloCor": [
+    0.02,
+    0.014,
+    0.012
+   ],
+   "olho": [
+    0.045,
+    0.025,
+    0.015
+   ],
+   "roupa": "cardiga",
+   "feicao": {
+    "boca": 1.16,
+    "queixoY": -4,
+    "queixoZ": -2,
+    "queixoL": 0.85,
+    "furo": 0,
+    "papada": 0,
+    "maca": 2,
+    "bochecha": 6,
+    "caida": 0,
+    "narizY": -5,
+    "narizZ": -2,
+    "ponta": 1.12,
+    "giba": 0,
+    "torto": 0,
+    "testa": 0,
+    "orelha": 1,
+    "olho": 1.28,
+    "olhoInc": 0,
+    "sobEsp": 1,
+    "sobInc": 2.0,
+    "sobArco": 2.2,
+    "sobLado": 0
+   },
+   "acess": {
+    "brinco": 2,
+    "oculos": 0,
+    "tatuagem": 0,
+    "piercing": 1
+   }
+  },
+  "rafael": {
+   "fem": 0,
+   "cabelo": 5,
+   "barba": 2,
+   "gordo": 0.0,
+   "idade": 0.25,
+   "mand": 1.16,
+   "nariz": 0.88,
+   "labio": 1.1,
+   "rosto": 1.0,
+   "pele": [
+    0.6,
+    0.4,
+    0.29
+   ],
+   "cabeloCor": [
+    0.105,
+    0.052,
+    0.026
+   ],
+   "olho": [
+    0.1,
+    0.1,
+    0.05
+   ],
+   "roupa": "colete",
+   "feicao": {
+    "boca": 1.08,
+    "queixoY": 5,
+    "queixoZ": 7,
+    "queixoL": 1.35,
+    "furo": 0,
+    "papada": 0,
+    "maca": 4.5,
+    "bochecha": -4,
+    "caida": 0,
+    "narizY": 0,
+    "narizZ": 4,
+    "ponta": 0.85,
+    "giba": 0,
+    "torto": 0,
+    "testa": 1.5,
+    "orelha": 0.9,
+    "olho": 0.92,
+    "olhoInc": 1.0,
+    "sobEsp": 1.25,
+    "sobInc": -0.8,
+    "sobArco": 1.2,
+    "sobLado": 3
+   },
+   "acess": {
+    "brinco": 3,
+    "oculos": 0,
+    "tatuagem": 1,
+    "piercing": 0
+   }
+  },
+  "elisa": {
+   "fem": 1,
+   "cabelo": 6,
+   "barba": 0,
+   "gordo": 0.0,
+   "idade": 0.3,
+   "mand": 1.0,
+   "nariz": 0.82,
+   "labio": 0.8,
+   "rosto": 1.04,
+   "pele": [
+    0.64,
+    0.44,
+    0.32
+   ],
+   "cabeloCor": [
+    0.016,
+    0.014,
+    0.016
+   ],
+   "olho": [
+    0.05,
+    0.03,
+    0.02
+   ],
+   "roupa": "gola_alta",
+   "feicao": {
+    "boca": 0.8,
+    "queixoY": 1,
+    "queixoZ": 0,
+    "queixoL": 0.6,
+    "furo": 0,
+    "papada": 0,
+    "maca": 3,
+    "bochecha": 1,
+    "caida": 0,
+    "narizY": -1,
+    "narizZ": -3,
+    "ponta": 0.85,
+    "giba": 0,
+    "torto": 0,
+    "testa": 0,
+    "orelha": 1,
+    "olho": 0.66,
+    "olhoInc": 0.6,
+    "sobEsp": 1.15,
+    "sobInc": -0.6,
+    "sobArco": 0.05,
+    "sobLado": 0
+   },
+   "acess": {
+    "brinco": 0,
+    "oculos": 2,
+    "tatuagem": 0,
+    "piercing": 0
+   }
+  }
+ },
+ "roupas": {
+  "uniforme_2008": {
+   "id": 0,
+   "c1": [
+    0.03,
+    0.042,
+    0.066
+   ],
+   "c2": [
+    0.022,
+    0.026,
+    0.036
+   ],
+   "c3": [
+    0,
+    0,
+    0
+   ]
+  },
+  "uniforme_2006": {
+   "id": 1,
+   "c1": [
+    0.24,
+    0.3,
+    0.37
+   ],
+   "c2": [
+    0.03,
+    0.036,
+    0.055
+   ],
+   "c3": [
+    0,
+    0,
+    0
+   ]
+  },
+  "comum": {
+   "id": 2,
+   "c1": [
+    0.42,
+    0.41,
+    0.38
+   ],
+   "c2": [
+    0.05,
+    0.08,
+    0.14
+   ],
+   "c3": [
+    0.105,
+    0.095,
+    0.055
+   ]
+  },
+  "camisa_gravata": {
+   "id": 3,
+   "c1": [
+    0.62,
+    0.6,
+    0.53
+   ],
+   "c2": [
+    0.115,
+    0.095,
+    0.07
+   ],
+   "c3": [
+    0.21,
+    0.035,
+    0.035
+   ]
+  },
+  "colete": {
+   "id": 4,
+   "c1": [
+    0.5,
+    0.53,
+    0.56
+   ],
+   "c2": [
+    0.085,
+    0.085,
+    0.09
+   ],
+   "c3": [
+    0.055,
+    0.11,
+    0.075
+   ]
+  },
+  "blazer": {
+   "id": 5,
+   "c1": [
+    0.66,
+    0.64,
+    0.6
+   ],
+   "c2": [
+    0.06,
+    0.062,
+    0.075
+   ],
+   "c3": [
+    0.07,
+    0.072,
+    0.088
+   ]
+  },
+  "cardiga": {
+   "id": 6,
+   "c1": [
+    0.6,
+    0.56,
+    0.47
+   ],
+   "c2": [
+    0.105,
+    0.08,
+    0.062
+   ],
+   "c3": [
+    0.34,
+    0.165,
+    0.04
+   ]
+  },
+  "gola_alta": {
+   "id": 7,
+   "c1": [
+    0.165,
+    0.05,
+    0.075
+   ],
+   "c2": [
+    0.075,
+    0.075,
+    0.08
+   ],
+   "c3": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "feicoes": [
+  "boca",
+  "queixoY",
+  "queixoZ",
+  "queixoL",
+  "furo",
+  "papada",
+  "maca",
+  "bochecha",
+  "caida",
+  "narizY",
+  "narizZ",
+  "ponta",
+  "giba",
+  "torto",
+  "testa",
+  "orelha",
+  "olho",
+  "olhoInc",
+  "sobEsp",
+  "sobInc",
+  "sobArco",
+  "sobLado"
+ ]
+}

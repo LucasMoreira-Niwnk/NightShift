@@ -97,10 +97,11 @@ func ultra() -> void:
 	# Sem este piso de luz a oclusão afundava os cômodos em preto puro.
 	environment.ambient_light_color = Color(0.20, 0.29, 0.36)
 	environment.ambient_light_energy = 0.13
-	# Sombra fria, luz quente.
+	# Sombra fria, luz quente, e o escuro tão fundo quanto no visual padrão
+	# (pedido do Rhuan): a curva antiga levantava o preto e o céu ficava cinza.
 	var curva := Gradient.new()
 	curva.offsets = PackedFloat32Array([0.0, 0.22, 0.6, 1.0])
-	curva.colors = PackedColorArray([Color(0.014, 0.022, 0.028), Color(0.205, 0.235, 0.235), Color(0.63, 0.60, 0.56), Color(1.0, 0.97, 0.90)])
+	curva.colors = PackedColorArray([Color(0.0, 0.0, 0.0), Color(0.130, 0.152, 0.155), Color(0.56, 0.54, 0.505), Color(1.0, 0.97, 0.90)])
 	var textura := GradientTexture1D.new()
 	textura.gradient = curva
 	environment.adjustment_enabled = true

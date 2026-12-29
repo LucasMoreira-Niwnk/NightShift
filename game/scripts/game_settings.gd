@@ -49,7 +49,7 @@ const DEFAULTS := {
 const WINDOW_MODES := {"cheia": "Tela cheia", "sem_borda": "Janela sem borda", "janela": "Janela com borda"}
 
 # Qualidade em um clique (Configurações > Vídeo). Cada uma diz só o que muda em
-# relação ao padrão; filtro de imagem e High Texture são escolhas à parte.
+# relação ao padrão; filtro de imagem e High Texture entram em escolha().
 # A sombra do cenário fica ligada até no Baixo: sem ela a lua atravessa a parede.
 const PRESET_NAMES := {"baixo": "Baixo", "medio": "Médio", "padrao": "Padrão (recomendado)", "alto": "Alto"}
 const PRESET_KEYS := ["light_culling", "occlusion_culling", "static_shadows", "shadow_range", "prop_range", "light_cone_extra", "cctv_hz", "cctv_resolucao", "baked_light", "sombra_luzes", "sombra_lua", "qualidade_objetos", "shadow_filter_quality", "render_scale_3d", "fxaa"]
@@ -57,13 +57,16 @@ const PRESETS := {
 	"baixo": {"sombra_luzes": 512, "qualidade_objetos": 0.2, "shadow_filter_quality": 0, "render_scale_3d": 0.6, "prop_range": 7.0},
 	"medio": {"qualidade_objetos": 0.25, "shadow_filter_quality": 1, "render_scale_3d": 0.8},
 	"padrao": {},
-	"alto": {"sombra_luzes": 2048, "sombra_lua": 1024, "qualidade_objetos": 0.6, "shadow_filter_quality": 3, "render_scale_3d": 1.0, "shadow_range": 14.0, "prop_range": 20.0, "cctv_hz": 6.0, "cctv_resolucao": 0.3},
+	# Valores do Rhuan (print de 2026-12-28).
+	"alto": {"sombra_luzes": 4096, "qualidade_objetos": 0.5, "shadow_filter_quality": 3, "render_scale_3d": 1.0, "shadow_range": 14.0, "prop_range": 20.0, "cctv_hz": 6.0, "cctv_resolucao": 0.35},
 }
 
 # Automático: parte do desempenho do PC de referência (1.0, desempenho.gd).
-# Placa forte: Padrão com High Texture e anime. Daí até 33%: Padrão puro.
+# Placa forte: Padrão com High Texture e anime. De 50% a 70%: só o High
+# Texture. De 33% a 50%: Padrão puro.
 # Abaixo de 33%: Médio. Abaixo de 15%: Baixo.
 const PLACA_FORTE := 0.7
+const PLACA_TEXTURA := 0.5
 const PLACA_PADRAO := 0.33
 const PLACA_MEDIO := 0.15
 # Processador fraco: medido, o que mais pesa nele é o alcance dos objetos
@@ -77,8 +80,8 @@ static func automatico(placa: float, processador: float) -> Dictionary:
 	if placa >= 0.0 and placa < PLACA_PADRAO: id = "medio" if placa >= PLACA_MEDIO else "baixo"
 	var values := preset(id)
 	if processador < PROCESSADOR_FORTE: values.merge(POUPA_PROCESSADOR, true)
-	var forte := placa >= PLACA_FORTE and processador >= PROCESSADOR_FORTE
-	values.merge({"ultra": forte, "filtro": "anime" if forte else "nenhum", "qualidade_auto": true})
+	var folga := processador >= PROCESSADOR_FORTE
+	values.merge({"ultra": folga and placa >= PLACA_TEXTURA, "filtro": "anime" if folga and placa >= PLACA_FORTE else "nenhum", "qualidade_auto": true})
 	return values
 
 # Mudança de imagem feita pela pessoa, que desliga o automático.
@@ -105,6 +108,13 @@ static func texto_escala(escala: float, janela: Vector2i) -> String:
 static func preset(id: String) -> Dictionary:
 	var values := {}
 	for key in PRESET_KEYS: values[key] = PRESETS[id].get(key, DEFAULTS[key])
+	return values
+
+# O que o botão da tela aplica: só o Alto já vem com High Texture e anime.
+# Depois a pessoa liga e desliga os dois sem sair da qualidade.
+static func escolha(id: String) -> Dictionary:
+	var values := preset(id)
+	values.merge({"ultra": id == "alto", "filtro": "anime" if id == "alto" else "nenhum"})
 	return values
 
 # Qualidade em uso, ou "" quando algo foi mudado à mão na tela avançada.

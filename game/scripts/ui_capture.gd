@@ -145,6 +145,7 @@ const ROOMS := [
 	["copa", Vector3(2.6, 0.05, 3.4), Vector3(7.5, 1, -1.5)],
 	["corredor", Vector3(0, 0.05, 3.5), Vector3(0, 1, -15)],
 	["exterior", Vector3(0, 0.05, 24), Vector3(0, 2, 10)],
+	["lua", Vector3(0, 0.05, 24), Vector3(-5.4, 16, 34)],
 	["exterior-lado", Vector3(16, 0.05, 20), Vector3(2, 1, 4)],
 	["canteiro", Vector3(-23.6, 0.05, 27.2), Vector3(-26.6, 0.3, 25)],
 	["mato-no-asfalto", Vector3(-7.2, 0.05, 25.2), Vector3(-9.2, 0, 26.5)],

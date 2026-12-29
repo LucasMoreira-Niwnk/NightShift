@@ -9,12 +9,15 @@ func pressed_in(ui: Node, names: Dictionary) -> Array:
 
 # Qualidade por desempenho (1.0 = PC de referência) e escala em % e pixels.
 func automatico(game: Node, test: Node) -> void:
-	for caso in [[1.0, 1.0, "padrao", true], [0.7, 1.0, "padrao", true], [0.5, 1.0, "padrao", false], [0.33, 1.0, "padrao", false], [0.32, 1.0, "medio", false], [0.1, 1.0, "baixo", false], [-1.0, 1.0, "padrao", false]]:
-		var v: Dictionary = Settings.automatico(caso[0], caso[1])
-		test.check(Settings.preset_of(v) == caso[2] and v.ultra == caso[3] and v.filtro == ("anime" if caso[3] else "nenhum") and v.qualidade_auto and not v.baked_light, "Automatic quality for GPU %s" % caso[0])
+	for caso in [[1.0, "padrao", true, "anime"], [0.7, "padrao", true, "anime"], [0.69, "padrao", true, "nenhum"], [0.5, "padrao", true, "nenhum"], [0.49, "padrao", false, "nenhum"], [0.33, "padrao", false, "nenhum"], [0.32, "medio", false, "nenhum"], [0.1, "baixo", false, "nenhum"], [-1.0, "padrao", false, "nenhum"]]:
+		var v: Dictionary = Settings.automatico(caso[0], 1.0)
+		test.check(Settings.preset_of(v) == caso[1] and v.ultra == caso[2] and v.filtro == caso[3] and v.qualidade_auto and not v.baked_light, "Automatic quality for GPU %s" % caso[0])
 	var fraco := Settings.automatico(1.0, 0.4)
-	test.check(fraco.prop_range == 6.0 and fraco.light_cone_extra == 20.0 and not fraco.ultra and not fraco.baked_light, "Weak processor shortens the ranges")
+	test.check(fraco.prop_range == 6.0 and fraco.light_cone_extra == 20.0 and not fraco.ultra and fraco.filtro == "nenhum" and not fraco.baked_light, "Weak processor shortens the ranges")
 	test.check(Settings.Desempenho.placa_ms() > 0.0 and Settings.Desempenho.processador_ms() > 0.0, "This computer can be measured")
+	for id in Settings.PRESETS:
+		var v := Settings.escolha(id)
+		test.check(Settings.preset_of(v) == id and v.ultra == (id == "alto") and v.filtro == ("anime" if id == "alto" else "nenhum") and Settings.manual(v), "Only High comes with High Texture and anime: " + id)
 	test.check(Settings.texto_escala(0.75, Vector2i(1920, 1080)) == "75% — 1440 x 810", "Scale shows percentage and pixels")
 	game.settings.qualidade_auto = true
 	game.ui.show_video_settings()

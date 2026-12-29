@@ -16,8 +16,8 @@ extends Node
 
 # Chave gravada nas preferências -> rótulo do botão na tela de configurações.
 const NOMES := {
-	"nenhum": "Nenhum (padrão)",
-	"anime": "Anime — composição",
+	"nenhum": "Nenhum",
+	"anime": "Shaders",
 }
 
 # Tudo que algum filtro mexe no Environment. É o que é salvo e restaurado.

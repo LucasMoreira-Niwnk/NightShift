@@ -4,6 +4,36 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-29 — Claude — luz assada em todo o mapa, qualidades reorganizadas e automático com meta de 60 FPS
+
+**Pedido (Rhuan):** assar as salas que faltavam; Alto com luz e sombra em tempo real ("Traçado de raios"), do Padrão para baixo assada; "anime" vira "Shaders"; automático segurando 1080p a 60 FPS num PC com cerca de 30% do dele; merge e envio.
+
+**Luz assada:** onze mapas em alta em `game/scenes/bake/`: os seis do prédio (térreo, 2º, 3º, escadas, rua, subsolo) e as cinco salas da história (simulação, transmissões, sala branca, corredor repetido, recepção reproduzida).
+- O Godot 4.0 não abre o `.lmbake` da 4.7 e cai ao gravar o dele: o índice vai em `<parte>.tres`, que tem prioridade; os três `.lmbake` antigos ficaram sem uso. Para gerar: ler o `.lmbake` na 4.7 **com renderização** (em `--headless` as sondas voltam vazias) e escrever o texto. 14 peças de 7216 não casam e ficam em tempo real. O bake é feito na versão 4.7 do projeto.
+- Com a rua assada, a lua só aparece no céu e não ilumina. Paredes sem relevo fino. As duas são decisões do Rhuan.
+- `baked_light.gd`: quando a história apaga qualquer lâmpada de uma parte (blecaute, sustos, teste da CAM-00, Final A), o mapa daquela parte some e ela volta ao tempo real até tudo reacender.
+
+- `recording_player.gd`: as gravações do computador usam uma cópia do prédio que o mapa não alcança (sem luz, e 62 mil erros na 4.0). A cópia agora é iluminada em tempo real; teste em `video_settings_tests.gd`.
+
+**Qualidades** (`game_settings.gd`), todas em 1080p cheio:
+
+| | Luz e sombra | High Texture | Shaders |
+|---|---|---|---|
+| Alto | tempo real ("Traçado de raios") | sim | sim |
+| Padrão | assada + real em lanterna, personagens, portas e objetos | sim | sim |
+| Médio | assada | sim | não |
+| Baixo | assada | não | não |
+
+- "Traçado de raios" é só o nome no menu: a sombra é a comum do Godot, não ray tracing.
+- Automático (`DEGRAUS`): nota da placa 1,2 Alto; 0,34 Padrão; 0,30 Médio; 0,17 Baixo; abaixo disso, Baixo com escala 75% e 60%. A máquina de referência (1,0) fica no Padrão. Quem já usava o automático é medido de novo.
+
+**Medido** (só na 4.7, 1080p, Médio/Padrão/Alto na mesma sessão, com a RTX 4060 Laptop presa em 600 MHz, nota 0,25): na rua, o ponto mais pesado, Alto 39 FPS, Padrão 46, Médio 55 a 56, Baixo 82. Com nota 0,30 a conta dá 60 no Médio; é conta, não medida.
+
+**Validado:** fotos das cinco salas nas duas versões, no Alto e no Médio; apagar e reacender a simulação, o 2º andar e o prédio todo. Suítes completas nas duas versões: 16 grupos passam em cada uma. As da história rodam com o mapa aplicado.
+**Não validado:** a partida inteira jogada com a luz assada; FPS e memória na 4.0; um PC fraco de verdade.
+**Em aberto:** segundo mapa com o prédio apagado, luz nas portas, lâmpadas que piscam fora do corredor.
+
+---
 ## 2026-12-28 — Claude — qualidade automática, escala de resolução em pixels, lua no céu e High Texture mais escuro
 
 **Estado:** branch `feat/video-automatico`, enviada e integrada em `main` a pedido do usuário. O mesmo está na outra versão.

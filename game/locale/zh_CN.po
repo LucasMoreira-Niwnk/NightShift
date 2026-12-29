@@ -16,8 +16,8 @@ msgstr "尚未构建"
 msgid "Bake em disco, desligado (%s)."
 msgstr "磁盘上有烘焙光照，未启用（%s）。"
 
-msgid "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas apagadas."
-msgstr "烘焙光照已应用于 %d / %d 个网格（%s）；关闭了 %d 盏灯。"
+msgid "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas assadas."
+msgstr "烘焙光照已应用于 %d / %d 个网格（%s）；已烘焙 %d 盏灯。"
 
 msgid "%s: sem bake"
 msgstr "%s：无烘焙"
@@ -1579,6 +1579,9 @@ msgstr "分辨率缩放"
 msgid "Automático escolhe pela placa de vídeo e pelo processador deste computador."
 msgstr "“自动”会根据这台电脑的显卡和处理器来选择。"
 
+msgid "Alto usa traçado de raios; do Padrão para baixo, luz e sombra assadas."
+msgstr "高画质使用光线追踪；默认及以下使用烘焙的光照与阴影。"
+
 msgid "Automático"
 msgstr "自动"
 
@@ -1600,11 +1603,14 @@ msgstr "监控画面刷新率"
 msgid "Resolução das câmeras de segurança (da tela)"
 msgstr "监控摄像头分辨率（相对屏幕）"
 
-msgid "— MAPA DE LUZ ASSADO"
-msgstr "— 烘焙光照贴图"
+msgid "— LUZ E SOMBRA"
+msgstr "— 光照与阴影"
 
-msgid "Usar luz e sombra assadas"
-msgstr "使用烘焙的光照与阴影"
+msgid "Assada"
+msgstr "烘焙"
+
+msgid "Traçado de raios"
+msgstr "光线追踪"
 
 msgid "%s  (%d lâmpadas, %d vidraças mapeadas)"
 msgstr "%s  （已映射 %d 盏灯、%d 扇玻璃窗）"
@@ -3097,11 +3103,11 @@ msgstr "打开侧面紧急门"
 msgid "Examinar papel colado sob o balcão"
 msgstr "检查柜台下贴着的纸"
 
-msgid "Nenhum (padrão)"
-msgstr "无（默认）"
+msgid "Nenhum"
+msgstr "无"
 
-msgid "Anime — composição"
-msgstr "动漫 — 合成"
+msgid "Shaders"
+msgstr "着色器"
 
 msgid "palier / escadaria"
 msgstr "平台 / 楼梯间"

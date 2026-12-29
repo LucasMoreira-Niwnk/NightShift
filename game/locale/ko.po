@@ -16,8 +16,8 @@ msgstr "아직 구축되지 않음"
 msgid "Bake em disco, desligado (%s)."
 msgstr "디스크에 구운 조명 있음, 꺼짐 (%s)."
 
-msgid "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas apagadas."
-msgstr "구운 조명 적용: 메시 %d / %d개 (%s), 꺼진 램프 %d개."
+msgid "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas assadas."
+msgstr "구운 조명 적용: 메시 %d / %d개 (%s), 구운 램프 %d개."
 
 msgid "%s: sem bake"
 msgstr "%s: 구운 조명 없음"
@@ -1579,6 +1579,9 @@ msgstr "해상도 배율"
 msgid "Automático escolhe pela placa de vídeo e pelo processador deste computador."
 msgstr "‘자동’은 이 컴퓨터의 그래픽 카드와 프로세서에 맞춰 선택합니다."
 
+msgid "Alto usa traçado de raios; do Padrão para baixo, luz e sombra assadas."
+msgstr "높음은 레이 트레이싱, 기본 이하는 구운 빛과 그림자를 사용합니다."
+
 msgid "Automático"
 msgstr "자동"
 
@@ -1600,11 +1603,14 @@ msgstr "CCTV 화면 갱신"
 msgid "Resolução das câmeras de segurança (da tela)"
 msgstr "감시 카메라 해상도 (화면 대비)"
 
-msgid "— MAPA DE LUZ ASSADO"
-msgstr "— 구운 라이트맵"
+msgid "— LUZ E SOMBRA"
+msgstr "— 빛과 그림자"
 
-msgid "Usar luz e sombra assadas"
-msgstr "구운 빛과 그림자 사용"
+msgid "Assada"
+msgstr "구운 조명"
+
+msgid "Traçado de raios"
+msgstr "레이 트레이싱"
 
 msgid "%s  (%d lâmpadas, %d vidraças mapeadas)"
 msgstr "%s  (램프 %d개, 유리면 %d개 등록)"
@@ -3097,11 +3103,11 @@ msgstr "옆쪽 비상문 열기"
 msgid "Examinar papel colado sob o balcão"
 msgstr "데스크 밑에 붙은 종이 살펴보기"
 
-msgid "Nenhum (padrão)"
-msgstr "없음 (기본)"
+msgid "Nenhum"
+msgstr "없음"
 
-msgid "Anime — composição"
-msgstr "애니메이션 — 합성"
+msgid "Shaders"
+msgstr "셰이더"
 
 msgid "palier / escadaria"
 msgstr "층계참 / 계단실"

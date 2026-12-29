@@ -1573,8 +1573,14 @@ msgstr "阴影贴图分辨率（1024 至 4096）"
 msgid "Filtro de sombra (0=nítido/rápido, 1=suave, 2=alto)"
 msgstr "阴影过滤（0=锐利/快速，1=柔和，2=高）"
 
-msgid "Resolução de render 3D (escala do mundo)"
-msgstr "3D 渲染分辨率（世界缩放）"
+msgid "Escala de resolução"
+msgstr "分辨率缩放"
+
+msgid "Automático escolhe pela placa de vídeo e pelo processador deste computador."
+msgstr "“自动”会根据这台电脑的显卡和处理器来选择。"
+
+msgid "Automático"
+msgstr "自动"
 
 msgid "— ALCANCES"
 msgstr "— 距离"

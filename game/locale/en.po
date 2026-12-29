@@ -1573,8 +1573,14 @@ msgstr "Shadow map resolution (1024 to 4096)"
 msgid "Filtro de sombra (0=nítido/rápido, 1=suave, 2=alto)"
 msgstr "Shadow filter (0=sharp/fast, 1=soft, 2=high)"
 
-msgid "Resolução de render 3D (escala do mundo)"
-msgstr "3D render resolution (world scale)"
+msgid "Escala de resolução"
+msgstr "Resolution scale"
+
+msgid "Automático escolhe pela placa de vídeo e pelo processador deste computador."
+msgstr "Automatic picks for you based on this computer's graphics card and processor."
+
+msgid "Automático"
+msgstr "Automatic"
 
 msgid "— ALCANCES"
 msgstr "— RANGES"

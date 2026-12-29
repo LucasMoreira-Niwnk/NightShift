@@ -35,6 +35,9 @@ func _ready() -> void:
 	configure_input()
 	add_child(preload("res://scripts/fps_counter.gd").new())
 	settings = Settings.DEFAULTS.duplicate() if OS.get_cmdline_user_args().has("--smoke-test") else Settings.load_all()
+	if not OS.get_cmdline_user_args().has("--smoke-test") and Settings.precisa_medir(settings):
+		settings.merge(Settings.medir(), true)
+		Settings.save_all(settings)
 	# Antes de montar o prédio: as folhas de papel são impressas já no idioma.
 	Idioma.aplicar(settings.idioma)
 	chapter = preload("res://scripts/chapter.gd").new()
@@ -184,6 +187,8 @@ func update_setting(key: String, value) -> void:
 	update_settings({key: value})
 
 func update_settings(changes: Dictionary) -> void:
+	# Escolha à mão vale mais que o automático.
+	if Settings.manual(changes): settings.qualidade_auto = false
 	settings.merge(changes, true)
 	Settings.apply(self, settings)
 	Settings.save_all(settings)

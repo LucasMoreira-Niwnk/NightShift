@@ -1,6 +1,6 @@
 """Texturas de desgaste do prédio, feitas por código a partir das fotos CC0 de
 game/assets/textures/decay. Uso: python tools/texturas_abandono.py [folha.jpg]
-Só grava o que ainda não existe: apague o PNG para refazer. Nos buracos o canal
+Só grava o que ainda não existe: apague o PNG para refazer. Nos buracos e quebras o canal
 alfa é a profundidade (0 = face da parede, 255 = 12 cm), lida por buraco.gdshader.
 """
 import functools, pathlib, sys
@@ -235,11 +235,62 @@ def buraco(i):
     salva(f"buraco_{i}", cor, z / FUNDO)
 
 
+# [semente, largura e altura do vão, placas soltas]
+QUEBRAS = {1: (301, 0.60, 0.50, 6), 2: (318, 0.50, 0.58, 5), 3: (327, 0.62, 0.44, 8), 4: (344, 0.54, 0.54, 7)}
+
+
+def quebra(i):
+    """Asfalto do pátio estourado por mato: placas de quina viva, terra no fundo e
+    um monte no meio que chega quase na face, de onde a planta sai."""
+    x, y = grade(N)
+    s, lx, ly, soltas = QUEBRAS[i]
+    sorte = np.random.default_rng(s)
+    # Placas tortas; as do meio saíram e a divisa das vizinhas vira rachadura.
+    pontos = sorte.uniform(-1.1, 1.1, (110, 2))
+    tx, ty = x + fbm(s, 9, 5) * 0.09, y + fbm(s + 1, 9, 5) * 0.09
+    longe = np.hypot(tx[..., None] - pontos[:, 0], ty[..., None] - pontos[:, 1])
+    dono = longe.argmin(2)
+    ordem = np.sort(longe, 2)
+    perto = np.hypot(pontos[:, 0] / lx, pontos[:, 1] / ly) + sorte.uniform(-0.12, 0.12, len(pontos))
+    vao = borra((perto < 1.0)[dono].astype(float), 1.6) + fbm(s + 2, 30, 4) * 0.10
+    dentro = rampa(0.38, 0.62, vao)
+    raio = np.hypot(x, y)
+    # A rachadura afina e some para fora.
+    largo = 0.020 * (1 - rampa(0.55, 0.92, raio + fbm(s + 3, 4, 3) * 0.25))
+    risco = (ordem[..., 1] - ordem[..., 0] < largo) & (dentro < 0.5)
+    chao = foto("brown_mud_leaves_01")[i * 340:i * 340 + N, s:s + N]
+    monte = 1 - rampa(0.04, 0.46, raio + fbm(s + 4, 5, 4) * 0.12)
+    grao = fbm(s + 5, 34, 4)
+    z = 0.052 - 0.044 * monte + grao * 0.010
+    cor = chao * 0.72 * (0.85 + grao * 0.5)[..., None]
+    # Pedaços de asfalto que ficaram soltos na terra.
+    brita = 78 + fbm(s + 6, 90, 3) * 60
+    for _ in range(soltas):
+        a, r, t = sorte.uniform(0, 6.28), sorte.uniform(0.26, 0.40), sorte.uniform(0.035, 0.075)
+        g = sorte.uniform(0, 6.28)
+        dx, dy = x - np.cos(a) * r * lx / 0.55, y - np.sin(a) * r * ly / 0.55
+        u, v = dx * np.cos(g) + dy * np.sin(g), dy * np.cos(g) - dx * np.sin(g)
+        caco = np.maximum.reduce([abs(u) - t, abs(v) - t * 0.7, abs(u + v) - t * 1.25]) + fbm(s + 7, 20, 3) * 0.02 < 0
+        z = np.where(caco, z - 0.016, z)
+        cor = np.where(caco[..., None], (brita * 0.85)[..., None] * np.array([1, 1.01, 1.03]), cor)
+    # Quina quebrada: a brita aparece mais clara na espessura do asfalto.
+    quina = (rampa(0.30, 0.42, vao) * (1 - rampa(0.60, 0.95, vao)))[..., None]
+    cor = cor * (1 - quina) + (brita * 1.08)[..., None] * quina
+    z = np.clip(z, 0.006, 0.07) * dentro
+    abafado = sum(np.clip(z - borra(z, r), 0, 1) * p for r, p in ((3, 14), (10, 10)))
+    cor = cor * np.clip(1 - abafado, 0.35, 1)[..., None]
+    cor = np.where(risco[..., None], np.array([24, 23, 21]), cor)
+    z = np.where(risco, np.maximum(z, 0.008), z)
+    # Nada encosta na beira do quadrado.
+    z = np.where(np.maximum(abs(x), abs(y)) > 0.97, 0, np.where(z < 0.0015, 0, z))
+    salva(f"quebra_{i}", cor, z / FUNDO)
+
+
 def faz(tarefa): globals()[tarefa[0]](tarefa[1])
 
 
 if __name__ == "__main__":
-    tudo = {"reboco": REBOCOS, "mofo": MOFOS, "infiltracao": INFILTRACOES, "trinca": TRINCAS, "buraco": BURACOS}
+    tudo = {"reboco": REBOCOS, "mofo": MOFOS, "infiltracao": INFILTRACOES, "trinca": TRINCAS, "buraco": BURACOS, "quebra": QUEBRAS}
     faltam = [(f, i) for f, lista in tudo.items() for i in lista if not (SAIDA / f"{f}_{i}.png").exists()]
     with Pool(6) as equipe: equipe.map(faz, faltam, chunksize=1)
     print(len(faltam), "texturas feitas em", SAIDA)
@@ -249,6 +300,6 @@ if __name__ == "__main__":
         folha = Image.new("RGB", (colunas * 220, -(-len(todas) // colunas) * 220), (142, 158, 134))
         for i, p in enumerate(todas):
             q = Image.open(p).resize((214, 214))
-            if p.stem.startswith("buraco"): q.putalpha(q.getchannel("A").point(lambda v: 255 if v > 1 else 0))
+            if p.stem.startswith(("buraco", "quebra")): q.putalpha(q.getchannel("A").point(lambda v: 255 if v > 1 else 0))
             folha.paste(q, (i % colunas * 220, i // colunas * 220), q)
         folha.save(sys.argv[1], quality=90)

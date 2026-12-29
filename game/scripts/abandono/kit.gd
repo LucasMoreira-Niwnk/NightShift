@@ -10,7 +10,7 @@ const Mat = preload("res://scripts/materials.gd")
 const TEXTURAS := "res://assets/textures/abandono/%s.png"
 const ALCANCE := 18.0
 # Quantos modelos há de cada mancha (tools/texturas_abandono.py).
-const MODELOS := {"reboco": 10, "mofo": 9, "infiltracao": 7, "trinca": 4, "buraco": 6}
+const MODELOS := {"reboco": 10, "mofo": 9, "infiltracao": 7, "trinca": 4, "buraco": 6, "quebra": 4}
 const LADO_BURACO := 1.3
 # Luminária de teto já na forma final de escala/formas.gd (comprimento, largura) e a
 # marca que ela deixou, com a sujeira em volta.
@@ -222,23 +222,25 @@ func decalque(familia: String, ponto: Vector3, tamanho: Vector2, normal: Vector3
 
 # Buraco na parede: um plano com mapa de profundidade (buraco.gdshader), sem furar
 # nada; a parede continua inteira atrás. Não ponha outra mancha em cima dele.
-func buraco(ponto: Vector3, normal: Vector3) -> void:
-	var sorte := escolhe("buraco", ponto)
+# `quebra` é o mesmo no asfalto, com terra dentro (canteiros.gd).
+func buraco(ponto: Vector3, normal: Vector3, familia: String = "buraco", lado: float = LADO_BURACO) -> MeshInstance3D:
+	var sorte := escolhe(familia, ponto)
 	var plano := PlaneMesh.new()
-	plano.size = Vector2.ONE * LADO_BURACO
+	plano.size = Vector2.ONE * lado
 	var no := MeshInstance3D.new()
-	no.name = "buraco_%d" % sorte[0]
+	no.name = "%s_%d" % [familia, sorte[0]]
 	no.mesh = plano
 	no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var material := ShaderMaterial.new()
 	material.shader = preload("res://shaders/buraco.gdshader")
-	material.set_shader_parameter("mapa", load(TEXTURAS % no.name))
-	material.set_shader_parameter("lado", LADO_BURACO)
+	material.set_shader_parameter("mapa", load(TEXTURAS % ("%s_%d" % [familia, sorte[0]])))
+	material.set_shader_parameter("lado", lado)
 	material.set_shader_parameter("espelho", sorte[1])
 	no.material_override = material
 	raiz.add_child(no)
 	no.basis = base_da_parede(normal)
 	no.position = ponto + normal * 0.004
+	return no
 
 # Luminária queimada: explica o escuro. `solta` caiu do forro e ficou pendurada
 # torta: um fio ainda segura a ponta alta, o da ponta baixa está meio arrebentado e

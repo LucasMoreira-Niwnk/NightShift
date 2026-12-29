@@ -10,7 +10,8 @@ const RODADAS_PROCESSADOR := 10
 
 # Muda quando a peça muda: é o que faz o automático medir de novo.
 static func computador() -> String:
-	return RenderingServer.get_video_adapter_name() + " | " + OS.get_processor_name()
+	# O número muda junto com as regras do automático: quem já mediu mede de novo.
+	return RenderingServer.get_video_adapter_name() + " | " + OS.get_processor_name() + " | 2"
 
 # Menor tempo da mesma conta pesada, em ms; -1 sem Vulkan. Repete por
 # DURACAO_PLACA_MS porque a placa parada começa com o relógio baixo.

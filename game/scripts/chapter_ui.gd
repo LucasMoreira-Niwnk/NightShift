@@ -782,6 +782,7 @@ func show_video_settings() -> void:
 		for i in names.size(): row.get_child(i).set_pressed_no_signal(names.keys()[i] == quality)
 	mark.call()
 	label_at(column, Vector2.ZERO, "Automático escolhe pela placa de vídeo e pelo processador deste computador.", 16).modulate = Style.MUTED
+	label_at(column, Vector2.ZERO, "Alto usa traçado de raios; do Padrão para baixo, luz e sombra assadas.", 16).modulate = Style.MUTED
 	var scale_slider := slider_row("Escala de resolução", float(values.render_scale_3d) * 100.0, 50.0, 100.0, 5.0, "", func(v: float):
 		game.update_setting("render_scale_3d", v / 100.0)
 		update_scale_caption()
@@ -832,9 +833,11 @@ func show_light_settings() -> void:
 	slider_row("Atualização do feed do CCTV", float(values.get("cctv_hz", 6.0)), 1.0, 30.0, 1.0, " Hz", func(v: float): game.update_setting("cctv_hz", v))
 	slider_row("Resolução das câmeras de segurança (da tela)", float(values.get("cctv_resolucao", 0.2)) * 100.0, 10.0, 100.0, 5.0, " %", func(v: float): game.update_setting("cctv_resolucao", v / 100.0))
 
-	label_at(column, Vector2.ZERO, "— MAPA DE LUZ ASSADO", 16).modulate = Style.ACCENT
+	label_at(column, Vector2.ZERO, "— LUZ E SOMBRA", 16).modulate = Style.ACCENT
 	var assada = game.world.baked_light
-	toggle_row("Usar luz e sombra assadas", bool(values.get("baked_light", false)), func(on: bool): game.update_setting("baked_light", on))
+	choice_row({true: "Assada", false: "Traçado de raios"}, "", func(on: bool):
+		game.update_setting("baked_light", on)
+		show_light_settings()).get_child(0 if bool(values.baked_light) else 1).set_pressed_no_signal(true)
 	label_at(column, Vector2.ZERO, tr("%s  (%d lâmpadas, %d vidraças mapeadas)") % [assada.estado(), culling.lamps.size(), culling.panes.size()], 16)
 
 	label_at(column, Vector2.ZERO, "— FILTROS", 16).modulate = Style.ACCENT
@@ -842,8 +845,7 @@ func show_light_settings() -> void:
 		game.update_setting("filtro", id)
 		show_light_settings())
 	button("Restaurar padrões", func():
-		game.update_settings(Settings.preset("padrao"))
-		game.update_setting("filtro", Settings.DEFAULTS.filtro)
+		game.update_settings(Settings.escolha("padrao"))
 		show_light_settings())
 	button("Voltar", show_video_settings)
 	resume_button()

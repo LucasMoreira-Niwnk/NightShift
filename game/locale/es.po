@@ -16,8 +16,8 @@ msgstr "aún sin montar"
 msgid "Bake em disco, desligado (%s)."
 msgstr "Luz precalculada en disco, desactivada (%s)."
 
-msgid "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas apagadas."
-msgstr "Luz precalculada activa en %d de %d mallas (%s); %d lámparas apagadas."
+msgid "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas assadas."
+msgstr "Luz precalculada activa en %d de %d mallas (%s); %d lámparas precalculadas."
 
 msgid "%s: sem bake"
 msgstr "%s: sin precálculo"
@@ -1579,6 +1579,9 @@ msgstr "Escala de resolución"
 msgid "Automático escolhe pela placa de vídeo e pelo processador deste computador."
 msgstr "Automático elige según la tarjeta gráfica y el procesador de este equipo."
 
+msgid "Alto usa traçado de raios; do Padrão para baixo, luz e sombra assadas."
+msgstr "Alto usa trazado de rayos; de Predeterminado hacia abajo, luz y sombra precalculadas."
+
 msgid "Automático"
 msgstr "Automático"
 
@@ -1600,11 +1603,14 @@ msgstr "Actualización de la imagen del CCTV"
 msgid "Resolução das câmeras de segurança (da tela)"
 msgstr "Resolución de las cámaras de seguridad (de la pantalla)"
 
-msgid "— MAPA DE LUZ ASSADO"
-msgstr "— MAPA DE LUZ PRECALCULADO"
+msgid "— LUZ E SOMBRA"
+msgstr "— LUZ Y SOMBRA"
 
-msgid "Usar luz e sombra assadas"
-msgstr "Usar luz y sombra precalculadas"
+msgid "Assada"
+msgstr "Precalculada"
+
+msgid "Traçado de raios"
+msgstr "Trazado de rayos"
 
 msgid "%s  (%d lâmpadas, %d vidraças mapeadas)"
 msgstr "%s  (%d lámparas, %d vidrios mapeados)"
@@ -3097,11 +3103,11 @@ msgstr "Abrir puerta lateral de emergencia"
 msgid "Examinar papel colado sob o balcão"
 msgstr "Examinar papel pegado bajo el mostrador"
 
-msgid "Nenhum (padrão)"
-msgstr "Ninguno (predeterminado)"
+msgid "Nenhum"
+msgstr "Ninguno"
 
-msgid "Anime — composição"
-msgstr "Anime — composición"
+msgid "Shaders"
+msgstr "Shaders"
 
 msgid "palier / escadaria"
 msgstr "descanso / escalera"

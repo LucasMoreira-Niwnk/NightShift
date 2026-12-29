@@ -97,7 +97,7 @@ func _ready() -> void:
 	add_child(main_menu)
 	var direto := false
 	for arg in OS.get_cmdline_user_args():
-		if arg in ["--smoke-test", "--export-scene", "--map-shadows"] or arg.begins_with("--capitulo="): direto = true
+		if arg in ["--smoke-test", "--export-scene", "--map-shadows"] or arg.begins_with("--capitulo=") or arg.begins_with("--ver-assado"): direto = true
 	if not direto: main_menu.show_menu()
 	if OS.get_cmdline_user_args().has("--export-scene"):
 		var exportador := preload("res://scripts/scene_export.gd").new()
@@ -109,6 +109,12 @@ func _ready() -> void:
 		shadow_map.game = self
 		add_child(shadow_map)
 		shadow_map.call_deferred("run")
+	for arg in OS.get_cmdline_user_args():
+		if not arg.begins_with("--ver-assado"): continue
+		var olho := preload("res://scripts/ver_assado_jogo.gd").new()
+		olho.game = self
+		add_child(olho)
+		olho.call_deferred("run")
 	if OS.get_cmdline_user_args().has("--smoke-test"):
 		var tests := preload("res://scripts/chapter_tests.gd").new()
 		tests.game = self

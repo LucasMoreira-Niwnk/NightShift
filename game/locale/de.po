@@ -16,8 +16,8 @@ msgstr "noch nicht aufgebaut"
 msgid "Bake em disco, desligado (%s)."
 msgstr "Vorberechnetes Licht vorhanden, ausgeschaltet (%s)."
 
-msgid "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas apagadas."
-msgstr "Vorberechnetes Licht aktiv auf %d von %d Meshes (%s); %d Lampen aus."
+msgid "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas assadas."
+msgstr "Vorberechnetes Licht aktiv auf %d von %d Meshes (%s); %d Lampen vorberechnet."
 
 msgid "%s: sem bake"
 msgstr "%s: nicht vorberechnet"
@@ -1579,6 +1579,9 @@ msgstr "Auflösungsskalierung"
 msgid "Automático escolhe pela placa de vídeo e pelo processador deste computador."
 msgstr "„Automatisch“ wählt passend zu Grafikkarte und Prozessor dieses Computers."
 
+msgid "Alto usa traçado de raios; do Padrão para baixo, luz e sombra assadas."
+msgstr "Hoch nutzt Raytracing; ab Standard abwärts vorberechnetes Licht und Schatten."
+
 msgid "Automático"
 msgstr "Automatisch"
 
@@ -1600,11 +1603,14 @@ msgstr "Bildrate der Überwachungskameras"
 msgid "Resolução das câmeras de segurança (da tela)"
 msgstr "Auflösung der Überwachungskameras (vom Bildschirm)"
 
-msgid "— MAPA DE LUZ ASSADO"
-msgstr "— VORBERECHNETE LICHTKARTE"
+msgid "— LUZ E SOMBRA"
+msgstr "— LICHT UND SCHATTEN"
 
-msgid "Usar luz e sombra assadas"
-msgstr "Vorberechnetes Licht und Schatten verwenden"
+msgid "Assada"
+msgstr "Vorberechnet"
+
+msgid "Traçado de raios"
+msgstr "Raytracing"
 
 msgid "%s  (%d lâmpadas, %d vidraças mapeadas)"
 msgstr "%s  (%d Lampen, %d Glasflächen erfasst)"
@@ -3097,11 +3103,11 @@ msgstr "Seitliche Nottür öffnen"
 msgid "Examinar papel colado sob o balcão"
 msgstr "Zettel unter dem Tresen untersuchen"
 
-msgid "Nenhum (padrão)"
-msgstr "Keiner (Standard)"
+msgid "Nenhum"
+msgstr "Keiner"
 
-msgid "Anime — composição"
-msgstr "Anime — Komposition"
+msgid "Shaders"
+msgstr "Shader"
 
 msgid "palier / escadaria"
 msgstr "Absatz / Treppenhaus"

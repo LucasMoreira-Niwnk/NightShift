@@ -165,6 +165,7 @@ func corrected_plan(game: Node, test: Node, space: PhysicsDirectSpaceState3D) ->
 	test.check(game.player.position.x < -2.3 and game.player.position.y > 4.1, "Management office can be entered from the corridor")
 	world.doors.management.restore_open(false)
 	await street(game, test)
+	await canteiros(game, test)
 
 # A rua tem asfalto próprio, a calçada a separa do pátio, e se atravessa a pé dos
 # dois jeitos: subindo o meio-fio e pela entrada dos carros.
@@ -190,6 +191,64 @@ func street(game: Node, test: Object) -> void:
 		test.check(highest > 0.03 if x < 0 else highest < 0.03, "Curb is raised except at the car entrance: x " + str(x))
 	game.player.velocity = Vector3.ZERO
 	game.player.position = before
+
+# Cada mato tem a sua quebra e cada árvore o seu canteiro; o jogador esbarra na
+# guia, não fica preso e dá a volta pelo lado da grade.
+func canteiros(game: Node, test: Object) -> void:
+	var Canteiros = preload("res://scripts/canteiros.gd")
+	var raiz: Node3D = game.world.architecture.get_node("canteiros")
+	var achadas: Dictionary = Canteiros.plantas(game.world)
+	var quebras: Array = raiz.get_children().filter(func(no): return no is MeshInstance3D)
+	var vasos: Array = raiz.get_children().filter(func(no): return no.has_node("Terra"))
+	test.check(achadas.matos.size() > 30 and quebras.size() == achadas.matos.size(), "Every weed has its own asphalt break: %d of %d" % [quebras.size(), achadas.matos.size()])
+	test.check(achadas.arvores.size() == 8 and vasos.size() == 8, "Every tree has its own planter")
+	for mato in achadas.matos:
+		var embaixo: Array = quebras.filter(func(no): return Vector2(no.position.x - mato.global_position.x, no.position.z - mato.global_position.z).length() < 0.02)
+		test.check(embaixo.size() == 1, "Weed grows from the middle of its break: " + str(mato.global_position))
+		if embaixo.size() == 1: test.check(absf(preload("res://scripts/escala/formas.gd").caixa_de(mato).position.y - embaixo[0].position.y) < 0.03, "Weed touches the soil: " + str(mato.global_position))
+	for i in quebras.size():
+		for j in i:
+			var longe: float = quebras[i].position.distance_to(quebras[j].position)
+			test.check(longe > (quebras[i].mesh.size.x + quebras[j].mesh.size.x) / 2, "Breaks do not overlap: " + str(quebras[i].position))
+	var space: PhysicsDirectSpaceState3D = game.world.get_world_3d().direct_space_state
+	var antes: Vector3 = game.player.position
+	game.player.rotation.y = 0
+	for vaso in vasos:
+		var centro: Vector3 = vaso.global_position
+		var caixa := BoxShape3D.new()
+		caixa.size = Vector3(Canteiros.LADO, 1.0, Canteiros.LADO)
+		var busca := PhysicsShapeQueryParameters3D.new()
+		busca.shape = caixa
+		busca.transform.origin = centro + Vector3.UP * 0.6
+		var batidas: Array = space.intersect_shape(busca).filter(func(b): return not vaso.is_ancestor_of(b.collider) and b.collider != game.player)
+		test.check(batidas.is_empty(), "Planter is clear of cars, walls and fence: " + str(centro))
+	var perto: Vector3 = vasos.filter(func(v): return v.global_position.x > 0 and v.global_position.z > 20)[0].global_position
+	var beira: float = Canteiros.LADO / 2 + 0.3
+	for passo in [[Vector3(0, 0.02, -2.2), "move_back", 60], [Vector3(0, 0.02, 2.2), "move_forward", 60]]:
+		game.player.position = perto + passo[0]
+		game.player.velocity = Vector3.ZERO
+		Input.action_press(passo[1])
+		for tick in passo[2]: await game.get_tree().physics_frame
+		Input.action_release(passo[1])
+		# O pé da cápsula é redondo: na altura da guia ele entra uns 5 cm.
+		var sobra: float = absf(game.player.position.z - perto.z)
+		test.check(sobra > beira - 0.08 and sobra < beira + 0.1 and game.player.position.y < 0.05, "Curb stops the player: %.2f" % sobra)
+		# Solta e recua: a guia não segura ninguém.
+		var volta: String = "move_forward" if passo[1] == "move_back" else "move_back"
+		Input.action_press(volta)
+		for tick in 30: await game.get_tree().physics_frame
+		Input.action_release(volta)
+		test.check(absf(game.player.position.z - perto.z) > sobra + 0.4, "Player walks away from the curb")
+	# Entre o canteiro e a grade passa gente.
+	game.player.position = perto + Vector3(1.7, 0.02, -2.0)
+	Input.action_press("move_back")
+	for tick in 150:
+		await game.get_tree().physics_frame
+		if game.player.position.z > perto.z + 1.8: break
+	Input.action_release("move_back")
+	test.check(game.player.position.z > perto.z + 1.7, "Player walks between planter and fence")
+	game.player.velocity = Vector3.ZERO
+	game.player.position = antes
 
 func top_surfaces(world: Node3D, point: Vector3) -> int:
 	var count := 0

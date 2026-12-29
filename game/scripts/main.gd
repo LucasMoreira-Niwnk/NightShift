@@ -137,6 +137,7 @@ func apply_authored_scenery() -> void:
 		preload("res://scripts/rua.gd").montar(world)
 		abandono = preload("res://scripts/abandono/abandono.gd").montar(self)
 		preload("res://scripts/escala/escala.gd").aplicar(self)
+		preload("res://scripts/canteiros.gd").montar(world)
 		preload("res://scripts/abandono/dobras.gd").aplicar(self)
 		world.tag_upper_layer(world)
 		world.tag_exterior_layer()

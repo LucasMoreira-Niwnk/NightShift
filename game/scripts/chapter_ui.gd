@@ -773,7 +773,7 @@ func show_video_settings() -> void:
 	var names := {"auto": "Automático"}
 	names.merge(Settings.PRESET_NAMES)
 	var row := choice_row(names, "", func(id: String):
-		game.update_settings(Settings.medir() if id == "auto" else Settings.preset(id))
+		game.update_settings(Settings.medir() if id == "auto" else Settings.escolha(id))
 		show_video_settings())
 	# Sem redesenhar a tela: mexer na escala não pode soltar a barra do mouse.
 	var mark := func():

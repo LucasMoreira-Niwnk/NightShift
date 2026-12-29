@@ -16,8 +16,8 @@ msgstr "not built yet"
 msgid "Bake em disco, desligado (%s)."
 msgstr "Baked light on disk, turned off (%s)."
 
-msgid "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas apagadas."
-msgstr "Baked light active on %d of %d meshes (%s); %d lamps off."
+msgid "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas assadas."
+msgstr "Baked light active on %d of %d meshes (%s); %d lamps baked."
 
 msgid "%s: sem bake"
 msgstr "%s: no bake"
@@ -1579,6 +1579,9 @@ msgstr "Resolution scale"
 msgid "Automático escolhe pela placa de vídeo e pelo processador deste computador."
 msgstr "Automatic picks for you based on this computer's graphics card and processor."
 
+msgid "Alto usa traçado de raios; do Padrão para baixo, luz e sombra assadas."
+msgstr "High uses ray tracing; Default and below use baked light and shadows."
+
 msgid "Automático"
 msgstr "Automatic"
 
@@ -1600,11 +1603,14 @@ msgstr "CCTV feed refresh rate"
 msgid "Resolução das câmeras de segurança (da tela)"
 msgstr "Security camera resolution (relative to screen)"
 
-msgid "— MAPA DE LUZ ASSADO"
-msgstr "— BAKED LIGHT MAP"
+msgid "— LUZ E SOMBRA"
+msgstr "— LIGHT AND SHADOW"
 
-msgid "Usar luz e sombra assadas"
-msgstr "Use baked light and shadows"
+msgid "Assada"
+msgstr "Baked"
+
+msgid "Traçado de raios"
+msgstr "Ray tracing"
 
 msgid "%s  (%d lâmpadas, %d vidraças mapeadas)"
 msgstr "%s  (%d lamps, %d windows mapped)"
@@ -3097,11 +3103,11 @@ msgstr "Open side emergency door"
 msgid "Examinar papel colado sob o balcão"
 msgstr "Examine paper taped under the counter"
 
-msgid "Nenhum (padrão)"
-msgstr "None (default)"
+msgid "Nenhum"
+msgstr "None"
 
-msgid "Anime — composição"
-msgstr "Anime — composition"
+msgid "Shaders"
+msgstr "Shaders"
 
 msgid "palier / escadaria"
 msgstr "landing / staircase"

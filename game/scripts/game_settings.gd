@@ -29,7 +29,8 @@ const DEFAULTS := {
 	"prop_range": 9.0,
 	"cctv_hz": 1.0,
 	"cctv_resolucao": 0.1,
-	"baked_light": false,
+	# Luz e sombra assadas; desligado e o "Traçado de raios" (tudo em tempo real).
+	"baked_light": true,
 	# Teto de poligonos dos modelos importados (object_quality.gd), 0,2 a 1.
 	"qualidade_objetos": 0.3,
 	# Lua e lampadas separadas, e mais baixas: 2048 deixava a sombra nitida
@@ -38,7 +39,7 @@ const DEFAULTS := {
 	"sombra_luzes": 1024,
 	"sombra_lua": 512,
 	"shadow_filter_quality": 2,
-	"render_scale_3d": 0.95,
+	"render_scale_3d": 1.0,
 	# Suavização de bordas (antialiasing) por FXAA.
 	"fxaa": true,
 	"filtro": "nenhum",
@@ -49,41 +50,43 @@ const DEFAULTS := {
 const WINDOW_MODES := {"cheia": "Tela cheia", "sem_borda": "Janela sem borda", "janela": "Janela com borda"}
 
 # Qualidade em um clique (Configurações > Vídeo). Cada uma diz só o que muda em
-# relação ao padrão; filtro de imagem e High Texture entram em escolha().
+# relação ao padrão; Shaders e High Texture entram em escolha(). Só o Alto usa
+# luz e sombra em tempo real; do Padrão para baixo é a assada, e em tempo real
+# ficam lanterna, personagens, portas e objetos (decisão do Rhuan, 2026-12-29).
 # A sombra do cenário fica ligada até no Baixo: sem ela a lua atravessa a parede.
 const PRESET_NAMES := {"baixo": "Baixo", "medio": "Médio", "padrao": "Padrão (recomendado)", "alto": "Alto"}
 const PRESET_KEYS := ["light_culling", "occlusion_culling", "static_shadows", "shadow_range", "prop_range", "light_cone_extra", "cctv_hz", "cctv_resolucao", "baked_light", "sombra_luzes", "sombra_lua", "qualidade_objetos", "shadow_filter_quality", "render_scale_3d", "fxaa"]
 const PRESETS := {
-	"baixo": {"sombra_luzes": 512, "qualidade_objetos": 0.2, "shadow_filter_quality": 0, "render_scale_3d": 0.6, "prop_range": 7.0},
-	"medio": {"qualidade_objetos": 0.25, "shadow_filter_quality": 1, "render_scale_3d": 0.8},
+	"baixo": {"sombra_luzes": 512, "qualidade_objetos": 0.2, "shadow_filter_quality": 0, "prop_range": 7.0},
+	"medio": {"qualidade_objetos": 0.25, "shadow_filter_quality": 1},
 	"padrao": {},
 	# Valores do Rhuan (print de 2026-12-28).
-	"alto": {"sombra_luzes": 4096, "qualidade_objetos": 0.5, "shadow_filter_quality": 3, "render_scale_3d": 1.0, "shadow_range": 14.0, "prop_range": 20.0, "cctv_hz": 6.0, "cctv_resolucao": 0.35},
+	"alto": {"baked_light": false, "sombra_luzes": 4096, "qualidade_objetos": 0.5, "shadow_filter_quality": 3, "shadow_range": 14.0, "prop_range": 20.0, "cctv_hz": 6.0, "cctv_resolucao": 0.35},
 }
 
-# Automático: parte do desempenho do PC de referência (1.0, desempenho.gd).
-# Placa forte: Padrão com High Texture e anime. De 50% a 70%: só o High
-# Texture. De 33% a 50%: Padrão puro.
-# Abaixo de 33%: Médio. Abaixo de 15%: Baixo.
-const PLACA_FORTE := 0.7
-const PLACA_TEXTURA := 0.5
-const PLACA_PADRAO := 0.33
-const PLACA_MEDIO := 0.15
+# Automático: 60 quadros em 1080p no ponto mais pesado (a rua). Ordem de queda
+# (Rhuan, 2026-12-29): traçado de raios -> Shaders -> High Texture -> resolução.
+# [nota mínima da placa (desempenho.gd), qualidade, escala]. Medido na 4.7 com a
+# placa em nota 0,25, ms de placa na rua: Alto 25,0, Padrão 19,4, Médio 17,0,
+# Baixo 9,9, Baixo a 75% 8,6. Nota mínima = ms x 0,25 / 15,5, com 10% de folga.
+# O Alto pediria só 0,45, mas a máquina de referência (1,0) fica no Padrão.
+const DEGRAUS := [[1.2, "alto", 1.0], [0.34, "padrao", 1.0], [0.3, "medio", 1.0], [0.17, "baixo", 1.0], [0.15, "baixo", 0.75], [0.0, "baixo", 0.6]]
 # Processador fraco: medido, o que mais pesa nele é o alcance dos objetos
 # pequenos e a folga das luzes fora da tela. Sombra e CCTV já estão no mínimo.
 const PROCESSADOR_FORTE := 0.5
 const POUPA_PROCESSADOR := {"prop_range": 6.0, "light_cone_extra": 20.0}
 
-# Placa negativa = não deu para medir: Padrão puro.
+# Placa negativa = não deu para medir: Médio.
 static func automatico(placa: float, processador: float) -> Dictionary:
-	var id := "padrao"
-	if placa >= 0.0 and placa < PLACA_PADRAO: id = "medio" if placa >= PLACA_MEDIO else "baixo"
-	var values := preset(id)
-	if processador < PROCESSADOR_FORTE: values.merge(POUPA_PROCESSADOR, true)
-	var folga := processador >= PROCESSADOR_FORTE
-	values.merge({"ultra": folga and placa >= PLACA_TEXTURA, "filtro": "anime" if folga and placa >= PLACA_FORTE else "nenhum", "qualidade_auto": true})
+	var degrau: Array = [0.0, "medio", 1.0]
+	if placa >= 0.0: degrau = DEGRAUS.filter(func(d): return placa >= d[0])[0]
+	var fraco := processador < PROCESSADOR_FORTE
+	# O traçado de raios redesenha a sombra do cenário, e isso pesa no processador.
+	var values := escolha("padrao" if fraco and degrau[1] == "alto" else degrau[1])
+	values.render_scale_3d = degrau[2]
+	if fraco: values.merge(POUPA_PROCESSADOR, true)
+	values.qualidade_auto = true
 	return values
-
 # Mudança de imagem feita pela pessoa, que desliga o automático.
 static func manual(changes: Dictionary) -> bool:
 	return not changes.has("qualidade_auto") and changes.keys().any(func(key): return key in PRESET_KEYS or key in ["ultra", "filtro"])
@@ -110,11 +113,12 @@ static func preset(id: String) -> Dictionary:
 	for key in PRESET_KEYS: values[key] = PRESETS[id].get(key, DEFAULTS[key])
 	return values
 
-# O que o botão da tela aplica: só o Alto já vem com High Texture e anime.
+# O que o botão da tela aplica. Da melhor para a pior cai primeiro a luz em
+# tempo real, depois o Shaders e por último o High Texture.
 # Depois a pessoa liga e desliga os dois sem sair da qualidade.
 static func escolha(id: String) -> Dictionary:
 	var values := preset(id)
-	values.merge({"ultra": id == "alto", "filtro": "anime" if id == "alto" else "nenhum"})
+	values.merge({"ultra": id != "baixo", "filtro": "anime" if id in ["alto", "padrao"] else "nenhum"})
 	return values
 
 # Qualidade em uso, ou "" quando algo foi mudado à mão na tela avançada.

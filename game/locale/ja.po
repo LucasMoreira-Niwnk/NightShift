@@ -16,8 +16,8 @@ msgstr "未構築"
 msgid "Bake em disco, desligado (%s)."
 msgstr "ディスクにベイク済みライトあり、無効（%s）。"
 
-msgid "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas apagadas."
-msgstr "ベイク済みライト有効：%d / %d メッシュ（%s）、消灯したランプ %d。"
+msgid "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas assadas."
+msgstr "ベイク済みライト有効：%d / %d メッシュ（%s）、ベイク済みランプ %d。"
 
 msgid "%s: sem bake"
 msgstr "%s：ベイクなし"
@@ -1579,6 +1579,9 @@ msgstr "解像度スケール"
 msgid "Automático escolhe pela placa de vídeo e pelo processador deste computador."
 msgstr "「自動」はこのPCのグラフィックボードとプロセッサーに合わせて選びます。"
 
+msgid "Alto usa traçado de raios; do Padrão para baixo, luz e sombra assadas."
+msgstr "「高」はレイトレーシング、「標準」以下はベイク済みの光と影を使います。"
+
 msgid "Automático"
 msgstr "自動"
 
@@ -1600,11 +1603,14 @@ msgstr "監視映像の更新頻度"
 msgid "Resolução das câmeras de segurança (da tela)"
 msgstr "監視カメラの解像度（画面比）"
 
-msgid "— MAPA DE LUZ ASSADO"
-msgstr "— ベイク済みライトマップ"
+msgid "— LUZ E SOMBRA"
+msgstr "— 光と影"
 
-msgid "Usar luz e sombra assadas"
-msgstr "ベイク済みの光と影を使う"
+msgid "Assada"
+msgstr "ベイク済み"
+
+msgid "Traçado de raios"
+msgstr "レイトレーシング"
 
 msgid "%s  (%d lâmpadas, %d vidraças mapeadas)"
 msgstr "%s  （ランプ %d、ガラス面 %d を登録）"
@@ -3097,11 +3103,11 @@ msgstr "脇の非常扉を開ける"
 msgid "Examinar papel colado sob o balcão"
 msgstr "カウンターの下に貼られた紙を調べる"
 
-msgid "Nenhum (padrão)"
-msgstr "なし（標準）"
+msgid "Nenhum"
+msgstr "なし"
 
-msgid "Anime — composição"
-msgstr "アニメ — 合成"
+msgid "Shaders"
+msgstr "シェーダー"
 
 msgid "palier / escadaria"
 msgstr "踊り場 / 階段室"

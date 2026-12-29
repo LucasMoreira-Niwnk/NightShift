@@ -35,6 +35,7 @@ func play(clip: String) -> void:
 	paused = false
 	scene = game.world.duplicate(0) as Node3D
 	remove_logic(scene)
+	luz_em_tempo_real()
 	viewport.add_child(scene)
 	for environment in scene.find_children("*", "WorldEnvironment", true, false):
 		environment.environment = environment.environment.duplicate()
@@ -72,6 +73,11 @@ func remove_logic(node: Node) -> void:
 	if node.get_script() != null: node.set_script(null)
 	node.process_mode = Node.PROCESS_MODE_DISABLED
 
+# O mapa de luz aponta para as pecas do predio original e nao acha as da copia:
+# a gravacao ficava sem luz, e a 4.0 acusava milhares de erros ao abrir.
+func luz_em_tempo_real() -> void:
+	for mapa in scene.find_children("*", "LightmapGI", true, false): mapa.free()
+	for lamp in scene.find_children("*", "Light3D", true, false): lamp.light_bake_mode = Light3D.BAKE_DYNAMIC
 func stop() -> void:
 	active = false
 	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED

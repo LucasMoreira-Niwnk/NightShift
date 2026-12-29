@@ -1573,8 +1573,14 @@ msgstr "그림자 맵 해상도 (1024~4096)"
 msgid "Filtro de sombra (0=nítido/rápido, 1=suave, 2=alto)"
 msgstr "그림자 필터 (0=선명/빠름, 1=부드러움, 2=높음)"
 
-msgid "Resolução de render 3D (escala do mundo)"
-msgstr "3D 렌더링 해상도 (세계 배율)"
+msgid "Escala de resolução"
+msgstr "해상도 배율"
+
+msgid "Automático escolhe pela placa de vídeo e pelo processador deste computador."
+msgstr "‘자동’은 이 컴퓨터의 그래픽 카드와 프로세서에 맞춰 선택합니다."
+
+msgid "Automático"
+msgstr "자동"
 
 msgid "— ALCANCES"
 msgstr "— 거리"

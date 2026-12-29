@@ -166,6 +166,7 @@ func corrected_plan(game: Node, test: Node, space: PhysicsDirectSpaceState3D) ->
 	world.doors.management.restore_open(false)
 	await street(game, test)
 	await canteiros(game, test)
+	lua(game, test)
 
 # A rua tem asfalto próprio, a calçada a separa do pátio, e se atravessa a pé dos
 # dois jeitos: subindo o meio-fio e pela entrada dos carros.
@@ -194,6 +195,14 @@ func street(game: Node, test: Object) -> void:
 
 # Cada mato tem a sua quebra e cada árvore o seu canteiro; o jogador esbarra na
 # guia, não fica preso e dá a volta pelo lado da grade.
+# A lua fica de onde vem a luz dela e o pátio a vê sem nada na frente.
+func lua(game: Node, test: Object) -> void:
+	var luz: Node3D = game.world.find_children("*", "DirectionalLight3D", true, false)[0]
+	var direcao: Vector3 = game.get_node("Lua").material_override.get_shader_parameter("direcao")
+	test.check(direcao.dot(luz.global_transform.basis.z.normalized()) > 0.999, "Moon sits where its light comes from")
+	var olho := Vector3(0, 1.7, 25)
+	test.check(game.world.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(olho, olho + direcao * 60.0)).is_empty(), "Moon is visible from the yard")
+
 func canteiros(game: Node, test: Object) -> void:
 	var Canteiros = preload("res://scripts/canteiros.gd")
 	var raiz: Node3D = game.world.architecture.get_node("canteiros")

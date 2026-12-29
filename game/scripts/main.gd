@@ -34,6 +34,9 @@ func _ready() -> void:
 	if authored != null: authored.hide()
 	configure_input()
 	settings = Settings.DEFAULTS.duplicate() if OS.get_cmdline_user_args().has("--smoke-test") else Settings.load_all()
+	if not OS.get_cmdline_user_args().has("--smoke-test") and Settings.precisa_medir(settings):
+		settings.merge(Settings.medir(), true)
+		Settings.save_all(settings)
 	# Antes de montar o prédio: as folhas de papel são impressas já no idioma.
 	Idioma.aplicar(settings.idioma)
 	chapter = preload("res://scripts/chapter.gd").new()
@@ -138,6 +141,7 @@ func apply_authored_scenery() -> void:
 		abandono = preload("res://scripts/abandono/abandono.gd").montar(self)
 		preload("res://scripts/escala/escala.gd").aplicar(self)
 		preload("res://scripts/canteiros.gd").montar(world)
+		preload("res://scripts/lua.gd").montar(self)
 		preload("res://scripts/abandono/dobras.gd").aplicar(self)
 		world.tag_upper_layer(world)
 		world.tag_exterior_layer()
@@ -193,6 +197,8 @@ func update_setting(key: String, value) -> void:
 	update_settings({key: value})
 
 func update_settings(changes: Dictionary) -> void:
+	# Escolha à mão vale mais que o automático.
+	if Settings.manual(changes): settings.qualidade_auto = false
 	settings.merge(changes, true)
 	Settings.apply(self, settings)
 	Settings.save_all(settings)

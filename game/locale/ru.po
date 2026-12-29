@@ -16,8 +16,8 @@ msgstr "ещё не собрано"
 msgid "Bake em disco, desligado (%s)."
 msgstr "Запечённый свет на диске, выключен (%s)."
 
-msgid "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas apagadas."
-msgstr "Запечённый свет активен на %d из %d сеток (%s); ламп выключено: %d."
+msgid "Luz assada ativa em %d de %d malhas (%s); %d lâmpadas assadas."
+msgstr "Запечённый свет активен на %d из %d сеток (%s); запечено ламп: %d."
 
 msgid "%s: sem bake"
 msgstr "%s: не запечено"
@@ -1579,6 +1579,9 @@ msgstr "Масштаб разрешения"
 msgid "Automático escolhe pela placa de vídeo e pelo processador deste computador."
 msgstr "«Авто» подбирает настройки под видеокарту и процессор этого компьютера."
 
+msgid "Alto usa traçado de raios; do Padrão para baixo, luz e sombra assadas."
+msgstr "Высокое использует трассировку лучей, остальные — запечённые свет и тени."
+
 msgid "Automático"
 msgstr "Авто"
 
@@ -1600,11 +1603,14 @@ msgstr "Частота обновления видеонаблюдения"
 msgid "Resolução das câmeras de segurança (da tela)"
 msgstr "Разрешение камер наблюдения (от экрана)"
 
-msgid "— MAPA DE LUZ ASSADO"
-msgstr "— ЗАПЕЧЁННАЯ КАРТА СВЕТА"
+msgid "— LUZ E SOMBRA"
+msgstr "— СВЕТ И ТЕНИ"
 
-msgid "Usar luz e sombra assadas"
-msgstr "Использовать запечённые свет и тени"
+msgid "Assada"
+msgstr "Запечённые"
+
+msgid "Traçado de raios"
+msgstr "Трассировка лучей"
 
 msgid "%s  (%d lâmpadas, %d vidraças mapeadas)"
 msgstr "%s  (ламп: %d, остеклений: %d)"
@@ -3097,11 +3103,11 @@ msgstr "Открыть боковую аварийную дверь"
 msgid "Examinar papel colado sob o balcão"
 msgstr "Осмотреть бумагу под стойкой"
 
-msgid "Nenhum (padrão)"
-msgstr "Нет (по умолчанию)"
+msgid "Nenhum"
+msgstr "Нет"
 
-msgid "Anime — composição"
-msgstr "Аниме — композиция"
+msgid "Shaders"
+msgstr "Шейдеры"
 
 msgid "palier / escadaria"
 msgstr "площадка / лестница"

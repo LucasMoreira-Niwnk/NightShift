@@ -3,11 +3,17 @@ extends RefCounted
 # O volume continua em user://audio.cfg, gravado por soundscape.gd.
 
 const Idioma = preload("res://scripts/idioma.gd")
+const Desempenho = preload("res://scripts/desempenho.gd")
 const PATH := "user://settings.cfg"
 const BASE_SENSITIVITY := 0.0025
 # Os de vídeo são a qualidade "Padrão (recomendado)", ajustada pelo Rhuan na
 # tela avançada (2026-12-27); antes valiam os escolhidos pelo Lucas (2026-12-01).
 const DEFAULTS := {
+	# Qualidade escolhida pela medida deste computador (medir). Mexer em qualquer
+	# ajuste de imagem à mão desliga (main.gd, update_settings).
+	"qualidade_auto": true,
+	# Computador em que a medida foi feita; outro computador mede de novo.
+	"auto_computador": "",
 	# Uma das chaves de idioma.gd (NOMES).
 	"idioma": "pt_BR",
 	"mouse_sensitivity": 1.0,
@@ -48,6 +54,48 @@ const PRESETS := {
 	"alto": {"shadow_resolution": 2048, "shadow_filter_quality": 3, "render_scale_3d": 1.0, "shadow_range": 14.0, "prop_range": 20.0, "cctv_hz": 6.0, "cctv_resolucao": 0.3},
 }
 
+# Automático: parte do desempenho do PC de referência (1.0, desempenho.gd).
+# Placa forte: Padrão com High Texture e anime. Daí até 33%: Padrão puro.
+# Abaixo de 33%: Médio. Abaixo de 15%: Baixo.
+const PLACA_FORTE := 0.7
+const PLACA_PADRAO := 0.33
+const PLACA_MEDIO := 0.15
+# Processador fraco: medido, o que mais pesa nele é o alcance dos objetos
+# pequenos e a folga das luzes fora da tela. Sombra e CCTV já estão no mínimo.
+const PROCESSADOR_FORTE := 0.5
+const POUPA_PROCESSADOR := {"prop_range": 6.0, "light_cone_extra": 20.0}
+
+# Placa negativa = não deu para medir: Padrão puro.
+static func automatico(placa: float, processador: float) -> Dictionary:
+	var id := "padrao"
+	if placa >= 0.0 and placa < PLACA_PADRAO: id = "medio" if placa >= PLACA_MEDIO else "baixo"
+	var values := preset(id)
+	if processador < PROCESSADOR_FORTE: values.merge(POUPA_PROCESSADOR, true)
+	var forte := placa >= PLACA_FORTE and processador >= PROCESSADOR_FORTE
+	values.merge({"ultra": forte, "filtro": "anime" if forte else "nenhum", "qualidade_auto": true})
+	return values
+
+# Mudança de imagem feita pela pessoa, que desliga o automático.
+static func manual(changes: Dictionary) -> bool:
+	return not changes.has("qualidade_auto") and changes.keys().any(func(key): return key in PRESET_KEYS or key in ["ultra", "filtro"])
+
+static func medir() -> Dictionary:
+	var ms: float = Desempenho.placa_ms()
+	var placa: float = Desempenho.PLACA_MS / ms if ms > 0.0 else -1.0
+	var processador: float = Desempenho.PROCESSADOR_MS / Desempenho.processador_ms()
+	print("QUALIDADE_AUTO placa %.2f processador %.2f" % [placa, processador])
+	var values := automatico(placa, processador)
+	values.auto_computador = Desempenho.computador()
+	return values
+
+# Na abertura, antes de montar o prédio: a primeira vez ou em outro computador.
+static func precisa_medir(values: Dictionary) -> bool:
+	return bool(values.qualidade_auto) and values.auto_computador != Desempenho.computador()
+
+# "75% — 1440 x 810": a escala e o tamanho em que o mundo é desenhado.
+static func texto_escala(escala: float, janela: Vector2i) -> String:
+	return "%d%% — %d x %d" % [roundi(escala * 100.0), int(janela.x * escala), int(janela.y * escala)]
+
 static func preset(id: String) -> Dictionary:
 	var values := {}
 	for key in PRESET_KEYS: values[key] = PRESETS[id].get(key, DEFAULTS[key])
@@ -70,6 +118,8 @@ static func load_all(path: String = PATH) -> Dictionary:
 		if typeof(value) == typeof(DEFAULTS[key]): values[key] = value
 	if not Idioma.NOMES.has(values.idioma): values.idioma = Idioma.PADRAO
 	values.mouse_sensitivity = clampf(values.mouse_sensitivity, 0.25, 2.5)
+	# Arquivo de antes do automático: vale o que a pessoa já tinha.
+	if not file.has_section_key("game", "qualidade_auto"): values.qualidade_auto = false
 	# Arquivo de antes dos três modos de tela, quando só havia ligar e desligar.
 	if not file.has_section_key("game", "modo_janela") and file.get_value("game", "fullscreen", false) == true: values.modo_janela = "cheia"
 	return values

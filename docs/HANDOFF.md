@@ -4,6 +4,27 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-28 — Claude — qualidade automática e escala de resolução em pixels
+
+**Estado:** commitado na branch local `feat/video-automatico`, sem envio ao GitHub. O mesmo está na outra versão.
+
+- **Automático** (Configurações > Vídeo): na primeira abertura mede a placa de vídeo e o processador (`desempenho.gd`, novo) e escolhe. 100% = o PC do usuário (RTX 4060 Laptop, Ryzen 9 7845HX). Só mede de novo se a placa ou o processador mudar, ou se a pessoa clicar em Automático.
+  - Placa de 70% para cima: Padrão com High Texture e filtro anime. De 33% a 70%: Padrão puro. Abaixo de 33%: Médio. Abaixo de 15%: Baixo. Os cortes de 70% e 15% são proposta do Claude; o de 33% é do usuário.
+  - Processador abaixo de 50%: objetos pequenos somem além de 6 m, folga da luz de 20° e High Texture e anime desligados. O corte de 50% também é proposta.
+  - Luz assada: nunca, a pedido do usuário.
+- **Escolha à mão vence:** mexer em qualidade, escala, High Texture, filtro ou Avançado desliga o automático (`Settings.manual`). Preferência salva antes desta versão fica como estava.
+- **Escala de resolução** saiu do Avançado para a tela de vídeo e mostra "95% — 1216 x 684", acompanhando a barra e o tamanho da janela.
+
+**Por que esses alcances:** medido escondido, por lugar. Objetos pequenos a 6 m em vez de 9 m: na 4.0, de 13,5 mil para 10 mil desenhos na rua; na 4.7, de 2 a 12% a menos. Folga da luz em 20°: na 4.0, de 4,8 mil para 2,8 mil desenhos na recepção; na 4.7 quase não muda.
+
+**Limites:** a placa é medida só em conta, sem memória de vídeo nem o tamanho do monitor; o processador, num núcleo só. Sem Vulkan, fica no Padrão puro. Para calibrar, `PLACA_MS` e `PROCESSADOR_MS`; o log mostra `QUALIDADE_AUTO`.
+
+**Validado nas duas versões:** suíte completa com código 0 e 16 `_TEST_OK`; primeira abertura real com perfil isolado (escolheu High Texture e anime) e segunda abertura sem medir de novo; fotos escondidas em português, alemão e russo (4.0) e português, alemão e japonês (4.7), sem texto cortado.
+
+**Não validado:** computador mais fraco de verdade (os casos fracos são testados por número) e partida jogada por uma pessoa.
+
+---
+
 ## 2026-12-28 — Claude — mato em quebra do asfalto e árvore em canteiro
 
 **Estado:** branch `feat/canteiros`, enviada e integrada em `main` a pedido do usuário. O mesmo está na outra versão.

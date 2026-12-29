@@ -1573,8 +1573,14 @@ msgstr "Auflösung der Schattenkarte (1024 bis 4096)"
 msgid "Filtro de sombra (0=nítido/rápido, 1=suave, 2=alto)"
 msgstr "Schattenfilter (0=scharf/schnell, 1=weich, 2=hoch)"
 
-msgid "Resolução de render 3D (escala do mundo)"
-msgstr "3D-Renderauflösung (Skalierung der Welt)"
+msgid "Escala de resolução"
+msgstr "Auflösungsskalierung"
+
+msgid "Automático escolhe pela placa de vídeo e pelo processador deste computador."
+msgstr "„Automatisch“ wählt passend zu Grafikkarte und Prozessor dieses Computers."
+
+msgid "Automático"
+msgstr "Automatisch"
 
 msgid "— ALCANCES"
 msgstr "— REICHWEITEN"

@@ -48,7 +48,10 @@ var display: Font
 # O menu principal troca o "Continuar" das configurações por "voltar ao menu".
 var resume_override: Callable
 
+var scale_caption: Label
+
 func _ready() -> void:
+	get_tree().root.size_changed.connect(update_scale_caption)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 10
 	mono = Style.mono_font()
@@ -761,14 +764,34 @@ func show_discomfort_settings() -> void:
 
 func show_video_settings() -> void:
 	clear_panel()
+	panel.anchor_top = 0.04
+	panel.anchor_bottom = 0.96
 	title("VÍDEO")
 	var values: Dictionary = game.settings
-	var quality := Settings.preset_of(values)
-	label_at(column, Vector2.ZERO, "— QUALIDADE  ·  PERSONALIZADA NO AVANÇADO" if quality.is_empty() else "— QUALIDADE", 16).modulate = Style.ACCENT
-	choice_row(Settings.PRESET_NAMES, quality, func(id: String):
-		game.update_settings(Settings.preset(id))
+	var heading := label_at(column, Vector2.ZERO, "", 16)
+	heading.modulate = Style.ACCENT
+	var names := {"auto": "Automático"}
+	names.merge(Settings.PRESET_NAMES)
+	var row := choice_row(names, "", func(id: String):
+		game.update_settings(Settings.medir() if id == "auto" else Settings.preset(id))
 		show_video_settings())
-	toggle_row("HIGH TEXTURE — piso com reflexo, sombra nos cantos, chuva e cor por andar", bool(values.get("ultra", false)), func(on: bool): game.update_setting("ultra", on))
+	# Sem redesenhar a tela: mexer na escala não pode soltar a barra do mouse.
+	var mark := func():
+		var quality := "auto" if bool(values.qualidade_auto) else Settings.preset_of(values)
+		heading.text = "— QUALIDADE  ·  PERSONALIZADA NO AVANÇADO" if quality.is_empty() else "— QUALIDADE"
+		for i in names.size(): row.get_child(i).set_pressed_no_signal(names.keys()[i] == quality)
+	mark.call()
+	label_at(column, Vector2.ZERO, "Automático escolhe pela placa de vídeo e pelo processador deste computador.", 16).modulate = Style.MUTED
+	var scale_slider := slider_row("Escala de resolução", float(values.render_scale_3d) * 100.0, 50.0, 100.0, 5.0, "", func(v: float):
+		game.update_setting("render_scale_3d", v / 100.0)
+		update_scale_caption()
+		mark.call())
+	# slider_row põe a legenda logo antes da barra.
+	scale_caption = column.get_child(scale_slider.get_index() - 1)
+	update_scale_caption()
+	toggle_row("HIGH TEXTURE — piso com reflexo, sombra nos cantos, chuva e cor por andar", bool(values.get("ultra", false)), func(on: bool):
+		game.update_setting("ultra", on)
+		mark.call())
 	label_at(column, Vector2.ZERO, "Soma com qualquer qualidade acima e pesa mais na placa de vídeo.", 16).modulate = Style.MUTED
 	label_at(column, Vector2.ZERO, "— MODO DE TELA", 16).modulate = Style.ACCENT
 	choice_row(Settings.WINDOW_MODES, String(values.get("modo_janela", "janela")), func(id: String):
@@ -777,6 +800,10 @@ func show_video_settings() -> void:
 	button("Avançado", show_light_settings)
 	button("Voltar", show_settings)
 	resume_button()
+
+# Também quando a janela muda de tamanho.
+func update_scale_caption() -> void:
+	if is_instance_valid(scale_caption): scale_caption.text = tr("Escala de resolução") + ": " + Settings.texto_escala(game.settings.render_scale_3d, get_tree().root.size)
 
 func show_light_settings() -> void:
 	clear_panel()
@@ -795,7 +822,6 @@ func show_light_settings() -> void:
 	label_at(column, Vector2.ZERO, "— RESOLUÇÃO DE SOMBRAS E LUZ", 16).modulate = Style.ACCENT
 	slider_row("Resolução do mapa de sombras (1024 a 4096)", float(values.get("shadow_resolution", 2048)), 1024.0, 4096.0, 1024.0, " px", func(v: float): game.update_setting("shadow_resolution", int(v)))
 	slider_row("Filtro de sombra (0=nítido/rápido, 1=suave, 2=alto)", float(values.get("shadow_filter_quality", 1)), 0.0, 3.0, 1.0, "", func(v: float): game.update_setting("shadow_filter_quality", int(v)))
-	slider_row("Resolução de render 3D (escala do mundo)", float(values.get("render_scale_3d", 1.0)) * 100.0, 50.0, 100.0, 5.0, " %", func(v: float): game.update_setting("render_scale_3d", v / 100.0))
 
 	label_at(column, Vector2.ZERO, "— ALCANCES", 16).modulate = Style.ACCENT
 	slider_row("Lâmpada projeta sombra até", float(values.get("shadow_range", 14.0)), 4.0, 40.0, 1.0, " m", func(v: float): game.update_setting("shadow_range", v))

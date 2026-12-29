@@ -1573,8 +1573,14 @@ msgstr "Разрешение карты теней (от 1024 до 4096)"
 msgid "Filtro de sombra (0=nítido/rápido, 1=suave, 2=alto)"
 msgstr "Фильтр теней (0=чёткие/быстро, 1=мягкие, 2=высокий)"
 
-msgid "Resolução de render 3D (escala do mundo)"
-msgstr "Разрешение 3D-рендера (масштаб мира)"
+msgid "Escala de resolução"
+msgstr "Масштаб разрешения"
+
+msgid "Automático escolhe pela placa de vídeo e pelo processador deste computador."
+msgstr "«Авто» подбирает настройки под видеокарту и процессор этого компьютера."
+
+msgid "Automático"
+msgstr "Авто"
 
 msgid "— ALCANCES"
 msgstr "— ДАЛЬНОСТЬ"

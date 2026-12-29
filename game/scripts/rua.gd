@@ -90,6 +90,11 @@ static func calcada(world: Node3D, raiz: Node3D, z: float, trechos: Array) -> vo
 		colidir(raiz, Vector3((trecho.x + trecho.y) / 2, TOPO - 0.1, meio), Vector3(largura, 0.2, FUNDURA + GUIA))
 	espalhar(raiz, Vector3(0.016, 0.004, FUNDURA), juntas, escuro())
 
+static func concreto() -> StandardMaterial3D:
+	var material := Materials.photographic("concrete_floor_worn_001", 1.3)
+	material.albedo_color = Color(0.86, 0.86, 0.80)
+	return material
+
 # Pedra por pedra, com a fresta entre elas. Perto da entrada leva a faixa amarela
 # de quem não pode parar.
 static func meio_fio(raiz: Node3D) -> void:
@@ -103,9 +108,7 @@ static func meio_fio(raiz: Node3D) -> void:
 			pedras.append(lugar)
 			if x > ENTRADA.x - AMARELO and x < ENTRADA.y + AMARELO: pintadas.append(lugar)
 		x += 1.0
-	var concreto := Materials.photographic("concrete_floor_worn_001", 1.3)
-	concreto.albedo_color = Color(0.86, 0.86, 0.80)
-	espalhar(raiz, Vector3(0.985, 0.2, GUIA), pedras, concreto)
+	espalhar(raiz, Vector3(0.985, 0.2, GUIA), pedras, concreto())
 	espalhar(raiz, Vector3(0.986, 0.206, GUIA + 0.006), pintadas, tinta(TINTA_AMARELA))
 
 # A rampa do carro: quase rente aos dois asfaltos, com os lados descendo.

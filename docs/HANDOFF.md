@@ -4,6 +4,28 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-28 — Claude — mato em quebra do asfalto e árvore em canteiro
+
+**Estado:** branch `feat/godot-4.7-canteiros`, enviada e integrada em `feat/godot-4.7` a pedido do usuário. O mesmo está na outra versão.
+
+- **`canteiros.gd`** (novo, chamado por `main.gd` depois da escala): acha as plantas da área externa na cena montada. Cada mato (40 no pátio, na rua e no pé das paredes) sai de uma quebra no asfalto com terra; cada uma das 8 árvores, de um canteiro de 1,5 m com guia de concreto de 13 cm e terra. Planta nova ganha a sua sem mexer no código. As floreiras da entrada ficaram como estavam.
+- **Quebra:** o mesmo truque dos buracos de parede (`kit.gd`, `buraco`, com a família nova `quebra`). Quatro modelos, `quebra_1` a `quebra_4`, feitos por `tools/texturas_abandono.py`.
+- O mato desceu de 1 a 4 cm para encostar na terra (antes flutuava sobre o asfalto). Nada mudou de lugar nos `.tscn`.
+- `rua.gd`: o concreto da guia virou `concreto()`, para o canteiro usar o mesmo.
+- `ui_capture.gd` fotografa também `canteiro` e `mato-no-asfalto`.
+
+**Teste novo:** `canteiros`, em `architecture_tests.gd`: uma quebra por mato, sem sobrepor; planta encostada na terra; canteiro longe de carro, parede e grade; o jogador para na guia, consegue recuar e passa entre o canteiro e a grade.
+
+**Validado nas duas versões:** suíte completa com código 0 e 16 `_TEST_OK`; fotos escondidas de perto e da altura do jogador, antes e depois (o antes de perto só no 4.7).
+
+**Peso:** no 4.7, sem diferença na placa de vídeo (cerca de 1,4 ms com e sem). No 4.0 a medida escondida variou demais para concluir.
+
+**Cuidado:** ao rodar a suíte por fora de `tools/godot.ps1`, inclua `--disable-render-loop`. Sem isso o jogo escondido anda a uns 2 quadros por segundo e os testes de porta falham sem motivo.
+
+**Não validado:** partida jogada por uma pessoa. O mapa 3D (`docs/mapa/mapa.html`) não foi gerado de novo e não mostra os canteiros.
+
+---
+
 ## 2026-12-28 — Claude — falas traduzidas nos sete idiomas
 
 **Estado:** branch `feat/godot-4.7-idiomas`, enviada e integrada em `feat/godot-4.7` a pedido do usuário. O mesmo está na outra versão.

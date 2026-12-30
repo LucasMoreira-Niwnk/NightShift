@@ -1492,9 +1492,6 @@ msgstr "Вернуться к смене"
 msgid "Dificuldade — desconforto"
 msgstr "Сложность — дискомфорт"
 
-msgid "Girar a câmera acima do limiar deixa um rastro curto na tela. Em teste: nenhuma opção está amarrada a um nível ainda."
-msgstr "Поворот камеры быстрее порога оставляет на экране короткий шлейф. На стадии проверки: параметры пока не привязаны к уровням."
-
 msgid "Sistema de desconforto ativo"
 msgstr "Система дискомфорта включена"
 
@@ -1503,9 +1500,6 @@ msgstr "Временной шлейф (ghosting)"
 
 msgid "Rastro só em vermelho/azul (aberração dinâmica)"
 msgstr "Шлейф только красный/синий (динамическая аберрация)"
-
-msgid "Pico de frametime (experimental — atrasa o jogo)"
-msgstr "Скачок времени кадра (экспериментально — замедляет игру)"
 
 msgid "Opacidade do rastro"
 msgstr "Непрозрачность шлейфа"
@@ -4155,3 +4149,39 @@ msgstr "5. Если камера показывает вас самих, про�
 
 msgid "6. Dirija-se ao subsolo quando autorizado."
 msgstr "6. Идите в подвал, когда получите разрешение."
+
+msgid "A tensão da história aumenta o som grave, o desvio de cor e o rastro ao girar a câmera. Nada disso impede de terminar o jogo."
+msgstr "Напряжение истории усиливает низкий гул, смещение цвета и шлейф при повороте камеры. Ничто из этого не мешает пройти игру."
+
+msgid "Pico de frametime (atrasa o jogo de propósito; pode causar enjoo)"
+msgstr "Скачок времени кадра (намеренно тормозит игру; может вызвать тошноту)"
+
+msgid "MAIS DESCONFORTO?"
+msgstr "БОЛЬШЕ ДИСКОМФОРТА?"
+
+msgid "Nos momentos de tensão, o jogo pode travar a imagem por um instante quando você vira a câmera rápido. É de propósito, para incomodar mais. Pode causar enjoo."
+msgstr "В напряжённые моменты игра может на мгновение задержать изображение, когда вы быстро поворачиваете камеру. Это сделано намеренно, чтобы усилить дискомфорт. Может вызвать тошноту."
+
+msgid "Jogar sem isso"
+msgstr "Играть без этого"
+
+msgid "Ativar"
+msgstr "Включить"
+
+msgid "Dá para mudar depois em Configurações > Dificuldade."
+msgstr "Это можно изменить позже: Настройки > Сложность."
+
+msgid "DESCONFORTO DO OPERADOR: %d%%"
+msgstr "ДИСКОМФОРТ ОПЕРАТОРА: %d%%"
+
+msgid "[Passos se aproximam por trás e param. Não há ninguém.]"
+msgstr "[Шаги приближаются сзади и замирают. Никого нет.]"
+
+msgid "[Uma porta se fecha, longe daqui.]"
+msgstr "[Где-то далеко закрывается дверь.]"
+
+msgid "[Algo pesado é arrastado, longe daqui.]"
+msgstr "[Где-то далеко волокут что-то тяжёлое.]"
+
+msgid "[Um telefone toca uma vez, longe daqui, e para.]"
+msgstr "[Где-то далеко один раз звонит телефон и умолкает.]"

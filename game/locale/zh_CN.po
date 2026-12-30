@@ -1492,9 +1492,6 @@ msgstr "返回夜班"
 msgid "Dificuldade — desconforto"
 msgstr "难度 — 不适感"
 
-msgid "Girar a câmera acima do limiar deixa um rastro curto na tela. Em teste: nenhuma opção está amarrada a um nível ainda."
-msgstr "镜头转动超过阈值时，屏幕上会留下短暂拖影。测试中：尚无选项与难度等级绑定。"
-
 msgid "Sistema de desconforto ativo"
 msgstr "启用不适感系统"
 
@@ -1503,9 +1500,6 @@ msgstr "时间拖影（ghosting）"
 
 msgid "Rastro só em vermelho/azul (aberração dinâmica)"
 msgstr "仅红/蓝拖影（动态色差）"
-
-msgid "Pico de frametime (experimental — atrasa o jogo)"
-msgstr "帧时间尖峰（实验性 — 会拖慢游戏）"
 
 msgid "Opacidade do rastro"
 msgstr "拖影不透明度"
@@ -4155,3 +4149,39 @@ msgstr "5. 如果摄像头显示你自己的影像，继续观察。"
 
 msgid "6. Dirija-se ao subsolo quando autorizado."
 msgstr "6. 获得授权后前往地下层。"
+
+msgid "A tensão da história aumenta o som grave, o desvio de cor e o rastro ao girar a câmera. Nada disso impede de terminar o jogo."
+msgstr "剧情的紧张感会增强低频声、色彩偏移以及转动镜头时的拖影。这些都不会妨碍你通关。"
+
+msgid "Pico de frametime (atrasa o jogo de propósito; pode causar enjoo)"
+msgstr "帧时间尖峰（故意拖慢游戏，可能引起眩晕）"
+
+msgid "MAIS DESCONFORTO?"
+msgstr "要更多不适感吗？"
+
+msgid "Nos momentos de tensão, o jogo pode travar a imagem por um instante quando você vira a câmera rápido. É de propósito, para incomodar mais. Pode causar enjoo."
+msgstr "在紧张时刻，快速转动镜头时画面可能会停顿一瞬。这是有意为之，用来让你更加不安。可能引起眩晕。"
+
+msgid "Jogar sem isso"
+msgstr "不开启，直接玩"
+
+msgid "Ativar"
+msgstr "开启"
+
+msgid "Dá para mudar depois em Configurações > Dificuldade."
+msgstr "之后可以在“设置 > 难度”中更改。"
+
+msgid "DESCONFORTO DO OPERADOR: %d%%"
+msgstr "操作员不适度: %d%%"
+
+msgid "[Passos se aproximam por trás e param. Não há ninguém.]"
+msgstr "[脚步声从身后靠近，然后停下。没有人。]"
+
+msgid "[Uma porta se fecha, longe daqui.]"
+msgstr "[远处有一扇门关上了。]"
+
+msgid "[Algo pesado é arrastado, longe daqui.]"
+msgstr "[远处有重物被拖动。]"
+
+msgid "[Um telefone toca uma vez, longe daqui, e para.]"
+msgstr "[远处的电话响了一声，然后停了。]"

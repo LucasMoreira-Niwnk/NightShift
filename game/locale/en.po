@@ -1492,9 +1492,6 @@ msgstr "Back to shift"
 msgid "Dificuldade — desconforto"
 msgstr "Difficulty — discomfort"
 
-msgid "Girar a câmera acima do limiar deixa um rastro curto na tela. Em teste: nenhuma opção está amarrada a um nível ainda."
-msgstr "Turning the camera faster than the threshold leaves a short trail on screen. In testing: no option is tied to a level yet."
-
 msgid "Sistema de desconforto ativo"
 msgstr "Discomfort system enabled"
 
@@ -1503,9 +1500,6 @@ msgstr "Temporal trail (ghosting)"
 
 msgid "Rastro só em vermelho/azul (aberração dinâmica)"
 msgstr "Red/blue trail only (dynamic aberration)"
-
-msgid "Pico de frametime (experimental — atrasa o jogo)"
-msgstr "Frametime spike (experimental — slows the game)"
 
 msgid "Opacidade do rastro"
 msgstr "Trail opacity"
@@ -4155,3 +4149,39 @@ msgstr "5. If a camera shows your own image, keep watching."
 
 msgid "6. Dirija-se ao subsolo quando autorizado."
 msgstr "6. Go to the basement when authorized."
+
+msgid "A tensão da história aumenta o som grave, o desvio de cor e o rastro ao girar a câmera. Nada disso impede de terminar o jogo."
+msgstr "The story's tension raises the low drone, the colour drift and the trail when you turn the camera. None of it stops you from finishing the game."
+
+msgid "Pico de frametime (atrasa o jogo de propósito; pode causar enjoo)"
+msgstr "Frametime spike (stalls the game on purpose; may cause nausea)"
+
+msgid "MAIS DESCONFORTO?"
+msgstr "MORE DISCOMFORT?"
+
+msgid "Nos momentos de tensão, o jogo pode travar a imagem por um instante quando você vira a câmera rápido. É de propósito, para incomodar mais. Pode causar enjoo."
+msgstr "In tense moments, the game can freeze the image for an instant when you turn the camera quickly. It is on purpose, to unsettle you more. It may cause nausea."
+
+msgid "Jogar sem isso"
+msgstr "Play without it"
+
+msgid "Ativar"
+msgstr "Turn on"
+
+msgid "Dá para mudar depois em Configurações > Dificuldade."
+msgstr "You can change this later in Settings > Difficulty."
+
+msgid "DESCONFORTO DO OPERADOR: %d%%"
+msgstr "OPERATOR DISCOMFORT: %d%%"
+
+msgid "[Passos se aproximam por trás e param. Não há ninguém.]"
+msgstr "[Footsteps approach from behind and stop. There is no one.]"
+
+msgid "[Uma porta se fecha, longe daqui.]"
+msgstr "[A door closes, far from here.]"
+
+msgid "[Algo pesado é arrastado, longe daqui.]"
+msgstr "[Something heavy is dragged, far from here.]"
+
+msgid "[Um telefone toca uma vez, longe daqui, e para.]"
+msgstr "[A phone rings once, far from here, and stops.]"

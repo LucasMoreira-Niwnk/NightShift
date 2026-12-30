@@ -214,7 +214,7 @@ func cam00_tick(delta: float) -> void:
 			figure_time = 0.0
 			figure.show()
 			game.sound.play("static", Vector3.ZERO, -24, false)
-			late.say("[Na CAM-00, alguém está sentado na cadeira, olhando para a lente.]")
+			late.say_later("[Na CAM-00, alguém está sentado na cadeira, olhando para a lente.]", 1.2)
 		elif tests_time > 25.0: finish_cam00()
 		return
 	figure_time += delta
@@ -431,7 +431,7 @@ func end_containment() -> void:
 		var occupant: Node3D = late.occupant
 		occupant.rotation.y = -2.37
 		occupant.show()
-		late.say("[Alguém está sentado na cadeira do operador, de costas.]")
+		late.say_later("[Alguém está sentado na cadeira do operador, de costas.]", 1.2)
 		var tween := game.create_tween()
 		game.chapter.event_tweens.append(tween)
 		tween.tween_property(occupant, "rotation:y", -2.37 + 2.3, 2.6)
@@ -439,11 +439,12 @@ func end_containment() -> void:
 		if token != game.chapter.event_generation:
 			occupant_running = false
 			return
-		late.say("[É Daniel.]")
 		var flashlight: bool = game.player.flashlight.visible
 		game.player.flashlight.visible = false
 		for light in game.world.emergency_lights: light.visible = false
-		await late.timer(1.0)
+		await late.timer(0.4)
+		if token == game.chapter.event_generation: late.say("[É Daniel.]")
+		await late.timer(0.9)
 		occupant.hide()
 		game.player.flashlight.visible = flashlight
 		if token != game.chapter.event_generation:
@@ -479,7 +480,7 @@ func authorization() -> void:
 	late.mark("subsolo_unlocked")
 	late.mark("C4_S8_CORE_ACCESS")
 	game.sound.play("switch", Vector3(-8.2, 1.2, -4), -8)
-	late.say(Idioma.t("CORRESPONDÊNCIA: %d%%\nACESSO AO SUBSOLO: AUTORIZADO\n[Um estalo de fechadura na escada de serviço, no térreo.]") % late.correspondence())
+	late.say(tr("DESCONFORTO DO OPERADOR: %d%%") % game.tensao.leitura() + "\n" + Idioma.t("CORRESPONDÊNCIA: %d%%\nACESSO AO SUBSOLO: AUTORIZADO\n[Um estalo de fechadura na escada de serviço, no térreo.]") % late.correspondence())
 	game.world.set_time("04:00")
 	await late.timer(0.1 if OS.get_cmdline_user_args().has("--smoke-test") else 4.0)
 	final_running = false

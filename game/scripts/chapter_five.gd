@@ -148,7 +148,7 @@ func recognition() -> void:
 		game.chapter.save_game()
 		for material in late.basement.profile_screens: material.set_shader_parameter("stare", 1.0)
 		game.sound.play("static", late.player_point() + Vector3.UP, -12)
-		late.say("[Todos param ao mesmo tempo e olham para a lente.]\nVoz coletiva: 'Daniel.'")
+		late.say_later("[Todos param ao mesmo tempo e olham para a lente.]\nVoz coletiva: 'Daniel.'", 0.8)
 		await late.timer(2.6)
 		if token != game.chapter.event_generation:
 			recognition_running = false
@@ -215,10 +215,13 @@ func reflection() -> void:
 	figure.global_position = Vector3(glass - 0.28, point.y - 0.05, point.z)
 	figure.rotation.y = -game.player.rotation.y
 	figure.show()
-	late.say("[O reflexo volta. Mas fica parado enquanto você se move.]")
+	late.say_later("[O reflexo volta. Mas fica parado enquanto você se move.]", 0.8)
 	await late.timer(1.6)
 	figure.hide()
 	reflection_running = false
+	await late.timer(4.0)
+	# Daqui em diante tensao.gd fica calada: não há mais o que medir.
+	if token == game.chapter.event_generation and late.stage() < 43: late.say("MÍMESIS//" + " " + tr("DESCONFORTO DO OPERADOR: %d%%") % 0)
 
 # ---------------------------------------------------------------- cena 6
 func maintenance_access() -> bool:

@@ -64,7 +64,7 @@ func move_chair() -> void:
 	var tween := create_tween()
 	game.chapter.event_tweens.append(tween)
 	tween.tween_property(game.world.chair, "position:x", 3.7, 1.5)
-	game.chapter.say("[A cadeira se arrasta lentamente.]\nDaniel: 'Eu vi isso se mexer.'")
+	game.chapter.late.say_later("[A cadeira se arrasta lentamente.]\nDaniel: 'Eu vi isso se mexer.'", 0.9)
 	game.chapter.refresh()
 	game.chapter.save_game()
 

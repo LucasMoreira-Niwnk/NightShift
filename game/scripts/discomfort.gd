@@ -5,14 +5,15 @@ extends CanvasLayer
 # Giro brusco de câmera (acima do limiar) dispara um rastro temporal curto e,
 # opcionalmente, um pico de frametime. A dificuldade varia a intensidade, não a
 # existência do efeito. Ajustável em tempo real no menu de pausa [Esc].
-# ponytail: tudo em um nó só; separar quando houver um segundo gatilho.
+# A tensão da história (tensao.gd) manda na força: calmo, o rastro é fraco; tenso,
+# a cor se desvia de leve, o rastro fica forte e o pico de frametime pode agir.
 
 const FPV_LAYER: int = preload("res://scripts/hand.gd").FPV_LAYER
 
 const PRESETS := {
-	"Leve": {"trail_alpha": 0.25, "trail_ms": 150.0, "threshold": 320.0, "chroma_only": false, "stutter": false, "stutter_ms": 10.0},
-	"Médio": {"trail_alpha": 0.50, "trail_ms": 200.0, "threshold": 450.0, "chroma_only": false, "stutter": false, "stutter_ms": 12.0},
-	"Intenso": {"trail_alpha": 0.70, "trail_ms": 250.0, "threshold": 450.0, "chroma_only": true, "stutter": true, "stutter_ms": 15.0},
+	"Leve": {"trail_alpha": 0.25, "trail_ms": 150.0, "threshold": 320.0, "chroma_only": false, "stutter_ms": 10.0},
+	"Médio": {"trail_alpha": 0.50, "trail_ms": 200.0, "threshold": 450.0, "chroma_only": false, "stutter_ms": 12.0},
+	"Intenso": {"trail_alpha": 0.70, "trail_ms": 250.0, "threshold": 450.0, "chroma_only": true, "stutter_ms": 15.0},
 }
 
 var game: Node
@@ -26,7 +27,9 @@ var trail_ms := 200.0
 # Velocidade angular de disparo em graus/s (90° em 0,2 s = 450°/s)
 var threshold := 450.0
 var chroma_only := false
-# Pico de frametime: experimental, atrasa a thread principal
+var preset_name := ""
+# Pico de frametime: atrasa o jogo de propósito. Só liga se o jogador aceitar
+# (pergunta do menu inicial ou configurações).
 var stutter_enabled := false
 var stutter_ms := 12.0
 
@@ -42,6 +45,13 @@ var last_pitch := 0.0
 var trail_time := 0.0
 var trail_offset := Vector2.ZERO
 var last_speed := 0.0
+# O botão "Testar agora" mostra a força toda, mesmo com a história calma.
+var testando := false
+var deriva := 0.0
+const TENSO := 0.5
+
+func tensao() -> float:
+	return game.tensao.forca() if game != null and game.tensao != null else 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -108,12 +118,12 @@ func sync_hand_camera() -> void:
 	hand_camera.global_transform = camera.global_transform
 
 func apply_preset(name: String) -> void:
+	preset_name = name
 	var preset: Dictionary = PRESETS.get(name, PRESETS["Médio"])
 	trail_alpha = preset.trail_alpha
 	trail_ms = preset.trail_ms
 	threshold = preset.threshold
 	chroma_only = preset.chroma_only
-	stutter_enabled = preset.stutter
 	stutter_ms = preset.stutter_ms
 
 func _process(delta: float) -> void:
@@ -145,13 +155,14 @@ func sample_camera(delta: float) -> void:
 	trail_offset = Vector2(d_yaw, -d_pitch) / maxf(fov_rad, 0.01)
 	trail_offset = trail_offset.limit_length(0.25)
 	trail_time = trail_ms / 1000.0
-	if stutter_enabled:
+	testando = false
+	if stutter_enabled and tensao() >= TENSO:
 		OS.delay_msec(int(stutter_ms))
 
 func advance_trail(delta: float) -> void:
 	if trail_time <= 0.0:
-		rect.hide()
 		set_hand_isolated(false)
+		drift_color(delta)
 		return
 	trail_time = maxf(trail_time - delta, 0.0)
 	var decay := trail_time / maxf(trail_ms / 1000.0, 0.001)
@@ -161,13 +172,24 @@ func advance_trail(delta: float) -> void:
 		return
 	set_hand_isolated(true)
 	sync_hand_camera()
-	rect.material.set_shader_parameter("strength", trail_alpha * decay)
+	rect.material.set_shader_parameter("strength", trail_alpha * decay * (1.0 if testando else lerpf(0.35, 1.0, tensao())))
 	rect.material.set_shader_parameter("offset", trail_offset)
 	rect.material.set_shader_parameter("chroma_only", chroma_only)
 	rect.show()
 
+# Desvio de cor lento e pequeno, só acima da metade da tensão. Não pisca.
+func drift_color(delta: float) -> void:
+	var amount := smoothstep(TENSO, 1.0, tensao()) if trail_enabled else 0.0
+	rect.visible = amount > 0.01
+	if not rect.visible: return
+	deriva += delta
+	rect.material.set_shader_parameter("strength", trail_alpha * amount)
+	rect.material.set_shader_parameter("offset", Vector2(cos(deriva * 0.6), sin(deriva * 0.43)) * 0.008 * amount)
+	rect.material.set_shader_parameter("chroma_only", true)
+
 # Disparo manual para testar pelo menu, sem precisar girar a câmera.
 func test_pulse() -> void:
+	testando = true
 	trail_offset = Vector2(0.08, 0.0)
 	trail_time = trail_ms / 1000.0
 	if stutter_enabled:

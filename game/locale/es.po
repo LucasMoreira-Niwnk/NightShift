@@ -1492,9 +1492,6 @@ msgstr "Volver al turno"
 msgid "Dificuldade — desconforto"
 msgstr "Dificultad — incomodidad"
 
-msgid "Girar a câmera acima do limiar deixa um rastro curto na tela. Em teste: nenhuma opção está amarrada a um nível ainda."
-msgstr "Girar la cámara por encima del umbral deja un rastro breve en la pantalla. En prueba: ninguna opción está ligada a un nivel todavía."
-
 msgid "Sistema de desconforto ativo"
 msgstr "Sistema de incomodidad activo"
 
@@ -1503,9 +1500,6 @@ msgstr "Rastro temporal (ghosting)"
 
 msgid "Rastro só em vermelho/azul (aberração dinâmica)"
 msgstr "Rastro solo en rojo/azul (aberración dinámica)"
-
-msgid "Pico de frametime (experimental — atrasa o jogo)"
-msgstr "Pico de frametime (experimental — ralentiza el juego)"
 
 msgid "Opacidade do rastro"
 msgstr "Opacidad del rastro"
@@ -4155,3 +4149,39 @@ msgstr "5. Si una cámara muestra su propia imagen, siga observando."
 
 msgid "6. Dirija-se ao subsolo quando autorizado."
 msgstr "6. Diríjase al sótano cuando se le autorice."
+
+msgid "A tensão da história aumenta o som grave, o desvio de cor e o rastro ao girar a câmera. Nada disso impede de terminar o jogo."
+msgstr "La tensión de la historia aumenta el sonido grave, el desvío de color y el rastro al girar la cámara. Nada de eso impide terminar el juego."
+
+msgid "Pico de frametime (atrasa o jogo de propósito; pode causar enjoo)"
+msgstr "Pico de frametime (retrasa el juego a propósito; puede causar mareo)"
+
+msgid "MAIS DESCONFORTO?"
+msgstr "¿MÁS INCOMODIDAD?"
+
+msgid "Nos momentos de tensão, o jogo pode travar a imagem por um instante quando você vira a câmera rápido. É de propósito, para incomodar mais. Pode causar enjoo."
+msgstr "En los momentos de tensión, el juego puede trabar la imagen por un instante cuando giras la cámara rápido. Es a propósito, para incomodar más. Puede causar mareo."
+
+msgid "Jogar sem isso"
+msgstr "Jugar sin esto"
+
+msgid "Ativar"
+msgstr "Activar"
+
+msgid "Dá para mudar depois em Configurações > Dificuldade."
+msgstr "Puedes cambiarlo después en Configuración > Dificultad."
+
+msgid "DESCONFORTO DO OPERADOR: %d%%"
+msgstr "INCOMODIDAD DEL OPERADOR: %d%%"
+
+msgid "[Passos se aproximam por trás e param. Não há ninguém.]"
+msgstr "[Pasos se acercan por detrás y se detienen. No hay nadie.]"
+
+msgid "[Uma porta se fecha, longe daqui.]"
+msgstr "[Una puerta se cierra, lejos de aquí.]"
+
+msgid "[Algo pesado é arrastado, longe daqui.]"
+msgstr "[Arrastran algo pesado, lejos de aquí.]"
+
+msgid "[Um telefone toca uma vez, longe daqui, e para.]"
+msgstr "[Un teléfono suena una vez, lejos de aquí, y se detiene.]"

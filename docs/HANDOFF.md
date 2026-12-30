@@ -4,6 +4,23 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-29 — Claude — tensão invisível, sustos variados e pergunta sobre o pico de frametime
+
+**Pedido (Rhuan):** ligar o sistema de desconforto à história, corrigir quatro problemas dos sustos (truque repetido, legenda que entrega, falta de alarme falso, trechos parados) e perguntar ao iniciar se o jogador quer o pico de frametime. Feito na 4.0 e na 4.7.
+
+- `tensao.gd` (novo, `game.tensao`): nível de 0 a 1, sem barra e sem punição. Sobe no escuro, com o vulto à vista, encarando os monitores, a cada susto (inclui atender o 000) e devagar nos trechos parados (etapas 12, 20, 21, 31, 32). Desce na luz, mais rápido na segurança, e ao mudar de etapa. Não é salvo: carregar recomeça calmo.
+- Efeitos: som grave (`infrasound.wav`) e zumbido das lâmpadas (`soundscape.gd`); acima da metade, desvio de cor lento (`discomfort.gd`). O rastro da câmera acompanha a tensão.
+- Trechos parados: com tensão alta, até dois sons distantes ou alarmes falsos por etapa, com 60 s entre eles. A contagem recomeça ao carregar.
+- História: depois do envelope 020, "DESCONFORTO DO OPERADOR: N%"; aparece de novo na autorização do cap. 4. Depois do reflexo do cap. 5 vai a 0% e música, zumbido e grave somem.
+- Sustos: o vulto do vidro surge em silêncio e bate uma vez no escuro; no corredor repetido as lâmpadas apagam uma a uma até o jogador. Legendas de vidro, corredor, CAM-00, cadeira, ocupante, perfis e reflexo chegam depois da imagem.
+- Menu: pergunta única "MAIS DESCONFORTO?" (Esc = sem o pico). O pico saiu dos níveis Leve/Médio/Intenso e só age com tensão acima da metade. As opções de desconforto agora são salvas; os controles finos do painel, não.
+- Textos novos nos sete idiomas, sem revisão de falante nativo.
+
+**Validado:** suítes completas nas duas versões, saída 0, com `tensao_tests.gd` novo e o corredor repetido até a luz voltar. Fotos da pergunta (nas duas) e do desvio de cor (4.7).
+**Não validado:** ninguém jogou nem ouviu; volumes, ritmo e tempos das legendas precisam de ouvido. O pico em si não foi sentido em jogo.
+
+---
+
 ## 2026-12-29 — Claude — luz assada em todo o mapa, qualidades reorganizadas e automático com meta de 60 FPS
 
 **Pedido (Rhuan):** assar as salas que faltavam; Alto com luz e sombra em tempo real ("Traçado de raios"), do Padrão para baixo assada; "anime" vira "Shaders"; automático segurando 1080p a 60 FPS num PC com cerca de 30% do dele; merge e envio.

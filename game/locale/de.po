@@ -1492,9 +1492,6 @@ msgstr "Zurück zur Schicht"
 msgid "Dificuldade — desconforto"
 msgstr "Schwierigkeit — Unbehagen"
 
-msgid "Girar a câmera acima do limiar deixa um rastro curto na tela. Em teste: nenhuma opção está amarrada a um nível ainda."
-msgstr "Wird die Kamera schneller als der Schwellenwert gedreht, bleibt eine kurze Spur auf dem Bildschirm. Im Test: Noch ist keine Option an eine Stufe gebunden."
-
 msgid "Sistema de desconforto ativo"
 msgstr "Unbehagen-System aktiv"
 
@@ -1503,9 +1500,6 @@ msgstr "Zeitliche Spur (Ghosting)"
 
 msgid "Rastro só em vermelho/azul (aberração dinâmica)"
 msgstr "Spur nur in Rot/Blau (dynamische Aberration)"
-
-msgid "Pico de frametime (experimental — atrasa o jogo)"
-msgstr "Frametime-Spitze (experimentell — verlangsamt das Spiel)"
 
 msgid "Opacidade do rastro"
 msgstr "Deckkraft der Spur"
@@ -4155,3 +4149,39 @@ msgstr "5. Wenn eine Kamera Sie selbst zeigt, beobachten Sie weiter."
 
 msgid "6. Dirija-se ao subsolo quando autorizado."
 msgstr "6. Begeben Sie sich nach Freigabe ins Untergeschoss."
+
+msgid "A tensão da história aumenta o som grave, o desvio de cor e o rastro ao girar a câmera. Nada disso impede de terminar o jogo."
+msgstr "Die Spannung der Geschichte verstärkt den tiefen Ton, die Farbverschiebung und die Schlieren beim Drehen der Kamera. Nichts davon verhindert, dass du das Spiel beendest."
+
+msgid "Pico de frametime (atrasa o jogo de propósito; pode causar enjoo)"
+msgstr "Frametime-Spitze (bremst das Spiel absichtlich; kann Übelkeit auslösen)"
+
+msgid "MAIS DESCONFORTO?"
+msgstr "MEHR UNBEHAGEN?"
+
+msgid "Nos momentos de tensão, o jogo pode travar a imagem por um instante quando você vira a câmera rápido. É de propósito, para incomodar mais. Pode causar enjoo."
+msgstr "In angespannten Momenten kann das Spiel das Bild kurz anhalten, wenn du die Kamera schnell drehst. Das ist Absicht und soll mehr Unbehagen auslösen. Es kann Übelkeit verursachen."
+
+msgid "Jogar sem isso"
+msgstr "Ohne das spielen"
+
+msgid "Ativar"
+msgstr "Aktivieren"
+
+msgid "Dá para mudar depois em Configurações > Dificuldade."
+msgstr "Du kannst es später unter Einstellungen > Schwierigkeit ändern."
+
+msgid "DESCONFORTO DO OPERADOR: %d%%"
+msgstr "UNBEHAGEN DES OPERATORS: %d%%"
+
+msgid "[Passos se aproximam por trás e param. Não há ninguém.]"
+msgstr "[Schritte nähern sich von hinten und verstummen. Niemand ist da.]"
+
+msgid "[Uma porta se fecha, longe daqui.]"
+msgstr "[Eine Tür schließt sich, weit weg von hier.]"
+
+msgid "[Algo pesado é arrastado, longe daqui.]"
+msgstr "[Etwas Schweres wird geschleift, weit weg von hier.]"
+
+msgid "[Um telefone toca uma vez, longe daqui, e para.]"
+msgstr "[Ein Telefon klingelt einmal, weit weg von hier, und verstummt.]"

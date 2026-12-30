@@ -174,6 +174,12 @@ func line(entry: Array) -> String:
 func vesper(text: String) -> void:
 	say("VESPER// " + Idioma.t(text))
 
+# Legenda atrasada: o jogador vê ou ouve primeiro, e só depois lê.
+func say_later(text: String, seconds: float) -> void:
+	var token: int = game.chapter.event_generation
+	await timer(seconds)
+	if token == game.chapter.event_generation: say(text)
+
 func timer(seconds: float) -> void:
 	await game.get_tree().create_timer(seconds, false).timeout
 

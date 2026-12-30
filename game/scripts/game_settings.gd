@@ -21,6 +21,11 @@ const DEFAULTS := {
 	# Uma das chaves de WINDOW_MODES.
 	"modo_janela": "janela",
 	"pause_on_focus_loss": true,
+	# Desconforto (discomfort.gd). O pico de frametime só liga se o jogador aceitar.
+	"desconforto": true,
+	"desconforto_nivel": "Médio",
+	"desconforto_pico": false,
+	"desconforto_perguntado": false,
 	"light_culling": true,
 	"static_shadows": true,
 	"occlusion_culling": true,
@@ -186,6 +191,11 @@ static func apply(game: Node, values: Dictionary) -> void:
 	if game.player != null:
 		game.player.sensitivity = BASE_SENSITIVITY * float(values.mouse_sensitivity)
 		game.player.invert_y = bool(values.invert_y)
+	if game.discomfort != null:
+		game.discomfort.enabled = bool(values.get("desconforto", true))
+		game.discomfort.stutter_enabled = bool(values.get("desconforto_pico", false))
+		var nivel := String(values.get("desconforto_nivel", "Médio"))
+		if game.discomfort.preset_name != nivel: game.discomfort.apply_preset(nivel)
 	var vp := game.get_viewport()
 	if vp != null:
 		var luzes: int = int(values.get("sombra_luzes", 1024))

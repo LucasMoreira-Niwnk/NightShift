@@ -743,17 +743,18 @@ func show_discomfort_settings() -> void:
 	panel.anchor_top = 0.04
 	panel.anchor_bottom = 0.96
 	title("Dificuldade — desconforto")
-	label_at(column, Vector2.ZERO, "Girar a câmera acima do limiar deixa um rastro curto na tela. Em teste: nenhuma opção está amarrada a um nível ainda.", 16)
+	label_at(column, Vector2.ZERO, "A tensão da história aumenta o som grave, o desvio de cor e o rastro ao girar a câmera. Nada disso impede de terminar o jogo.", 16)
 	var presets := HBoxContainer.new()
 	column.add_child(presets)
 	for preset_name in effect.PRESETS:
 		button(preset_name, func():
 			effect.apply_preset(preset_name)
+			game.update_setting("desconforto_nivel", preset_name)
 			show_discomfort_settings(), presets)
-	toggle_row("Sistema de desconforto ativo", effect.enabled, func(on: bool): effect.enabled = on)
+	toggle_row("Sistema de desconforto ativo", effect.enabled, func(on: bool): game.update_setting("desconforto", on))
 	toggle_row("Rastro temporal (ghosting)", effect.trail_enabled, func(on: bool): effect.trail_enabled = on)
 	toggle_row("Rastro só em vermelho/azul (aberração dinâmica)", effect.chroma_only, func(on: bool): effect.chroma_only = on)
-	toggle_row("Pico de frametime (experimental — atrasa o jogo)", effect.stutter_enabled, func(on: bool): effect.stutter_enabled = on)
+	toggle_row("Pico de frametime (atrasa o jogo de propósito; pode causar enjoo)", effect.stutter_enabled, func(on: bool): game.update_setting("desconforto_pico", on))
 	slider_row("Opacidade do rastro", effect.trail_alpha, 0.0, 0.8, 0.05, "", func(value: float): effect.trail_alpha = value)
 	slider_row("Duração do rastro", effect.trail_ms, 50.0, 400.0, 10.0, " ms", func(value: float): effect.trail_ms = value)
 	slider_row("Limiar de giro", effect.threshold, 120.0, 900.0, 10.0, " °/s", func(value: float): effect.threshold = value)

@@ -14,6 +14,7 @@ var phone_time := 0.0
 var ring_wait := 0.0
 var whisper_running := false
 var figure_wait := -1.0
+var loop_dark := 0
 var final_running := false
 
 func begin() -> void:
@@ -269,15 +270,16 @@ func observer_scare(fallback: bool) -> void:
 	var figure: Node3D = game.world.figure
 	figure.global_position = late.research.observer_spot
 	figure.show()
-	late.say("[Há alguém refletido no vidro da porta, logo atrás de você.]" if fallback else "[Alguém está parado atrás do vidro. Não tem rosto.]")
-	game.sound.play("static", late.research.observer_spot, -14)
+	# Aparece em silêncio: quem está olhando percebe antes da legenda.
+	late.say_later("[Há alguém refletido no vidro da porta, logo atrás de você.]" if fallback else "[Alguém está parado atrás do vidro. Não tem rosto.]", 0.6 if fallback else 1.3)
 	await late.timer(1.0 if fallback else 2.0)
 	if token != game.chapter.event_generation:
 		scare_running = false
 		return
 	var lights: Array = late.research.root_research.find_children("*", "OmniLight3D", false, false)
 	for light in lights: light.visible = false
-	game.sound.play("switch", late.research.observer_spot, -12)
+	# No escuro, uma única batida no vidro.
+	game.sound.play("knock", late.research.glass.global_position, -8)
 	await late.timer(0.45)
 	figure.hide()
 	for light in lights: light.visible = game.world.interior_powered
@@ -411,8 +413,9 @@ func loop_tick() -> void:
 			2: late.say("[As fotografias sumiram. Só restam os pregos. O cadeado da porta lateral não está mais lá.]")
 			3: late.say("[As placas das portas dizem: D. REIS.]")
 			4:
-				late.say("[Há alguém no fim do corredor.]")
+				late.say_later("[Há alguém no fim do corredor.]", 1.4)
 				figure_wait = 0.0
+				loop_dark = 0
 				var figure: Node3D = game.world.figure
 				figure.global_position = Research.LOOP + Vector3(0, 0, -Research.LOOP_LENGTH - 11.5)
 				figure.show()
@@ -440,14 +443,21 @@ func figure_tick(delta: float) -> void:
 	if figure_wait < 0: return
 	figure_wait += delta
 	var figure: Node3D = game.world.figure
-	if figure_wait > 1.6 and figure_wait < 2.3:
+	# As lâmpadas morrem uma a uma, do fundo até o jogador, um passo por lâmpada.
+	# No escuro ele está perto, sem som nenhum; a luz volta e não há ninguém.
+	var apagadas := clampi(int((figure_wait - 1.8) / 0.45) + 1, 0, 4) if figure_wait >= 1.8 else 0
+	if apagadas > loop_dark:
+		loop_dark = apagadas
+		var lamps: Array = late.research.loop_lights.duplicate()
+		lamps.sort_custom(func(a, b): return a.global_position.z < b.global_position.z)
+		for index in range(apagadas): lamps[index].visible = false
+		game.sound.play("step", lamps[apagadas - 1].global_position + Vector3.DOWN * 2.6, -8)
+	if figure_wait > 3.6 and figure_wait < 4.3:
 		if not late.flag("C3_S7_LOOP_FIGURE"):
 			late.mark("C3_S7_LOOP_FIGURE")
 			figure.global_position = game.player.global_position - game.player.global_transform.basis.z * 3.2
 			figure.global_position.y = Research.LOOP.y
-			for lamp in late.research.loop_lights: lamp.visible = false
-			game.sound.play("static", figure.global_position, -10)
-	elif figure_wait >= 2.3:
+	elif figure_wait >= 4.3:
 		figure.hide()
 		for lamp in late.research.loop_lights: lamp.visible = game.world.interior_powered
 		figure_wait = -1.0

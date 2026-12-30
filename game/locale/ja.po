@@ -1492,9 +1492,6 @@ msgstr "夜勤に戻る"
 msgid "Dificuldade — desconforto"
 msgstr "難易度 — 不快感"
 
-msgid "Girar a câmera acima do limiar deixa um rastro curto na tela. Em teste: nenhuma opção está amarrada a um nível ainda."
-msgstr "しきい値より速くカメラを回すと、画面に短い残像が残ります。テスト中：まだどの項目も難易度に結びついていません。"
-
 msgid "Sistema de desconforto ativo"
 msgstr "不快感システムを有効にする"
 
@@ -1503,9 +1500,6 @@ msgstr "時間的な残像（ghosting）"
 
 msgid "Rastro só em vermelho/azul (aberração dinâmica)"
 msgstr "赤／青のみの残像（動的色収差）"
-
-msgid "Pico de frametime (experimental — atrasa o jogo)"
-msgstr "フレームタイムの急上昇（実験的 — ゲームが重くなります）"
 
 msgid "Opacidade do rastro"
 msgstr "残像の不透明度"
@@ -4155,3 +4149,39 @@ msgstr "5. カメラが自分自身を映したら、観察を続けること。
 
 msgid "6. Dirija-se ao subsolo quando autorizado."
 msgstr "6. 許可されたら地下へ向かうこと。"
+
+msgid "A tensão da história aumenta o som grave, o desvio de cor e o rastro ao girar a câmera. Nada disso impede de terminar o jogo."
+msgstr "物語の緊張に合わせて、低音、色ずれ、カメラを回したときの残像が強くなります。ゲームのクリアを妨げることはありません。"
+
+msgid "Pico de frametime (atrasa o jogo de propósito; pode causar enjoo)"
+msgstr "フレームタイムスパイク（意図的にゲームを遅らせます。酔うことがあります）"
+
+msgid "MAIS DESCONFORTO?"
+msgstr "さらに不快にしますか？"
+
+msgid "Nos momentos de tensão, o jogo pode travar a imagem por um instante quando você vira a câmera rápido. É de propósito, para incomodar mais. Pode causar enjoo."
+msgstr "緊張する場面でカメラを素早く回すと、映像が一瞬止まることがあります。より不安にさせるための意図的な演出です。酔うことがあります。"
+
+msgid "Jogar sem isso"
+msgstr "なしで遊ぶ"
+
+msgid "Ativar"
+msgstr "有効にする"
+
+msgid "Dá para mudar depois em Configurações > Dificuldade."
+msgstr "あとで「設定 > 難易度」から変更できます。"
+
+msgid "DESCONFORTO DO OPERADOR: %d%%"
+msgstr "オペレーターの不快度: %d%%"
+
+msgid "[Passos se aproximam por trás e param. Não há ninguém.]"
+msgstr "[背後から足音が近づき、止まる。誰もいない。]"
+
+msgid "[Uma porta se fecha, longe daqui.]"
+msgstr "[どこか遠くでドアが閉まる。]"
+
+msgid "[Algo pesado é arrastado, longe daqui.]"
+msgstr "[どこか遠くで重い物が引きずられる。]"
+
+msgid "[Um telefone toca uma vez, longe daqui, e para.]"
+msgstr "[どこか遠くで電話が一度鳴り、止まる。]"

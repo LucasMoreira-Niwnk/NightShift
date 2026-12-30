@@ -9,6 +9,7 @@ var sound: Node
 var director: Node
 var shadows: Node3D
 var discomfort: CanvasLayer
+var tensao: Node
 var scenery_applied := false
 var abandono: Array = []
 var exploration: Node
@@ -73,6 +74,10 @@ func _ready() -> void:
 	discomfort = preload("res://scripts/discomfort.gd").new()
 	discomfort.game = self
 	add_child(discomfort)
+	tensao = preload("res://scripts/tensao.gd").new()
+	tensao.game = self
+	tensao.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(tensao)
 	director = preload("res://scripts/event_director.gd").new()
 	director.game = self
 	director.process_mode = Node.PROCESS_MODE_PAUSABLE

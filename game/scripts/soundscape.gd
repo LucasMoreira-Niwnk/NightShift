@@ -5,6 +5,8 @@ const AUDIO_ROOT := "res://assets/audio/vesper/"
 var effects: Dictionary = {}
 var ambience: AudioStreamPlayer
 var infrasound: AudioStreamPlayer
+# Som grave da tensão (tensao.gd): mudo na calma.
+var grave: AudioStreamPlayer
 var monitor_music: AudioStreamPlayer
 var stare_time := 0.0
 var memesis_pad: AudioStreamPlayer3D
@@ -50,6 +52,7 @@ func _ready() -> void:
 	AudioServer.add_bus_effect(AudioServer.get_bus_index("Efeitos"), reverb)
 	ambience = loop_player("hum", -50)
 	infrasound = infrasound_player()
+	grave = music_player("res://assets/audio/infrasound.wav", -80)
 	monitor_music = music_player("res://assets/audio/abandoned_mine.wav", -80)
 	memesis_pad = memesis_pad_player()
 	lamp_hum = lamp_hum_player()
@@ -174,8 +177,9 @@ func update_lamp_hum(blend: float) -> void:
 		if span < best:
 			best = span
 			nearest = lamp
-	var audible: bool = nearest != null and game.world.interior_powered
-	lamp_hum.volume_db = crossfade_db(lamp_hum.volume_db, LAMP_HUM_LEVEL if audible else -80.0, blend)
+	var audible: bool = nearest != null and game.world.interior_powered and not (game.tensao != null and game.tensao.calado())
+	var tensao: float = game.tensao.forca() if game.tensao != null else 0.0
+	lamp_hum.volume_db = crossfade_db(lamp_hum.volume_db, LAMP_HUM_LEVEL + 9.0 * smoothstep(0.3, 0.9, tensao) if audible else -80.0, blend)
 	if not audible: return
 	lamp_hum.global_position = nearest.global_position
 	lamp_hum.attenuation_filter_cutoff_hz = lerpf(lamp_hum.attenuation_filter_cutoff_hz, LAMP_HUM_MUFFLED_HZ if occluded(lamp_hum.global_position) else LAMP_HUM_OPEN_HZ, blend)
@@ -298,11 +302,21 @@ func update_mix(point: Vector3, delta: float) -> void:
 	var hum_level := -34.0
 	if point.x < -2 and point.z < -6: hum_level = -28.0
 	if outdoors or not game.world.interior_powered: hum_level = -80.0
+	var calado: bool = game.tensao != null and game.tensao.calado()
+	if calado: hum_level = -80.0
 	ambience.volume_db = lerpf(ambience.volume_db, hum_level, blend)
+	update_grave(calado, blend)
 	reverb.wet = lerpf(reverb.wet, 0.015 if outdoors else 0.13, blend)
 	update_monitor_music(delta, blend)
 	update_memesis_pad(blend)
 	update_lamp_hum(blend)
+
+# Tensão: o grave entra primeiro. Depois do reflexo (cap. 5) até a música some.
+const GRAVE_LEVEL := 0.3
+func update_grave(calado: bool, blend: float) -> void:
+	var tensao: float = game.tensao.forca() if game.tensao != null else 0.0
+	if grave != null: grave.volume_db = crossfade_db(grave.volume_db, linear_to_db(maxf(0.0001, GRAVE_LEVEL * smoothstep(0.15, 0.8, tensao))), blend)
+	if infrasound != null: infrasound.volume_db = crossfade_db(infrasound.volume_db, -80.0 if calado else linear_to_db(INFRASOUND_LEVEL), blend)
 
 # Encarar os monitores acumula tempo; virar o rosto devolve o dobro mais rapido.
 func update_monitor_music(delta: float, blend: float) -> void:
@@ -312,7 +326,7 @@ func update_monitor_music(delta: float, blend: float) -> void:
 	# Na overlay das cameras Daniel esta olhando a tela de perto: conta igual.
 	var staring: bool = game.computer.active or (to_screens.length() < MONITOR_RANGE and (-game.player.camera.global_transform.basis.z).dot(to_screens.normalized()) > 0.9)
 	stare_time = clampf(stare_time + (delta if staring else -delta * 2.0), 0.0, MONITOR_STARE_DELAY)
-	var target := linear_to_db(INFRASOUND_LEVEL) if stare_time >= MONITOR_STARE_DELAY else -80.0
+	var target := linear_to_db(INFRASOUND_LEVEL) if stare_time >= MONITOR_STARE_DELAY and not (game.tensao != null and game.tensao.calado()) else -80.0
 	monitor_music.volume_db = crossfade_db(monitor_music.volume_db, target, blend)
 
 func crossfade_db(current: float, target: float, blend: float) -> float:

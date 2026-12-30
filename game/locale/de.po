@@ -4185,3 +4185,6 @@ msgstr "[Etwas Schweres wird geschleift, weit weg von hier.]"
 
 msgid "[Um telefone toca uma vez, longe daqui, e para.]"
 msgstr "[Ein Telefon klingelt einmal, weit weg von hier, und verstummt.]"
+
+msgid "CARREGANDO"
+msgstr "WIRD GELADEN"

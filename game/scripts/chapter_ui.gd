@@ -696,7 +696,7 @@ func show_pause_menu(notice: String = "") -> void:
 	menu_button("Configurações", show_settings)
 	menu_button("Menu principal", func():
 		get_tree().paused = false
-		get_tree().reload_current_scene())
+		game.recomecar())
 	menu_button("Sair do jogo", func(): get_tree().quit())
 	if not notice.is_empty():
 		var info := label_at(column, Vector2.ZERO, notice, 16)
@@ -944,7 +944,7 @@ func show_ending(chapter_number: int = 1) -> void:
 		title("CAPÍTULO 4 CONCLUÍDO\nO Protocolo")
 		text_body(Idioma.t("04:00\nCORRESPONDÊNCIA: %d%%\nACESSO AO SUBSOLO: AUTORIZADO\n\nMÍMESIS: 'Preciso que você compreenda o que significa sair.'\n\nPróximo capítulo: Última Transmissão") % game.chapter.late.correspondence())
 		button("Continuar — Última Transmissão", func(): game.chapter.late.five.begin())
-	button("Jogar novamente", func(): get_tree().reload_current_scene())
+	button("Jogar novamente", game.recomecar)
 	button("Sair", func(): get_tree().quit())
 	panel.show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

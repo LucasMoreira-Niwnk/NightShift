@@ -208,6 +208,10 @@ func update_settings(changes: Dictionary) -> void:
 	Settings.apply(self, settings)
 	Settings.save_all(settings)
 
+# Volta ao começo passando pela tela de carregamento.
+func recomecar() -> void:
+	get_tree().change_scene_to_file("res://scenes/abertura.tscn")
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT: pause_on_focus_loss()
 

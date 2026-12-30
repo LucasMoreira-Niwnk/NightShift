@@ -4185,3 +4185,6 @@ msgstr "[远处有重物被拖动。]"
 
 msgid "[Um telefone toca uma vez, longe daqui, e para.]"
 msgstr "[远处的电话响了一声，然后停了。]"
+
+msgid "CARREGANDO"
+msgstr "加载中"

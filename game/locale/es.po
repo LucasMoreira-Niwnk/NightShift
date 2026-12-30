@@ -4185,3 +4185,6 @@ msgstr "[Arrastran algo pesado, lejos de aquí.]"
 
 msgid "[Um telefone toca uma vez, longe daqui, e para.]"
 msgstr "[Un teléfono suena una vez, lejos de aquí, y se detiene.]"
+
+msgid "CARREGANDO"
+msgstr "CARGANDO"

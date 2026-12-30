@@ -9,6 +9,7 @@ var active := false
 var root: Control
 var main_list: VBoxContainer
 var chapter_list: VBoxContainer
+var ask_list: VBoxContainer
 var chapter_buttons: Array = []
 var continue_button: Button
 var continue_note: Label
@@ -84,6 +85,19 @@ func _ready() -> void:
 	var note := text(chapter_list, "Começar por um capítulo não traz as escolhas dos anteriores (ramal 000, porta de emergência…).", 14, Style.MUTED)
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	item(chapter_list, "Voltar", show_main)
+	ask_list = VBoxContainer.new()
+	ask_list.add_theme_constant_override("separation", 8)
+	ask_list.custom_minimum_size.x = 520
+	ask_list.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	ask_list.hide()
+	column.add_child(ask_list)
+	text(ask_list, "MAIS DESCONFORTO?", 26, Style.TEXT)
+	var aviso := text(ask_list, "Nos momentos de tensão, o jogo pode travar a imagem por um instante quando você vira a câmera rápido. É de propósito, para incomodar mais. Pode causar enjoo.", 18, Style.MUTED)
+	aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	item(ask_list, "Jogar sem isso", answer_discomfort.bind(false))
+	item(ask_list, "Ativar", answer_discomfort.bind(true))
+	var depois := text(ask_list, "Dá para mudar depois em Configurações > Dificuldade.", 14, Style.MUTED)
+	depois.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var footer := HBoxContainer.new()
 	footer.add_theme_constant_override("separation", 10)
 	root.add_child(footer)
@@ -130,7 +144,8 @@ func show_menu() -> void:
 	visible = true
 	root.show()
 	fade.color.a = 0.0
-	show_main()
+	if game.settings.desconforto_perguntado: show_main()
+	else: show_ask()
 	game.set_player_control(false)
 	game.ui.resume_override = back_to_menu
 	# A HUD do turno fica escondida atrás do menu.
@@ -141,8 +156,20 @@ func show_menu() -> void:
 	game.player.rotation.y = 0.0
 	game.player.camera.rotation.x = 0.07
 
+# Uma vez só, ao abrir o jogo: a resposta fica nas preferências.
+func show_ask() -> void:
+	main_list.hide()
+	chapter_list.hide()
+	ask_list.show()
+	ask_list.find_children("*", "Button", true, false)[0].grab_focus()
+
+func answer_discomfort(on: bool) -> void:
+	game.update_settings({"desconforto_pico": on, "desconforto_perguntado": true})
+	show_main()
+
 func show_main() -> void:
 	chapter_list.hide()
+	ask_list.hide()
 	main_list.show()
 	var saved: bool = FileAccess.file_exists(game.chapter.save_path) or FileAccess.file_exists(game.chapter.backup_path())
 	continue_button.disabled = not saved
@@ -168,6 +195,7 @@ func _input(event: InputEvent) -> void:
 	if not active: return
 	if event.is_action_pressed("ui_cancel"):
 		if game.ui.modal: back_to_menu()
+		elif ask_list.visible: answer_discomfort(false)
 		elif chapter_list.visible: show_main()
 		get_viewport().set_input_as_handled()
 

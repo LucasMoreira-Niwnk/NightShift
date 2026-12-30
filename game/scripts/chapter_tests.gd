@@ -98,6 +98,8 @@ func run() -> void:
 	await escala_cases.run(game, self)
 	var video_cases = preload("res://scripts/video_settings_tests.gd").new()
 	await video_cases.run(game, self)
+	var tensao_cases = preload("res://scripts/tensao_tests.gd").new()
+	await tensao_cases.run(game, self)
 	preload("res://scripts/idioma_tests.gd").new().run(game, self)
 	var ultra_cases = preload("res://scripts/ultra_graphics_tests.gd").new()
 	await ultra_cases.run(game, self)

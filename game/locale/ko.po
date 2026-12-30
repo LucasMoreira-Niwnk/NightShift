@@ -1492,9 +1492,6 @@ msgstr "근무로 돌아가기"
 msgid "Dificuldade — desconforto"
 msgstr "난이도 — 불쾌감"
 
-msgid "Girar a câmera acima do limiar deixa um rastro curto na tela. Em teste: nenhuma opção está amarrada a um nível ainda."
-msgstr "기준보다 빠르게 카메라를 돌리면 화면에 짧은 잔상이 남습니다. 시험 중: 아직 어떤 항목도 난이도에 연결되어 있지 않습니다."
-
 msgid "Sistema de desconforto ativo"
 msgstr "불쾌감 시스템 사용"
 
@@ -1503,9 +1500,6 @@ msgstr "시간 잔상 (ghosting)"
 
 msgid "Rastro só em vermelho/azul (aberração dinâmica)"
 msgstr "빨강/파랑만 잔상 (동적 색수차)"
-
-msgid "Pico de frametime (experimental — atrasa o jogo)"
-msgstr "프레임타임 급증 (실험적 — 게임이 느려짐)"
 
 msgid "Opacidade do rastro"
 msgstr "잔상 불투명도"
@@ -4155,3 +4149,39 @@ msgstr "5. 카메라가 당신 자신을 보여주면 계속 관찰하십시오.
 
 msgid "6. Dirija-se ao subsolo quando autorizado."
 msgstr "6. 허가되면 지하로 가십시오."
+
+msgid "A tensão da história aumenta o som grave, o desvio de cor e o rastro ao girar a câmera. Nada disso impede de terminar o jogo."
+msgstr "이야기의 긴장에 따라 저음, 색 어긋남, 카메라 회전 잔상이 강해집니다. 게임을 끝내는 데 방해가 되지는 않습니다."
+
+msgid "Pico de frametime (atrasa o jogo de propósito; pode causar enjoo)"
+msgstr "프레임타임 스파이크(일부러 게임을 지연시키며 멀미를 일으킬 수 있음)"
+
+msgid "MAIS DESCONFORTO?"
+msgstr "더 불쾌하게 할까요?"
+
+msgid "Nos momentos de tensão, o jogo pode travar a imagem por um instante quando você vira a câmera rápido. É de propósito, para incomodar mais. Pode causar enjoo."
+msgstr "긴장된 순간에 카메라를 빠르게 돌리면 화면이 잠깐 멈출 수 있습니다. 더 불안하게 만들기 위한 의도된 연출입니다. 멀미를 일으킬 수 있습니다."
+
+msgid "Jogar sem isso"
+msgstr "없이 플레이"
+
+msgid "Ativar"
+msgstr "켜기"
+
+msgid "Dá para mudar depois em Configurações > Dificuldade."
+msgstr "나중에 설정 > 난이도에서 바꿀 수 있습니다."
+
+msgid "DESCONFORTO DO OPERADOR: %d%%"
+msgstr "운영자 불쾌도: %d%%"
+
+msgid "[Passos se aproximam por trás e param. Não há ninguém.]"
+msgstr "[뒤에서 발소리가 다가오다 멈춘다. 아무도 없다.]"
+
+msgid "[Uma porta se fecha, longe daqui.]"
+msgstr "[먼 곳에서 문이 닫힌다.]"
+
+msgid "[Algo pesado é arrastado, longe daqui.]"
+msgstr "[먼 곳에서 무거운 것이 끌린다.]"
+
+msgid "[Um telefone toca uma vez, longe daqui, e para.]"
+msgstr "[먼 곳에서 전화가 한 번 울리고 멈춘다.]"

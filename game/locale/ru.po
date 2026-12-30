@@ -4185,3 +4185,6 @@ msgstr "[Где-то далеко волокут что-то тяжёлое.]"
 
 msgid "[Um telefone toca uma vez, longe daqui, e para.]"
 msgstr "[Где-то далеко один раз звонит телефон и умолкает.]"
+
+msgid "CARREGANDO"
+msgstr "ЗАГРУЗКА"

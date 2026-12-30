@@ -363,7 +363,7 @@ func show_credits() -> void:
 	for ending in seen: names.append(tr(Data.ENDING_NAMES.get(ending, ending)))
 	ui().text_body(Idioma.t("Edifício Vesper — 14/11/2008, 23h57.\nÚltima sincronização externa.\n\nFinais vistos: %d/3\n%s\n\nDaniel Reis · Augusto Ferraz · Henrique Almeida · MÍMESIS") % [seen.size(), "\n".join(names)])
 	ui().button("Carregar a decisão final", load_decision)
-	ui().button("Jogar novamente", game.get_tree().reload_current_scene)
+	ui().button("Jogar novamente", game.recomecar)
 	ui().button("Sair", game.get_tree().quit)
 	ui().open_modal()
 	ui().ending = true

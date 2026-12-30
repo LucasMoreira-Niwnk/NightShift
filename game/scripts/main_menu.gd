@@ -6,6 +6,8 @@ const Style = preload("res://scripts/ui_style.gd")
 const Data = preload("res://scripts/late_data.gd")
 var game: Node
 var active := false
+# Carregando para jogar: o menu já não responde, mas o turno ainda não começou.
+var saindo := false
 var root: Control
 var main_list: VBoxContainer
 var chapter_list: VBoxContainer
@@ -142,6 +144,7 @@ func item(parent: Node, value: String, action: Callable) -> Button:
 func show_menu() -> void:
 	active = true
 	visible = true
+	game.sound.so_chuva(true)
 	root.show()
 	fade.color.a = 0.0
 	if game.settings.desconforto_perguntado: show_main()
@@ -185,44 +188,51 @@ func show_chapters() -> void:
 	chapter_list.get_child(0).grab_focus()
 
 func _process(delta: float) -> void:
-	if not active: return
+	if not active or saindo: return
 	drift += delta
 	# Respiração lenta da câmera parada, como quem espera no carro.
 	game.player.rotation.y = sin(drift * 0.07) * 0.05
 	game.player.camera.rotation.x = 0.07 + sin(drift * 0.11) * 0.012
 
 func _input(event: InputEvent) -> void:
-	if not active: return
+	if not active or saindo: return
 	if event.is_action_pressed("ui_cancel"):
 		if game.ui.modal: back_to_menu()
 		elif ask_list.visible: answer_discomfort(false)
 		elif chapter_list.visible: show_main()
 		get_viewport().set_input_as_handled()
 
-# Fecha o menu com um escurecimento curto e devolve o controle.
+# Escurece, carrega em silêncio e só então devolve o controle.
 func leave(then: Callable) -> void:
-	active = false
+	if saindo: return
+	saindo = true
 	game.ui.resume_override = Callable()
 	var tween := create_tween()
 	tween.tween_property(fade, "color:a", 1.0, 0.45)
 	await tween.finished
 	root.hide()
+	var tela := preload("res://scripts/carregamento.gd").new()
+	add_child(tela)
+	await tela.aquecer(game, entrar.bind(then))
+	tela.queue_free()
+
+func entrar(then: Callable) -> void:
 	game.ui.get_child(0).show()
 	game.player.rotation.y = 0.0
 	game.player.camera.rotation.x = 0.0
-	then.call()
-	game.set_player_control(true)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	var back := create_tween()
-	back.tween_property(fade, "color:a", 0.0, 0.6)
-	await back.finished
+	active = false
+	saindo = false
 	visible = false
+	game.sound.so_chuva(false)
+	then.call()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func start_new() -> void:
 	leave(func():
 		game.chapter.elapsed = 0.0
 		game.ui.message_age = 0.0
 		game.ui.opening()
+		game.sound.chegada()
 		game.ui.replay_objective())
 
 func continue_game() -> void:

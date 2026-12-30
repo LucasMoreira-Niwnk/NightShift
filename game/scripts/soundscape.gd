@@ -63,13 +63,20 @@ func _ready() -> void:
 	indoor_rain = loop_player("rain_inside", -60, -1)
 	indoor_rain_right = loop_player("rain_inside", -60, 1, 0.5)
 	last_position = game.player.position
-	play("engine", Vector3.ZERO, -14, false)
 	var settings := ConfigFile.new()
 	if settings.load("user://audio.cfg") == OK:
 		for bus in ["Ambiente", "Efeitos", "Musicas", "Master"]:
 			AudioServer.set_bus_volume_db(AudioServer.get_bus_index(bus), float(settings.get_value("volume", bus, 0)))
+
+# Daniel chega de carro: só no turno novo, nunca no menu.
+func chegada() -> void:
+	play("engine", Vector3.ZERO, -14, false)
 	await get_tree().create_timer(3.2, false).timeout
 	play("car_door", Vector3.ZERO, -20, false)
+
+# No menu só chove: música e efeitos ficam mudos, sem mexer no volume salvo.
+func so_chuva(ligado: bool) -> void:
+	for bus in ["Efeitos", "Musicas"]: AudioServer.set_bus_mute(AudioServer.get_bus_index(bus), ligado)
 
 # Musica de fundo do primeiro ato, em 20% do volume master.
 const INFRASOUND_LEVEL := 0.20

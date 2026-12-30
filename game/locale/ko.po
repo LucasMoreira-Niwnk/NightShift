@@ -4185,3 +4185,6 @@ msgstr "[먼 곳에서 무거운 것이 끌린다.]"
 
 msgid "[Um telefone toca uma vez, longe daqui, e para.]"
 msgstr "[먼 곳에서 전화가 한 번 울리고 멈춘다.]"
+
+msgid "CARREGANDO"
+msgstr "불러오는 중"

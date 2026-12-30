@@ -4185,3 +4185,6 @@ msgstr "[Something heavy is dragged, far from here.]"
 
 msgid "[Um telefone toca uma vez, longe daqui, e para.]"
 msgstr "[A phone rings once, far from here, and stops.]"
+
+msgid "CARREGANDO"
+msgstr "LOADING"

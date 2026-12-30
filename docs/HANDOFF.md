@@ -4,6 +4,20 @@ Entradas mais recentes no topo. Cada uma diz o que mudou, por quê, o que foi va
 
 ---
 
+## 2026-12-29 — Claude — tela de carregamento "NIGHTSHIFT" e menu só com chuva (Godot 4.7.2)
+
+- Pedido do Rhuan: tela de carregamento ao abrir, menu só com a chuva (sem o carro) e um carregamento mudo entre o menu e o jogo, porque travava logo depois de nascer.
+- **Causa da travada**: o prédio se reorganizava (camadas, materiais iguais, sombras, luz assada) nos quadros 30, 120, 300 e 600. Cada vez custava uns 1,4 s, e as duas últimas caíam com o jogador já no controle.
+- `scenes/abertura.tscn` é a cena inicial (`abertura.gd`). Ela mostra `carregamento.gd`, monta o prédio atrás da tela e faz a reorganização toda ali. Testes e ferramentas (`--smoke-test` etc.) seguem direto para `main.tscn`. "Menu principal" e "Jogar novamente" também passam por ela (`game.recomecar`).
+- Depois de escolher jogar: `aquecer()` pausa o jogo, deixa tudo mudo e passa uma câmera por todas as portas para a placa preparar os materiais; só devolve o controle quando os quadros assentam (mínimo 2,5 s).
+- Som do carro: saiu do menu e toca ao começar um turno novo (`soundscape.chegada`). No menu, os canais de música e efeitos ficam mudos (`so_chuva`), sem mexer no volume salvo.
+- Medido na RTX 4060, quadros acima de 100 ms depois do controle: antes 4 (até 3,1 s), agora nenhum. Do menu escolhido até o controle: cerca de 6 s.
+- **A abertura em si segue longa** (cerca de 37 s até o menu): é o tempo de montar o prédio, que já existia e agora fica atrás da tela. Não foi otimizada.
+- Validado: malhas (camada, material, alcance, sombra) idênticas às da reorganização antiga, 10.163 malhas sem diferença; teste novo em `soundscape_tests.gd`; suíte completa na branch principal e na `predio-aprende`, sem falha; atalho de capítulo, "Continuar" e recomeço conferidos à parte.
+- Não validado: som ouvido de verdade e a tela no monitor (tudo rodou escondido e sem áudio).
+
+---
+
 ## 2026-12-29 — Claude — tensão invisível, sustos variados e pergunta sobre o pico de frametime
 
 **Pedido (Rhuan):** ligar o sistema de desconforto à história, corrigir quatro problemas dos sustos (truque repetido, legenda que entrega, falta de alarme falso, trechos parados) e perguntar ao iniciar se o jogador quer o pico de frametime. Feito na 4.0 e na 4.7.
